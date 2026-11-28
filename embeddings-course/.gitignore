@@ -3,9 +3,8 @@ notebooks/work/
 # generated audio and renders (large; keep them in release assets or cloud storage)
 episodes/*/audio/
 episodes/*/narration*.wav
-out/*.mp4
-out/*.wav
-out/*_check.json
+out/*
+!out/.gitkeep
 episodes/*/data/handson.quick.json
 # remotion
 remotion/node_modules/
