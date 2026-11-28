@@ -3,22 +3,22 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "So how do search engines",
+      "title": "Can math know meaning?",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "cat",
+      "title": "Meaning as a map",
       "role": "beat1"
     },
     {
       "scene": "s04",
-      "title": "No shared keywords. Still close",
+      "title": "No shared words, still close",
       "role": "beat2"
     },
     {
-      "scene": "s06",
-      "title": "Counting",
+      "scene": "s05",
+      "title": "A short history of embeddings",
       "role": "beat3"
     },
     {

@@ -43,8 +43,8 @@ voice (`--engine recorded`, files named by segment id).
 
 ### A4. Episode 1 pilot approvals (review gate 2)
 
-- Chapter titles in `episodes/ep01/chapters.json` (drafts; set `"approved": true`). Suggested:
-  00:00 "Can math know meaning?", "Meaning as a map", "No shared words, still close", "Four eras of embeddings",
+- Chapter titles in `episodes/ep01/chapters.json` (suggested titles are already filled in; edit them and set `"approved": true`):
+  00:00 "Can math know meaning?", "Meaning as a map", "No shared words, still close", "A short history of embeddings",
   "A common mistake", "Hands-on in Python", "Recap and next".
 - Recap labels in `remotion/src/episodes/Ep01.tsx`: "A list of numbers" · "Similar meanings, nearby points" ·
   "Learned from real text".

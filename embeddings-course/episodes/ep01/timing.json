@@ -5,7 +5,7 @@
   "voice": {
     "voice": "af_heart",
     "lang_code": "a",
-    "speed": 0.7,
+    "speed": 0.73,
     "calibration_speeds": [
       0.6,
       0.65,
@@ -14,82 +14,83 @@
       0.8
     ],
     "calibrated_wpm": 131.9,
+    "calibration_note": "Calibration on Ep 1's first three paragraphs gave 0.70 = 132 wpm, but the full Ep 1 measured 122.9 wpm at 0.70; set to 0.73 from the full-episode measurement.",
     "wpm": 131.9
   },
   "seed": 1001,
-  "total_sec": 467.016,
-  "speech_sec": 416.801,
+  "total_sec": 454.168,
+  "speech_sec": 403.953,
   "words": 854,
-  "wpm": 122.9,
+  "wpm": 126.8,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 0.0,
-      "end": 41.141,
+      "end": 39.766,
       "lead_in": 1.398
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 41.141,
-      "end": 73.868,
+      "start": 39.766,
+      "end": 71.668,
       "lead_in": 3.5
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 73.868,
-      "end": 132.809,
+      "start": 71.668,
+      "end": 128.692,
       "lead_in": 1.203
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 132.809,
-      "end": 163.058,
+      "start": 128.692,
+      "end": 157.918,
       "lead_in": 1.2
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 163.058,
-      "end": 258.331,
+      "start": 157.918,
+      "end": 250.676,
       "lead_in": 1.369
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 258.331,
-      "end": 290.687,
+      "start": 250.676,
+      "end": 282.286,
       "lead_in": 1.448
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 290.687,
-      "end": 326.267,
+      "start": 282.286,
+      "end": 316.911,
       "lead_in": 1.009
     },
     {
       "id": "s08",
       "kind": "notebook",
-      "start": 326.267,
-      "end": 412.529,
+      "start": 316.911,
+      "end": 400.477,
       "lead_in": 1.203
     },
     {
       "id": "s09",
       "kind": "recap",
-      "start": 412.529,
-      "end": 447.016,
+      "start": 400.477,
+      "end": 434.168,
       "lead_in": 1.278
     },
     {
       "id": "s10",
       "kind": "end_screen",
-      "start": 447.016,
-      "end": 467.016,
+      "start": 434.168,
+      "end": 454.168,
       "lead_in": 20.0
     }
   ],
@@ -99,7 +100,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 1.398,
-      "end": 5.216,
+      "end": 5.029,
       "text": "Here are three words. Two of them belong together."
     },
     {
@@ -107,15 +108,15 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 5.216,
-      "end": 5.563
+      "start": 5.029,
+      "end": 5.376
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 5.563,
-      "end": 8.918,
+      "start": 5.376,
+      "end": 8.703,
       "text": "You knew which two before I finished the sentence."
     },
     {
@@ -123,15 +124,15 @@
       "scene": "s01",
       "type": "silence",
       "kind": "para",
-      "start": 8.918,
-      "end": 9.188
+      "start": 8.703,
+      "end": 8.973
     },
     {
       "id": "s01_k05",
       "scene": "s01",
       "type": "speech",
-      "start": 9.188,
-      "end": 22.358,
+      "start": 8.973,
+      "end": 21.522,
       "text": "But a computer doesn't see meaning. It sees symbols. A \"c\", an \"a\", a \"t\". To a machine, \"cat\" is no closer to \"dog\" than it is to \"carburetor\"."
     },
     {
@@ -139,15 +140,15 @@
       "scene": "s01",
       "type": "silence",
       "kind": "pause",
-      "start": 22.358,
-      "end": 23.467
+      "start": 21.522,
+      "end": 22.631
     },
     {
       "id": "s01_k07",
       "scene": "s01",
       "type": "speech",
-      "start": 23.467,
-      "end": 34.004,
+      "start": 22.631,
+      "end": 32.855,
       "text": "So how do search engines, translation tools and chatbots know that some words, and some sentences, mean similar things?"
     },
     {
@@ -155,23 +156,23 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 34.004,
-      "end": 34.355
+      "start": 32.855,
+      "end": 33.206
     },
     {
       "id": "s01_k09",
       "scene": "s01",
       "type": "speech",
-      "start": 34.355,
-      "end": 40.841,
+      "start": 33.206,
+      "end": 39.466,
       "text": "The answer is one idea. This whole series is about it. It's called an embedding."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 44.641,
-      "end": 53.824,
+      "start": 43.266,
+      "end": 52.155,
       "text": "An embedding is a list of numbers that stands for a piece of language. A word, a sentence, a whole document."
     },
     {
@@ -179,15 +180,15 @@
       "scene": "s02",
       "type": "silence",
       "kind": "beat",
-      "start": 53.824,
-      "end": 54.272
+      "start": 52.155,
+      "end": 52.603
     },
     {
       "id": "s02_k03",
       "scene": "s02",
       "type": "speech",
-      "start": 54.272,
-      "end": 60.503,
+      "start": 52.603,
+      "end": 58.708,
       "text": "That's it. A list of numbers. Maybe three hundred of them. Maybe a thousand."
     },
     {
@@ -195,23 +196,23 @@
       "scene": "s02",
       "type": "silence",
       "kind": "para",
-      "start": 60.503,
-      "end": 60.774
+      "start": 58.708,
+      "end": 58.979
     },
     {
       "id": "s02_k05",
       "scene": "s02",
       "type": "speech",
-      "start": 60.774,
-      "end": 73.568,
+      "start": 58.979,
+      "end": 71.368,
       "text": "Here's the trick, though. The numbers are chosen so that things with similar meanings get similar lists. And when two lists of numbers are similar, we can measure it."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 75.071,
-      "end": 93.984,
+      "start": 72.871,
+      "end": 90.996,
       "text": "Think of each list as a location. With two numbers, you get a point on a flat map. With three, a point in a room. With three hundred, a point in a space nobody can picture... but the math works exactly the same way."
     },
     {
@@ -219,15 +220,15 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 93.984,
-      "end": 94.369
+      "start": 90.996,
+      "end": 91.381
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 94.369,
-      "end": 107.502,
+      "start": 91.381,
+      "end": 104.135,
       "text": "On this map, \"cat\" and \"dog\" land close together. \"Engine\" and \"carburetor\" land somewhere else. Distance becomes a stand-in for difference in meaning."
     },
     {
@@ -235,23 +236,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "pause",
-      "start": 107.502,
-      "end": 108.547
+      "start": 104.135,
+      "end": 105.18
     },
     {
       "id": "s03_k05",
       "scene": "s03",
       "type": "speech",
-      "start": 108.547,
-      "end": 132.509,
+      "start": 105.18,
+      "end": 128.392,
       "text": "Why is that useful? Because once meaning is geometry, a computer can work with it. It can find the nearest neighbors of a word. It can group documents by topic without being told the topics. And it can find an answer even when the answer uses completely different words from your question."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 134.009,
-      "end": 141.919,
+      "start": 129.892,
+      "end": 137.556,
       "text": "Look at these two sentences. They share almost no words. A keyword search would miss the connection."
     },
     {
@@ -259,15 +260,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 141.919,
-      "end": 142.328
+      "start": 137.556,
+      "end": 137.965
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 142.328,
-      "end": 149.228,
+      "start": 137.965,
+      "end": 144.575,
       "text": "An embedding search finds it, because both sentences land in the same neighborhood of meaning."
     },
     {
@@ -275,15 +276,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "para",
-      "start": 149.228,
-      "end": 149.486
+      "start": 144.575,
+      "end": 144.833
     },
     {
       "id": "s04_k05",
       "scene": "s04",
       "type": "speech",
-      "start": 149.486,
-      "end": 157.824,
+      "start": 144.833,
+      "end": 152.895,
       "text": "So where do these numbers come from? Nobody types them in by hand. They're learned from text. A lot of text."
     },
     {
@@ -291,23 +292,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 157.824,
-      "end": 158.17
+      "start": 152.895,
+      "end": 153.241
     },
     {
       "id": "s04_k07",
       "scene": "s04",
       "type": "speech",
-      "start": 158.17,
-      "end": 162.758,
+      "start": 153.241,
+      "end": 157.618,
       "text": "And the core insight is old. Much older than deep learning."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 164.427,
-      "end": 180.875,
+      "start": 159.287,
+      "end": 175.183,
       "text": "In the nineteen-fifties, linguists noticed that words used in similar contexts tend to have similar meanings. In J. R. Firth's famous words: you shall know a word by the company it keeps."
     },
     {
@@ -315,15 +316,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 180.875,
-      "end": 181.3
+      "start": 175.183,
+      "end": 175.608
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 181.3,
-      "end": 193.503,
+      "start": 175.608,
+      "end": 187.434,
       "text": "In nineteen ninety, researchers turned that idea into big tables of word counts and compressed them. That was Latent Semantic Analysis."
     },
     {
@@ -331,15 +332,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "para",
-      "start": 193.503,
-      "end": 193.785
+      "start": 187.434,
+      "end": 187.716
     },
     {
       "id": "s05_k05",
       "scene": "s05",
       "type": "speech",
-      "start": 193.785,
-      "end": 202.748,
+      "start": 187.716,
+      "end": 196.427,
       "text": "In two thousand three, a neural network learned word vectors as a side effect of predicting the next word."
     },
     {
@@ -347,15 +348,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "para",
-      "start": 202.748,
-      "end": 203.014
+      "start": 196.427,
+      "end": 196.693
     },
     {
       "id": "s05_k07",
       "scene": "s05",
       "type": "speech",
-      "start": 203.014,
-      "end": 219.545,
+      "start": 196.693,
+      "end": 212.869,
       "text": "In two thousand thirteen, word2vec made this fast enough to train on billions of words. And a strange result, \"king\" minus \"man\" plus \"woman\" lands near \"queen\", made embeddings famous."
     },
     {
@@ -363,15 +364,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "para",
-      "start": 219.545,
-      "end": 219.807
+      "start": 212.869,
+      "end": 213.131
     },
     {
       "id": "s05_k09",
       "scene": "s05",
       "type": "speech",
-      "start": 219.807,
-      "end": 238.267,
+      "start": 213.131,
+      "end": 231.149,
       "text": "Then came context. In two thousand eighteen, models like ELMo and BERT gave the same word different vectors in different sentences. The bank of a river and the bank that holds your money finally got different points."
     },
     {
@@ -379,15 +380,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "para",
-      "start": 238.267,
-      "end": 238.535
+      "start": 231.149,
+      "end": 231.417
     },
     {
       "id": "s05_k11",
       "scene": "s05",
       "type": "speech",
-      "start": 238.535,
-      "end": 249.506,
+      "start": 231.417,
+      "end": 242.102,
       "text": "From two thousand nineteen on, the focus moved to whole sentences and passages, trained so that a question lands near its answer."
     },
     {
@@ -395,15 +396,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 249.506,
-      "end": 249.869
+      "start": 242.102,
+      "end": 242.465
     },
     {
       "id": "s05_k13",
       "scene": "s05",
       "type": "speech",
-      "start": 249.869,
-      "end": 257.03,
+      "start": 242.465,
+      "end": 249.375,
       "text": "And today, large language models themselves are being turned into embedding models."
     },
     {
@@ -411,15 +412,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "pause",
-      "start": 257.03,
-      "end": 258.031
+      "start": 249.375,
+      "end": 250.376
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 259.779,
-      "end": 285.34,
+      "start": 252.124,
+      "end": 277.13,
       "text": "So you can think of the history in four eras. Counting. Static word vectors. Contextual vectors. And general-purpose embedders built for search. This series walks through all four, in that order, and finishes with what the latest research surveys say is settled... and what is still open."
     },
     {
@@ -427,23 +428,23 @@
       "scene": "s06",
       "type": "silence",
       "kind": "para",
-      "start": 285.34,
-      "end": 285.622
+      "start": 277.13,
+      "end": 277.412
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 285.622,
-      "end": 290.387,
+      "start": 277.412,
+      "end": 281.986,
       "text": "Before we go, let's clear up one common misunderstanding."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 291.696,
-      "end": 302.818,
+      "start": 283.295,
+      "end": 294.039,
       "text": "People often assume each number in an embedding means something on its own. Number seven is \"animal-ness\", number twelve is \"size\"."
     },
     {
@@ -451,15 +452,15 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 302.818,
-      "end": 303.263
+      "start": 294.039,
+      "end": 294.484
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 303.263,
-      "end": 324.926,
+      "start": 294.484,
+      "end": 315.57,
       "text": "Usually, it doesn't work that way. The meaning lives in the relationships between vectors: their distances and directions, not any single coordinate. Later we'll see that some directions do carry meaning, but you have to find them. They don't come labeled."
     },
     {
@@ -467,15 +468,15 @@
       "scene": "s07",
       "type": "silence",
       "kind": "pause",
-      "start": 324.926,
-      "end": 325.967
+      "start": 315.57,
+      "end": 316.611
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 327.47,
-      "end": 334.635,
+      "start": 318.114,
+      "end": 325.002,
       "text": "Let's see this for real. You don't need to train anything today: a small, free model will do."
     },
     {
@@ -483,15 +484,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "beat",
-      "start": 334.635,
-      "end": 334.991
+      "start": 325.002,
+      "end": 325.358
     },
     {
       "id": "s08_k03",
       "scene": "s08",
       "type": "speech",
-      "start": 334.991,
-      "end": 357.776,
+      "start": 325.358,
+      "end": 347.352,
       "text": "We load a model called all-MiniLM, give it our two sentences about the tire and the bike wheel, and ask for their embeddings. Each sentence comes back as a list of three hundred and eighty-four numbers. That's the \"list of numbers\" from the start of this episode, made real."
     },
     {
@@ -499,15 +500,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "para",
-      "start": 357.776,
-      "end": 358.053
+      "start": 347.352,
+      "end": 347.629
     },
     {
       "id": "s08_k05",
       "scene": "s08",
       "type": "speech",
-      "start": 358.053,
-      "end": 370.606,
+      "start": 347.629,
+      "end": 359.807,
       "text": "The next line compares the two lists with cosine similarity, a measure we'll unpack properly in the next episode. For now, higher means closer."
     },
     {
@@ -515,15 +516,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "beat",
-      "start": 370.606,
-      "end": 370.976
+      "start": 359.807,
+      "end": 360.177
     },
     {
       "id": "s08_k07",
       "scene": "s08",
       "type": "speech",
-      "start": 370.976,
-      "end": 378.127,
+      "start": 360.177,
+      "end": 367.066,
       "text": "Before we look, a quick prediction. How many words do these two sentences have in common?"
     },
     {
@@ -531,15 +532,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "predict",
-      "start": 378.127,
-      "end": 380.697
+      "start": 367.066,
+      "end": 369.636
     },
     {
       "id": "s08_k09",
       "scene": "s08",
       "type": "speech",
-      "start": 380.697,
-      "end": 402.916,
+      "start": 369.636,
+      "end": 391.155,
       "text": "Just one: the word \"a\". A keyword search would see two unrelated sentences. But the similarity score should come out clearly positive, far above what you'd get for two unrelated sentences. Swap in a sentence about cooking, and watch the score fall."
     },
     {
@@ -547,23 +548,23 @@
       "scene": "s08",
       "type": "silence",
       "kind": "para",
-      "start": 402.916,
-      "end": 403.134
+      "start": 391.155,
+      "end": 391.373
     },
     {
       "id": "s08_k11",
       "scene": "s08",
       "type": "speech",
-      "start": 403.134,
-      "end": 412.229,
+      "start": 391.373,
+      "end": 400.177,
       "text": "The notebook for this episode is linked in the description, so you can type your own sentences and see where they land."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 413.807,
-      "end": 430.672,
+      "start": 401.755,
+      "end": 418.177,
       "text": "Let's recap. An embedding is a list of numbers that represents a piece of language. Similar meanings get nearby points. And those points are learned from the way words are used in real text."
     },
     {
@@ -571,15 +572,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "para",
-      "start": 430.672,
-      "end": 430.914
+      "start": 418.177,
+      "end": 418.419
     },
     {
       "id": "s09_k03",
       "scene": "s09",
       "type": "speech",
-      "start": 430.914,
-      "end": 446.716,
+      "start": 418.419,
+      "end": 433.868,
       "text": "Next time, we'll build the tools to measure \"nearby\": vectors, dot products and cosine similarity. And we'll see why the most obvious way to turn words into numbers fails completely."
     }
   ]
