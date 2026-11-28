@@ -1,0 +1,66 @@
+{
+  "episode": 16,
+  "date": "2026-11-28T09:36:02",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s11",
+      "panel": 1,
+      "code": [
+        "import re, numpy as np",
+        "def tokens(s):",
+        "    return [w for w in re.findall(r\"[a-z]+\", s.lower()) if w in glove]",
+        "",
+        "def sif_vector(s, a=1e-3):                   # frequent words count less",
+        "    return np.mean([a / (a + p[w]) * glove[w] for w in tokens(s)], 0)",
+        "",
+        "V = np.stack([sif_vector(s) for s in sentences])",
+        "u = np.linalg.svd(V, full_matrices=False)[2][0]  # the common direction",
+        "V = V - np.outer(V @ u, u)                       # remove it everywhere"
+      ],
+      "status": "not run",
+      "error": "an earlier step failed"
+    },
+    {
+      "scene": "s12",
+      "panel": 2,
+      "code": [
+        "avg = lambda s: np.mean([glove[w] for w in tokens(s)], axis=0)",
+        "sif = lambda s: sif_vector(s) - (sif_vector(s) @ u) * u",
+        "cos = lambda x, y: x @ y / (np.linalg.norm(x) * np.linalg.norm(y))",
+        "",
+        "a = \"The dog bit the man.\"",
+        "for b in [\"The man bit the dog.\", \"The dog did not bite the man.\"]:",
+        "    print(round(cos(avg(a), avg(b)), 3), round(cos(sif(a), sif(b)), 3))"
+      ],
+      "status": "not run",
+      "error": "an earlier step failed"
+    }
+  ],
+  "setup": {
+    "status": "error",
+    "seconds": 42.97,
+    "log": "",
+    "error": "Traceback (most recent call last):\n  File \"/home/user/Hate_Speech-/embeddings-course/tools/run_handson.py\", line 82, in run_code\n    exec(compile(code, name, \"exec\"), ns)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"setup/ep16.py\", line 20, in <module>\nTypeError: unsupported operand type(s) for +: 'Column' and 'Column'\n"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "episode": 17,
+  "date": "2026-11-28T09:36:47",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import torch",
+        "from transformers import AutoTokenizer, AutoModel",
+        "tok = AutoTokenizer.from_pretrained(\"bert-base-uncased\")",
+        "bert = AutoModel.from_pretrained(\"bert-base-uncased\")",
+        "def word_vector(sentence, word=\"bank\"):",
+        "    enc = tok(sentence, return_tensors=\"pt\")",
+        "    with torch.no_grad():",
+        "        hidden = bert(**enc).last_hidden_state[0]   # one row per token",
+        "    word_id = tok.convert_tokens_to_ids(word)",
+        "    return hidden[enc.input_ids[0].tolist().index(word_id)]"
+      ],
+      "status": "ok",
+      "seconds": 8.26,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "import numpy as np",
+        "from sklearn.cluster import KMeans",
+        "vecs = np.stack([word_vector(s).numpy() for s in bank_sentences])",
+        "km = KMeans(n_clusters=2, n_init=10, random_state=0)",
+        "labels = km.fit_predict(vecs)",
+        "for s, label in zip(bank_sentences, labels):",
+        "    print(label, s)",
+        "",
+        "print(\"river\", glove.similarity(\"bank\", \"river\"))",
+        "print(\"money\", glove.similarity(\"bank\", \"money\"))"
+      ],
+      "status": "ok",
+      "seconds": 38.32,
+      "output": [
+        "1 She opened an account at the bank.",
+        "1 She works as a teller at the bank.",
+        "1 Robbers broke into the bank last night.",
+        "1 I need to call the bank about my card.",
+        "0 The boat drifted toward the bank.",
+        "1 The bank closes at five on Fridays."
+      ],
+      "output_trimmed": true,
+      "output_full": "1 She opened an account at the bank.\n1 She works as a teller at the bank.\n1 Robbers broke into the bank last night.\n1 I need to call the bank about my card.\n0 The boat drifted toward the bank.\n1 The bank closes at five on Fridays.\n1 The bank approved our loan today.\n0 The river burst its bank after the storm.\n0 Ducks rested on the muddy bank.\n0 A heron stood still on the bank.\n0 Reeds grew thick along the bank.\n0 Children climbed down the steep bank.\n0 He fished from the bank all morning.\n1 The bank sent me a new statement.\n0 The canoe scraped against the bank.\n1 The bank charges a monthly fee.\n0 Flood water covered the bank by noon.\n0 We had a picnic on the grassy bank.\n1 The bank raised its interest rates.\n1 He deposited his salary at the bank.\nriver 0.3344932\nmoney 0.5718163\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  },
+  "extras": {
+    "status": "ok",
+    "seconds": 35.49,
+    "output": "layer 6 clusters: [1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1]\n",
+    "error": null
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "episode": 18,
+  "date": "2026-11-28T09:38:09",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import numpy as np",
+        "rng = np.random.default_rng(0)",
+        "X = rng.normal(size=(6, 16))             # 6 tokens, 16 numbers each",
+        "Wq, Wk, Wv = (rng.normal(size=(16, 8)) / 4 for _ in range(3))",
+        "Q, K, V = X @ Wq, X @ Wk, X @ Wv",
+        "scores = Q @ K.T / np.sqrt(8)            # every token vs every token",
+        "weights = np.exp(scores)",
+        "weights /= weights.sum(axis=1, keepdims=True)   # softmax per row",
+        "out = weights @ V                        # mixes of the values",
+        "print(np.round(weights, 2))"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "[[0.03 0.08 0.24 0.11 0.44 0.1 ]",
+        " [0.07 0.18 0.17 0.12 0.37 0.1 ]",
+        " [0.32 0.09 0.06 0.38 0.03 0.12]",
+        " [0.1  0.13 0.2  0.17 0.14 0.26]",
+        " [0.09 0.2  0.13 0.04 0.47 0.07]",
+        " [0.1  0.1  0.11 0.45 0.08 0.17]]"
+      ],
+      "output_trimmed": false,
+      "output_full": "[[0.03 0.08 0.24 0.11 0.44 0.1 ]\n [0.07 0.18 0.17 0.12 0.37 0.1 ]\n [0.32 0.09 0.06 0.38 0.03 0.12]\n [0.1  0.13 0.2  0.17 0.14 0.26]\n [0.09 0.2  0.13 0.04 0.47 0.07]\n [0.1  0.1  0.11 0.45 0.08 0.17]]\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "mask = np.triu(np.ones((6, 6), dtype=bool), k=1)   # future positions",
+        "causal = np.exp(np.where(mask, -np.inf, scores))",
+        "causal /= causal.sum(axis=1, keepdims=True)",
+        "print(np.round(causal, 2))               # zeros above the diagonal"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "[[1.   0.   0.   0.   0.   0.  ]",
+        " [0.28 0.72 0.   0.   0.   0.  ]",
+        " [0.68 0.2  0.13 0.   0.   0.  ]",
+        " [0.17 0.21 0.33 0.28 0.   0.  ]",
+        " [0.1  0.22 0.14 0.04 0.51 0.  ]",
+        " [0.1  0.1  0.11 0.45 0.08 0.17]]"
+      ],
+      "output_trimmed": false,
+      "output_full": "[[1.   0.   0.   0.   0.   0.  ]\n [0.28 0.72 0.   0.   0.   0.  ]\n [0.68 0.2  0.13 0.   0.   0.  ]\n [0.17 0.21 0.33 0.28 0.   0.  ]\n [0.1  0.22 0.14 0.04 0.51 0.  ]\n [0.1  0.1  0.11 0.45 0.08 0.17]]\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

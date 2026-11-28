@@ -1,0 +1,76 @@
+{
+  "episode": 19,
+  "date": "2026-11-28T09:38:09",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s11",
+      "panel": 1,
+      "code": [
+        "def embed(sentences, pooling):",
+        "    enc = tok(sentences, padding=True, truncation=True,",
+        "              return_tensors=\"pt\")",
+        "    with torch.no_grad():",
+        "        h = bert(**enc).last_hidden_state",
+        "    if pooling == \"cls\":",
+        "        return h[:, 0]                          # the first token",
+        "    mask = enc.attention_mask.unsqueeze(-1)     # 1 = real token",
+        "    return (h * mask).sum(1) / mask.sum(1)      # mean of real tokens"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s12",
+      "panel": 2,
+      "code": [
+        "from datasets import load_dataset",
+        "from scipy.stats import spearmanr",
+        "import torch.nn.functional as F",
+        "",
+        "sts = load_dataset(\"sentence-transformers/stsb\", split=\"test\")",
+        "for pooling in (\"cls\", \"mean\"):",
+        "    a = embed(sts[\"sentence1\"], pooling)",
+        "    b = embed(sts[\"sentence2\"], pooling)",
+        "    cos = F.cosine_similarity(a, b)",
+        "    print(pooling, round(spearmanr(cos, sts[\"score\"])[0], 3))"
+      ],
+      "status": "error",
+      "seconds": 1.24,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": "Traceback (most recent call last):\n  File \"/home/user/Hate_Speech-/embeddings-course/tools/run_handson.py\", line 82, in run_code\n    exec(compile(code, name, \"exec\"), ns)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"ep19_panel2\", line 7, in <module>\n  File \"ep19_panel1\", line 2, in embed\n  File \"/home/user/venv/lib/python3.13/site-packages/transformers/tokenization_utils_base.py\", line 2490, in __call__\n    encodings = self._encode_plus(\n        text=text,\n    ...<4 lines>...\n        **all_kwargs,\n    )\n  File \"/home/user/venv/lib/python3.13/site-packages/transformers/tokenization_utils_tokenizers.py\", line 867, in _encode_plus\n    raise ValueError(\n    ...<2 lines>...\n    )\nValueError: text input must be of type `str` (single example), `list[str]` (batch or single pretokenized example) or `list[list[str]]` (batch of pretokenized examples) or `list[tuple[list[str], list[str]]]` (batch of pretokenized sequence pairs).\n"
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}
