@@ -1,11 +1,11 @@
 {
   "engine": "kokoro",
-  "wpm": 131.9,
+  "wpm": 133.4,
   "notes": "Set by 'python tools/tts.py calibrate --engine <name>'. Pick one engine and voice for the whole series and never change it (3.3).",
   "kokoro": {
     "voice": "am_michael",
     "lang_code": "a",
-    "speed": 0.73,
+    "speed": 0.8,
     "calibration_speeds": [
       0.8,
       0.85,
@@ -13,7 +13,7 @@
       0.95,
       1.0
     ],
-    "calibrated_wpm": 131.9,
+    "calibrated_wpm": 133.4,
     "notes": "Male narrator (owner request, 28 Nov 2026). Alternatives: am_fenrir, am_puck, bm_george."
   },
   "chatterbox": {
