@@ -1,6 +1,6 @@
 {
   "episode": 20,
-  "date": "2026-11-28T09:38:10",
+  "date": "2026-11-28T10:31:24",
   "quick_run": false,
   "python": "3.13.18",
   "device": "cpu",
@@ -35,7 +35,7 @@
         "print(\"average cosine:\", np.mean(np.sum(Xn[i] * Xn[j], axis=1)))"
       ],
       "status": "ok",
-      "seconds": 1346.04,
+      "seconds": 119.87,
       "output": [
         "average cosine: 0.50576967"
       ],
@@ -54,7 +54,7 @@
         "print(\"after whitening:\", np.mean(np.sum(Xw[i] * Xw[j], axis=1)))"
       ],
       "status": "ok",
-      "seconds": 2.43,
+      "seconds": 0.21,
       "output": [
         "after whitening: -0.0019434436740589746"
       ],
@@ -65,14 +65,14 @@
   ],
   "setup": {
     "status": "ok",
-    "seconds": 8.59,
+    "seconds": 9.34,
     "log": "",
     "error": null
   },
   "extras": {
-    "status": "error",
-    "seconds": 1.44,
-    "output": "",
-    "error": "Traceback (most recent call last):\n  File \"/home/user/Hate_Speech-/embeddings-course/tools/run_handson.py\", line 82, in run_code\n    exec(compile(code, name, \"exec\"), ns)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"setup/ep20.py[extras]\", line 4, in <module>\n  File \"ep19_panel1\", line 2, in embed\n  File \"/home/user/venv/lib/python3.13/site-packages/transformers/tokenization_utils_base.py\", line 2490, in __call__\n    encodings = self._encode_plus(\n        text=text,\n    ...<4 lines>...\n        **all_kwargs,\n    )\n  File \"/home/user/venv/lib/python3.13/site-packages/transformers/tokenization_utils_tokenizers.py\", line 867, in _encode_plus\n    raise ValueError(\n    ...<2 lines>...\n    )\nValueError: text input must be of type `str` (single example), `list[str]` (batch or single pretokenized example) or `list[list[str]]` (batch of pretokenized examples) or `list[tuple[list[str], list[str]]]` (batch of pretokenized sequence pairs).\n"
+    "status": "ok",
+    "seconds": 67.68,
+    "output": "STS-B Spearman, raw: 0.473 · whitened: 0.477\n",
+    "error": null
   }
 }
