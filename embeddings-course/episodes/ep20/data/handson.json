@@ -1,0 +1,78 @@
+{
+  "episode": 20,
+  "date": "2026-11-28T09:38:10",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import numpy as np",
+        "",
+        "X = embed(random_sentences, \"mean\").numpy()   # 2,000 sentences",
+        "Xn = X / np.linalg.norm(X, axis=1, keepdims=True)",
+        "i, j = np.random.default_rng(0).integers(0, len(X), size=(2, 1000))",
+        "print(\"average cosine:\", np.mean(np.sum(Xn[i] * Xn[j], axis=1)))"
+      ],
+      "status": "ok",
+      "seconds": 1346.04,
+      "output": [
+        "average cosine: 0.50576967"
+      ],
+      "output_trimmed": false,
+      "output_full": "average cosine: 0.50576967\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "mu = X.mean(axis=0)",
+        "U, S, _ = np.linalg.svd(np.cov((X - mu).T))",
+        "Xw = (X - mu) @ (U / np.sqrt(S))[:, :256]     # whiten, keep 256 dims",
+        "Xw /= np.linalg.norm(Xw, axis=1, keepdims=True)",
+        "print(\"after whitening:\", np.mean(np.sum(Xw[i] * Xw[j], axis=1)))"
+      ],
+      "status": "ok",
+      "seconds": 2.43,
+      "output": [
+        "after whitening: -0.0019434436740589746"
+      ],
+      "output_trimmed": false,
+      "output_full": "after whitening: -0.0019434436740589746\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 8.59,
+    "log": "",
+    "error": null
+  },
+  "extras": {
+    "status": "error",
+    "seconds": 1.44,
+    "output": "",
+    "error": "Traceback (most recent call last):\n  File \"/home/user/Hate_Speech-/embeddings-course/tools/run_handson.py\", line 82, in run_code\n    exec(compile(code, name, \"exec\"), ns)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"setup/ep20.py[extras]\", line 4, in <module>\n  File \"ep19_panel1\", line 2, in embed\n  File \"/home/user/venv/lib/python3.13/site-packages/transformers/tokenization_utils_base.py\", line 2490, in __call__\n    encodings = self._encode_plus(\n        text=text,\n    ...<4 lines>...\n        **all_kwargs,\n    )\n  File \"/home/user/venv/lib/python3.13/site-packages/transformers/tokenization_utils_tokenizers.py\", line 867, in _encode_plus\n    raise ValueError(\n    ...<2 lines>...\n    )\nValueError: text input must be of type `str` (single example), `list[str]` (batch or single pretokenized example) or `list[list[str]]` (batch of pretokenized examples) or `list[tuple[list[str], list[str]]]` (batch of pretokenized sequence pairs).\n"
+  }
+}

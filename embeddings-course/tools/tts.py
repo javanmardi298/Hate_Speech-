@@ -240,7 +240,9 @@ def calibrate(engine_name: str, target: float = 130.0) -> int:
     script = load_json(ep_dir(1) / "script.json")
     pron = load_config("pronunciation.json")
     texts = [s["text"] for sc in script["scenes"] for s in sc["segments"] if s["type"] == "speech"]
-    sample = texts[:7]  # the three cold-open paragraphs are split at their beats
+    # 3.3 item 9 names the first three paragraphs, but on Ep 1 that sample read ~9 wpm faster
+    # than the whole episode (short sentences, few pauses), so a longer sample is used.
+    sample = texts[:20]
     cfg_all = load_config("voice.json")
     cfg = dict(cfg_all.get(engine_name, {}))
     results = []

@@ -5,7 +5,7 @@
   "kokoro": {
     "voice": "af_heart",
     "lang_code": "a",
-    "speed": 0.7,
+    "speed": 0.73,
     "calibration_speeds": [
       0.6,
       0.65,
@@ -13,7 +13,8 @@
       0.75,
       0.8
     ],
-    "calibrated_wpm": 131.9
+    "calibrated_wpm": 131.9,
+    "calibration_note": "Calibration on Ep 1's first three paragraphs gave 0.70 = 132 wpm, but the full Ep 1 measured 122.9 wpm at 0.70; set to 0.73 from the full-episode measurement."
   },
   "chatterbox": {
     "device": "cpu",

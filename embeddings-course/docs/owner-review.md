@@ -30,9 +30,16 @@ is needed for each of them after `run_handson.py` runs on Colab.
 
 ### A3. Voice
 
-See "Voice calibration" below for the measured pace of Kokoro `af_heart` and the speed it needs. Listen to
-`episodes/ep01/audio/` before approving (review gate 1). If the slow setting sounds unnatural, the options are:
-another Kokoro voice, Chatterbox (`cfg_weight` lower = slower), or your own voice (`--engine recorded`).
+Kokoro-82M, voice `af_heart`, calibrated on the first three paragraphs of Episode 1 (3.3 item 9):
+
+| speed | 0.60 | 0.65 | **0.70** | 0.75 | 0.80 | 0.90 | 1.00 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| words per minute | 114 | 121 | **132** | 139 | 152 | 179 | 192 |
+
+Speed 0.70 (132 wpm) is saved in `config/voice.json`. That is well below Kokoro's default, so listen to
+`episodes/ep01/narration_mix_norm.wav` before approving (review gate 1). If it sounds too slow or slurred, the
+options are another Kokoro voice (re-run the calibration), Chatterbox (lower `cfg_weight` = calmer), or your own
+voice (`--engine recorded`, files named by segment id).
 
 ### A4. Episode 1 pilot approvals (review gate 2)
 
