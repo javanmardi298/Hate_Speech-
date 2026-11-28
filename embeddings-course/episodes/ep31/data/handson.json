@@ -1,0 +1,64 @@
+{
+  "episode": 31,
+  "date": "2026-11-28T10:20:20",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s13",
+      "panel": 1,
+      "code": [
+        "from sentence_transformers import SentenceTransformer, CrossEncoder",
+        "",
+        "query = \"Which medicine does not cause drowsiness?\"",
+        "docs = [\"This medicine causes drowsiness.\",",
+        "        \"This medicine does not cause drowsiness.\"]   # the right one",
+        "",
+        "bi = SentenceTransformer(\"all-MiniLM-L6-v2\")",
+        "print(\"bi-encoder:\", bi.similarity(bi.encode(query), bi.encode(docs)))",
+        "ce = CrossEncoder(\"cross-encoder/ms-marco-MiniLM-L-6-v2\")",
+        "print(\"cross-encoder:\", ce.predict([(query, d) for d in docs]))"
+      ],
+      "status": "ok",
+      "seconds": 2.4,
+      "output": [
+        "bi-encoder: tensor([[0.8239, 0.8263]])",
+        "cross-encoder: [4.8590274 7.8089366]"
+      ],
+      "output_trimmed": false,
+      "output_full": "bi-encoder: tensor([[0.8239, 0.8263]])\ncross-encoder: [4.8590274 7.8089366]\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  },
+  "extras": {
+    "status": "ok",
+    "seconds": 30.76,
+    "output": "bi-encoder    picks the right document in 14 of 20 pairs\ncross-encoder picks the right document in 20 of 20 pairs\nBM25          picks the right document in 20 of 20 pairs\nLIMIT-small recall@2  all-MiniLM-L6-v2  0.162\nLIMIT-small recall@2  BM25              0.991\n",
+    "error": null
+  }
+}

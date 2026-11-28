@@ -8,7 +8,7 @@ random_sentences = [r["sentence"] for r in _wiki.shuffle(seed=0, buffer_size=50_
 # %% extras
 # "In the notebook you'll see the STS-B correlation improve too."
 from scipy.stats import spearmanr
-sts = load_dataset("sentence-transformers/stsb", split="test")
+sts = load_dataset("sentence-transformers/stsb", split="test")[:]   # plain lists
 A = embed(sts["sentence1"], "mean").numpy()
 B = embed(sts["sentence2"], "mean").numpy()
 

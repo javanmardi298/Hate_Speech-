@@ -2637,7 +2637,7 @@ from datasets import load_dataset
 from scipy.stats import spearmanr
 import torch.nn.functional as F
 
-sts = load_dataset("sentence-transformers/stsb", split="test")
+sts = load_dataset("sentence-transformers/stsb", split="test")[:]
 for pooling in ("cls", "mean"):
     a = embed(sts["sentence1"], pooling)
     b = embed(sts["sentence2"], pooling)

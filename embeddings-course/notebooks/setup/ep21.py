@@ -22,7 +22,7 @@ faq_questions = list(dict.fromkeys(_q["anchor"]))[:3_000]
 # Evaluation for the predict question: raw BERT and the model after NLI only.
 from sentence_transformers import SentenceTransformer
 from sentence_transformers.evaluation import EmbeddingSimilarityEvaluator
-_test = datasets.load_dataset("sentence-transformers/stsb", split="test")
+_test = datasets.load_dataset("sentence-transformers/stsb", split="test")[:]   # plain lists
 sts_eval = EmbeddingSimilarityEvaluator(_test["sentence1"], _test["sentence2"], _test["score"], name="sts-test")
 scores = {"raw BERT": sts_eval(SentenceTransformer("bert-base-uncased"))["sts-test_spearman_cosine"],
           "after NLI": sts_eval(model)["sts-test_spearman_cosine"]}

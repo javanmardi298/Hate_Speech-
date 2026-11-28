@@ -9,7 +9,7 @@ wiki_sentences = [s.strip() for s in open(_path, encoding="utf-8") if s.strip()]
 # Raw BERT vs unsupervised SimCSE on STS-B; then the supervised version (NLI triplets).
 from datasets import load_dataset
 from sentence_transformers.evaluation import EmbeddingSimilarityEvaluator
-_test = load_dataset("sentence-transformers/stsb", split="test")
+_test = load_dataset("sentence-transformers/stsb", split="test")[:]   # plain lists
 ev = EmbeddingSimilarityEvaluator(_test["sentence1"], _test["sentence2"], _test["score"], name="sts")
 print("raw BERT       ", round(ev(SentenceTransformer("bert-base-uncased"))["sts_spearman_cosine"], 3))
 print("unsup. SimCSE  ", round(ev(model)["sts_spearman_cosine"], 3))

@@ -17,12 +17,12 @@ class _Prob(dict):
 
 p = _Prob({w: c / _total for w, c in _counts.items()})
 _sts = load_dataset("sentence-transformers/stsb", split="train")
-sentences = list(dict.fromkeys(_sts["sentence1"] + _sts["sentence2"]))
+sentences = list(dict.fromkeys(list(_sts["sentence1"]) + list(_sts["sentence2"])))
 
 # %% extras
 # "On the STS-B benchmark, the notebook compares this with a plain average."
 from scipy.stats import spearmanr
-test = load_dataset("sentence-transformers/stsb", split="test")
+test = load_dataset("sentence-transformers/stsb", split="test")[:]   # plain lists
 for name, f in [("average", avg), ("SIF", sif)]:
     sims = [cos(f(x), f(y)) for x, y in zip(test["sentence1"], test["sentence2"])]
     print(name, "STS-B test Spearman:", round(spearmanr(sims, test["score"])[0], 3))

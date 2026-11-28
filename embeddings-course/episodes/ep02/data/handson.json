@@ -1,6 +1,6 @@
 {
   "episode": 2,
-  "date": "2026-11-28T09:01:38",
+  "date": "2026-11-28T10:20:55",
   "quick_run": false,
   "python": "3.13.18",
   "device": "cpu",
@@ -59,7 +59,7 @@
         "print(round(unit(a) @ unit(b), 3))            # same as the cosine"
       ],
       "status": "ok",
-      "seconds": 0.0,
+      "seconds": 0.01,
       "output": [
         "0.0",
         "0.824"
@@ -73,6 +73,12 @@
     "status": "ok",
     "seconds": 0.0,
     "log": "",
+    "error": null
+  },
+  "extras": {
+    "status": "ok",
+    "seconds": 0.0,
+    "output": "  0°  cosine +1.000\n 45°  cosine +0.707\n 90°  cosine +0.000\n135°  cosine -0.707\n180°  cosine -1.000\n",
     "error": null
   }
 }

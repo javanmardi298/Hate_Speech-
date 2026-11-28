@@ -1,0 +1,80 @@
+{
+  "episode": 24,
+  "date": "2026-11-28T10:20:00",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "import torch",
+        "from transformers import AutoTokenizer, AutoModelForMaskedLM",
+        "name = \"naver/splade-cocondenser-ensembledistil\"",
+        "tok = AutoTokenizer.from_pretrained(name)",
+        "mlm = AutoModelForMaskedLM.from_pretrained(name)",
+        "enc = tok(document, return_tensors=\"pt\", truncation=True)",
+        "logits = mlm(**enc).logits[0].detach()          # (tokens, vocabulary)",
+        "w = torch.log1p(torch.relu(logits)).max(dim=0).values  # one per word",
+        "top = w.topk(15)",
+        "print([tok.convert_ids_to_tokens(int(i)) for i in top.indices])"
+      ],
+      "status": "ok",
+      "seconds": 9.34,
+      "output": [
+        "['hub', 'shuttle', '##ble', 'telescope', 'discovery', 'galaxies', 'spac…"
+      ],
+      "output_trimmed": true,
+      "output_full": "['hub', 'shuttle', '##ble', 'telescope', 'discovery', 'galaxies', 'space', 'away', 'still', 'date', 'galaxy', 'launched', 'distance', 'telescopes', 'launch']\n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "from pylate import models",
+        "colbert = models.ColBERT(",
+        "    model_name_or_path=\"lightonai/GTE-ModernColBERT-v1\")",
+        "q = torch.tensor(colbert.encode([query], is_query=True)[0])",
+        "d = torch.tensor(colbert.encode([document], is_query=False)[0])",
+        "sim = q @ d.T                  # each query token vs each doc token",
+        "print(\"MaxSim:\", sim.max(dim=1).values.sum().item())",
+        "print(\"matches:\", sim.argmax(dim=1).tolist())"
+      ],
+      "status": "ok",
+      "seconds": 10.61,
+      "output": [
+        "MaxSim: 9.41687297821045",
+        "matches: [1, 1, 8, 8, 3, 8, 8, 11, 6, 6]"
+      ],
+      "output_trimmed": false,
+      "output_full": "MaxSim: 9.41687297821045\nmatches: [1, 1, 8, 8, 3, 8, 8, 11, 6, 6]\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

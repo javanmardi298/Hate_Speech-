@@ -1,6 +1,6 @@
 {
   "episode": 8,
-  "date": "2026-11-28T09:17:15",
+  "date": "2026-11-28T10:20:56",
   "quick_run": false,
   "python": "3.13.18",
   "device": "cpu",
@@ -37,7 +37,7 @@
         "    print(name, [w for w, _ in kv.most_similar(\"ice\", topn=6)])"
       ],
       "status": "ok",
-      "seconds": 38.3,
+      "seconds": 37.16,
       "output": [
         "GloVe ['melting', 'snow', 'cream', 'hot', 'hockey', 'water']",
         "word2vec ['frozen', 'melt', 'melts', 'rink', 'glaciers', 'hockey']"
@@ -73,6 +73,12 @@
     "status": "ok",
     "seconds": 0.0,
     "log": "",
+    "error": null
+  },
+  "extras": {
+    "status": "ok",
+    "seconds": 3.57,
+    "output": "solid    P(k|ice) 0.00082  P(k|steam) 0.00024  ratio 3.44\ngas      P(k|ice) 0.00029  P(k|steam) 0.00142  ratio 0.20\nwater    P(k|ice) 0.00460  P(k|steam) 0.00521  ratio 0.88\nfashion  P(k|ice) 0.00006  P(k|steam) 0.00000  ratio inf\n",
     "error": null
   }
 }

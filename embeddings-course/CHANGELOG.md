@@ -14,6 +14,9 @@ the next episode's recap (guide 3.9 item 9).
   `ix, confused, struck…` even after 10 epochs). At `1e-2`, one epoch on 1M words of text8 gives
   `five, four, six, eight, seven`, as the narration says.
 
+- **Episode 19, panel 2 (code only):** with `datasets` 5, a column is a `Column` object, which the tokenizer
+  rejects. `load_dataset(...)[:]` returns plain lists; the rest of the panel is unchanged.
+
 ## Pipeline 1.0 (28 November 2026)
 
 - First version of the tools, notebooks, Remotion motif library and the Episode 1 pilot composition.

@@ -1,0 +1,83 @@
+{
+  "episode": 23,
+  "date": "2026-11-28T10:00:51",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "import bm25s",
+        "from sentence_transformers import SentenceTransformer, CrossEncoder",
+        "bm25 = bm25s.BM25()",
+        "bm25.index(bm25s.tokenize(corpus_texts, stopwords=\"en\"))",
+        "hits, _ = bm25.retrieve(bm25s.tokenize([query], stopwords=\"en\"), k=100)",
+        "bm25_ids = list(hits[0])",
+        "dense = SentenceTransformer(\"all-MiniLM-L6-v2\")",
+        "docs = dense.encode(corpus_texts, normalize_embeddings=True)",
+        "q = dense.encode(query, normalize_embeddings=True)",
+        "dense_ids = list((docs @ q).argsort()[::-1][:100])"
+      ],
+      "status": "ok",
+      "seconds": 274.61,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "def rrf(*rankings, k=60):                       # reciprocal rank fusion",
+        "    score = {}",
+        "    for ranking in rankings:",
+        "        for rank, doc in enumerate(ranking, start=1):",
+        "            score[doc] = score.get(doc, 0) + 1 / (k + rank)",
+        "    return sorted(score, key=score.get, reverse=True)",
+        "top = rrf(bm25_ids, dense_ids)[:20]",
+        "ce = CrossEncoder(\"cross-encoder/ms-marco-MiniLM-L-6-v2\")",
+        "ce_scores = ce.predict([(query, corpus_texts[d]) for d in top])",
+        "reranked = [top[i] for i in ce_scores.argsort()[::-1]]"
+      ],
+      "status": "ok",
+      "seconds": 9.37,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 6.73,
+    "log": "",
+    "error": null
+  },
+  "extras": {
+    "status": "ok",
+    "seconds": 855.2,
+    "output": "BM25                     nDCG@10 0.662\ndense                    nDCG@10 0.648\nfusion                   nDCG@10 0.690\nfusion + cross-encoder   nDCG@10 0.686\n",
+    "error": null
+  }
+}
