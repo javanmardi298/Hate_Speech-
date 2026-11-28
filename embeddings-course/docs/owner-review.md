@@ -37,25 +37,17 @@ solid 3.44, gas 0.20, water 0.88.
 
 ### A3. Voice
 
-Kokoro-82M, voice `af_heart`, calibrated on the first three paragraphs of Episode 1 (3.3 item 9):
+Male narrator (your request): Kokoro `am_michael`, speed 0.8. Measured on full episodes: Ep 1 130.3 wpm
+(7:18), Ep 2 129.0 wpm (7:40). Other male voices to try if you want a different sound: `am_fenrir`, `am_puck`,
+`bm_george` (British). Re-run `tools/tts.py calibrate` after a change.
 
-| speed | 0.60 | 0.65 | **0.70** | 0.75 | 0.80 | 0.90 | 1.00 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| words per minute | 114 | 121 | **132** | 139 | 152 | 179 | 192 |
+### A4. Approvals for Episodes 1 and 2 (review gate 2)
 
-Speed 0.70 (132 wpm) is saved in `config/voice.json`. That is well below Kokoro's default, so listen to
-`episodes/ep01/narration_mix_norm.wav` before approving (review gate 1). If it sounds too slow or slurred, the
-options are another Kokoro voice (re-run the calibration), Chatterbox (lower `cfg_weight` = calmer), or your own
-voice (`--engine recorded`, files named by segment id).
-
-### A4. Episode 1 pilot approvals (review gate 2)
-
-- Chapter titles in `episodes/ep01/chapters.json` (suggested titles are already filled in; edit them and set `"approved": true`):
-  00:00 "Can math know meaning?", "Meaning as a map", "No shared words, still close", "A short history of embeddings",
-  "A common mistake", "Hands-on in Python", "Recap and next".
-- Recap labels in `remotion/src/episodes/Ep01.tsx`: "A list of numbers" · "Similar meanings, nearby points" ·
-  "Learned from real text".
-- Thumbnail text: "Meaning = Distance".
+- Topic titles in `episodes/ep01/sections.json` and `episodes/ep02/sections.json` (set `"approved": true`).
+- Chapter titles in `episodes/ep01/chapters.json` and `episodes/ep02/chapters.json` (suggested titles filled in).
+- Recap labels and thumbnail words at the bottom of `remotion/src/episodes/Ep01.tsx` and `Ep02.tsx`.
+- Ep 2 scene s12 still says "In the notebook, change the numbers…". It does not mention the description,
+  so it was kept; tell me if every mention of the notebook should go.
 
 ### A5. Licenses (3.8, 6.5, 6.6)
 

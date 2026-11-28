@@ -1,40 +1,34 @@
 {
   "approved": false,
+  "notes": "Suggested titles; edit them and set approved to true.",
   "chapters": [
     {
       "scene": "s01",
-      "title": "Can math know meaning?",
-      "role": "cold_open"
+      "title": "Can math know meaning?"
     },
     {
       "scene": "s03",
-      "title": "Meaning as a map",
-      "role": "beat1"
+      "title": "Meaning as geometry"
     },
     {
       "scene": "s04",
-      "title": "No shared words, still close",
-      "role": "beat2"
+      "title": "No shared words, still close"
     },
     {
       "scene": "s05",
-      "title": "A short history of embeddings",
-      "role": "beat3"
+      "title": "A short history"
     },
     {
       "scene": "s07",
-      "title": "A common mistake",
-      "role": "mistake"
+      "title": "A common mistake"
     },
     {
       "scene": "s08",
-      "title": "Hands-on in Python",
-      "role": "handson"
+      "title": "Hands-on in Python"
     },
     {
       "scene": "s09",
-      "title": "Recap and next",
-      "role": "recap"
+      "title": "Recap"
     }
   ]
 }
