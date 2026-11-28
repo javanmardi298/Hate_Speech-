@@ -270,6 +270,15 @@ def fetch_status(url: str, timeout: float = 20) -> tuple[int | None, str]:
         return None, str(e)[:80]
 
 
+def doi_registered(doi: str) -> bool:
+    """The DOI handle API answers even when a publisher blocks robots."""
+    try:
+        with urllib.request.urlopen(f"https://doi.org/api/handles/{doi}", timeout=20) as resp:
+            return json.load(resp).get("responseCode") == 1
+    except Exception:  # noqa
+        return False
+
+
 def check_sources(r: Report, script: dict, offline: bool):
     links = list(dict.fromkeys(script["source_links"]))
     if offline:
@@ -284,6 +293,10 @@ def check_sources(r: Report, script: dict, offline: bool):
         code, final = fetch_status(url)
         if code == 200:
             continue
+        doi = re.match(r"https?://(?:dx\.)?doi\.org/(10\..+)$", url)
+        if doi and code in (403, 429) and doi_registered(doi.group(1)):
+            notes.append(f"{url} -> {code} from the publisher (blocks robots); DOI is registered")
+            continue
         if url in manual:
             notes.append(f"{url} -> {code}; checked by hand on {manual[url]}")
         else:
@@ -292,7 +305,7 @@ def check_sources(r: Report, script: dict, offline: bool):
         r.add("Sources", "FAIL", f"{len(bad)} of {len(links)} link(s) not 200 "
               "(if a site blocks robots, open it by hand and add it to config/link_overrides.json)", bad)
     else:
-        r.add("Sources", "PASS", f"{len(links)} link(s) return 200", notes)
+        r.add("Sources", "PASS", f"{len(links)} link(s) reachable", notes)
 
 
 def norm(text: str) -> str:

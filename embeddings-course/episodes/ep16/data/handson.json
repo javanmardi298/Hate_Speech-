@@ -1,6 +1,6 @@
 {
   "episode": 16,
-  "date": "2026-11-28T09:36:02",
+  "date": "2026-11-28T10:22:11",
   "quick_run": false,
   "python": "3.13.18",
   "device": "cpu",
@@ -38,8 +38,12 @@
         "u = np.linalg.svd(V, full_matrices=False)[2][0]  # the common direction",
         "V = V - np.outer(V @ u, u)                       # remove it everywhere"
       ],
-      "status": "not run",
-      "error": "an earlier step failed"
+      "status": "ok",
+      "seconds": 0.77,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
     },
     {
       "scene": "s12",
@@ -53,14 +57,27 @@
         "for b in [\"The man bit the dog.\", \"The dog did not bite the man.\"]:",
         "    print(round(cos(avg(a), avg(b)), 3), round(cos(sif(a), sif(b)), 3))"
       ],
-      "status": "not run",
-      "error": "an earlier step failed"
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "1.0 1.0",
+        "0.963 0.836"
+      ],
+      "output_trimmed": false,
+      "output_full": "1.0 1.0\n0.963 0.836\n",
+      "error": null
     }
   ],
   "setup": {
-    "status": "error",
-    "seconds": 42.97,
+    "status": "ok",
+    "seconds": 41.44,
     "log": "",
-    "error": "Traceback (most recent call last):\n  File \"/home/user/Hate_Speech-/embeddings-course/tools/run_handson.py\", line 82, in run_code\n    exec(compile(code, name, \"exec\"), ns)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"setup/ep16.py\", line 20, in <module>\nTypeError: unsupported operand type(s) for +: 'Column' and 'Column'\n"
+    "error": null
+  },
+  "extras": {
+    "status": "ok",
+    "seconds": 0.61,
+    "output": "average STS-B test Spearman: 0.43\nSIF STS-B test Spearman: 0.571\n",
+    "error": null
   }
 }

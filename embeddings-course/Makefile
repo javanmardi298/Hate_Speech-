@@ -25,6 +25,7 @@ animatic:         ## review gate 2 · low-resolution render with captions burned
 	cd remotion && npm run sync && REMOTION_CHROME=$(CHROME) npx remotion render src/index.ts Ep$(NN) ../out/ep$(NN)_animatic.mp4 --scale=0.5 --props='{"episode":$(EP),"animatic":true}'
 render:           ## Step 5 · final video and thumbnail
 	cd remotion && npm run sync && REMOTION_CHROME=$(CHROME) npx remotion render src/index.ts Ep$(NN) ../out/ep$(NN).mp4 --codec=h264 --crf=18
+	$(PY) tools/master_audio.py --episodes $(EP)
 	cd remotion && REMOTION_CHROME=$(CHROME) npx remotion still src/index.ts Ep$(NN)-Thumb ../out/ep$(NN)_thumbnail.png --frame=0
 captions:         ## Step 6 · SRT from timing.json
 	$(PY) tools/make_srt.py --episodes $(EP)
