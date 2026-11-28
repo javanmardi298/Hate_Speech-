@@ -1,0 +1,454 @@
+{
+  "episode": 15,
+  "title": "Cross-lingual Embeddings: One Space for Many Languages",
+  "module": 3,
+  "module_title": "Understanding and evaluating word vectors",
+  "target": "7–8 min",
+  "goals": "explain linear and orthogonal mappings between languages, the Procrustes solution, how MUSE and VecMap work without dictionaries, why CSLS fixes hubness, and the limits of unsupervised alignment.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Two Meaning Maps side by side: English in teal with “cat, dog, horse, one, two, three”; German in lavender with “Katze, Hund, Pferd, eins, zwei, drei”. The two shapes look alike, but one is rotated.",
+      "motifs": [
+        "MeaningMap"
+      ],
+      "onscreen": [],
+      "labels": [
+        "cat, dog, horse, one, two, three",
+        "Katze, Hund, Pferd, eins, zwei, drei"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Here's an English word space, and a German one. Each was trained separately, on text in its own language. They were never told about each other."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "But look at the shapes. Animals cluster here, numbers there... in both. What if we could simply rotate one onto the other?"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 15”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 15"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode, we aligned embedding spaces from different decades with a rotation. Today we align spaces from different languages. That lets a model translate words, and transfer what it learned in one language to another.",
+          "emphasis": [
+            "languages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Seed pairs draw lines across the two maps: “cat – Katze”, “dog – Hund”, “one – eins”. A matrix labeled “W” transforms the English map, and its points land near their German translations.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "cat – Katze",
+        "dog – Hund",
+        "one – eins",
+        "W"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "In two thousand thirteen, Tomas Mikolov, Quoc Le and Ilya Sutskever noticed that word spaces for different languages have similar geometry. So they learned a linear map, a matrix, from one space to the other, using a seed dictionary of a few thousand word pairs."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "To translate a new English word, map its vector into the German space and take the nearest German word. It worked surprisingly well for related languages, and even for some distant ones."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "The transformation is restricted to a pure rotation: the grid lines stay perpendicular and every distance stays the same. A formula appears briefly: “W = U Vᵀ from one SVD”.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "W = U Vᵀ from one SVD"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Soon after, researchers found it works better when the map is restricted to a pure rotation, called an orthogonal matrix. A rotation keeps every distance and angle inside each language intact."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "And the best rotation has a neat closed-form solution, called orthogonal Procrustes: compute one SVD, and you're done. The same tool we used to align decades."
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "The dictionary lines disappear. A referee icon (the discriminator) looks at points and tries to tell “mapped English” from “real German”; the mapper keeps rotating until the referee shrugs. Then the most confident pairs light up and a Procrustes refinement snaps the alignment tighter.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "mapped English",
+        "real German"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Then came a bold question. Can we align two languages with no dictionary at all? In two thousand eighteen, Alexis Conneau, Guillaume Lample and colleagues showed a method, released as MUSE, that starts with adversarial training. A mapper rotates the English space, while a discriminator tries to tell mapped English vectors from real German ones. When the discriminator can no longer tell them apart, the two spaces roughly overlap.",
+          "emphasis": [
+            "no dictionary at all"
+          ]
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Then the method takes the most confident word pairs as a home-made dictionary, refines the rotation with Procrustes, and repeats this a few times."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "One “hub” word with dozens of lines converging on it from the other language. A penalty is applied, and the lines spread out to their correct targets.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "hub"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "They also fixed a subtle problem called hubness. In high-dimensional spaces, some words become the nearest neighbor of a huge number of other words, and get picked as translations far too often. Their fix, cross-domain similarity local scaling, or CSLS, penalizes words that are close to everything."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "The same year, Mikel Artetxe and colleagues proposed VecMap: a self-learning method that starts from a rough guess, then repeatedly improves its own dictionary. It proved more robust in hard cases."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "An English map and a Japanese map with clearly different shapes. The rotation fails and a red cross appears. Citation chip: “Søgaard et al., 2018”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Søgaard et al., 2018"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "But there are limits. Anders Søgaard, Sebastian Ruder and Ivan Vulić showed that unsupervised alignment often fails for languages that are very different from each other, or when the two text collections come from different domains. The \"similar shapes\" assumption, called isomorphism, is only approximately true."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "In practice, even a small seed dictionary of a few hundred pairs makes alignment far more reliable."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A sentiment classifier trained on English reviews is applied, through the shared space, to German reviews. An accuracy bar fills.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Why does this matter? With a shared space, a model trained on labeled data in one language can be applied to another. That's cross-lingual transfer, and it's crucial for languages with little labeled data."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "Today's multilingual sentence embedders, which we'll meet in module seven, descend from this idea, but they're trained jointly on many languages instead of being aligned afterwards."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "“On-screen: Word alignment ≠ translation.”",
+      "motifs": [],
+      "onscreen": [
+        "Word alignment ≠ translation."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "The common mistake is expecting word-level alignment to give good translation. It gives good word translation, mostly for frequent words. Word order, grammar, idioms and multiple meanings are out of reach for a single rotation.",
+          "emphasis": [
+            "word"
+          ]
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. An English Meaning Map and a German Meaning Map; dictionary pairs are joined by faint lines. When the SVD line runs, the English map rotates and the lines shorten.",
+      "motifs": [
+        "MeaningMap",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import numpy as np",
+          "",
+          "X = np.stack([en[s] for s, t in train_pairs])   # 5,000 English words",
+          "Y = np.stack([de[t] for s, t in train_pairs])   # their translations",
+          "U, _, Vt = np.linalg.svd(Y.T @ X)",
+          "W = U @ Vt                                      # the best rotation",
+          "",
+          "unit = lambda M: M / np.linalg.norm(M, axis=1, keepdims=True)",
+          "src = unit(np.stack([en[s] for s, _ in test_pairs]) @ W.T)",
+          "tgt = unit(de_top)                              # 10,000 German words"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's rotate English onto German ourselves. We need fastText vectors for both languages, and a bilingual dictionary from the MUSE project, which comes with separate training and test pairs."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The first panel stacks five thousand English words with their German translations. Then comes the entire Procrustes solution: one matrix multiplication and one SVD. U times V-transpose is the rotation that best maps the English vectors onto their German partners. No training loop, no learning rate. Just linear algebra."
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "Next, we map the English test words through the rotation, and normalize everything."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. One German word sits at the center of many incoming lines, a hub, and is tagged with a red penalty; when CSLS runs, its lines thin out and other, correct translations light up.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "cos = src @ tgt.T",
+          "r_src = np.sort(cos, axis=1)[:, -10:].mean(1)          # crowded sources",
+          "r_tgt = np.sort(en_top_mapped @ tgt.T, axis=0)[-10:].mean(0)  # hubs",
+          "csls = 2 * cos - r_src[:, None] - r_tgt[None, :]",
+          "for name, S in [(\"nearest neighbor\", cos), (\"CSLS\", csls)]:",
+          "    hits = [de_words[j] == t",
+          "            for j, (_, t) in zip(S.argmax(1), test_pairs)]",
+          "    print(name, \"precision@1:\", round(np.mean(hits), 3))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "The second panel compares two ways of picking a translation. Plain nearest neighbor takes the German word with the highest cosine. CSLS subtracts a penalty for crowded neighborhoods: for each English word, how close its ten nearest German words are on average, and for each German word, how close its ten nearest English words are. A hub, a word that's close to everything, gets marked down."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "So, which method gets more translations exactly right?"
+        },
+        {
+          "id": "s11_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k05",
+          "type": "speech",
+          "text": "CSLS, usually by several points. The hubs that steal answers under plain nearest neighbor are pushed down, and the right translation gets its chance."
+        },
+        {
+          "id": "s11_k06",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k07",
+          "type": "speech",
+          "text": "Now try a harder pair. Swap German for a language that's further from English, perhaps Japanese or Finnish, and watch precision drop. Then shrink the dictionary to a few hundred pairs. You'll feel why unsupervised alignment, with no dictionary at all, was such an ambitious idea, and why it often fails for distant languages."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. Word spaces in different languages share structure. A linear map, ideally a rotation found with Procrustes, can align them using a seed dictionary. Methods like MUSE and VecMap can work even without one, though they struggle with distant languages. And shared spaces enable cross-lingual transfer."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "That completes our look at static word vectors. Next, a new unit: sentences. How do you get one vector for a whole sentence, before Transformers?"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Mikolov, T., Le, Q. & Sutskever, I. (2013d). Exploiting Similarities among Languages for Machine Translation. [arXiv:1309.4168](https://arxiv.org/abs/1309.4168)",
+    "Xing, C., Wang, D., Liu, C. & Lin, Y. (2015). Normalized Word Embedding and Orthogonal Transform for Bilingual Word Translation. *NAACL*. [ACL Anthology N15-1104](https://aclanthology.org/N15-1104/)",
+    "Schönemann, P. (1966). A generalized solution of the orthogonal Procrustes problem. *Psychometrika* 31. [doi.org/10.1007/BF02289451](https://doi.org/10.1007/BF02289451)",
+    "Conneau, A., Lample, G., Ranzato, M., Denoyer, L. & Jégou, H. (2018). Word Translation Without Parallel Data (MUSE, CSLS). *ICLR*. [arXiv:1710.04087](https://arxiv.org/abs/1710.04087)",
+    "Artetxe, M., Labaka, G. & Agirre, E. (2018). A robust self-learning method for fully unsupervised cross-lingual mappings of word embeddings (VecMap). *ACL*. [ACL Anthology P18-1073](https://aclanthology.org/P18-1073/)",
+    "Søgaard, A., Ruder, S. & Vulić, I. (2018). On the Limitations of Unsupervised Bilingual Dictionary Induction. *ACL*. [ACL Anthology P18-1072](https://aclanthology.org/P18-1072/)",
+    "Ruder, S., Vulić, I. & Søgaard, A. (2019). A Survey of Cross-lingual Word Embedding Models. *JAIR* 65. [arXiv:1706.04902](https://arxiv.org/abs/1706.04902)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/1309.4168",
+    "https://aclanthology.org/N15-1104/",
+    "https://doi.org/10.1007/BF02289451",
+    "https://arxiv.org/abs/1710.04087",
+    "https://aclanthology.org/P18-1073/",
+    "https://aclanthology.org/P18-1072/",
+    "https://arxiv.org/abs/1706.04902"
+  ],
+  "practice": "take fastText vectors for English and German plus the MUSE bilingual dictionary, learn a Procrustes rotation from 5,000 pairs, and report translation precision@1 with plain nearest neighbors versus CSLS.",
+  "short": "\"Two languages, trained separately, turn out to have the same shape.\"",
+  "word_count": 861,
+  "word_count_handson": 243
+}

@@ -1,0 +1,27 @@
+By the end of this episode you can explain linear and orthogonal mappings between languages, the Procrustes solution, how MUSE and VecMap work without dictionaries, why CSLS fixes hubness, and the limits of unsupervised alignment.
+
+Chapters
+00:00 What if we could simply
+00:44 cat – Katze
+01:51 mapped English
+03:14 Søgaard et al., 2018
+04:14 A common mistake
+04:33 Hands-on in Python
+06:32 Recap and next
+
+Sources (textbooks and papers)
+- Mikolov, T., Le, Q. & Sutskever, I. (2013d). Exploiting Similarities among Languages for Machine Translation. https://arxiv.org/abs/1309.4168
+- Xing, C., Wang, D., Liu, C. & Lin, Y. (2015). Normalized Word Embedding and Orthogonal Transform for Bilingual Word Translation. NAACL. https://aclanthology.org/N15-1104/
+- Schönemann, P. (1966). A generalized solution of the orthogonal Procrustes problem. Psychometrika 31. https://doi.org/10.1007/BF02289451
+- Conneau, A., Lample, G., Ranzato, M., Denoyer, L. & Jégou, H. (2018). Word Translation Without Parallel Data (MUSE, CSLS). ICLR. https://arxiv.org/abs/1710.04087
+- Artetxe, M., Labaka, G. & Agirre, E. (2018). A robust self-learning method for fully unsupervised cross-lingual mappings of word embeddings (VecMap). ACL. https://aclanthology.org/P18-1073/
+- Søgaard, A., Ruder, S. & Vulić, I. (2018). On the Limitations of Unsupervised Bilingual Dictionary Induction. ACL. https://aclanthology.org/P18-1072/
+- Ruder, S., Vulić, I. & Søgaard, A. (2019). A Survey of Cross-lingual Word Embedding Models. JAIR 65. https://arxiv.org/abs/1706.04902
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module3.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

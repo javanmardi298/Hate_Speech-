@@ -1,0 +1,412 @@
+{
+  "episode": 12,
+  "engine": "estimate",
+  "estimated": true,
+  "voice": {
+    "wpm": 130
+  },
+  "seed": 1012,
+  "total_sec": 442.886,
+  "speech_sec": 393.692,
+  "words": 853,
+  "wpm": 130.0,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 0.0,
+      "end": 19.826,
+      "lead_in": 1.169
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 19.826,
+      "end": 43.934,
+      "lead_in": 3.5
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 43.934,
+      "end": 79.374,
+      "lead_in": 1.104
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 79.374,
+      "end": 109.599,
+      "lead_in": 1.128
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 109.599,
+      "end": 147.069,
+      "lead_in": 1.267
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 147.069,
+      "end": 183.912,
+      "lead_in": 1.076
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 183.912,
+      "end": 217.708,
+      "lead_in": 1.2
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 217.708,
+      "end": 254.771,
+      "lead_in": 1.239
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 254.771,
+      "end": 269.082,
+      "lead_in": 1.478
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 269.082,
+      "end": 341.814,
+      "lead_in": 1.18
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 341.814,
+      "end": 394.778,
+      "lead_in": 1.28
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 394.778,
+      "end": 422.886,
+      "lead_in": 1.271
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 422.886,
+      "end": 442.886,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 1.169,
+      "end": 3.477,
+      "text": "Is \"coffee\" similar to \"cup\"?"
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 3.477,
+      "end": 3.834
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 3.834,
+      "end": 19.526,
+      "text": "They're closely related: you rarely see one without the other. But they're not similar. A cup isn't a kind of coffee. That small distinction turns out to matter a lot when we test embeddings."
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 23.326,
+      "end": 43.634,
+      "text": "Last time, we saw that analogies are a narrow test. Today, the main ways to evaluate word embeddings. Intrinsic tests, which probe the space directly. Extrinsic tests, which measure how much embeddings help a real task. And the visualization traps that fool almost everyone."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 45.038,
+      "end": 67.192,
+      "text": "The classic intrinsic test is word similarity. Researchers ask people to rate pairs of words, say from zero to ten. Then we compute the cosine between the model's vectors for the same pairs, and check how well the two rankings agree, using a rank correlation called Spearman's rho."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 67.192,
+      "end": 67.536
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 67.536,
+      "end": 79.074,
+      "text": "WordSim-353 was an early standard. But it mixed two different things: similarity and relatedness. \"Coffee\" and \"cup\" got high scores, even though they aren't similar."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 80.502,
+      "end": 108.194,
+      "text": "SimLex-999, from Felix Hill and colleagues, fixed that by asking specifically about similarity. And it exposed something important. Embeddings trained on context windows capture relatedness better than strict similarity. Words that appear near each other, like \"coffee\" and \"cup\", end up close. Even opposites, like \"hot\" and \"cold\", end up close, because they appear in the same kinds of sentences."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "pause",
+      "start": 108.194,
+      "end": 109.299
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 110.866,
+      "end": 130.251,
+      "text": "Intrinsic tests have other problems too. The datasets are small, so a difference of a point or two is often just noise. People disagree with each other when they rate words. And the tests reward different things from what real applications need."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 130.251,
+      "end": 130.615
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 130.615,
+      "end": 146.769,
+      "text": "In two thousand fifteen, Tobias Schnabel and colleagues compared many evaluation methods and found that intrinsic scores and real-task performance often disagree. A model that wins on word similarity can lose on a downstream task."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 148.145,
+      "end": 172.145,
+      "text": "Extrinsic evaluation asks the question that matters. Plug the embeddings into a real system, like a sentiment classifier or a named-entity tagger, and measure the result. It's more expensive, and it's specific: the best embedding for sentiment may not be the best for finding names. But it tells you about real usefulness."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 172.145,
+      "end": 172.535
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 172.535,
+      "end": 183.612,
+      "text": "For modern sentence embeddings, the field moved to large benchmark suites that combine many tasks at once. We'll get to those in module eight."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 185.112,
+      "end": 197.112,
+      "text": "Now, the traps. To show embeddings, everyone, this series included, squeezes hundreds of dimensions down to two. The three common methods are PCA, t-SNE and UMAP."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 197.112,
+      "end": 197.562
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 197.562,
+      "end": 217.408,
+      "text": "PCA keeps the directions of greatest variation. It's honest about the big picture, but it often crams everything together. t-SNE and UMAP preserve neighborhoods: points that are close in the full space stay close in the picture. But they distort almost everything else."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 218.947,
+      "end": 238.793,
+      "text": "In a t-SNE plot, the size of a cluster means little, and the distance between clusters can mean nothing at all. Change one setting, called perplexity, and the picture can change completely. The Distill article \"How to Use t-SNE Effectively\" shows this beautifully."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "beat",
+      "start": 238.793,
+      "end": 239.24
+    },
+    {
+      "id": "s08_k03",
+      "scene": "s08",
+      "type": "speech",
+      "start": 239.24,
+      "end": 254.471,
+      "text": "So use these pictures to form hypotheses. Then check them in the full space with real cosine similarities. That's also why every map in this series is labeled with the projection method used."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 256.249,
+      "end": 267.787,
+      "text": "And that's the most common mistake: deciding that two words are similar because they look close on a 2D plot. Always check the real cosine."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 267.787,
+      "end": 268.782
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 270.262,
+      "end": 277.647,
+      "text": "Let's run a real intrinsic evaluation, and then make the same space look four different ways."
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "beat",
+      "start": 277.647,
+      "end": 278.007
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 278.007,
+      "end": 309.392,
+      "text": "The first panel scores three models: the GloVe vectors, our word2vec model, and the SVD vectors from episode nine. Each is tested on two datasets. WordSim-353 mixes similarity and relatedness. SimLex-999 rewards true similarity only, so \"coffee\" and \"cup\" should not score high. For each, we print the Spearman correlation with the human ratings, plus the share of pairs the model couldn't score because a word was missing."
+    },
+    {
+      "id": "s10_k04",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "para",
+      "start": 309.392,
+      "end": 309.65
+    },
+    {
+      "id": "s10_k05",
+      "scene": "s10",
+      "type": "speech",
+      "start": 309.65,
+      "end": 315.188,
+      "text": "Prediction time. Will the models score higher on WordSim, or on SimLex?"
+    },
+    {
+      "id": "s10_k06",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 315.188,
+      "end": 317.976
+    },
+    {
+      "id": "s10_k07",
+      "scene": "s10",
+      "type": "speech",
+      "start": 317.976,
+      "end": 341.514,
+      "text": "Usually WordSim, by a wide margin. Models trained on co-occurrence are naturally good at relatedness, and SimLex is built to punish exactly that. And if a model has a high missing rate, be careful: it was graded on a smaller, possibly easier test. That's why we always print that last number."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 343.094,
+      "end": 359.248,
+      "text": "The second panel takes five hundred common words and projects them to two dimensions, four ways: PCA, t-SNE with a small and with a large perplexity, and UMAP. The same five hundred vectors, every time."
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "beat",
+      "start": 359.248,
+      "end": 359.603
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 359.603,
+      "end": 382.68,
+      "text": "And yet the four pictures look strikingly different. PCA keeps the biggest directions, and often looks like a blob. t-SNE with a low perplexity shatters the space into many small, tight islands; with a high perplexity, the islands merge. UMAP keeps clusters, but the distances between clusters mean very little."
+    },
+    {
+      "id": "s11_k04",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "para",
+      "start": 382.68,
+      "end": 382.94
+    },
+    {
+      "id": "s11_k05",
+      "scene": "s11",
+      "type": "speech",
+      "start": 382.94,
+      "end": 394.478,
+      "text": "So when someone shows you a beautiful embedding plot, ask three questions. Which method? Which settings? And does the pattern survive when you change them?"
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 396.049,
+      "end": 412.203,
+      "text": "Let's recap. Intrinsic tests like word similarity are quick, but small and noisy, and they reward relatedness as much as similarity. Extrinsic tests measure real usefulness. And 2D pictures of embeddings are hypotheses, not evidence."
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "para",
+      "start": 412.203,
+      "end": 412.432
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 412.432,
+      "end": 422.586,
+      "text": "Next: an evaluation that isn't about accuracy at all. What social biases do embeddings learn from text, and can we remove them?"
+    }
+  ]
+}

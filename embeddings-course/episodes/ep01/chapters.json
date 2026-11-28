@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "So how do search engines",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "cat",
+      "role": "beat1"
+    },
+    {
+      "scene": "s04",
+      "title": "No shared keywords. Still close",
+      "role": "beat2"
+    },
+    {
+      "scene": "s06",
+      "title": "Counting",
+      "role": "beat3"
+    },
+    {
+      "scene": "s07",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s08",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s09",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

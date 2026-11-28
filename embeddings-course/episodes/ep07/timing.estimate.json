@@ -1,0 +1,418 @@
+{
+  "episode": 7,
+  "engine": "estimate",
+  "estimated": true,
+  "voice": {
+    "wpm": 130
+  },
+  "seed": 1007,
+  "total_sec": 459.25,
+  "speech_sec": 405.692,
+  "words": 879,
+  "wpm": 130.0,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 0.0,
+      "end": 20.625,
+      "lead_in": 1.428
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 20.625,
+      "end": 40.579,
+      "lead_in": 3.5
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 40.579,
+      "end": 74.468,
+      "lead_in": 1.297
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 74.468,
+      "end": 105.191,
+      "lead_in": 1.371
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 105.191,
+      "end": 117.218,
+      "lead_in": 1.112
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 117.218,
+      "end": 160.593,
+      "lead_in": 1.488
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 160.593,
+      "end": 212.617,
+      "lead_in": 1.223
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 212.617,
+      "end": 236.087,
+      "lead_in": 1.016
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 236.087,
+      "end": 256.05,
+      "lead_in": 1.218
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "start": 256.05,
+      "end": 275.813,
+      "lead_in": 1.463
+    },
+    {
+      "id": "s11",
+      "kind": "scene",
+      "start": 275.813,
+      "end": 298.758,
+      "lead_in": 1.451
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "start": 298.758,
+      "end": 343.856,
+      "lead_in": 1.459
+    },
+    {
+      "id": "s13",
+      "kind": "notebook",
+      "start": 343.856,
+      "end": 408.034,
+      "lead_in": 1.446
+    },
+    {
+      "id": "s14",
+      "kind": "recap",
+      "start": 408.034,
+      "end": 439.25,
+      "lead_in": 1.147
+    },
+    {
+      "id": "s15",
+      "kind": "end_screen",
+      "start": 439.25,
+      "end": 459.25,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 1.428,
+      "end": 6.966,
+      "text": "Imagine a test where every question has a hundred thousand answer options."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 6.966,
+      "end": 7.402
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 7.402,
+      "end": 20.325,
+      "text": "Now imagine the same test, but every question is just yes or no. That switch is a big part of why word2vec could train on billions of words."
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 24.125,
+      "end": 40.279,
+      "text": "Last time, we saw skip-gram's softmax. Every training pair forces a comparison against the entire vocabulary. Today: the tricks that made word2vec fast and good. Negative sampling, subsampling of frequent words, and a few more."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 41.876,
+      "end": 56.645,
+      "text": "Negative sampling changes the question. Instead of asking \"which of all words is the neighbor?\", it asks, one pair at a time, \"is this a real neighbor pair, or a fake one?\""
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 56.645,
+      "end": 57.091
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 57.091,
+      "end": 74.168,
+      "text": "For every real pair from the text, like \"fox\" and \"quick\", we make a few fake pairs by pairing \"fox\" with random words from the vocabulary. \"Fox\" and \"democracy\". \"Fox\" and \"carburetor\". These are the negative samples."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 75.839,
+      "end": 91.531,
+      "text": "The model scores each pair with the same dot product as before, and squashes the score with a sigmoid: a smooth S-shaped function that turns any number into a value between zero and one."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 91.531,
+      "end": 91.968
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 91.968,
+      "end": 104.891,
+      "text": "Training then pushes the real pair toward one and each fake pair toward zero. That's it. Instead of a hundred thousand comparisons per example, we do a handful."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 106.303,
+      "end": 116.918,
+      "text": "How many negatives? The original paper suggests five to twenty for small datasets, and as few as two to five for large ones."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 118.706,
+      "end": 133.014,
+      "text": "Which random words become negatives? If we sampled by plain frequency, almost every negative would be \"the\", \"of\" or \"and\". If we sampled uniformly, we'd waste effort on extremely rare words."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 133.014,
+      "end": 133.43
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 133.43,
+      "end": 159.276,
+      "text": "word2vec chooses something in between. It samples each word in proportion to its frequency raised to the power of three quarters. Remember the three quarters from the PMI episode? Same idea: flatten the distribution, so frequent words don't dominate and rarer words get a fair chance. It was found by experiment, and it works remarkably well."
+    },
+    {
+      "id": "s06_k04",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "pause",
+      "start": 159.276,
+      "end": 160.293
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 161.816,
+      "end": 174.278,
+      "text": "The second trick deals with frequent words in the training text itself. \"The\" appears near almost everything, so the pair \"fox\" and \"the\" teaches us very little."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 174.278,
+      "end": 174.652
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 174.652,
+      "end": 200.96,
+      "text": "So word2vec randomly skips frequent words while it trains. The more frequent the word, the more likely it is to be dropped. With the paper's setting, a word that makes up one percent of all text is skipped about ninety-seven percent of the time, while words rarer than about one in a hundred thousand are never skipped."
+    },
+    {
+      "id": "s07_k04",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "para",
+      "start": 200.96,
+      "end": 201.24
+    },
+    {
+      "id": "s07_k05",
+      "scene": "s07",
+      "type": "speech",
+      "start": 201.24,
+      "end": 212.317,
+      "text": "This makes training faster. And it improves the vectors of rarer words, because their windows now reach a little further, toward more meaningful neighbors."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 213.633,
+      "end": 235.787,
+      "text": "There's also an alternative to negative sampling, called hierarchical softmax. It arranges the whole vocabulary as the leaves of a binary tree. Predicting a word then means making a chain of left-or-right decisions: about seventeen of them for a hundred thousand words, instead of a hundred thousand comparisons."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 237.305,
+      "end": 254.843,
+      "text": "And one more practical idea from the same paper: phrases. \"New York\" is not \"new\" plus \"York\". So before training, word2vec finds word pairs that appear together far more often than chance, and glues them into single tokens."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 254.843,
+      "end": 255.75
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 257.513,
+      "end": 275.513,
+      "text": "Negative sampling is a simplified cousin of an older statistical method called noise-contrastive estimation. Keep the phrase \"contrast real against noise\" in mind. It comes back, in a more powerful form, when we train sentence embeddings in module five."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 277.264,
+      "end": 297.572,
+      "text": "Here's a common misconception: that negative sampling gives you a proper probability distribution over words, like the full softmax does. It doesn't. It optimizes a different objective, one that happens to produce excellent vectors. If you need real next-word probabilities, it's the wrong tool."
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "pause",
+      "start": 297.572,
+      "end": 298.458
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 300.217,
+      "end": 305.755,
+      "text": "Let's write the training trick ourselves, in PyTorch, so nothing is hidden."
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "beat",
+      "start": 305.755,
+      "end": 306.171
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 306.171,
+      "end": 343.556,
+      "text": "The first panel is the whole loss function. For each real pair, a center word and a context word, we take the dot product of their two vectors and push it through the sigmoid. That's the \"yes\" question. Then we draw k noise words, and ask the \"no\" question for each of them, with a minus sign in front. Add up the log-probabilities, flip the sign, and that's negative sampling: a few lines instead of a softmax over the whole vocabulary."
+    },
+    {
+      "id": "s13_k01",
+      "scene": "s13",
+      "type": "speech",
+      "start": 345.302,
+      "end": 370.225,
+      "text": "The second panel builds the noise distribution: raise every word count to the power of three-quarters, and normalize. Then subsampling. With a threshold of ten to the minus five, a word's chance of being kept shrinks as it gets more frequent. \"The\" gets thrown away most of the time. Rare words are always kept."
+    },
+    {
+      "id": "s13_k02",
+      "scene": "s13",
+      "type": "silence",
+      "kind": "para",
+      "start": 370.225,
+      "end": 370.508
+    },
+    {
+      "id": "s13_k03",
+      "scene": "s13",
+      "type": "speech",
+      "start": 370.508,
+      "end": 381.123,
+      "text": "Quick prediction. If we train with two negatives, then five, then fifteen, which trains fastest per step, and which gives the best vectors?"
+    },
+    {
+      "id": "s13_k04",
+      "scene": "s13",
+      "type": "silence",
+      "kind": "predict",
+      "start": 381.123,
+      "end": 383.734
+    },
+    {
+      "id": "s13_k05",
+      "scene": "s13",
+      "type": "speech",
+      "start": 383.734,
+      "end": 407.734,
+      "text": "Fewer negatives means less work per step. More negatives tend to help on small datasets, and the original paper suggested two to five for large ones. The practice notebook times all three settings and compares their nearest neighbors, so you can see the trade-off for yourself, rather than taking it on trust."
+    },
+    {
+      "id": "s14_k01",
+      "scene": "s14",
+      "type": "speech",
+      "start": 409.181,
+      "end": 426.258,
+      "text": "Let's recap. Negative sampling replaces one giant multiple-choice question with a few yes-or-no questions. Negatives are drawn with frequencies raised to the power of three quarters. Frequent words are randomly skipped. And common phrases become single tokens."
+    },
+    {
+      "id": "s14_k02",
+      "scene": "s14",
+      "type": "silence",
+      "kind": "para",
+      "start": 426.258,
+      "end": 426.488
+    },
+    {
+      "id": "s14_k03",
+      "scene": "s14",
+      "type": "speech",
+      "start": 426.488,
+      "end": 438.95,
+      "text": "But was word2vec really so different from counting? A year later, a team at Stanford built a model from the counting side that rivaled it. Next: GloVe."
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "episode": 26,
+  "title": "General-Purpose Embedders: E5, GTE, BGE and Instructions",
+  "module": 7,
+  "module_title": "Modern embedders (2022–2026)",
+  "target": "7–8 min",
+  "goals": "describe the two-stage training recipe of modern embedders, what E5, GTE and BGE contributed, why prefixes and instructions matter, and the difference between symmetric and asymmetric tasks.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "One model box receives five task cards: “search the web”, “cluster news”, “find duplicates”, “sort emails”, “find code”. Each comes back with a check mark. A question floats above: “One model for all?”",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "search the web",
+        "cluster news",
+        "find duplicates",
+        "sort emails",
+        "find code",
+        "One model for all?"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Until about two thousand twenty-two, you'd often train a separate embedding model for each job: one for search, one for duplicate detection, one for clustering."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Then a new generation of models arrived that did all of them well, out of the box. How?"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 26”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 26"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last module, we learned contrastive training and retrieval. Today: the recipe behind modern general-purpose text embedders, through three influential families, E5, GTE and BGE. And a small idea with a big effect: instructions."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Stage 1: a mountain of loosely related pairs pours into the model: “title ↔ article”, “question ↔ forum answer”, “post ↔ comment”, “query ↔ clicked page”. Stage 2: a much smaller pile of carefully labeled pairs, each with a hard negative.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "title ↔ article",
+        "question ↔ forum answer",
+        "post ↔ comment",
+        "query ↔ clicked page"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Almost all of them follow the same two-stage recipe."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "Stage one: weakly supervised contrastive pre-training, on a huge collection of naturally occurring text pairs. A title and its article. A question and an answer from a forum. A post and its comment. Nobody labeled these for similarity, but they are related. Hundreds of millions of pairs, trained with in-batch negatives and very large batches.",
+          "emphasis": [
+            "are"
+          ]
+        },
+        {
+          "id": "s03_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s03_k05",
+          "type": "speech",
+          "text": "Stage two: fine-tuning on smaller, high-quality labeled datasets, like search queries with relevant passages, and natural-language-inference pairs, with carefully mined hard negatives."
+        },
+        {
+          "id": "s03_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A pile labeled “CCPairs” built from source icons: forums, Q&A sites, Wikipedia, scientific papers, the web. A filter removes noisy pairs. Two prefix tags appear: “query:” and “passage:”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "CCPairs",
+        "query:",
+        "passage:"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "E5, from Liang Wang and colleagues at Microsoft in two thousand twenty-two, built a large curated collection of text pairs, called CCPairs, from sources like Reddit, Stack Exchange, Wikipedia and scientific papers, and cleaned it with a consistency-based filter."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "A notable result: E5 was reported as the first model to beat BM25 on the BEIR retrieval benchmark without using any labeled data. That's the generalization problem from episode twenty-three, overcome by data scale and quality."
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s04_k05",
+          "type": "speech",
+          "text": "E5 also introduced a detail you must not forget when you use it: inputs carry prefixes. Search queries start with \"query:\", and documents start with \"passage:\". Leave them out, and quality drops."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "GTE: a colorful pie chart of training data sources. BGE: a package labeled “C-Pack” opening into three parts: “training data”, “benchmark”, “models: small · base · large”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "C-Pack",
+        "training data",
+        "benchmark",
+        "models: small · base · large"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "GTE, from Zehan Li and colleagues at Alibaba in two thousand twenty-three, followed the same multi-stage contrastive recipe with an especially diverse mix of data. They reported that a model of about a hundred million parameters, trained this way, could beat a commercial embedding service and models ten times larger on a standard benchmark."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "BGE, from Shitao Xiao and colleagues at the Beijing Academy of Artificial Intelligence, came as a whole package called C-Pack: training data, a benchmark for Chinese embeddings, and a family of models in several sizes. BGE models became popular open-source choices."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "INSTRUCTOR: the same sentence “How do vaccines work?” enters twice, with two different instruction tags: “Represent the question for retrieving supporting documents” and “Represent the question for classifying its topic”. Two different vectors come out.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "How do vaccines work?",
+        "Represent the question for retrieving supporting documents",
+        "Represent the question for classifying its topic"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Now, instructions. In two thousand twenty-two, Hongjin Su and colleagues introduced INSTRUCTOR: one embedding model that receives a short instruction along with the text, describing the task and the domain. \"Represent the medical question for retrieving supporting documents.\" The same sentence gets different vectors for different purposes."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "Why does that help? Because similarity depends on the task. For search, a question should land near its answer. For duplicate detection, near other phrasings of the same question. For topic classification, near other questions on the same subject. An instruction tells the model which notion of similarity you want."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A query card with a template: “Instruct: Given a web search query, retrieve relevant passages · Query: …”. Document cards beside it carry no instruction.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Instruct: Given a web search query, retrieve relevant passages · Query: …"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Instructions are now standard. Many current models expect a task instruction on the query side, while documents are embedded without one, so the same document index can serve many tasks."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "Two panels: “symmetric · sentence ↔ sentence (duplicates, similarity)” and “asymmetric · short query ↔ long passage (search)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "symmetric · sentence ↔ sentence (duplicates, similarity)",
+        "asymmetric · short query ↔ long passage (search)"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "This connects to a useful distinction. Symmetric tasks compare the same kind of text, like finding duplicate questions. Asymmetric tasks compare a short query with a long passage. Prefixes and instructions are how a single model handles both."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "A checklist with red marks: “missing prefix”, “wrong instruction”, “wrong pooling”, “not normalized”. “On-screen: Read the model card.”",
+      "motifs": [],
+      "onscreen": [
+        "Read the model card."
+      ],
+      "labels": [
+        "missing prefix",
+        "wrong instruction",
+        "wrong pooling",
+        "not normalized"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "The most common mistake with modern embedders is ignoring their input format. A missing \"query:\" prefix, the wrong instruction, the wrong pooling, or skipped normalization can silently cost a lot of quality. Always read the model card."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. The prefixes “query:” and “passage:” are highlighted in amber as they type in; five passage cards rise from the Library.",
+      "motifs": [
+        "Library",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "query:",
+        "passage:"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from sentence_transformers import SentenceTransformer",
+          "",
+          "e5 = SentenceTransformer(\"intfloat/e5-base-v2\")",
+          "q = e5.encode(\"query: how do vaccines train the immune system\",",
+          "              normalize_embeddings=True)",
+          "docs = e5.encode([\"passage: \" + p for p in passages],",
+          "                 normalize_embeddings=True)",
+          "print((docs @ q).argsort()[::-1][:5])       # top five passages"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Two experiments on input format: prefixes, and instructions."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The first panel uses E5. Notice the two little words at the front of each input: \"query\", colon, before the question, and \"passage\", colon, before each document. The notebook runs a full BEIR evaluation twice, with and without those prefixes, and prints nDCG at ten for each."
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "Predict the difference. A few words of formatting can't matter much... can they?"
+        },
+        {
+          "id": "s10_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k07",
+          "type": "speech",
+          "text": "They do. Without the prefixes, scores drop noticeably. The model was trained to treat \"query\" and \"passage\" as signals for which side of the search a text is on, and taking them away confuses it. Same weights, same data, worse results, just from formatting."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. One question card is shown twice, each time wearing a different instruction tag; two candidate cards, “answer passage” and “paraphrase”, swap places in the ranking between the two runs.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "answer passage",
+        "paraphrase"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "inst = SentenceTransformer(\"intfloat/multilingual-e5-large-instruct\")",
+          "cands = inst.encode([answer_passage, paraphrase_question],",
+          "                    normalize_embeddings=True)     # no instruction",
+          "tasks = [\"Given a web search query, retrieve passages that answer it\",",
+          "         \"Given a question, retrieve semantically equivalent questions\"]",
+          "for task in tasks:",
+          "    q = inst.encode(f\"Instruct: {task}\\nQuery: how do vaccines work?\",",
+          "                    normalize_embeddings=True)",
+          "    print(task[:24], (cands @ q).round(3))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "The second panel uses an instruction-tuned model. We embed the same question twice, with two different task instructions: one for web search, and one for finding duplicate questions. Our two candidates are a passage that answers the question, and a question that simply rephrases it. Neither candidate gets an instruction."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "With the search instruction, the answer passage should do relatively better. With the duplicate-question instruction, the paraphrase should move up. One model, two notions of similarity, chosen by a sentence of plain English."
+        },
+        {
+          "id": "s11_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k05",
+          "type": "speech",
+          "text": "Write your own task instructions in the notebook, and watch the scores shift. It's also a habit worth keeping: whenever you use a new embedding model, check its model card for the exact prefix or instruction format, and test what happens without it."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. Modern general-purpose embedders train in two stages: contrastive pre-training on hundreds of millions of loosely related pairs, then fine-tuning on labeled data with hard negatives. E5, GTE and BGE showed the recipe works, and E5 beat BM25 on BEIR without labeled data. Instructions let one model serve many notions of similarity."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Next: the biggest shift of the last few years. What happens when the encoder isn't BERT, but a large language model?"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Wang, L. et al. (2022). Text Embeddings by Weakly-Supervised Contrastive Pre-training (E5). [arXiv:2212.03533](https://arxiv.org/abs/2212.03533)",
+    "Li, Z. et al. (2023). Towards General Text Embeddings with Multi-stage Contrastive Learning (GTE). [arXiv:2308.03281](https://arxiv.org/abs/2308.03281)",
+    "Xiao, S. et al. (2023). C-Pack: Packed Resources For General Chinese Embeddings (BGE). *SIGIR 2024*. [arXiv:2309.07597](https://arxiv.org/abs/2309.07597)",
+    "Su, H. et al. (2023). One Embedder, Any Task: Instruction-Finetuned Text Embeddings (INSTRUCTOR). *Findings of ACL*. [arXiv:2212.09741](https://arxiv.org/abs/2212.09741)",
+    "Neelakantan, A. et al. (2022). Text and Code Embeddings by Contrastive Pre-Training. [arXiv:2201.10005](https://arxiv.org/abs/2201.10005)",
+    "Ni, J. et al. (2022). Large Dual Encoders Are Generalizable Retrievers (GTR). *EMNLP*. [arXiv:2112.07899](https://arxiv.org/abs/2112.07899)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2212.03533",
+    "https://arxiv.org/abs/2308.03281",
+    "https://arxiv.org/abs/2309.07597",
+    "https://arxiv.org/abs/2212.09741",
+    "https://arxiv.org/abs/2201.10005",
+    "https://arxiv.org/abs/2112.07899"
+  ],
+  "practice": "evaluate `e5-base-v2` on a BEIR dataset with and without the \"query:\"/\"passage:\" prefixes; then run an instruction-tuned model with three different instructions on the same data and compare nDCG@10.",
+  "short": "\"Why some AI models need you to type 'query:' first.\"",
+  "word_count": 878,
+  "word_count_handson": 238
+}

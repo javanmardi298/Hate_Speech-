@@ -1,0 +1,27 @@
+By the end of this episode you can explain the InfoNCE loss and temperature, in-batch negatives, alignment and uniformity, unsupervised and supervised SimCSE, and the role (and risk) of hard negatives.
+
+Chapters
+00:00 Cold open
+00:51 q
+02:06 A batch of four question–answer
+04:03 hard negative
+05:19 A common mistake
+05:39 Hands-on in Python
+07:01 Recap and next
+
+Sources (textbooks and papers)
+- van den Oord, A., Li, Y. & Vinyals, O. (2018). Representation Learning with Contrastive Predictive Coding (InfoNCE). https://arxiv.org/abs/1807.03748
+- Chen, T., Kornblith, S., Norouzi, M. & Hinton, G. (2020). A Simple Framework for Contrastive Learning of Visual Representations (SimCLR). ICML. https://arxiv.org/abs/2002.05709
+- Henderson, M. et al. (2017). Efficient Natural Language Response Suggestion for Smart Reply (in-batch negatives). https://arxiv.org/abs/1705.00652
+- Wang, T. & Isola, P. (2020). Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere. ICML. https://arxiv.org/abs/2005.10242
+- Gao, T., Yao, X. & Chen, D. (2021). SimCSE: Simple Contrastive Learning of Sentence Embeddings. EMNLP. https://aclanthology.org/2021.emnlp-main.552/
+- Qu, Y. et al. (2021). RocketQA: An Optimized Training Approach to Dense Passage Retrieval (denoised hard negatives). NAACL. https://arxiv.org/abs/2010.08191
+- Sentence Transformers documentation (contrastive losses with in-batch negatives). https://sbert.net
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module5.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

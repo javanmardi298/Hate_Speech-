@@ -1,0 +1,460 @@
+{
+  "episode": 12,
+  "title": "Evaluating Word Embeddings (and Visualization Traps)",
+  "module": 3,
+  "module_title": "Understanding and evaluating word vectors",
+  "target": "7–8 min",
+  "goals": "run a word-similarity evaluation, explain the difference between similarity and relatedness, contrast intrinsic and extrinsic evaluation, and read PCA, t-SNE and UMAP plots without being fooled.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Two word pairs on cards. “car – automobile” with a tag “similar”. “coffee – cup” with a tag “related, not similar”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "car – automobile",
+        "similar",
+        "coffee – cup",
+        "related, not similar"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Is \"coffee\" similar to \"cup\"?"
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "They're closely related: you rarely see one without the other. But they're not similar. A cup isn't a kind of coffee. That small distinction turns out to matter a lot when we test embeddings.",
+          "emphasis": [
+            "similar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 12”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 12"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time, we saw that analogies are a narrow test. Today, the main ways to evaluate word embeddings. Intrinsic tests, which probe the space directly. Extrinsic tests, which measure how much embeddings help a real task. And the visualization traps that fool almost everyone."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "A table of word pairs fills in with human scores out of ten. Beside it, a column of the model's cosine scores appears. Both columns sort themselves, and a “Spearman ρ” value is computed between the rankings.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Spearman ρ"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "The classic intrinsic test is word similarity. Researchers ask people to rate pairs of words, say from zero to ten. Then we compute the cosine between the model's vectors for the same pairs, and check how well the two rankings agree, using a rank correlation called Spearman's rho."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "WordSim-353 was an early standard. But it mixed two different things: similarity and relatedness. \"Coffee\" and \"cup\" got high scores, even though they aren't similar."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Two axes appear: “similarity” across, “relatedness” up. Pairs land in place: “car – automobile” top right; “coffee – cup” top left; “hot – cold” top left with a small “antonyms” tag.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "similarity",
+        "relatedness",
+        "car – automobile",
+        "coffee – cup",
+        "hot – cold",
+        "antonyms"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "SimLex-999, from Felix Hill and colleagues, fixed that by asking specifically about similarity. And it exposed something important. Embeddings trained on context windows capture relatedness better than strict similarity. Words that appear near each other, like \"coffee\" and \"cup\", end up close. Even opposites, like \"hot\" and \"cold\", end up close, because they appear in the same kinds of sentences.",
+          "emphasis": [
+            "relatedness"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A tiny bar labeled “353 pairs”. Several models' correlation scores appear with overlapping error bars.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "353 pairs"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Intrinsic tests have other problems too. The datasets are small, so a difference of a point or two is often just noise. People disagree with each other when they rate words. And the tests reward different things from what real applications need."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "In two thousand fifteen, Tobias Schnabel and colleagues compared many evaluation methods and found that intrinsic scores and real-task performance often disagree. A model that wins on word similarity can lose on a downstream task."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Embedding vectors flow as inputs into three task boxes: “sentiment”, “named entities”, “parsing”. Scores come out of each box.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "sentiment",
+        "named entities",
+        "parsing"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Extrinsic evaluation asks the question that matters. Plug the embeddings into a real system, like a sentiment classifier or a named-entity tagger, and measure the result. It's more expensive, and it's specific: the best embedding for sentiment may not be the best for finding names. But it tells you about real usefulness."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "For modern sentence embeddings, the field moved to large benchmark suites that combine many tasks at once. We'll get to those in module eight."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "The same 300-dimensional point cloud projected three ways, side by side: PCA (a dense blob), t-SNE (tight islands) and UMAP (different islands). “On-screen: Same data. Three pictures.”",
+      "motifs": [],
+      "onscreen": [
+        "Same data. Three pictures."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Now, the traps. To show embeddings, everyone, this series included, squeezes hundreds of dimensions down to two. The three common methods are PCA, t-SNE and UMAP."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "PCA keeps the directions of greatest variation. It's honest about the big picture, but it often crams everything together. t-SNE and UMAP preserve neighborhoods: points that are close in the full space stay close in the picture. But they distort almost everything else."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A t-SNE plot with one big cluster and one small cluster far apart. Labels “cluster size?” and “gap?” each get a red cross. Then the perplexity setting changes and the whole picture rearranges.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "cluster size?",
+        "gap?"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "In a t-SNE plot, the size of a cluster means little, and the distance between clusters can mean nothing at all. Change one setting, called perplexity, and the picture can change completely. The Distill article \"How to Use t-SNE Effectively\" shows this beautifully."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "So use these pictures to form hypotheses. Then check them in the full space with real cosine similarities. That's also why every map in this series is labeled with the projection method used."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "Two dots touching on a 2D plot; a pop-up shows their real cosine: “0.12”. “On-screen: Close in 2D ≠ close in 300D.”",
+      "motifs": [],
+      "onscreen": [
+        "Close in 2D ≠ close in 300D."
+      ],
+      "labels": [
+        "0.12"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "And that's the most common mistake: deciding that two words are similar because they look close on a 2D plot. Always check the real cosine."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A small results table fills in, one row per model, with columns “WordSim”, “SimLex” and “missing”; the SimLex column is visibly lower in every row.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "WordSim",
+        "SimLex",
+        "missing"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from gensim.test.utils import datapath",
+          "",
+          "models = [(\"GloVe\", glove), (\"word2vec\", w2v), (\"SVD\", as_kv(W))]",
+          "for name, kv in models:",
+          "    ws = kv.evaluate_word_pairs(datapath(\"wordsim353.tsv\"))",
+          "    sl = kv.evaluate_word_pairs(datapath(\"simlex999.txt\"))",
+          "    print(f\"{name:9} WordSim {ws[1][0]:.2f}  \"",
+          "          f\"SimLex {sl[1][0]:.2f}  missing {sl[2]:.0f}%\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's run a real intrinsic evaluation, and then make the same space look four different ways."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The first panel scores three models: the GloVe vectors, our word2vec model, and the SVD vectors from episode nine. Each is tested on two datasets. WordSim-353 mixes similarity and relatedness. SimLex-999 rewards true similarity only, so \"coffee\" and \"cup\" should not score high. For each, we print the Spearman correlation with the human ratings, plus the share of pairs the model couldn't score because a word was missing.",
+          "emphasis": [
+            "not"
+          ]
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "Prediction time. Will the models score higher on WordSim, or on SimLex?"
+        },
+        {
+          "id": "s10_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k07",
+          "type": "speech",
+          "text": "Usually WordSim, by a wide margin. Models trained on co-occurrence are naturally good at relatedness, and SimLex is built to punish exactly that. And if a model has a high missing rate, be careful: it was graded on a smaller, possibly easier test. That's why we always print that last number."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Four scatter plots of the same 500 words appear side by side, labeled “PCA”, “t-SNE 5”, “t-SNE 50” and “UMAP”; the same three words are highlighted in every plot.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "PCA",
+        "t-SNE 5",
+        "t-SNE 50",
+        "UMAP"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import umap",
+          "from sklearn.decomposition import PCA",
+          "from sklearn.manifold import TSNE",
+          "",
+          "words = [w for w in glove.index_to_key[:2000] if w.isalpha()][:500]",
+          "X = glove[words]",
+          "tsne = lambda p: TSNE(perplexity=p, random_state=0).fit_transform(X)",
+          "views = {\"PCA\": PCA(2).fit_transform(X), \"t-SNE 5\": tsne(5),",
+          "         \"t-SNE 50\": tsne(50),",
+          "         \"UMAP\": umap.UMAP(random_state=0).fit_transform(X)}"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "The second panel takes five hundred common words and projects them to two dimensions, four ways: PCA, t-SNE with a small and with a large perplexity, and UMAP. The same five hundred vectors, every time."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "And yet the four pictures look strikingly different. PCA keeps the biggest directions, and often looks like a blob. t-SNE with a low perplexity shatters the space into many small, tight islands; with a high perplexity, the islands merge. UMAP keeps clusters, but the distances between clusters mean very little.",
+          "emphasis": [
+            "between"
+          ]
+        },
+        {
+          "id": "s11_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k05",
+          "type": "speech",
+          "text": "So when someone shows you a beautiful embedding plot, ask three questions. Which method? Which settings? And does the pattern survive when you change them?"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. Intrinsic tests like word similarity are quick, but small and noisy, and they reward relatedness as much as similarity. Extrinsic tests measure real usefulness. And 2D pictures of embeddings are hypotheses, not evidence."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Next: an evaluation that isn't about accuracy at all. What social biases do embeddings learn from text, and can we remove them?"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Finkelstein, L. et al. (2002). Placing Search in Context: The Concept Revisited (WordSim-353). *ACM TOIS* 20(1). [doi.org/10.1145/503104.503110](https://doi.org/10.1145/503104.503110)",
+    "Hill, F., Reichart, R. & Korhonen, A. (2015). SimLex-999: Evaluating Semantic Models with (Genuine) Similarity Estimation. *Computational Linguistics* 41(4). [ACL Anthology J15-4004](https://aclanthology.org/J15-4004/)",
+    "Bruni, E., Tran, N. & Baroni, M. (2014). Multimodal Distributional Semantics (the MEN dataset). *JAIR* 49. [doi.org/10.1613/jair.4135](https://doi.org/10.1613/jair.4135)",
+    "Schnabel, T., Labutov, I., Mimno, D. & Joachims, T. (2015). Evaluation methods for unsupervised word embeddings. *EMNLP*. [ACL Anthology D15-1036](https://aclanthology.org/D15-1036/)",
+    "Faruqui, M., Tsvetkov, Y., Rastogi, P. & Dyer, C. (2016). Problems With Evaluation of Word Embeddings Using Word Similarity Tasks. *RepEval*. [ACL Anthology W16-2506](https://aclanthology.org/W16-2506/)",
+    "van der Maaten, L. & Hinton, G. (2008). Visualizing Data using t-SNE. *JMLR* 9. [jmlr.org](https://www.jmlr.org/papers/v9/vandermaaten08a.html)",
+    "McInnes, L., Healy, J. & Melville, J. (2018). UMAP: Uniform Manifold Approximation and Projection. [arXiv:1802.03426](https://arxiv.org/abs/1802.03426)",
+    "Wattenberg, M., Viégas, F. & Johnson, I. (2016). How to Use t-SNE Effectively. *Distill*. [distill.pub/2016/misread-tsne](https://distill.pub/2016/misread-tsne/)"
+  ],
+  "source_links": [
+    "https://doi.org/10.1145/503104.503110",
+    "https://aclanthology.org/J15-4004/",
+    "https://doi.org/10.1613/jair.4135",
+    "https://aclanthology.org/D15-1036/",
+    "https://aclanthology.org/W16-2506/",
+    "https://www.jmlr.org/papers/v9/vandermaaten08a.html",
+    "https://arxiv.org/abs/1802.03426",
+    "https://distill.pub/2016/misread-tsne/"
+  ],
+  "practice": "evaluate your word2vec, SVD and GloVe vectors on WordSim-353 and SimLex-999 (Spearman correlation), then plot the same 500 words with PCA, t-SNE (perplexity 5 and 50) and UMAP and compare the pictures.",
+  "short": "\"Why that AI 'map of words' might be lying to you.\"",
+  "word_count": 853,
+  "word_count_handson": 257
+}

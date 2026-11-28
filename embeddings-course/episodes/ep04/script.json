@@ -1,0 +1,498 @@
+{
+  "episode": 4,
+  "title": "Compressing Meaning: SVD and Latent Semantic Analysis",
+  "module": 1,
+  "module_title": "Meaning as geometry",
+  "target": "7–8 min",
+  "goals": "explain what truncated SVD does to a word–context matrix, why compression helps generalization, and what LSA contributed to search.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A gigantic grid zooms out like a starfield: almost every cell is black, a few are lit. A counter reads “50,000 × 50,000”.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "50,000 × 50,000"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "This is a co-occurrence table for fifty thousand words. Two and a half billion cells. Almost all of them are zero."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Somewhere inside this mostly empty table is a compact picture of meaning. Today we pull it out."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 4”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 4"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time, we built word vectors by counting contexts and weighting them with PPMI. They work, but every vector is as long as the vocabulary. Today: how to compress them to a few hundred numbers, and why compression makes them better, not just smaller.",
+          "emphasis": [
+            "better"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Two rows side by side: “car” lights up under “drive” and “park”; “automobile” lights up under “industry” and “manufacturer”. The Dial between them shows a low cosine.",
+      "motifs": [
+        "Dial"
+      ],
+      "onscreen": [],
+      "labels": [
+        "car",
+        "drive",
+        "park",
+        "automobile",
+        "industry",
+        "manufacturer"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Sparse vectors have a weakness. \"Car\" and \"automobile\" mean the same thing, but in real text they might keep slightly different company. If their non-zero columns hardly overlap, their cosine is low."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "What we want is a representation that notices that \"drive\", \"park\" and \"industry\" are themselves related. One that finds the hidden themes behind the columns."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "The matrix X splits into three pieces sliding apart: U, a diagonal Σ with bars of decreasing height, and V transposed.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Linear algebra has exactly the tool for this. The singular value decomposition, or SVD, says that any matrix can be written as a product of three pieces."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "Think of it as finding the best possible set of axes for the data. The first new axis captures the strongest pattern in the whole table. The second captures the strongest pattern that's left over. And so on."
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s04_k05",
+          "type": "speech",
+          "text": "The middle piece tells you how important each axis is. Its numbers are called singular values, and in language data they shrink quickly."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "The singular-value bars: tall on the left, collapsing toward zero on the right. A vertical cut line drops at “k = 300”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "k = 300"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Here's the key move. Keep only the top few hundred axes and throw the rest away. A classic result, the Eckart–Young theorem, says that this cut-down version is the best possible approximation of the original table with that many dimensions, in the least-squares sense."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Now every word is a dense vector of, say, three hundred numbers instead of fifty thousand."
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "On the Meaning Map, “car” and “automobile” now appear as dense points and drift together. A faint axis passes through both, labeled “vehicles?”.",
+      "motifs": [
+        "MeaningMap"
+      ],
+      "onscreen": [],
+      "labels": [
+        "car",
+        "automobile",
+        "vehicles?"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "And something good happens. Words that share neighbors of neighbors get pulled together. \"Car\" and \"automobile\" now land close, because the compressed axes capture the theme they both belong to. The compression doesn't just save space. It generalizes.",
+          "emphasis": [
+            "generalizes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "The Library motif: a query card “cars” glides along the shelves and stops at a document card that only contains the word “automobile”. “On-screen: LSA, 1990”.",
+      "motifs": [
+        "Library"
+      ],
+      "onscreen": [
+        "LSA, 1990"
+      ],
+      "labels": [
+        "cars",
+        "automobile"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "This idea has a famous name: Latent Semantic Analysis, introduced by Deerwester and colleagues in nineteen ninety. They applied SVD to a term-document matrix to improve search. A query about cars could now find documents that only said \"automobile\"."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "\"Latent\" means hidden. The method discovers hidden dimensions of meaning. In information retrieval, the same technique is called Latent Semantic Indexing."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A pipeline assembles left to right: “count” → “PPMI” → “SVD” → “dense vectors”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "count",
+        "PPMI",
+        "SVD",
+        "dense vectors"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "In practice, people apply SVD to the PPMI table from last episode, not to raw counts, and it works much better. Two small choices matter more than you'd expect."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "First, how much to trust each axis. You don't have to multiply each axis by its full singular value. Damping them, or even ignoring them, often helps on word-similarity tests."
+        },
+        {
+          "id": "s08_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s08_k05",
+          "type": "speech",
+          "text": "Second, how many dimensions to keep. Too few, and distinct meanings blur together. Too many, and you keep the noise. A few hundred is the usual compromise."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "A single axis labeled “dimension 1 = ?” with frequent words like “the”, “of”, “and” sliding to one end.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "dimension 1 = ?",
+        "the",
+        "of",
+        "and"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Here's the common mistake: reading the first axis as the most important topic. Often the first axis mostly tracks how frequent a word is, not what it means. That's one more reason to compare whole directions with cosine instead of reading off single coordinates.",
+          "emphasis": [
+            "topic"
+          ]
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. The tall PPMI Grid from Episode 3 squeezes sideways into a narrow band of 50, then 100, then 300 columns, while three neighbor lists for “car” fill in one by one.",
+      "motifs": [
+        "Grid",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "car"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from sklearn.decomposition import TruncatedSVD",
+          "from sklearn.preprocessing import normalize",
+          "",
+          "for k in (50, 100, 300):",
+          "    svd = TruncatedSVD(n_components=k, random_state=0)",
+          "    W = normalize(svd.fit_transform(ppmi))     # one row per word",
+          "    sims = W @ W[idx[\"car\"]]",
+          "    print(k, [vocab[j] for j in sims.argsort()[::-1][1:7]])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's compress the table from the last episode. Same five thousand words, same PPMI matrix."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "scikit-learn has truncated SVD built in. One line keeps the first k axes, and gives every word a short, dense vector. We'll try fifty, a hundred and three hundred axes, normalize the rows, and print the nearest neighbors of \"car\" for each setting."
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "Watch the lists as k grows. With fifty axes the space is coarse, so you'll often see broadly related words: roads, trains, transport. With more axes, the neighbors usually get more specific. There's no single right k. It depends on what you want the space to capture."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Four word pairs appear in a small table with two columns, “raw” and “compressed”; the bars for “big–large” are highlighted.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "raw",
+        "compressed",
+        "big–large"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "pairs = [(\"car\", \"vehicle\"), (\"big\", \"large\"),",
+          "         (\"city\", \"town\"), (\"car\", \"music\")]   # the last is a control",
+          "R = normalize(ppmi)                            # raw PPMI rows",
+          "for x, y in pairs:",
+          "    raw = R[idx[x]] @ R[idx[y]]",
+          "    svd300 = W[idx[x]] @ W[idx[y]]             # W from k = 300",
+          "    print(f\"{x}-{y}: raw {raw:.2f}  compressed {svd300:.2f}\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "The second panel is a tiny similarity test. Four pairs of words: \"car\" and \"vehicle\", \"big\" and \"large\", \"city\" and \"town\", and a control pair, \"car\" and \"music\". For each pair, we compare the cosine in the raw PPMI rows with the cosine in the compressed vectors."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Here's the question to think about before you look. Which version will give \"big\" and \"large\" the higher score?"
+        },
+        {
+          "id": "s11_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k05",
+          "type": "speech",
+          "text": "Often it's the compressed one. In the raw table, two words only look similar if they share exact context words. After compression, they can be similar because their contexts are similar, even when they're not identical. That's generalization, the point of this episode, showing up in a few numbers. The control pair should stay low in both.",
+          "emphasis": [
+            "similar"
+          ]
+        },
+        {
+          "id": "s11_k06",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k07",
+          "type": "speech",
+          "text": "Four pairs is far too few for a real conclusion, of course. Episode twelve shows how proper word-similarity benchmarks work. For now, play with k, add your own pairs, and see where compression helps, and where it blurs different words together."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Notice what we've done in four episodes. Count the contexts. Reweight them. Compress them. That pipeline gives surprisingly strong word vectors."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "But it has limits. SVD on a huge table is expensive. Adding new text means recomputing everything. And every context window is treated the same way."
+        },
+        {
+          "id": "s12_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s12_k05",
+          "type": "speech",
+          "text": "In the early two-thousands, researchers asked a different question. What if, instead of counting and compressing, a neural network simply learned the vectors while trying to predict words? That's next.",
+          "emphasis": [
+            "learned"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Deerwester, S., Dumais, S., Furnas, G., Landauer, T. & Harshman, R. (1990). Indexing by Latent Semantic Analysis. *JASIS* 41(6). [DOI](https://doi.org/10.1002/%28SICI%291097-4571%28199009%2941%3A6%3C391%3A%3AAID-ASI1%3E3.0.CO%3B2-9)",
+    "Landauer, T. & Dumais, S. (1997). A Solution to Plato's Problem: The Latent Semantic Analysis Theory. *Psychological Review* 104(2). [doi.org/10.1037/0033-295X.104.2.211](https://doi.org/10.1037/0033-295X.104.2.211)",
+    "Eckart, C. & Young, G. (1936). The approximation of one matrix by another of lower rank. *Psychometrika* 1. [doi.org/10.1007/BF02288367](https://doi.org/10.1007/BF02288367)",
+    "Manning, Raghavan & Schütze (2008), *Introduction to Information Retrieval*, Ch. 18 \"Matrix decompositions and latent semantic indexing\". [nlp.stanford.edu/IR-book](https://nlp.stanford.edu/IR-book/)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 5. [Book site](https://web.stanford.edu/~jurafsky/slp3/)",
+    "Levy, Goldberg & Dagan (2015) (eigenvalue weighting and dimension choices). [ACL Anthology Q15-1016](https://aclanthology.org/Q15-1016/)"
+  ],
+  "source_links": [
+    "https://doi.org/10.1002/%28SICI%291097-4571%28199009%2941%3A6%3C391%3A%3AAID-ASI1%3E3.0.CO%3B2-9",
+    "https://doi.org/10.1037/0033-295X.104.2.211",
+    "https://doi.org/10.1007/BF02288367",
+    "https://nlp.stanford.edu/IR-book/",
+    "https://web.stanford.edu/~jurafsky/slp3/",
+    "https://aclanthology.org/Q15-1016/"
+  ],
+  "practice": "apply scikit-learn's `TruncatedSVD` (k = 50, 100, 300) to the PPMI matrix from Episode 3 and compare nearest neighbors and a small similarity test across the three settings.",
+  "short": "\"How squeezing a giant table teaches a computer that 'car' means 'automobile'.\"",
+  "word_count": 862,
+  "word_count_handson": 269
+}

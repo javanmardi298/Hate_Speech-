@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "How would you explain the",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "P(k | ice)",
+      "role": "beat1"
+    },
+    {
+      "scene": "s05",
+      "title": "w_i · w̃_j + b_i",
+      "role": "beat2"
+    },
+    {
+      "scene": "s07",
+      "title": "Final vector = word +",
+      "role": "beat3"
+    },
+    {
+      "scene": "s09",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s10",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s12",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

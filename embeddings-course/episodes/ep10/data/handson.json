@@ -1,0 +1,81 @@
+{
+  "episode": 10,
+  "date": "2026-11-28T09:11:39",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "from tokenizers import Tokenizer, models, pre_tokenizers, trainers",
+        "",
+        "for size in (1_000, 8_000):",
+        "    tok = Tokenizer(models.BPE(unk_token=\"[UNK]\"))",
+        "    tok.pre_tokenizer = pre_tokenizers.Whitespace()",
+        "    trainer = trainers.BpeTrainer(vocab_size=size,",
+        "                                  special_tokens=[\"[UNK]\"])",
+        "    tok.train([\"text8_lines.txt\"], trainer)",
+        "    print(size, tok.encode(\"unfriendliness tokenizers\").tokens)"
+      ],
+      "status": "ok",
+      "seconds": 10.49,
+      "output": [
+        "1000 ['un', 'f', 'ri', 'end', 'lin', 'ess', 'to', 'k', 'en', 'iz', 'ers…",
+        "8000 ['un', 'friend', 'lin', 'ess', 'to', 'ken', 'iz', 'ers']"
+      ],
+      "output_trimmed": true,
+      "output_full": "1000 ['un', 'f', 'ri', 'end', 'lin', 'ess', 'to', 'k', 'en', 'iz', 'ers']\n8000 ['un', 'friend', 'lin', 'ess', 'to', 'ken', 'iz', 'ers']\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "from gensim.models import FastText",
+        "from gensim.models.word2vec import Text8Corpus",
+        "",
+        "ft = FastText(Text8Corpus(\"text8\"), vector_size=100, min_count=5,",
+        "              epochs=3)",
+        "for typo in [\"langauge\", \"beautifull\", \"unfriendlyness\"]:",
+        "    known = typo in ft.wv.key_to_index",
+        "    print(typo, known, ft.wv.most_similar(typo, topn=3))"
+      ],
+      "status": "ok",
+      "seconds": 102.57,
+      "output": [
+        "langauge False [('lange', 0.8703508377075195), ('langmuir', 0.852813839…",
+        "beautifull False [('beautiful', 0.889514148235321), ('beauty', 0.809293…",
+        "unfriendlyness False [('friendliness', 0.9264929294586182), ('unfairnes…"
+      ],
+      "output_trimmed": true,
+      "output_full": "langauge False [('lange', 0.8703508377075195), ('langmuir', 0.8528138399124146), ('lang', 0.8242969512939453)]\nbeautifull False [('beautiful', 0.889514148235321), ('beauty', 0.8092937469482422), ('bearden', 0.7732440829277039)]\nunfriendlyness False [('friendliness', 0.9264929294586182), ('unfairness', 0.8756133317947388), ('unfriendly', 0.855480968952179)]\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 1.98,
+    "log": "",
+    "error": null
+  }
+}

@@ -1,0 +1,468 @@
+{
+  "episode": 25,
+  "title": "Vector Search at Scale: ANN, HNSW and Product Quantization",
+  "module": 6,
+  "module_title": "Embeddings for search",
+  "target": "7–8 min",
+  "goals": "explain approximate nearest-neighbor search and recall, IVF clustering, HNSW graphs and their settings, product quantization, and what FAISS and vector databases provide.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A counter: “1,000,000,000 vectors × 768 numbers”. A scanning bar crawls across every vector while a clock runs. Then a second panel: a query makes a few hops across a graph and stops.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "1,000,000,000 vectors × 768 numbers"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Imagine a billion documents, each stored as seven hundred and sixty-eight numbers. For every search, you could compare the query with all billion vectors. That's close to a trillion multiplications per query."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Real systems answer in milliseconds. They cheat... cleverly."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 25”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 25"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time, we looked at what to store: one vector, many vectors, or sparse vectors. Today: how to search them fast. Approximate nearest-neighbor search, the graph method called HNSW, product quantization, and the FAISS library.",
+          "emphasis": [
+            "what"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Left: exact search scans every point. Right: an approximate method examines only a small highlighted region. A gauge labeled “recall@10” reads 0.95.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "recall@10"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Finding the exact nearest neighbors means comparing against everything. So large systems settle for approximate nearest neighbors, or ANN: methods that find most of the true nearest neighbors while examining only a tiny fraction of the collection.",
+          "emphasis": [
+            "exact",
+            "approximate"
+          ]
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "The quality measure is recall. Of the true ten nearest neighbors, how many did the method find? Every ANN method is a trade-off between recall, speed and memory."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "All points are grouped by k-means into cells. A query arrives, picks the three nearest cell centers, and searches only inside those cells.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "The first classic trick is clustering. Group all the vectors into, say, a few thousand clusters with k-means. At search time, find the clusters closest to the query, and search only inside them. This is called an inverted file index, or IVF, borrowing the idea of an inverted index from keyword search."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "Search more clusters for better recall, fewer for more speed."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A layered graph: the top layer has few nodes with long links; each lower layer has more nodes and shorter links. A query enters at the top, hops greedily toward closer nodes, drops a layer, repeats, and ends at the bottom among its nearest neighbors.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "The second trick, and today the most widely used, is a graph: HNSW, short for Hierarchical Navigable Small World graphs, by Yury Malkov and Dmitry Yashunin."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Each vector is a node, linked to some of its nearest neighbors. Searching is greedy. Start somewhere, move to whichever neighbor is closer to the query, and repeat until nothing is closer. On its own, that can be slow, or get stuck."
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s05_k05",
+          "type": "speech",
+          "text": "So HNSW builds several layers, like a map with highways and local streets. The top layer has few nodes and long links. Each lower layer has more nodes and shorter links. A search starts at the top, makes big jumps, then drops down layer by layer to refine."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Three dials: “links per node”, “build effort”, “search effort”. Turning them up raises the recall gauge and the memory and time meters together.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "links per node",
+        "build effort",
+        "search effort"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Its key settings control how many links each node keeps and how widely the search explores. Turn them up for higher recall, at the cost of memory and time. HNSW is fast and accurate, but it keeps the full vectors, plus the graph, in memory. At billions of vectors, that gets expensive."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A 768-number vector is chopped into 96 chunks of 8 numbers. Each chunk snaps to the nearest entry in a small codebook of 256 options and is replaced by that entry's ID: one byte. A size meter drops from “3,072 bytes” to “96 bytes”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "3,072 bytes",
+        "96 bytes"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "That's where compression comes in. Product quantization, from Hervé Jégou, Matthijs Douze and Cordelia Schmid, splits each vector into chunks: say, ninety-six chunks of eight numbers. For each chunk position, it learns a small codebook of two hundred and fifty-six typical chunks. Then each chunk is stored as just the ID of its closest codebook entry. One byte."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "A vector of seven hundred and sixty-eight standard floating-point numbers takes three thousand and seventy-two bytes. With this setting, it takes ninety-six: thirty-two times smaller. Distances can be computed directly on the codes using small lookup tables. You lose some accuracy, which is often recovered by re-checking the top results with the full vectors."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A toolbox labeled “FAISS” opens to show modules: “exact”, “IVF”, “HNSW”, “PQ”, and combinations like “IVF + PQ”, with a GPU icon beside it.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "FAISS",
+        "exact",
+        "IVF",
+        "HNSW",
+        "PQ",
+        "IVF + PQ"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "FAISS, the library from Meta's AI research team, implements all of these and lets you combine them: exact search, clustering, graphs and quantization, on CPUs or GPUs. Its original paper demonstrated billion-scale search on GPUs."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "Most vector databases build on the same ideas, and add filtering, updates, and distribution across many machines."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "Vectors snap onto the unit sphere. “On-screen: Normalized → dot product = cosine.”",
+      "motifs": [],
+      "onscreen": [
+        "Normalized → dot product = cosine."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "One practical tip from episode two pays off here. If your embeddings are normalized to length one, searching by largest dot product and searching by cosine are the same thing. That simplifies everything."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "visual": "Two recall gauges: “exact search in testing: 1.00” and “default ANN in production: 0.81”. “On-screen: Test recall on your own data.”",
+      "motifs": [],
+      "onscreen": [
+        "Test recall on your own data."
+      ],
+      "labels": [
+        "exact search in testing: 1.00",
+        "default ANN in production: 0.81"
+      ],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "A common mistake: evaluating retrieval quality with exact search, then deploying approximate search with default settings, and never checking what was lost. Always measure ANN recall on your own data, and tune the settings for your speed budget."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A query scans every card in a huge Library, slowly; ten cards light up and are pinned in a small box labeled “truth”.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "truth"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import faiss, time, numpy as np",
+          "",
+          "d = X.shape[1]                     # X: 1,000,000 normalized vectors",
+          "exact = faiss.IndexFlatIP(d)",
+          "exact.add(X)",
+          "_, truth = exact.search(Q, 10)     # true top 10 for 1,000 queries"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's measure the trade-off with FAISS, on a million real embedding vectors."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "The first panel builds the exact answer: a flat index that compares every query with every vector. It's slow, but it gives us the true top ten for each query, which we need in order to measure recall."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. The layered HNSW graph from this episode; with each setting, the search explores a wider patch of the graph. A small chart plots recall against milliseconds, one point per setting, and the curve bends.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "hnsw = faiss.IndexHNSWFlat(d, 32)            # 32 links per node",
+          "hnsw.add(X)",
+          "for ef in (16, 64, 256):                     # search effort",
+          "    hnsw.hnsw.efSearch = ef",
+          "    t = time.time()",
+          "    _, found = hnsw.search(Q, 10)",
+          "    ms = (time.time() - t) / len(Q) * 1000",
+          "    recall = np.mean([len(set(f) & set(g)) / 10",
+          "                      for f, g in zip(found, truth)])",
+          "    print(f\"ef={ef}: recall@10 {recall:.3f}, {ms:.3f} ms per query\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "The second panel builds an HNSW graph with thirty-two links per node. A small detail: this index measures ordinary distance, not cosine, but because our vectors are normalized, the ranking comes out the same. Then we search three times, letting each search explore more of the graph, and print recall at ten and the time per query."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Predict the shape before you run it. As the exploration grows, what happens to recall, and what happens to time?"
+        },
+        {
+          "id": "s12_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s12_k05",
+          "type": "speech",
+          "text": "Both go up. Recall climbs quickly toward one, then flattens, while the time keeps growing. Somewhere on that curve is the setting that fits your budget, and finding it is the whole job of tuning an ANN index."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "notebook",
+      "visual": "The Notebook, third panel. Vectors drop into 1,024 cells; each vector shrinks into a short strip of 96 code bytes. A memory meter falls sharply.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 3,
+      "code": {
+        "language": "python",
+        "lines": [
+          "quantizer = faiss.IndexFlatL2(d)",
+          "ivfpq = faiss.IndexIVFPQ(quantizer, d, 1024, 96, 8)  # 96 bytes/vector",
+          "ivfpq.train(X[:100_000])",
+          "ivfpq.add(X)",
+          "ivfpq.nprobe = 16                         # search 16 of 1,024 cells"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s13_k01",
+          "type": "speech",
+          "text": "The last panel builds the compressed alternative: a thousand and twenty-four clusters, with product-quantized codes of ninety-six bytes per vector. It needs a training step to learn the clusters and the codebooks, and it uses a fraction of the memory. Measure its recall the same way, and you'll see what the compression costs. Then raise the number of cells it searches, and watch recall come back."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s14_k01",
+          "type": "speech",
+          "text": "Let's recap. Exact search doesn't scale, so we use approximate nearest neighbors, trading a little recall for huge speed-ups. Clustering limits where we search. HNSW navigates a layered graph. Product quantization compresses vectors dramatically. FAISS and vector databases combine these pieces."
+        },
+        {
+          "id": "s14_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s14_k03",
+          "type": "speech",
+          "text": "Next module: the modern general-purpose embedders. E5, GTE and BGE, and how they're trained on hundreds of millions of text pairs."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Malkov, Y. & Yashunin, D. (2020). Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs. *IEEE TPAMI* 42(4). [arXiv:1603.09320](https://arxiv.org/abs/1603.09320)",
+    "Jégou, H., Douze, M. & Schmid, C. (2011). Product Quantization for Nearest Neighbor Search. *IEEE TPAMI* 33(1). [doi.org/10.1109/TPAMI.2010.57](https://doi.org/10.1109/TPAMI.2010.57)",
+    "Johnson, J., Douze, M. & Jégou, H. (2019). Billion-scale similarity search with GPUs. *IEEE Transactions on Big Data*. [arXiv:1702.08734](https://arxiv.org/abs/1702.08734)",
+    "Douze, M. et al. (2024). The Faiss library. [arXiv:2401.08281](https://arxiv.org/abs/2401.08281)",
+    "Aumüller, M., Bernhardsson, E. & Faithfull, A. (2020). ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms. *Information Systems* 87. [arXiv:1807.05614](https://arxiv.org/abs/1807.05614)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/1603.09320",
+    "https://doi.org/10.1109/TPAMI.2010.57",
+    "https://arxiv.org/abs/1702.08734",
+    "https://arxiv.org/abs/2401.08281",
+    "https://arxiv.org/abs/1807.05614"
+  ],
+  "practice": "with FAISS, index one million embedding vectors with Flat, IVF, HNSW and IVF-PQ; measure recall@10 against exact search and queries per second, and plot the trade-off curve.",
+  "short": "\"How search engines find the closest of a billion vectors in milliseconds.\"",
+  "word_count": 898,
+  "word_count_handson": 231
+}

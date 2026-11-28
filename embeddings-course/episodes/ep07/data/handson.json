@@ -1,0 +1,76 @@
+{
+  "episode": 7,
+  "date": "2026-11-28T09:10:42",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s12",
+      "panel": 1,
+      "code": [
+        "import torch, torch.nn.functional as F",
+        "",
+        "def sgns_loss(v, u, center, context, noise, k=5):",
+        "    n = len(center)",
+        "    neg = torch.multinomial(noise, n * k, replacement=True).view(n, k)",
+        "    vc = v[center]                                    # (batch, d)",
+        "    pos = F.logsigmoid((vc * u[context]).sum(-1))     # \"yes\" pairs",
+        "    dots = (u[neg] @ vc.unsqueeze(-1)).squeeze(-1)    # (batch, k)",
+        "    negs = F.logsigmoid(-dots).sum(-1)                # \"no\" pairs",
+        "    return -(pos + negs).mean()"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s13",
+      "panel": 2,
+      "code": [
+        "freq = torch.tensor(counts, dtype=torch.float)",
+        "noise = freq ** 0.75 / (freq ** 0.75).sum()           # the 3/4 power",
+        "",
+        "t = 1e-5                                              # threshold",
+        "f = freq / freq.sum()",
+        "keep = torch.clamp((t / f).sqrt(), max=1.0)           # keep probability",
+        "print(vocab[0], float(keep[0]), vocab[-1], float(keep[-1]))"
+      ],
+      "status": "ok",
+      "seconds": 0.01,
+      "output": [
+        "the 0.012550597079098225 propri 1.0"
+      ],
+      "output_trimmed": false,
+      "output_full": "the 0.012550597079098225 propri 1.0\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.45,
+    "log": "",
+    "error": null
+  }
+}

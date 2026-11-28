@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Cold open",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "q",
+      "role": "beat1"
+    },
+    {
+      "scene": "s05",
+      "title": "A batch of four question–answer",
+      "role": "beat2"
+    },
+    {
+      "scene": "s08",
+      "title": "hard negative",
+      "role": "beat3"
+    },
+    {
+      "scene": "s11",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s12",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s13",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "episode": 2,
+  "date": "2026-11-28T09:01:38",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s11",
+      "panel": 1,
+      "code": [
+        "import numpy as np",
+        "",
+        "a = np.array([3.0, 2.0])",
+        "b = np.array([1.0, 2.5])",
+        "print(a @ b)                                  # dot product: 8.0",
+        "norms = np.linalg.norm(a) * np.linalg.norm(b)",
+        "print(round(a @ b / norms, 3))                # cosine",
+        "print(round(np.linalg.norm(a - b), 3))        # distance between tips"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "8.0",
+        "0.824",
+        "2.062"
+      ],
+      "output_trimmed": false,
+      "output_full": "8.0\n0.824\n2.062\n",
+      "error": null
+    },
+    {
+      "scene": "s12",
+      "panel": 2,
+      "code": [
+        "cat = np.zeros(50_000); cat[9_000] = 1        # one-hot \"cat\"",
+        "dog = np.zeros(50_000); dog[11_000] = 1       # one-hot \"dog\"",
+        "print(cat @ dog)                              # 0.0",
+        "",
+        "unit = lambda v: v / np.linalg.norm(v)",
+        "print(round(unit(a) @ unit(b), 3))            # same as the cosine"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "0.0",
+        "0.824"
+      ],
+      "output_trimmed": false,
+      "output_full": "0.0\n0.824\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

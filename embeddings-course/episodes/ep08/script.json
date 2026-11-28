@@ -1,0 +1,473 @@
+{
+  "episode": 8,
+  "title": "GloVe: Meaning from Co-occurrence Ratios",
+  "module": 2,
+  "module_title": "Learning word vectors with neural networks",
+  "target": "7–8 min",
+  "goals": "explain the co-occurrence ratio intuition, the GloVe objective and its weighting function, and how GloVe relates to word2vec.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "The words “ice” and “steam” float apart. Between them, four probe words appear: “solid”, “gas”, “water”, “fashion”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "ice",
+        "steam",
+        "solid",
+        "gas",
+        "water",
+        "fashion"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "How would you explain the difference between ice and steam, using nothing but statistics about words?"
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "You can't do it by counting what appears near \"ice\" alone. But you can do it with a ratio."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 8”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 8"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "So far, we've seen two families of methods. Counting methods, like PPMI with SVD, use global statistics of the whole corpus. Prediction methods, like word2vec, learn from one window at a time."
+        },
+        {
+          "id": "s02_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s02_k03",
+          "type": "speech",
+          "text": "In two thousand fourteen, Jeffrey Pennington, Richard Socher and Christopher Manning at Stanford proposed a model meant to get the best of both. They called it GloVe, for Global Vectors."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "A table builds row by row. Rows: “P(k | ice)”, “P(k | steam)”, “ratio”. Columns: solid, gas, water, fashion. The ratio row fills in: “≈ 8.9”, “≈ 0.085”, “≈ 1.36”, “≈ 0.96”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "P(k | ice)",
+        "P(k | steam)",
+        "ratio",
+        "≈ 8.9",
+        "≈ 0.085",
+        "≈ 1.36",
+        "≈ 0.96"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Here's the observation behind GloVe. Look at how often different probe words appear near \"ice\", compared with near \"steam\"."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "\"Solid\" appears near \"ice\" far more often: the ratio is about nine. \"Gas\" appears near \"steam\" far more often: the ratio is under one tenth. \"Water\" relates to both, and \"fashion\" relates to neither. For those two, the ratio is close to one."
+        },
+        {
+          "id": "s03_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        },
+        {
+          "id": "s03_k05",
+          "type": "speech",
+          "text": "So the raw probabilities are noisy, but the ratios cleanly separate what is relevant to the difference between ice and steam from what isn't. Meaning, GloVe argues, lives in ratios of co-occurrence probabilities.",
+          "emphasis": [
+            "ratios"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "The Arrow: vectors for “ice” and “steam”, and the difference vector between them. A probe vector “solid” projects onto that difference and lands on the “ice” side.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "ice",
+        "steam",
+        "solid",
+        "ice"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "So how do we build vectors that respect those ratios? GloVe asks for word vectors whose dot product predicts the logarithm of how often two words co-occur.",
+          "emphasis": [
+            "logarithm"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "Why the logarithm? Because the log of a ratio is a difference of logs. And a difference of logs can be matched by a difference of vectors. That's how ratios of counts become directions in space."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "The model equation builds with labels under each part: “w_i · w̃_j + b_i + b̃_j ≈ log X_ij” — “word vector”, “context vector”, “two biases”, “log of the co-occurrence count”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "w_i · w̃_j + b_i + b̃_j ≈ log X_ij",
+        "word vector",
+        "context vector",
+        "two biases",
+        "log of the co-occurrence count"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Concretely: take the big co-occurrence table from episode three. For every pair of words that co-occur, we want the dot product of the word vector and the context vector, plus two bias numbers, to come out close to the log of their count. Training minimizes the squared error, summed over the non-zero cells of the table."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "The weighting curve: it rises gently like x to the power 0.75 up to “x_max = 100”, then stays flat at 1. Cells of the Grid get brighter or dimmer according to the curve.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "x_max = 100"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "But not every cell deserves equal attention. A pair seen once is mostly noise. A pair seen millions of times, like \"of\" and \"the\", shouldn't dominate everything."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "So GloVe weights the error of each cell. The weight grows with the count, using our familiar power of three quarters, until it reaches a cap, a hundred co-occurrences in the paper, and then stops growing. Pairs that never co-occur get no weight at all, so training only touches the non-zero cells. That's what makes it efficient."
+        },
+        {
+          "id": "s06_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "Two tables, “W” and “W̃”, slide together and add into one. “On-screen: Final vector = word + context”.",
+      "motifs": [],
+      "onscreen": [
+        "Final vector = word + context"
+      ],
+      "labels": [
+        "W",
+        "W̃"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Like word2vec, GloVe learns two vectors per word: one as a word and one as a context. At the end, the authors simply add them together, which gives a small improvement."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "The Stanford team also released pre-trained GloVe vectors that became a standard starting point for years. They were trained on Wikipedia plus newswire text, on Twitter, and on huge web crawls."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A split screen. Left: “word2vec · local windows · streams through the text”. Right: “GloVe · global counts · fits the table”. A balance between the two halves settles level.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "word2vec · local windows · streams through the text",
+        "GloVe · global counts · fits the table"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "So which is better, GloVe or word2vec? The GloVe paper reported better results on several benchmarks. Later, careful comparisons found that with well-tuned settings the two perform similarly, and that many reported differences came from hyperparameters rather than the core idea."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "We'll unpack that next episode, because it reveals something deep about what word2vec really computes."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "“On-screen: GloVe isn't really a neural network.”",
+      "motifs": [],
+      "onscreen": [
+        "GloVe isn't really a neural network."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A common mistake is to call GloVe a neural network. There are no hidden layers, and no window-by-window prediction. It's a weighted least-squares fit of vectors to the logarithms of global co-occurrence counts. A regression, with embeddings as its parameters."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Two neighbor lists for “ice” appear side by side, labeled “GloVe” and “our word2vec”; words that appear in both lists are linked by thin lines.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "ice",
+        "GloVe",
+        "our word2vec"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import gensim.downloader as api",
+          "from gensim.models import Word2Vec",
+          "",
+          "glove = api.load(\"glove-wiki-gigaword-100\")       # 400,000 words",
+          "w2v = Word2Vec.load(\"w2v_skipgram_w10.model\").wv  # from Episode 6",
+          "",
+          "for name, kv in [(\"GloVe\", glove), (\"word2vec\", w2v)]:",
+          "    print(name, [w for w, _ in kv.most_similar(\"ice\", topn=6)])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Pretrained GloVe vectors are a one-line download, so let's put them next to the word2vec model we trained in episode six."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The first panel loads the hundred-dimensional GloVe vectors, trained by the Stanford team on Wikipedia and newswire text, with a vocabulary of four hundred thousand words. Then it loads our own skip-gram model, and prints the nearest neighbors of \"ice\" in both."
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "Expect some overlap, but not identical lists. GloVe was trained on far more text, so its neighbors are often cleaner. Our model saw only about seventeen million words, so rare words can be noisy. That's the first lesson of comparing embeddings: the training data matters as much as the method."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. The ice-and-steam table from this episode returns, but each cell now holds a similarity score; a final column of differences fills in, teal for positive and amber for negative.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "for k in [\"solid\", \"gas\", \"water\", \"fashion\"]:",
+          "    s_ice = glove.similarity(\"ice\", k)",
+          "    s_steam = glove.similarity(\"steam\", k)",
+          "    print(f\"{k:8} ice {s_ice:.2f}  steam {s_steam:.2f}  \"",
+          "          f\"diff {s_ice - s_steam:+.2f}\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "The second panel brings back the ice and steam story. For four probe words, \"solid\", \"gas\", \"water\" and \"fashion\", we compare how similar each one is to \"ice\" and to \"steam\", and print the difference."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Before you run it, predict the sign of each difference."
+        },
+        {
+          "id": "s11_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k05",
+          "type": "speech",
+          "text": "\"Solid\" should lean toward ice, so a positive difference. \"Gas\" should lean toward steam: negative. \"Water\" relates to both, and \"fashion\" to neither, so those differences should be small. That's the ratio table from this episode, reappearing as geometry: statistics about co-occurrence, turned into distances."
+        },
+        {
+          "id": "s11_k06",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k07",
+          "type": "speech",
+          "text": "The notebook also computes the original ratios directly from text8 counts. With a corpus this small, the numbers are noisier than the famous table... but the pattern usually survives."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. GloVe starts from the observation that ratios of co-occurrence probabilities carry meaning. It fits word and context vectors so that their dot product predicts the log of the co-occurrence count, with a weighting that ignores zeros and caps very frequent pairs."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Next: are counting and predicting really different at all? A famous result says word2vec is secretly factorizing a matrix. Let's find out which one."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Pennington, J., Socher, R. & Manning, C. (2014). GloVe: Global Vectors for Word Representation. *EMNLP*. [ACL Anthology D14-1162](https://aclanthology.org/D14-1162/)",
+    "GloVe project page (pre-trained vectors and code). [nlp.stanford.edu/projects/glove](https://nlp.stanford.edu/projects/glove/)",
+    "Levy, Goldberg & Dagan (2015). Improving Distributional Similarity with Lessons Learned from Word Embeddings. *TACL*. [ACL Anthology Q15-1016](https://aclanthology.org/Q15-1016/)",
+    "Zhang et al., *Dive into Deep Learning*, Sec. 15.5 \"Word Embedding with Global Vectors (GloVe)\". [d2l.ai 15.5](https://d2l.ai/chapter_natural-language-processing-pretraining/glove.html)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 5. [Book site](https://web.stanford.edu/~jurafsky/slp3/)"
+  ],
+  "source_links": [
+    "https://aclanthology.org/D14-1162/",
+    "https://nlp.stanford.edu/projects/glove/",
+    "https://aclanthology.org/Q15-1016/",
+    "https://d2l.ai/chapter_natural-language-processing-pretraining/glove.html",
+    "https://web.stanford.edu/~jurafsky/slp3/"
+  ],
+  "practice": "load the 100-dimensional `glove.6B` vectors, compare their nearest neighbors with your word2vec model from Episode 6, and estimate the ice/steam ratio table from your own co-occurrence counts.",
+  "short": "\"The difference between ice and steam hides in a ratio.\"",
+  "word_count": 852,
+  "word_count_handson": 232
+}

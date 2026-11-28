@@ -1,0 +1,379 @@
+{
+  "episode": 16,
+  "engine": "estimate",
+  "estimated": true,
+  "voice": {
+    "wpm": 130
+  },
+  "seed": 1016,
+  "total_sec": 452.255,
+  "speech_sec": 402.463,
+  "words": 872,
+  "wpm": 130.0,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 0.0,
+      "end": 20.792,
+      "lead_in": 1.182
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 20.792,
+      "end": 43.515,
+      "lead_in": 3.5
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 43.515,
+      "end": 95.704,
+      "lead_in": 1.174
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 95.704,
+      "end": 113.603,
+      "lead_in": 1.322
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 113.603,
+      "end": 156.091,
+      "lead_in": 1.174
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 156.091,
+      "end": 182.548,
+      "lead_in": 1.234
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 182.548,
+      "end": 243.104,
+      "lead_in": 1.454
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 243.104,
+      "end": 259.017,
+      "lead_in": 1.305
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 259.017,
+      "end": 279.971,
+      "lead_in": 1.288
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "start": 279.971,
+      "end": 307.872,
+      "lead_in": 1.293
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 307.872,
+      "end": 345.256,
+      "lead_in": 1.163
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "start": 345.256,
+      "end": 400.374,
+      "lead_in": 1.44
+    },
+    {
+      "id": "s13",
+      "kind": "recap",
+      "start": 400.374,
+      "end": 432.255,
+      "lead_in": 1.308
+    },
+    {
+      "id": "s14",
+      "kind": "end_screen",
+      "start": 432.255,
+      "end": 452.255,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 1.182,
+      "end": 10.874,
+      "text": "These two sentences use exactly the same words. If you build a sentence vector by averaging word vectors, they become identical."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 10.874,
+      "end": 11.261
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 11.261,
+      "end": 20.492,
+      "text": "Same vector. Very different news. So how do you turn a whole sentence into one vector that keeps its meaning?"
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 24.292,
+      "end": 43.215,
+      "text": "We now have good word vectors. But search, clustering and classification usually work with sentences, paragraphs or documents. Today: the main ways people built sentence embeddings before Transformers, from simple averages to trained encoders. Many of their ideas still matter today."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 44.689,
+      "end": 64.535,
+      "text": "The simplest method: average the word vectors. It's fast, and it's a surprisingly strong baseline for many tasks. But it has two problems. Word order is lost, as we just saw. And frequent, uninformative words like \"the\" and \"is\" pull the average around."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 64.535,
+      "end": 64.942
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 64.942,
+      "end": 95.404,
+      "text": "In two thousand seventeen, Sanjeev Arora, Yingyu Liang and Tengyu Ma proposed a simple fix called SIF, for smooth inverse frequency. Give each word a weight that's small for frequent words and close to one for rare words. Compute the weighted average for every sentence. Then remove the single direction that all the sentence vectors share most, which mostly carries frequency and generic information, not meaning."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 97.026,
+      "end": 112.257,
+      "text": "Their paper was titled \"A Simple but Tough-to-Beat Baseline for Sentence Embeddings\", and it lived up to the name. On several similarity benchmarks, it beat far more complex neural models of the time."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "pause",
+      "start": 112.257,
+      "end": 113.303
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 114.777,
+      "end": 143.392,
+      "text": "Earlier, in two thousand fourteen, Quoc Le and Tomas Mikolov extended word2vec to documents with Paragraph Vector, better known as doc2vec. Every paragraph gets its own ID and its own vector, trained alongside the word vectors: the paragraph's vector joins the context when predicting words. For a new document, you freeze the word vectors and train a fresh paragraph vector for it."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 143.392,
+      "end": 143.791
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 143.791,
+      "end": 155.791,
+      "text": "doc2vec became very popular. But some of its strongest early results were hard to reproduce, and later careful studies found its performance depended heavily on settings."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 157.325,
+      "end": 182.248,
+      "text": "Then came encoders trained specifically to produce sentence vectors. Skip-Thought, from Ryan Kiros and colleagues in two thousand fifteen, applied the skip-gram idea to sentences. Encode a sentence, then try to generate the sentences before and after it from that single vector. Just like words, sentences that appear in similar contexts got similar vectors."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 184.002,
+      "end": 207.079,
+      "text": "In two thousand seventeen, Alexis Conneau and colleagues showed that a supervised signal works even better. Their model, InferSent, used an LSTM: a recurrent network that reads a sentence word by word while keeping a running memory. Bidirectional means one reader goes left to right and another right to left."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 207.079,
+      "end": 207.476
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 207.476,
+      "end": 224.553,
+      "text": "They trained it on natural language inference. Given two sentences, decide whether the first implies the second, contradicts it, or neither. Both sentences pass through the same encoder, and a small classifier looks at their vectors combined."
+    },
+    {
+      "id": "s07_k04",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "para",
+      "start": 224.553,
+      "end": 224.804
+    },
+    {
+      "id": "s07_k05",
+      "scene": "s07",
+      "type": "speech",
+      "start": 224.804,
+      "end": 242.804,
+      "text": "To decide entailment, the encoder has to capture meaning: negation, quantities, who did what to whom. And the vectors transferred well to many other tasks. Remember this setup, two sentences through one shared encoder. It comes back in Sentence-BERT."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 244.409,
+      "end": 258.717,
+      "text": "In two thousand eighteen, Google's Universal Sentence Encoder trained on a mix of tasks and came in two versions: a Transformer-based one for accuracy, and a deep averaging network for speed."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 260.305,
+      "end": 278.767,
+      "text": "To compare all these models, Conneau and Douwe Kiela released SentEval: a toolkit that trains simple classifiers on top of frozen sentence vectors across many tasks. It was the standard yardstick until the much larger benchmark suites we'll meet later."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 278.767,
+      "end": 279.671
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 281.264,
+      "end": 307.572,
+      "text": "Now, the common mistake: assuming a sentence embedding captures everything about meaning. Many of these models are good at topic and paraphrase, and weak at word order, negation and numbers. Even trained encoders can put \"the dog bit the man\" and \"the man bit the dog\" close together. Always test the distinctions your application actually cares about."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 309.035,
+      "end": 315.035,
+      "text": "Two quick experiments: one about weighting, and one about what averaging can't see."
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "beat",
+      "start": 315.035,
+      "end": 315.418
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 315.418,
+      "end": 344.956,
+      "text": "The first panel is SIF in a few lines. Each word is weighted by a over a plus its probability, so frequent words like \"the\" barely count. Then we find the single direction that all the sentence vectors share, and subtract it. On the STS-B benchmark, the notebook compares this with a plain average, and SIF usually wins comfortably, for almost no extra work."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 346.696,
+      "end": 361.004,
+      "text": "The second panel brings back our two sentences about the dog and the man, plus a negated version. Before running it, predict: what cosine will plain averaging give the first pair?"
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "predict",
+      "start": 361.004,
+      "end": 363.378
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 363.378,
+      "end": 381.378,
+      "text": "Exactly one. Same words, same average, identical vectors, and SIF gives exactly the same answer. The negated sentence will look very close too, because \"not\" is just one more word in the average. Both methods are bags of words."
+    },
+    {
+      "id": "s12_k04",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "para",
+      "start": 381.378,
+      "end": 381.612
+    },
+    {
+      "id": "s12_k05",
+      "scene": "s12",
+      "type": "speech",
+      "start": 381.612,
+      "end": 400.074,
+      "text": "That's the honest summary of this episode in a few numbers: strong on topic, blind to structure. Keep this little test around. We'll run it again on trained sentence encoders, and you may be surprised how often they struggle too."
+    },
+    {
+      "id": "s13_k01",
+      "scene": "s13",
+      "type": "speech",
+      "start": 401.682,
+      "end": 421.067,
+      "text": "Let's recap. Averaging word vectors is a strong baseline, especially with SIF weighting. doc2vec learns one vector per document. And trained encoders, Skip-Thought, InferSent and the Universal Sentence Encoder, learned sentence vectors directly, with InferSent showing the power of supervised sentence pairs."
+    },
+    {
+      "id": "s13_k02",
+      "scene": "s13",
+      "type": "silence",
+      "kind": "para",
+      "start": 421.067,
+      "end": 421.34
+    },
+    {
+      "id": "s13_k03",
+      "scene": "s13",
+      "type": "speech",
+      "start": 421.34,
+      "end": 431.955,
+      "text": "Next: a turning point. What if the vector for a word depended on the sentence around it? Context changes everything. Next up: ELMo."
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "episode": 27,
+  "engine": "estimate",
+  "estimated": true,
+  "voice": {
+    "wpm": 130
+  },
+  "seed": 1027,
+  "total_sec": 470.932,
+  "speech_sec": 420.924,
+  "words": 909,
+  "wpm": 129.6,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 0.0,
+      "end": 23.452,
+      "lead_in": 1.01
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 23.452,
+      "end": 44.79,
+      "lead_in": 3.5
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 44.79,
+      "end": 82.808,
+      "lead_in": 1.27
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 82.808,
+      "end": 124.08,
+      "lead_in": 1.414
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 124.08,
+      "end": 169.949,
+      "lead_in": 1.299
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 169.949,
+      "end": 198.397,
+      "lead_in": 1.437
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 198.397,
+      "end": 222.049,
+      "lead_in": 1.019
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 222.049,
+      "end": 302.192,
+      "lead_in": 1.026
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 302.192,
+      "end": 316.811,
+      "lead_in": 1.396
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "start": 316.811,
+      "end": 347.092,
+      "lead_in": 1.33
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 347.092,
+      "end": 421.638,
+      "lead_in": 1.137
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 421.638,
+      "end": 450.932,
+      "lead_in": 1.044
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 450.932,
+      "end": 470.932,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 1.01,
+      "end": 4.241,
+      "text": "Large language models were built to write."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 4.241,
+      "end": 4.69
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.69,
+      "end": 23.152,
+      "text": "But look at the top of today's embedding leaderboards, and you'll find models built on those same LLMs, with billions of parameters, producing a single vector instead of words. How do you turn a text generator into an embedding model?"
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 26.952,
+      "end": 44.49,
+      "text": "Last time: encoder-based embedders like E5, GTE and BGE. Today: decoder LLMs as embedders. The problems they bring, the tricks that solve them, and the models that showed the way, from E5-Mistral to Qwen3 Embedding and Gemini Embedding."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 46.06,
+      "end": 68.214,
+      "text": "Remember from episode eighteen: in a decoder, each token can only attend to the tokens before it. So the vector for the first word knows nothing about the rest of the sentence. If you average all the token vectors, the early tokens drag the average toward incomplete views."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 68.214,
+      "end": 68.662
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 68.662,
+      "end": 82.508,
+      "text": "The most common fix is last-token pooling: use the vector of the final token, often a special end-of-text token, because it's the only one that has seen the whole input."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 84.222,
+      "end": 98.068,
+      "text": "In early two thousand twenty-four, Liang Wang and colleagues showed a strikingly simple recipe, often called E5-Mistral. Take a seven-billion-parameter decoder LLM. Use last-token pooling. Fine-tune it contrastively, with instructions."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 98.068,
+      "end": 98.467
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 98.467,
+      "end": 122.929,
+      "text": "The twist was the data. They used proprietary LLMs to generate synthetic training examples for hundreds of thousands of embedding tasks across ninety-three languages: a task description, a query, a positive document and a hard negative. With fewer than a thousand training steps, they reached top results on competitive benchmarks at the time."
+    },
+    {
+      "id": "s04_k04",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "pause",
+      "start": 122.929,
+      "end": 123.78
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 125.379,
+      "end": 148.917,
+      "text": "Others asked: why keep the causal mask at all? LLM2Vec, from Parishad BehnamGhader and colleagues, converts a decoder into an encoder in three steps. Switch on bidirectional attention. Train briefly with a masked next-token objective, so the model adapts to seeing both sides. Then apply unsupervised contrastive learning, like SimCSE."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 148.917,
+      "end": 149.341
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 149.341,
+      "end": 169.649,
+      "text": "NV-Embed, from NVIDIA, also removed the causal mask during contrastive training. It added a small attention-based pooling layer, instead of plain averaging or the last token, along with a two-stage instruction-tuning recipe. It reached first place on the MTEB leaderboard in two thousand twenty-four."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 171.386,
+      "end": 187.54,
+      "text": "There's even a training-free trick, called echo embeddings, from Jacob Springer and colleagues. Repeat the input twice, and pool only the second copy, whose tokens have already \"seen\" the whole text in the first copy."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 187.54,
+      "end": 187.943
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 187.943,
+      "end": 198.097,
+      "text": "Others simply prompt the model, something like \"this sentence means, in one word:\", and take the hidden state of the last token."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 199.416,
+      "end": 220.647,
+      "text": "GritLM, from Niklas Muennighoff and colleagues, went further: a single model trained both to generate text and to produce embeddings, switching modes by instruction, without losing much at either. That's attractive for retrieval-augmented systems, where the same model can find documents and then answer from them."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 220.647,
+      "end": 221.749
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 223.075,
+      "end": 238.767,
+      "text": "Since then, the major labs have released LLM-based embedders. Gemini Embedding, initialized from Google's Gemini model, reported state-of-the-art results across the multilingual, English and code benchmarks of MMTEB in early two thousand twenty-five."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "beat",
+      "start": 238.767,
+      "end": 239.175
+    },
+    {
+      "id": "s08_k03",
+      "scene": "s08",
+      "type": "speech",
+      "start": 239.175,
+      "end": 259.483,
+      "text": "The Qwen3 Embedding series from Alibaba comes in three sizes, from point six to eight billion parameters, released under the Apache 2.0 license. Its training uses the Qwen3 language models themselves to synthesize multilingual training data, and merges several trained models for robustness."
+    },
+    {
+      "id": "s08_k04",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "beat",
+      "start": 259.483,
+      "end": 259.892
+    },
+    {
+      "id": "s08_k05",
+      "scene": "s08",
+      "type": "speech",
+      "start": 259.892,
+      "end": 301.892,
+      "text": "At the small end, Google's EmbeddingGemma has about three hundred million parameters and is designed for on-device use; it learns partly by distilling Gemini Embedding. NVIDIA's Llama-Embed-Nemotron-8B reached first place on the multilingual MMTEB leaderboard in October two thousand twenty-five, trained on a mix of public and synthetic pairs. And in February two thousand twenty-six, Jina AI released its fifth-generation text embedders. The larger of the two, at under a billion parameters, is built on a small Qwen3 base with last-token pooling, and learns by distilling a four-billion-parameter Qwen3 embedder."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 303.588,
+      "end": 316.511,
+      "text": "Notice the pattern. LLMs serve twice: as the backbone of the embedder, and as a generator of training data. Then the knowledge is distilled into smaller, cheaper models."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 318.141,
+      "end": 345.833,
+      "text": "Here's the common mistake: picking the biggest model on the leaderboard by default. A seven- or eight-billion-parameter embedder can cost dozens of times more to run than a small one, for every document you index and every query you serve. Test whether the gain matters on your data first. Survey authors list exactly this efficiency-versus-accuracy trade-off as an open challenge."
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "pause",
+      "start": 345.833,
+      "end": 346.792
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 348.229,
+      "end": 357.921,
+      "text": "Let's run a decoder-based embedder on a laptop. Qwen3 Embedding comes in a small version with about six hundred million parameters."
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "beat",
+      "start": 357.921,
+      "end": 358.319
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 358.319,
+      "end": 381.857,
+      "text": "Print the model, and look for the pooling layer. You should find last-token pooling switched on: the fix from this episode, right there in the configuration. Then we encode a query with the built-in \"query\" prompt, which adds the task instruction for us, while the documents go in as plain text."
+    },
+    {
+      "id": "s11_k04",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "para",
+      "start": 381.857,
+      "end": 382.074
+    },
+    {
+      "id": "s11_k05",
+      "scene": "s11",
+      "type": "speech",
+      "start": 382.074,
+      "end": 393.151,
+      "text": "Prediction: compared with the E5 model from episode twenty-six, which has about a hundred million parameters, how much slower is this one per document?"
+    },
+    {
+      "id": "s11_k06",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 393.151,
+      "end": 395.953
+    },
+    {
+      "id": "s11_k07",
+      "scene": "s11",
+      "type": "speech",
+      "start": 395.953,
+      "end": 421.338,
+      "text": "The notebook measures it. Expect several times slower, sometimes much more, depending on your hardware and your text lengths. Then it compares quality on the same BEIR dataset. Is the gain worth the cost for your use? That's the question from this episode's common mistake, and now you can answer it with your own numbers."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 422.682,
+      "end": 443.913,
+      "text": "Let's recap. Decoder LLMs can be strong embedders, but causal attention needs fixes: last-token pooling, enabling bidirectional attention, or tricks like echo embeddings. LLMs also generate synthetic training data. And today's families, Gemini Embedding, Qwen3 Embedding, EmbeddingGemma and others, combine big backbones, synthetic data and distillation."
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "para",
+      "start": 443.913,
+      "end": 444.17
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 444.17,
+      "end": 450.632,
+      "text": "Next: beyond English, beyond short texts, beyond text itself. Multilingual, long-context and multimodal embeddings."
+    }
+  ]
+}

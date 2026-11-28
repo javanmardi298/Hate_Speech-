@@ -1,0 +1,65 @@
+{
+  "episode": 1,
+  "date": "2026-11-28T09:01:19",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s08",
+      "panel": 1,
+      "code": [
+        "from sentence_transformers import SentenceTransformer",
+        "",
+        "model = SentenceTransformer(\"all-MiniLM-L6-v2\")",
+        "a = \"How do I fix a flat tire?\"",
+        "b = \"Repairing a punctured bike wheel\"",
+        "",
+        "emb = model.encode([a, b])",
+        "print(emb.shape)                      # (2, 384)",
+        "print(model.similarity(emb[0], emb[1]))",
+        "print(set(a.lower().split()) & set(b.lower().split()))"
+      ],
+      "status": "ok",
+      "seconds": 16.02,
+      "output": [
+        "(2, 384)",
+        "tensor([[0.4434]])",
+        "{'a'}"
+      ],
+      "output_trimmed": false,
+      "output_full": "(2, 384)\ntensor([[0.4434]])\n{'a'}\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  },
+  "extras": {
+    "status": "ok",
+    "seconds": 0.26,
+    "output": "[setup] saved episodes/ep01/data/meaning_map.json\n[setup] saved episodes/ep01/data/tire_similarity.json\ntire vs bike: 0.443408340215683 · tire vs cooking: 0.2035546451807022\n",
+    "error": null
+  }
+}

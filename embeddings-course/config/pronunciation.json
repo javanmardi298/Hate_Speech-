@@ -1,0 +1,22 @@
+{
+  "word2vec": "word-to-vec",
+  "GloVe": "glove",
+  "fastText": "fast text",
+  "ELMo": "ELL-moh",
+  "BERT": "burt",
+  "SBERT": "ess-burt",
+  "SimCSE": "sim C-S-E",
+  "ColBERT": "kohl-BAIR",
+  "SPLADE": "splayd",
+  "FAISS": "face",
+  "HNSW": "H-N-S-W",
+  "MTEB": "em-teb",
+  "MMTEB": "double-em teb",
+  "BEIR": "beer",
+  "InfoNCE": "info N-C-E",
+  "t-SNE": "tee-snee",
+  "UMAP": "you-map",
+  "Matryoshka": "mat-ree-OSH-ka",
+  "PMI": "P-M-I",
+  "PPMI": "positive P-M-I"
+}

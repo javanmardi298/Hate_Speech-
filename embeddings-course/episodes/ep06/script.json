@@ -1,0 +1,476 @@
+{
+  "episode": 6,
+  "title": "word2vec, Part 1: Skip-gram and CBOW",
+  "module": 2,
+  "module_title": "Learning word vectors with neural networks",
+  "target": "7–8 min",
+  "goals": "describe CBOW and skip-gram, explain why each word has a center vector and a context vector, and say how window size changes what the vectors capture.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Two counters tick upward: “1.6 billion words of text” and “less than a day of training”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "1.6 billion words of text",
+        "less than a day of training"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "In two thousand thirteen, a paper claimed you could learn high-quality word vectors from one point six billion words of text... in less than a day."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "The trick wasn't a bigger network. It was a smaller one."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 6”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 6"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time, we saw that neural language models learn word vectors as a by-product of prediction, but they're slow. Today: word2vec. How Tomas Mikolov and colleagues at Google simplified the model, and the two training tasks behind it."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The network from Episode 5. The hidden layer dissolves. What remains: a lookup table, an averaging node, and output scores.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "The insight was radical simplification. Drop the hidden layer. Drop the goal of being a full language model. Keep only what matters for learning good vectors: a table of word vectors, and a task that forces similar words to get similar vectors."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "word2vec offers two such tasks. They're mirror images of each other."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "The Window over “the quick brown fox jumps over the lazy dog”. The center word “fox” is blanked out. The vectors of “quick”, “brown”, “jumps”, “over” flow into an averaging node; the scores light up and “fox” wins.",
+      "motifs": [
+        "Window"
+      ],
+      "onscreen": [],
+      "labels": [
+        "the quick brown fox jumps over the lazy dog",
+        "fox",
+        "quick",
+        "brown",
+        "jumps",
+        "over",
+        "fox"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "The first is called continuous bag of words, or CBOW. Hide the word in the middle of a window, and predict it from the words around it. The context vectors are simply averaged, so their order doesn't matter. That's the \"bag of words\" part."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "CBOW is fast, and slightly better for frequent words."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "The arrows reverse: “fox” sends arrows out to each context word. Training pairs stack up beside it: “(fox, quick)”, “(fox, brown)”, “(fox, jumps)”, “(fox, over)”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "fox",
+        "(fox, quick)",
+        "(fox, brown)",
+        "(fox, jumps)",
+        "(fox, over)"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "The second is called skip-gram, and it flips the task. Take the word in the middle and predict each word around it. Every window becomes a handful of simple training pairs: a center word and a context word. \"Fox\" and \"quick\". \"Fox\" and \"brown\". And so on."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Skip-gram is slower, but it works well with smaller amounts of data, and it represents rare words better."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Two tables side by side: “center vectors v” in teal and “context vectors u” in amber. For the pair “(fox, quick)”, the row v-fox and the row u-quick light up; a dot product between them produces a score.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "center vectors v",
+        "context vectors u",
+        "(fox, quick)"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Here's the mechanical heart of skip-gram. Every word actually gets two vectors. One for when it's the center word; we'll call it v. One for when it's a context word; we'll call it u.",
+          "emphasis": [
+            "two"
+          ]
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "To score how likely \"quick\" is to appear near \"fox\", we take the dot product of fox's center vector with quick's context vector. A big dot product means \"likely neighbors\". Then a softmax turns the scores for every word in the vocabulary into probabilities."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "The formula builds: “P(o | c) = exp(u_o · v_c) / Σ_w exp(u_w · v_c)”. The numerator is amber and teal; the denominator glows with a warning badge “× V words”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "P(o | c) = exp(u_o · v_c) / Σ_w exp(u_w · v_c)",
+        "× V words"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Read this formula as a competition. The real context word should win, so its score sits on top. Every word in the vocabulary sits in the denominator, competing for probability. Training pushes the real neighbor's score up, and everyone else's down."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "Why does this produce meaningful vectors? Think about \"fox\" and \"wolf\". They appear near similar words: \"forest\", \"hunt\", \"den\". To predict those same neighbors, their center vectors have to point in similar directions. So they end up close together."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "On the Meaning Map, the context vectors “forest”, “hunt” and “den” pull on both “fox” and “wolf”, which slide toward each other.",
+      "motifs": [
+        "MeaningMap"
+      ],
+      "onscreen": [],
+      "labels": [
+        "forest",
+        "hunt",
+        "den",
+        "fox",
+        "wolf"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "It's the distributional hypothesis, written as an optimization problem."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "Three small dials: “window ≈ 5”, “dimensions 100–300”, “minimum count ≈ 5”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "window ≈ 5",
+        "dimensions 100–300",
+        "minimum count ≈ 5"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A few settings matter. The window size first. Small windows tend to capture words that play the same role, like \"wolf\" and \"fox\". Larger windows capture broader topics, like \"wolf\" and \"forest\"."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Then the number of dimensions: usually a hundred to three hundred. And words that appear only a handful of times are usually dropped entirely. After training, most people keep only the center vectors as the final word embeddings."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "visual": "The softmax denominator again, with a counter: “100,000 terms for every training pair”. “On-screen: This part is too slow.”",
+      "motifs": [],
+      "onscreen": [
+        "This part is too slow."
+      ],
+      "labels": [
+        "100,000 terms for every training pair"
+      ],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now, here's the catch I skipped over. That denominator sums over the entire vocabulary, for every single training pair. Billions of pairs, times a hundred thousand words: far too slow."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "So the formula you just saw is not what word2vec computes in practice. It's replaced by cheaper approximations. The most famous one, negative sampling, turns the problem into a simple yes-or-no question. That's the next episode."
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook. Beside the code, a two-by-two table fills in as each model finishes: rows “CBOW” and “skip-gram”, columns “window 2” and “window 10”, each cell a short list of neighbors of “wolf”.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "CBOW",
+        "skip-gram",
+        "window 2",
+        "window 10",
+        "wolf"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from gensim.models import Word2Vec",
+          "from gensim.models.word2vec import Text8Corpus",
+          "",
+          "corpus = Text8Corpus(\"text8\")",
+          "for sg in (0, 1):                            # 0 = CBOW, 1 = skip-gram",
+          "    for window in (2, 10):",
+          "        m = Word2Vec(corpus, vector_size=100, window=window, sg=sg,",
+          "                     min_count=5, workers=4, seed=0)",
+          "        print(sg, window, [w for w, _ in m.wv.most_similar(\"wolf\")][:5])",
+          "        if sg == 1 and window == 10: m.save(\"w2v_skipgram_w10.model\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Here's the part that still surprises people. word2vec on a whole slice of Wikipedia takes a few lines and a few minutes."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "gensim reads text8 as a stream, so nothing has to fit in memory at once. We train four models. The \"sg\" setting switches between CBOW, predicting a word from its neighbors, and skip-gram, predicting the neighbors from the word. And the window is either two words on each side, or ten."
+        },
+        {
+          "id": "s11_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k05",
+          "type": "speech",
+          "text": "Everything else stays fixed: a hundred dimensions, words seen fewer than five times dropped, and a fixed seed, so a rerun gives you very similar results. Then each model prints the five nearest neighbors of \"wolf\"."
+        },
+        {
+          "id": "s11_k06",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k07",
+          "type": "speech",
+          "text": "Here's the prediction to make. Which window size will give you other animals, and which will give you words from wolf stories: forests, hunting, packs?",
+          "emphasis": [
+            "stories"
+          ]
+        },
+        {
+          "id": "s11_k08",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k09",
+          "type": "speech",
+          "text": "The small window tends to find words that could replace \"wolf\" in a sentence, so you'll typically see other animals. The big window looks at the whole neighborhood, so you'll often see topical, related words instead. Same algorithm, same data, and one setting changes what \"similar\" means. Keep that in mind for every embedding you ever use.",
+          "emphasis": [
+            "replace"
+          ]
+        },
+        {
+          "id": "s11_k10",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k11",
+          "type": "speech",
+          "text": "Then try \"london\" and \"running\". \"Running\" is a nice one: a small window tends to group it with other verb forms, while a big window pulls in sports."
+        },
+        {
+          "id": "s11_k12",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s11_k13",
+          "type": "speech",
+          "text": "The last line saves the skip-gram model with the window of ten. We'll load it again when we compare it with GloVe, and when we evaluate word vectors properly."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. word2vec drops the hidden layer and keeps a lookup table plus a prediction task. CBOW predicts the middle word from its neighbors. Skip-gram predicts the neighbors from the middle word. And the dot product between a center vector and a context vector is the score that training shapes."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Next time: the tricks that made it fast. And one of them hides that same mysterious three quarters from the PMI episode."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Mikolov, T., Chen, K., Corrado, G. & Dean, J. (2013a). Efficient Estimation of Word Representations in Vector Space. [arXiv:1301.3781](https://arxiv.org/abs/1301.3781)",
+    "Mikolov, T., Sutskever, I., Chen, K., Corrado, G. & Dean, J. (2013b). Distributed Representations of Words and Phrases and their Compositionality. *NeurIPS*. [arXiv:1310.4546](https://arxiv.org/abs/1310.4546)",
+    "Rong, X. (2014). word2vec Parameter Learning Explained. [arXiv:1411.2738](https://arxiv.org/abs/1411.2738)",
+    "Levy, O. & Goldberg, Y. (2014). Dependency-Based Word Embeddings (how the context definition changes similarity). *ACL*. [ACL Anthology P14-2050](https://aclanthology.org/P14-2050/)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 5 (word2vec). [Book site](https://web.stanford.edu/~jurafsky/slp3/)",
+    "Zhang et al., *Dive into Deep Learning*, Sec. 15.1. [d2l.ai 15.1](https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec.html)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/1301.3781",
+    "https://arxiv.org/abs/1310.4546",
+    "https://arxiv.org/abs/1411.2738",
+    "https://aclanthology.org/P14-2050/",
+    "https://web.stanford.edu/~jurafsky/slp3/",
+    "https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec.html"
+  ],
+  "practice": "train gensim `Word2Vec` on `text8` four ways (CBOW and skip-gram, window 2 and window 10) and compare the nearest neighbors of \"wolf\", \"london\" and \"running\".",
+  "short": "\"Two guessing games that taught computers the meaning of words.\" (CBOW versus skip-gram)",
+  "word_count": 869,
+  "word_count_handson": 248
+}

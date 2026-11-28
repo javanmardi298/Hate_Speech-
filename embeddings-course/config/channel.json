@@ -1,0 +1,11 @@
+{
+  "notes": "Fill in the links after the repository and playlists exist. 'episodes' maps an episode number to its YouTube URL once uploaded.",
+  "repo_url": "<GitHub repository URL>",
+  "notebook_url_template": "<GitHub repository URL>/blob/main/notebooks/module{module}.ipynb",
+  "series_playlist": "<series playlist link>",
+  "module_playlists": {},
+  "episodes": {},
+  "voice": "tts",
+  "synthetic_voice_note": "Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.",
+  "hashtags": ["#NLP", "#Embeddings", "#MachineLearning"]
+}

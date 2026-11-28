@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Cold open",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "where",
+      "role": "beat1"
+    },
+    {
+      "scene": "s05",
+      "title": "low lower lowest newer newest",
+      "role": "beat2"
+    },
+    {
+      "scene": "s07",
+      "title": "WordPiece · merges chosen by",
+      "role": "beat3"
+    },
+    {
+      "scene": "s09",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s10",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s12",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

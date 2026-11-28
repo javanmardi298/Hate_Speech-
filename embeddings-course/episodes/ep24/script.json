@@ -1,0 +1,430 @@
+{
+  "episode": 24,
+  "title": "Late Interaction and Learned Sparse: ColBERT and SPLADE",
+  "module": 6,
+  "module_title": "Embeddings for search",
+  "target": "7–8 min",
+  "goals": "explain ColBERT's MaxSim late interaction and its storage cost, SPLADE's learned sparse expansion, and why both often generalize better than single-vector retrievers.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A long passage is squeezed into a single dot; small details fall off like crumbs as it compresses: a date, a name, a number.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "A dense retriever squeezes an entire passage, maybe two hundred words, into one vector."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "What gets lost in the squeeze? Often the small details a query is actually about: a date, a name, a number."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 24”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 24"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time: dense retrieval with one vector per passage, and BM25 with sparse word vectors. Today, two influential ideas that sit between the two. ColBERT keeps a vector for every token. SPLADE learns sparse vectors with a Transformer. Both are widely used."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Query tokens “who · wrote · moby · dick”, each with its own small vector. Passage tokens, each with a vector. From every query token, an arrow finds its single best-matching passage token; the best scores are summed. Label: “MaxSim”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "who · wrote · moby · dick",
+        "MaxSim"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "ColBERT, from Omar Khattab and Matei Zaharia in two thousand twenty, keeps a small vector for every token of the passage, instead of one for the whole passage. The query also gets one vector per token."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "To score a passage: for each query token, find the most similar passage token, and keep that maximum similarity. Then add up those maxima across all the query tokens. This is called MaxSim, and the whole approach is called late interaction. Query and passage are encoded separately, like a bi-encoder. But they interact token by token at the very end, a little like a cross-encoder.",
+          "emphasis": [
+            "late interaction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A triangle with three corners: “bi-encoder · fast, coarse”, “cross-encoder · slow, precise”, and in between, “late interaction”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "bi-encoder · fast, coarse",
+        "cross-encoder · slow, precise",
+        "late interaction"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "That puts it in a sweet spot. Passages can still be encoded ahead of time, so search stays fast. But fine-grained matches, like a specific name, aren't averaged away."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "The price is storage: one vector per token instead of one per passage. That can mean a hundred times more vectors. ColBERTv2 attacked this with aggressive compression: each token vector is stored as a pointer to a nearby cluster center, plus a tiny correction. That shrinks the index six to ten times."
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "The input “cheap flights to paris” passes through BERT's word-prediction head, which lights up a score for every vocabulary word. After filtering, only a few words stay lit, with weights: “paris”, “flights”, “cheap”, “airfare”, “france”, “ticket”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "cheap flights to paris",
+        "paris",
+        "flights",
+        "cheap",
+        "airfare",
+        "france",
+        "ticket"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "SPLADE, from Thibault Formal and colleagues at Naver Labs, goes the other way. Keep sparse vectors, so you can use a classic inverted index just like BM25. But learn the weights with a Transformer."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "It reuses BERT's masked-language-model head, which can score every word in the vocabulary. For a document, SPLADE asks: which vocabulary words should represent this text, and how strongly? A regularizer pushes most weights to exactly zero, so the vector stays sparse."
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s05_k05",
+          "type": "speech",
+          "text": "Crucially, it can add words that aren't in the text, like \"airfare\" for a document about cheap flights. That's called expansion, and it attacks the vocabulary-mismatch problem head on.",
+          "emphasis": [
+            "expansion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Side by side: a dense vector as 768 unlabeled numbers, and a SPLADE vector as a short, readable list of words with weights.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Learned sparse vectors have a nice bonus: you can read them. You can see exactly which terms matched and why, which makes debugging much easier. And they run on existing search infrastructure."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "Across many domains, ColBERT-style and SPLADE-style models tend to generalize better than single-vector dense retrievers of similar size."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "One model box with three output plugs labeled “dense”, “sparse”, “multi-vector”. Next to it, a scanned document page split into image patches, each patch with its own vector.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "dense",
+        "sparse",
+        "multi-vector"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "And the ideas have spread. Some modern embedding models output dense, sparse and multi-vector representations all at once, so you can mix them. We'll meet one, BGE-M3, in module seven. Late interaction is even used to search scanned documents, matching query tokens against patches of the page image."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: Sparse ≠ old-fashioned.”",
+      "motifs": [],
+      "onscreen": [
+        "Sparse ≠ old-fashioned."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to think \"sparse\" means outdated keyword search. Learned sparse models are neural models; they just express their output in the coordinates of the vocabulary. In the same way, \"multi-vector\" doesn't automatically mean slow. With compression and a good search engine, it can be practical at scale."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A short abstract appears as tokens; above each token rises a faint wall of 30,000 tiny bars. The walls collapse into one sparse row where only a few bars stay lit, and the fifteen tallest are labeled; two of the labels are words that never appear in the abstract and are marked “new”.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "new"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import torch",
+          "from transformers import AutoTokenizer, AutoModelForMaskedLM",
+          "name = \"naver/splade-cocondenser-ensembledistil\"",
+          "tok = AutoTokenizer.from_pretrained(name)",
+          "mlm = AutoModelForMaskedLM.from_pretrained(name)",
+          "enc = tok(document, return_tensors=\"pt\", truncation=True)",
+          "logits = mlm(**enc).logits[0].detach()          # (tokens, vocabulary)",
+          "w = torch.log1p(torch.relu(logits)).max(dim=0).values  # one per word",
+          "top = w.topk(15)",
+          "print([tok.convert_ids_to_tokens(int(i)) for i in top.indices])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Two models, two ways of keeping detail. Let's open both up."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "The first panel runs SPLADE on a single document. The model is a masked language model, the BERT kind, so for every token in the document, it produces a score for every word in its vocabulary: about thirty thousand scores per token. Then the SPLADE recipe: clip the negatives with ReLU, soften with a log, and take the maximum over the document's tokens. What's left is one weight per vocabulary word, and almost all of them are zero."
+        },
+        {
+          "id": "s09_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s09_k05",
+          "type": "speech",
+          "text": "We print the fifteen heaviest words. Before you look, here's the question. Will they all be words that actually appear in the document?"
+        },
+        {
+          "id": "s09_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k07",
+          "type": "speech",
+          "text": "No. Most of the top words come from the document, but you'll usually spot a few that don't: synonyms and related terms the model decided belong there. That's learned expansion. The document now \"contains\" words a searcher might type, and it still fits in an ordinary inverted index."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A query's token vectors form a short column, the document's a long row; the Grid between them lights up, and in each query row only the brightest cell stays lit. The lit cells slide together into one sum: “MaxSim”.",
+      "motifs": [
+        "Grid",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "MaxSim"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from pylate import models",
+          "colbert = models.ColBERT(",
+          "    model_name_or_path=\"lightonai/GTE-ModernColBERT-v1\")",
+          "q = torch.tensor(colbert.encode([query], is_query=True)[0])",
+          "d = torch.tensor(colbert.encode([document], is_query=False)[0])",
+          "sim = q @ d.T                  # each query token vs each doc token",
+          "print(\"MaxSim:\", sim.max(dim=1).values.sum().item())",
+          "print(\"matches:\", sim.argmax(dim=1).tolist())"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "The second panel is ColBERT, through the PyLate library. The query and the document each become one vector per token. Every query token is compared with every document token, each query token keeps only its best match, and the best matches are added up. That's MaxSim, the whole scoring rule, in two lines.",
+          "emphasis": [
+            "per token"
+          ]
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The last line prints which document token each query token matched. It's a small window into why ColBERT handles details well: a query token like a name, a date or a number can find its exact partner, instead of being averaged away."
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "The price is storage. Count the rows in that document matrix: one vector per token, instead of one per document. Multiply by a few million documents, and you'll see why ColBERTv2 worked so hard on compression."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. ColBERT keeps one vector per token and scores with MaxSim: late interaction, between bi-encoders and cross-encoders. SPLADE learns sparse, expandable term weights that work with inverted indexes and can be read by people. Both often generalize better than single-vector retrievers, and modern models combine all three kinds of output."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Next: once you have millions, or billions, of vectors, how do you search them in milliseconds? Approximate nearest-neighbor search: HNSW, product quantization, and FAISS."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Khattab, O. & Zaharia, M. (2020). ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT. *SIGIR*. [arXiv:2004.12832](https://arxiv.org/abs/2004.12832)",
+    "Santhanam, K. et al. (2022). ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction. *NAACL*. [arXiv:2112.01488](https://arxiv.org/abs/2112.01488)",
+    "Formal, T., Piwowarski, B. & Clinchant, S. (2021). SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking. *SIGIR*. [arXiv:2107.05720](https://arxiv.org/abs/2107.05720)",
+    "Formal, T. et al. (2021). SPLADE v2: Sparse Lexical and Expansion Model for Information Retrieval. [arXiv:2109.10086](https://arxiv.org/abs/2109.10086)",
+    "Chen, J. et al. (2024). BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings. [arXiv:2402.03216](https://arxiv.org/abs/2402.03216)",
+    "Faysse, M. et al. (2024). ColPali: Efficient Document Retrieval with Vision Language Models. [arXiv:2407.01449](https://arxiv.org/abs/2407.01449)",
+    "Thakur et al. (2021). BEIR. [arXiv:2104.08663](https://arxiv.org/abs/2104.08663)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2004.12832",
+    "https://arxiv.org/abs/2112.01488",
+    "https://arxiv.org/abs/2107.05720",
+    "https://arxiv.org/abs/2109.10086",
+    "https://arxiv.org/abs/2402.03216",
+    "https://arxiv.org/abs/2407.01449",
+    "https://arxiv.org/abs/2104.08663"
+  ],
+  "practice": "run a small ColBERT model (for example through the PyLate library) and a SPLADE model on SciFact; print SPLADE's top expansion terms for five documents; compare nDCG@10 with the systems from Episode 23.",
+  "short": "\"One vector per word instead of one per document: why it works.\"",
+  "word_count": 877,
+  "word_count_handson": 291
+}

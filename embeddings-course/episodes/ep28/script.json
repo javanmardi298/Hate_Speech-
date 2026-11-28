@@ -1,0 +1,421 @@
+{
+  "episode": 28,
+  "title": "Multilingual, Long-Context and Multimodal Embeddings",
+  "module": 7,
+  "module_title": "Modern embedders (2022–2026)",
+  "target": "7–8 min",
+  "goals": "explain how multilingual sentence embeddings are trained (LASER, LaBSE, multilingual E5), the limits of long-context embedding and the fixes for chunking (late chunking, contextual retrieval), and how CLIP builds a shared image–text space.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A query card in Persian script floats onto the Meaning Map and lands next to an English article card and a German article card. Thin lines connect all three.",
+      "motifs": [
+        "MeaningMap"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Ask a question in Persian, and get the best answer from an article written in English... or in German."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "For that to work, the question and the answers have to land in the same place, even though they share no words, and not even an alphabet."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 28”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 28"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "So far: mostly English, mostly short texts, and only text. Today we widen the frame. Multilingual embeddings, long documents, and embeddings that put images and words in one space."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "One encoder in the middle; sentences in many languages flow in, and each sentence lands right next to its translations. Labels appear in turn: “LASER · 93 languages”, “LaBSE · 109 languages”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "LASER · 93 languages",
+        "LaBSE · 109 languages"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Multilingual sentence embeddings put sentences from many languages into one space, so that a sentence and its translation get nearly the same vector."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "LASER, from Mikel Artetxe and Holger Schwenk at Facebook, trained a single encoder across ninety-three languages by learning to translate, and used the encoder's output as a language-independent sentence vector. LaBSE, from Fangxiaoyu Feng and colleagues at Google, trained a BERT-style dual encoder on translation pairs with in-batch negatives, the idea from episode twenty-two, across more than a hundred languages. Both became standard tools for finding translated sentence pairs on the web."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A model card “multilingual-e5-large-instruct” with a small trophy labeled “best public model across languages (MMTEB, 2025)”, standing beside much larger LLM-based model cards.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "multilingual-e5-large-instruct",
+        "best public model across languages (MMTEB, 2025)"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Today's general-purpose embedders are mostly multilingual from the start. Multilingual E5 extended the E5 recipe to around a hundred languages. And in the broad multilingual evaluation of the MMTEB benchmark, its instruction-tuned large version came out as the best publicly available model across languages at the time of the study, ahead of much larger LLM-based models on that wide view."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A fifty-page document beside a small window labeled “512 tokens” that covers only the first page; the rest fades out. The window then grows: “8,192 tokens”, then “32,768 tokens”.",
+      "motifs": [
+        "Window"
+      ],
+      "onscreen": [],
+      "labels": [
+        "512 tokens",
+        "8,192 tokens",
+        "32,768 tokens"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Second: length. Classic BERT-based embedders read at most five hundred and twelve tokens, roughly a page. Anything longer was simply cut off. Newer models stretch this. Jina's second-generation embeddings and BGE-M3 handle about eight thousand tokens, and some recent models go to thirty-two thousand."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "But one vector for a fifty-page document is a blurry summary. So in practice, long documents are split into chunks, and each chunk gets its own vector."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Chunk 7 reads “It was founded in 1998.”; the company's name sits back in chunk 1, out of reach. Two fixes animate: (a) the whole document passes through a long-context model, and only then are token vectors pooled per chunk; (b) a short generated context line is stapled to the top of each chunk before embedding.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "It was founded in 1998."
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Chunking creates its own problem. A chunk that says \"It was founded in nineteen ninety-eight\" has lost the company name mentioned three pages earlier."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "Two recent fixes. Late chunking, proposed by researchers at Jina AI, runs the whole document through a long-context model first, and only then pools the token vectors into chunk vectors, so every chunk carries context from the whole document. Contextual retrieval, described by Anthropic, adds a short, model-written description of where the chunk sits in the document before embedding it.",
+          "emphasis": [
+            "Late chunking",
+            "Contextual retrieval"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "CLIP: an image encoder and a text encoder side by side. A batch of image–caption pairs forms the familiar similarity grid, with matching pairs glowing on the diagonal.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Third: images. In two thousand twenty-one, OpenAI's CLIP trained an image encoder and a text encoder together on four hundred million image–caption pairs from the web, with exactly the contrastive objective we know: each image should match its own caption more than every other caption in the batch."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "The result is one shared space for pictures and words. You can search images with text. You can classify an image by comparing it with descriptions like \"a photo of a dog\", even for categories the model was never explicitly trained to recognize."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A scanned report page with a chart and a table is embedded directly as an image; a text query lands next to it. A small tag shows two outputs: “single vector” and “multi-vector”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "single vector",
+        "multi-vector"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "The newest models embed whole document pages as images, charts and tables included, in the same space as text. Jina's fourth-generation model, for example, offers both single-vector and late-interaction outputs for text and images."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "A bar chart of quality per language: tall bars for high-resource languages, shorter ones for low-resource languages. “On-screen: Multilingual ≠ equally good everywhere.”",
+      "motifs": [],
+      "onscreen": [
+        "Multilingual ≠ equally good everywhere."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A common mistake: assuming a \"multilingual\" model is equally good in every language. Quality usually drops for languages with less training data, and for scripts or dialects that are rare on the web. Benchmarks like MMTEB exist precisely to show those gaps. Check your own languages specifically."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Three columns of sentence cards, English, German and Persian, in the same order; lines connect each English card to its nearest card in the other columns, teal when correct and red when wrong.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import numpy as np",
+          "from sentence_transformers import SentenceTransformer",
+          "",
+          "labse = SentenceTransformer(\"sentence-transformers/LaBSE\")",
+          "enc = lambda texts: labse.encode(texts, normalize_embeddings=True)",
+          "en, de, fa = enc(english), enc(german), enc(persian)   # same order",
+          "for name, other in [(\"German\", de), (\"Persian\", fa)]:",
+          "    found = (en @ other.T).argmax(axis=1)",
+          "    print(name, np.mean(found == np.arange(len(en))))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Two small experiments: one across languages, and one across modalities."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The first panel takes fifty English sentences with their German and Persian translations, in the same order. LaBSE embeds all of them into one space. For each English sentence, we find the nearest German sentence and check whether it's the true translation, and then we do the same for Persian."
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "Before you look: will Persian score as well as German?"
+        },
+        {
+          "id": "s10_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k07",
+          "type": "speech",
+          "text": "On simple sentences like these, both are often high, but check carefully. If one language scores lower, look at which sentences fail. Long sentences, idioms, names and numbers are the usual suspects. And with only fifty sentences, a single mistake moves the score by two percentage points, so don't over-read small differences."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A grid of the viewer's own photo thumbnails; the query card “a dog playing in the snow” lands among them on the Meaning Map, and its three nearest photos lift out.",
+      "motifs": [
+        "MeaningMap",
+        "Grid",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "a dog playing in the snow"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from PIL import Image",
+          "",
+          "clip = SentenceTransformer(\"clip-ViT-B-32\")",
+          "images = clip.encode([Image.open(p) for p in photo_paths])",
+          "query = clip.encode([\"a dog playing in the snow\"])",
+          "best = clip.similarity(query, images)[0].topk(3).indices",
+          "print([photo_paths[i] for i in best])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "The second panel uses CLIP, through the same library. We embed a folder of your own photos once, then search them with a sentence: \"a dog playing in the snow\". No labels, no tags, no captions. Your photos were never paired with any text; the model's shared space does the matching."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Try odd queries: colors, moods, \"a blurry photo\". Some work surprisingly well. Others fail in revealing ways. CLIP can be confused by counting, by negation, and by text written inside an image. Every one of those failures connects to the limits we'll study in episode thirty-one."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. Multilingual embedders map translations to nearby vectors, from LASER and LaBSE to multilingual E5. Long-context models read thousands of tokens, but chunking is still standard, improved by late chunking and contextual retrieval. And contrastive training on image–text pairs, starting with CLIP, built shared spaces for pictures and words."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Next: making embeddings cheap. How can a vector shrink from a thousand numbers to sixty-four, or even to single bits, and still work?"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Artetxe, M. & Schwenk, H. (2019). Massively Multilingual Sentence Embeddings for Zero-Shot Cross-Lingual Transfer and Beyond (LASER). *TACL* 7. [arXiv:1812.10464](https://arxiv.org/abs/1812.10464)",
+    "Feng, F. et al. (2022). Language-agnostic BERT Sentence Embedding (LaBSE). *ACL*. [arXiv:2007.01852](https://arxiv.org/abs/2007.01852)",
+    "Wang, L. et al. (2024). Multilingual E5 Text Embeddings: A Technical Report. [arXiv:2402.05672](https://arxiv.org/abs/2402.05672)",
+    "Enevoldsen, K. et al. (2025). MMTEB: Massive Multilingual Text Embedding Benchmark. *ICLR*. [arXiv:2502.13595](https://arxiv.org/abs/2502.13595)",
+    "Günther, M. et al. (2023). Jina Embeddings 2: 8192-Token General-Purpose Text Embeddings for Long Documents. [arXiv:2310.19923](https://arxiv.org/abs/2310.19923)",
+    "Chen, J. et al. (2024). BGE M3-Embedding. [arXiv:2402.03216](https://arxiv.org/abs/2402.03216)",
+    "Günther, M. et al. (2024). Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models. [arXiv:2409.04701](https://arxiv.org/abs/2409.04701)",
+    "Anthropic (2024). Introducing Contextual Retrieval. [anthropic.com/news/contextual-retrieval](https://www.anthropic.com/news/contextual-retrieval)",
+    "Radford, A. et al. (2021). Learning Transferable Visual Models From Natural Language Supervision (CLIP). *ICML*. [arXiv:2103.00020](https://arxiv.org/abs/2103.00020)",
+    "Jina AI (2025). jina-embeddings-v4: Universal Embeddings for Multimodal Multilingual Retrieval. [jina.ai news](https://jina.ai/news/jina-embeddings-v4-universal-embeddings-for-multimodal-multilingual-retrieval/)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/1812.10464",
+    "https://arxiv.org/abs/2007.01852",
+    "https://arxiv.org/abs/2402.05672",
+    "https://arxiv.org/abs/2502.13595",
+    "https://arxiv.org/abs/2310.19923",
+    "https://arxiv.org/abs/2402.03216",
+    "https://arxiv.org/abs/2409.04701",
+    "https://www.anthropic.com/news/contextual-retrieval",
+    "https://arxiv.org/abs/2103.00020",
+    "https://jina.ai/news/jina-embeddings-v4-universal-embeddings-for-multimodal-multilingual-retrieval/"
+  ],
+  "practice": "with a multilingual embedder (multilingual E5 or LaBSE), embed 50 English sentences with their German and Persian translations and measure how often each translation is the nearest neighbor; then try CLIP text-to-image search over a small folder of photos.",
+  "short": "\"Ask in Persian, get the answer from an English article.\"",
+  "word_count": 851,
+  "word_count_handson": 219
+}

@@ -1,0 +1,58 @@
+{
+  "episode": 11,
+  "date": "2026-11-28T09:13:34",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s12",
+      "panel": 1,
+      "code": [
+        "import gensim.downloader as api",
+        "glove = api.load(\"glove-wiki-gigaword-100\")",
+        "pos, neg = [\"king\", \"woman\"], [\"man\"]",
+        "",
+        "print(glove.most_similar(positive=pos, negative=neg, topn=3))",
+        "print(glove.most_similar_cosmul(positive=pos, negative=neg, topn=3))",
+        "",
+        "v = glove[\"king\"] - glove[\"man\"] + glove[\"woman\"]   # nothing excluded",
+        "print(glove.similar_by_vector(v, topn=3))"
+      ],
+      "status": "ok",
+      "seconds": 36.63,
+      "output": [
+        "[('queen', 0.7698540687561035), ('monarch', 0.6843381524085999), ('thro…",
+        "[('queen', 0.8964556455612183), ('monarch', 0.8495979309082031), ('thro…",
+        "[('king', 0.8551837205886841), ('queen', 0.783441424369812), ('monarch'…"
+      ],
+      "output_trimmed": true,
+      "output_full": "[('queen', 0.7698540687561035), ('monarch', 0.6843381524085999), ('throne', 0.6755736470222473)]\n[('queen', 0.8964556455612183), ('monarch', 0.8495979309082031), ('throne', 0.8447030782699585)]\n[('king', 0.8551837205886841), ('queen', 0.783441424369812), ('monarch', 0.6933802366256714)]\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dataset": "six words written for the episode",
+  "date": "2026-11-28",
+  "quick_run": false,
+  "projection": "PCA to 2D of normalized embeddings",
+  "data": [
+    {
+      "label": "cat",
+      "x": -0.35089579224586487,
+      "y": 0.13251139223575592
+    },
+    {
+      "label": "dog",
+      "x": -0.4886924624443054,
+      "y": -0.027383072301745415
+    },
+    {
+      "label": "puppy",
+      "x": -0.4825167655944824,
+      "y": -0.027265779674053192
+    },
+    {
+      "label": "carburetor",
+      "x": 0.4122869670391083,
+      "y": -0.6202922463417053
+    },
+    {
+      "label": "engine",
+      "x": 0.375270277261734,
+      "y": 0.08950673043727875
+    },
+    {
+      "label": "piston",
+      "x": 0.5345476865768433,
+      "y": 0.4529227316379547
+    }
+  ]
+}

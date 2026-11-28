@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Cold open",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "LASER · 93 languages",
+      "role": "beat1"
+    },
+    {
+      "scene": "s05",
+      "title": "512 tokens",
+      "role": "beat2"
+    },
+    {
+      "scene": "s07",
+      "title": "CLIP: an image encoder and",
+      "role": "beat3"
+    },
+    {
+      "scene": "s09",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s10",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s12",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

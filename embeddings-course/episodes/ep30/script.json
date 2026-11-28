@@ -1,0 +1,478 @@
+{
+  "episode": 30,
+  "title": "Benchmarks: MTEB, MMTEB and BEIR, and How to Read a Leaderboard",
+  "module": 8,
+  "module_title": "The state of the art",
+  "target": "7–8 min",
+  "goals": "explain how MTEB turns many task types into tests of embeddings, read nDCG@10 and recall@k, name specialized benchmarks for languages, long documents, code, reasoning and images, and avoid three common leaderboard traps.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A leaderboard of plain bars labeled “Model A” to “Model F”. The camera pulls back to reveal a second board labeled “your data”: the order reshuffles, and Model A drops to fifth.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Model A",
+        "Model F",
+        "your data"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Every few weeks, a new model claims first place on an embedding leaderboard."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Here's a fact that can save you real money: the model at the top of the board is often not the best model for your problem. Today, you'll learn how to read the board... and how to build the one that matters.",
+          "emphasis": [
+            "not"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 30”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 30"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Welcome to the final module. We've built embeddings, trained them, and made them cheap. Now: how do we measure them? We'll look at MTEB and its multilingual successor, the specialist benchmarks around them, and the traps."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "A scatter plot: human similarity ratings on one axis, cosine scores on the other. A correlation readout ticks upward: “Spearman ρ”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Spearman ρ"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "For years, sentence embeddings were judged mostly on one kind of test: semantic textual similarity. People rate how similar two sentences are, from zero to five, and we check whether the cosine scores rank the pairs in the same order."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "Useful, but narrow. A model that's great at rating sentence pairs isn't necessarily great at search, or at clustering."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Eight tiles appear one by one, each with a tiny animation: “Retrieval”, “Reranking”, “Classification”, “Clustering”, “Pair classification”, “STS”, “Bitext mining”, “Summarization”. Counters: “58 datasets · 112 languages”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Retrieval",
+        "Reranking",
+        "Classification",
+        "Clustering",
+        "Pair classification",
+        "STS",
+        "Bitext mining",
+        "Summarization",
+        "58 datasets · 112 languages"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "In two thousand twenty-two, Niklas Muennighoff and colleagues at Hugging Face and Cohere introduced MTEB, the Massive Text Embedding Benchmark: eight task types, fifty-eight datasets, a hundred and twelve languages."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "The trick is that every task becomes a test of the embeddings alone. For classification, a simple classifier is trained on top of frozen vectors. For clustering, the vectors are grouped and compared with the true labels. For retrieval, documents are ranked by similarity to each query."
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s04_k05",
+          "type": "speech",
+          "text": "Their headline finding, after testing thirty-three models: no single method dominated across all the tasks."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A ranked list of ten results with relevance stars. Each position carries a shrinking “discount” bar. A score accumulates, then is divided by the score of the ideal order: “nDCG@10”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "discount",
+        "nDCG@10"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "A quick word on the retrieval metric you'll see everywhere: nDCG at ten. Look at the top ten results. Each relevant result earns points, more if it's highly relevant, but the points shrink the further down the list it appears. Then divide by the best possible score, so a perfect ranking gets exactly one."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Recall at k is simpler: of all the relevant documents, what fraction made it into the top k?"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "The tile wall expands into a world map where hundreds of small tiles light up: “500+ tasks · 250+ languages”. New tile labels: “instruction following”, “long documents”, “code”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "500+ tasks · 250+ languages",
+        "instruction following",
+        "long documents",
+        "code"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "In two thousand twenty-five came MMTEB, the Massive Multilingual Text Embedding Benchmark, built by a large open community. More than five hundred quality-controlled tasks, in more than two hundred and fifty languages, including newer challenges like instruction following, long-document retrieval and code retrieval. It also introduced smaller, carefully selected benchmarks, so a full evaluation doesn't cost a fortune."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A shelf of specialist cards: “BEIR · zero-shot”, “MIRACL · 18 languages”, “LongEmbed · long documents”, “CoIR · code”, “BRIGHT · reasoning”, “FollowIR · instructions”, “MIEB · images”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "BEIR · zero-shot",
+        "MIRACL · 18 languages",
+        "LongEmbed · long documents",
+        "CoIR · code",
+        "BRIGHT · reasoning",
+        "FollowIR · instructions",
+        "MIEB · images"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Around them sits a shelf of specialists. BEIR, from episode twenty-three, for zero-shot retrieval. MIRACL, for search in eighteen languages. LongEmbed for long documents, CoIR for code, BRIGHT for queries that take reasoning, and FollowIR for detailed instructions. And MIEB brings the same idea to image embeddings, with a hundred and thirty tasks."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s07_k03",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "Three warning signs drop in: “Averages hide”, “Seen the test?”, “Not your data”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Averages hide",
+        "Seen the test?",
+        "Not your data"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Now, the traps."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "One: averages hide things. An overall score mixes very different tasks. A model can rank first overall and be ordinary at retrieval, which might be the only thing you care about. Look at the column for your task.",
+          "emphasis": [
+            "your"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "A model card's training-data list; a few dataset names match benchmark names and glow orange. A padlock appears over a stack labeled “private test sets”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "private test sets"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Two: has the model seen the test? Many models are trained on the training splits of benchmark datasets, or on very similar data, and that can inflate their scores. The MTEB leaderboard now shows how \"zero-shot\" each model is. And in late two thousand twenty-five, the MTEB project introduced RTEB, a retrieval benchmark that keeps part of its datasets private, so nobody can train on them."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Three: your data isn't the benchmark. Your domain, your languages, your query style and your document lengths can reshuffle the ranking completely."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "visual": "A notebook page fills in: “100 real queries”, “relevant documents marked”, “BM25 baseline”, “recall@10 · nDCG@10”. It replaces the leaderboard from the cold open.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "100 real queries",
+        "relevant documents marked",
+        "BM25 baseline",
+        "recall@10 · nDCG@10"
+      ],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "So the most valuable benchmark is a small one you build yourself. A hundred real queries, each with the documents that should come back, and a BM25 baseline. It takes an afternoon, and it answers the question no public leaderboard can."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "scene",
+      "visual": "Two score cards labeled “MTEB English v1” and “MTEB English v2”, with a “≠” between them. “On-screen: Compare scores on the same benchmark.”",
+      "motifs": [],
+      "onscreen": [
+        "Compare scores on the same benchmark."
+      ],
+      "labels": [
+        "MTEB English v1",
+        "MTEB English v2",
+        "≠"
+      ],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "A common mistake: comparing numbers from different benchmark versions or task selections. Scores on the original English MTEB and on its newer version aren't directly comparable, and neither are averages over different subsets. Compare like with like."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "visual": "The Notebook. Three task tiles from the MTEB wall light up, “SciFact”, “Banking77” and “STSBenchmark”; as each model finishes, a small score card drops under each tile, and the winning card per tile is outlined.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "SciFact",
+        "Banking77",
+        "STSBenchmark"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import mteb",
+          "",
+          "tasks = mteb.get_tasks(tasks=[\"SciFact\", \"Banking77Classification\",",
+          "                              \"STSBenchmark\"])",
+          "for name in [\"sentence-transformers/all-MiniLM-L6-v2\",",
+          "             \"intfloat/e5-base-v2\"]:",
+          "    model = mteb.get_model(name)        # with the model's own prompts",
+          "    results = mteb.evaluate(model, tasks=tasks)",
+          "    print(name, results)"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Running MTEB yourself takes a handful of lines."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "We pick three tasks of different types: retrieval on SciFact, sorting banking questions into seventy-seven intents, and the STS benchmark. Then two models: the small MiniLM model, and E5. Loading them through MTEB's own helper matters, because it applies each model's expected prefixes and instructions, so neither is handicapped by formatting, the mistake from episode twenty-six."
+        },
+        {
+          "id": "s12_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k05",
+          "type": "speech",
+          "text": "Predict before you run it: will the same model win all three tasks?"
+        },
+        {
+          "id": "s12_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s12_k07",
+          "type": "speech",
+          "text": "Often it won't. One model can lead on retrieval and trail on classification. That's the \"no single winner\" finding from the MTEB paper, at a scale you can check in a few minutes."
+        },
+        {
+          "id": "s12_k08",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k09",
+          "type": "speech",
+          "text": "Then comes the most important part of the notebook: your own test set. Fifty queries from your own documents, with the relevant answers marked, scored with the same metrics, plus a BM25 baseline. Compare that ranking with the public one. If they disagree, trust yours."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s13_k01",
+          "type": "speech",
+          "text": "Let's recap. MTEB turned eight task types into one embedding benchmark, and MMTEB scaled it to hundreds of tasks and languages. Specialist benchmarks cover languages, length, code, reasoning and images. And leaderboards have traps: averages, contamination, and the gap to your own data."
+        },
+        {
+          "id": "s13_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s13_k03",
+          "type": "speech",
+          "text": "Next: are there things a single vector can't do, no matter how good the model is? The limits of embeddings, and what the latest surveys say."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Muennighoff, N., Tazi, N., Magne, L. & Reimers, N. (2023). MTEB: Massive Text Embedding Benchmark. *EACL*. [arXiv:2210.07316](https://arxiv.org/abs/2210.07316)",
+    "Enevoldsen, K. et al. (2025). MMTEB: Massive Multilingual Text Embedding Benchmark. *ICLR*. [arXiv:2502.13595](https://arxiv.org/abs/2502.13595)",
+    "MTEB leaderboard: [huggingface.co/spaces/mteb/leaderboard](https://huggingface.co/spaces/mteb/leaderboard) · code: [github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)",
+    "Cer, D. et al. (2017). SemEval-2017 Task 1: Semantic Textual Similarity Multilingual and Crosslingual Focused Evaluation. [ACL Anthology S17-2001](https://aclanthology.org/S17-2001/)",
+    "Järvelin, K. & Kekäläinen, J. (2002). Cumulated Gain-Based Evaluation of IR Techniques. *ACM TOIS* 20(4). [doi.org/10.1145/582415.582418](https://doi.org/10.1145/582415.582418)",
+    "Thakur, N. et al. (2021). BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models. *NeurIPS Datasets and Benchmarks*. [arXiv:2104.08663](https://arxiv.org/abs/2104.08663)",
+    "Zhang, X. et al. (2023). MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages. *TACL* 11. [ACL Anthology 2023.tacl-1.63](https://aclanthology.org/2023.tacl-1.63/)",
+    "Zhu, D. et al. (2024). LongEmbed: Extending Embedding Models for Long Context Retrieval. *EMNLP*. [arXiv:2404.12096](https://arxiv.org/abs/2404.12096)",
+    "Li, X. et al. (2025). CoIR: A Comprehensive Benchmark for Code Information Retrieval Models. *ACL*. [arXiv:2407.02883](https://arxiv.org/abs/2407.02883)",
+    "Su, H. et al. (2025). BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval. *ICLR*. [arXiv:2407.12883](https://arxiv.org/abs/2407.12883)",
+    "Weller, O. et al. (2024). FollowIR: Evaluating and Teaching Information Retrieval Models to Follow Instructions. [arXiv:2403.15246](https://arxiv.org/abs/2403.15246)",
+    "Xiao, C. et al. (2025). MIEB: Massive Image Embedding Benchmark. *ICCV*. [arXiv:2504.10471](https://arxiv.org/abs/2504.10471)",
+    "MTEB maintainers (2025). Introducing RTEB: A New Standard for Retrieval Evaluation. Hugging Face blog. [huggingface.co/blog/rteb](https://huggingface.co/blog/rteb)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2210.07316",
+    "https://arxiv.org/abs/2502.13595",
+    "https://huggingface.co/spaces/mteb/leaderboard",
+    "https://github.com/embeddings-benchmark/mteb",
+    "https://aclanthology.org/S17-2001/",
+    "https://doi.org/10.1145/582415.582418",
+    "https://arxiv.org/abs/2104.08663",
+    "https://aclanthology.org/2023.tacl-1.63/",
+    "https://arxiv.org/abs/2404.12096",
+    "https://arxiv.org/abs/2407.02883",
+    "https://arxiv.org/abs/2407.12883",
+    "https://arxiv.org/abs/2403.15246",
+    "https://arxiv.org/abs/2504.10471",
+    "https://huggingface.co/blog/rteb"
+  ],
+  "practice": "with the `mteb` package, evaluate three models (a small sentence-transformers model, `e5-base-v2` and one LLM-based embedder) on one task from each of three task types. Then build a 50-query test set from your own documents, add a BM25 baseline, and check whether the ranking of the three models changes.",
+  "short": "\"Why the number-one model on the leaderboard might be wrong for you.\"",
+  "word_count": 856,
+  "word_count_handson": 155
+}

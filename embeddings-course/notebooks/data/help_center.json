@@ -1,0 +1,74 @@
+[
+ {
+  "title": "Export notes as PDF",
+  "text": "You can export any note as a PDF file. Open the note, choose Share in the top bar, then select Export as PDF. Choose the page size and whether to include attachments, and press Save. Exported files keep headings, lists and images. Very large notes may take a few seconds to export."
+ },
+ {
+  "title": "Export your whole library",
+  "text": "To export every note at once, go to Settings, then Data, then Export library. You can choose Markdown files or a single ZIP archive. The export includes folders, tags and attachments. We email you a download link when the archive is ready, usually within a few minutes."
+ },
+ {
+  "title": "Reset your password",
+  "text": "If you forgot your password, open the sign-in page and choose Forgot password. Enter the email address of your account and we send you a reset link. The link works for one hour. If the email does not arrive, check your spam folder or ask us to send it again."
+ },
+ {
+  "title": "Change your email address",
+  "text": "Open Settings, then Account, and choose Change email. Enter the new address and confirm it with the code we send there. Until you confirm, sign-in still uses the old address. Your notes and subscription stay exactly as they were."
+ },
+ {
+  "title": "Turn on two-step verification",
+  "text": "Two-step verification protects your account with a second code from an authenticator app. Go to Settings, then Security, and choose Two-step verification. Scan the QR code with your app and enter the six-digit code to finish. Save the backup codes somewhere safe in case you lose your phone."
+ },
+ {
+  "title": "Sync between devices",
+  "text": "Notes sync automatically when you are signed in on more than one device. Sync needs an internet connection; changes made offline are uploaded when you reconnect. If two devices edit the same note offline, both versions are kept and the newer one is marked as a conflict copy."
+ },
+ {
+  "title": "Fix sync problems",
+  "text": "If a note does not appear on another device, first check that both devices are signed in to the same account. Then open Settings and choose Sync now. Updating the app to the latest version fixes most sync problems. If the problem continues, send us the sync log from Settings, Help, Diagnostics."
+ },
+ {
+  "title": "Share a note with others",
+  "text": "Choose Share on any note and enter the email addresses of the people you want to invite. You can give them permission to view or to edit. People without an account can open a view-only link. You can remove access at any time from the same Share menu."
+ },
+ {
+  "title": "Use tags",
+  "text": "Tags help you find notes across folders. Type a hash sign followed by a word anywhere in a note, for example #recipes, to add a tag. Click a tag in the sidebar to see every note that has it. You can rename or delete a tag from the sidebar menu."
+ },
+ {
+  "title": "Search your notes",
+  "text": "The search bar finds words in titles, note text, and text inside images and PDF attachments. Put a phrase in quotes to search for the exact phrase. Use the filters below the search bar to limit results by folder, tag or date."
+ },
+ {
+  "title": "Recover deleted notes",
+  "text": "Deleted notes stay in the Trash for thirty days. Open Trash from the sidebar, select the note and choose Restore. After thirty days notes are deleted for good and cannot be recovered. You can empty the Trash yourself at any time."
+ },
+ {
+  "title": "Plans and billing",
+  "text": "The free plan includes up to two devices and one gigabyte of storage. The Pro plan adds unlimited devices, ten gigabytes of storage and version history. You can switch plans or cancel at any time in Settings, Billing; changes take effect at the end of the current billing period."
+ },
+ {
+  "title": "Request a refund",
+  "text": "If you were charged by mistake, contact us within fourteen days of the payment and we refund it in full. Open Settings, Billing, and choose Request refund, or write to our support team. Refunds usually reach your account within five to ten business days."
+ },
+ {
+  "title": "Version history",
+  "text": "Pro users can see earlier versions of a note. Open the note, choose the clock icon and pick a version from the list to preview it. Choose Restore to replace the current text with that version. Version history keeps changes from the last ninety days."
+ },
+ {
+  "title": "Work offline",
+  "text": "You can read and edit notes without an internet connection. New notes and changes are saved on your device and uploaded the next time you are online. To keep large attachments available offline, open the note menu and choose Keep offline."
+ },
+ {
+  "title": "Add images and files",
+  "text": "Drag a file into a note or choose the paper clip icon to attach it. Images appear inside the note; other files appear as cards you can open. Each attachment can be up to two hundred megabytes on the Pro plan and twenty-five megabytes on the free plan."
+ },
+ {
+  "title": "Keyboard shortcuts",
+  "text": "Press Control and N to create a new note, Control and F to search, and Control and K to insert a link. On a Mac, use Command instead of Control. You can see the full list of shortcuts in Help, Keyboard shortcuts."
+ },
+ {
+  "title": "Delete your account",
+  "text": "To delete your account, open Settings, Account, and choose Delete account. We ask you to confirm with your password. All notes, attachments and backups are removed within thirty days, and this cannot be undone. Export your library first if you want to keep a copy."
+ }
+]

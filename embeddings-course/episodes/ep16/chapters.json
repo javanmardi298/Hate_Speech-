@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "So how do you turn",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "a cat is sitting on",
+      "role": "beat1"
+    },
+    {
+      "scene": "s05",
+      "title": "¶42",
+      "role": "beat2"
+    },
+    {
+      "scene": "s07",
+      "title": "u, v, |u − v|",
+      "role": "beat3"
+    },
+    {
+      "scene": "s10",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s11",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s13",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

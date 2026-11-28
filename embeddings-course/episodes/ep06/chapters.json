@@ -1,0 +1,35 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Cold open",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "The network from Episode 5",
+      "role": "beat1"
+    },
+    {
+      "scene": "s06",
+      "title": "center vectors v",
+      "role": "beat2"
+    },
+    {
+      "scene": "s08",
+      "title": "forest",
+      "role": "beat3"
+    },
+    {
+      "scene": "s11",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s12",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

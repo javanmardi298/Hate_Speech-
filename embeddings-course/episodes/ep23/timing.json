@@ -1,0 +1,365 @@
+{
+  "episode": 23,
+  "engine": "estimate",
+  "estimated": true,
+  "voice": {
+    "wpm": 130
+  },
+  "seed": 1023,
+  "total_sec": 455.138,
+  "speech_sec": 408.459,
+  "words": 885,
+  "wpm": 130.0,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 0.0,
+      "end": 23.168,
+      "lead_in": 1.244
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 23.168,
+      "end": 41.737,
+      "lead_in": 3.5
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 41.737,
+      "end": 86.387,
+      "lead_in": 1.498
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 86.387,
+      "end": 134.295,
+      "lead_in": 1.001
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 134.295,
+      "end": 148.429,
+      "lead_in": 1.21
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 148.429,
+      "end": 194.61,
+      "lead_in": 1.184
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 194.61,
+      "end": 249.942,
+      "lead_in": 1.033
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 249.942,
+      "end": 268.665,
+      "lead_in": 1.133
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 268.665,
+      "end": 308.574,
+      "lead_in": 1.313
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 308.574,
+      "end": 395.745,
+      "lead_in": 1.097
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 395.745,
+      "end": 435.138,
+      "lead_in": 1.437
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 435.138,
+      "end": 455.138,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 1.244,
+      "end": 11.859,
+      "text": "Search for \"who wrote the novel about a whale?\" A keyword engine looks for \"wrote\", \"novel\" and \"whale\"... and happily returns whale-watching tours."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 11.859,
+      "end": 12.253
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 12.253,
+      "end": 22.868,
+      "text": "The passage that actually answers you might be about Moby-Dick and Herman Melville, and never phrase it your way. Today: searching by meaning."
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 26.668,
+      "end": 41.437,
+      "text": "This module is about embeddings for search: the use case that put embeddings everywhere. Today: dense retrieval with bi-encoders, how it compares with classic keyword search, and how cross-encoders re-rank the results."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 43.235,
+      "end": 71.85,
+      "text": "Classic search engines use sparse retrieval. Each document is a huge vector with one slot per vocabulary word, mostly zeros: the term-document idea from episode three. The standard scoring function is BM25, a refined TF-IDF. It rewards query words that appear in a document, with diminishing returns for repeats. It gives more weight to rare words. And it adjusts for document length."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 71.85,
+      "end": 72.241
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 72.241,
+      "end": 86.087,
+      "text": "BM25 is fast, needs no training, and is very hard to beat on exact matches: names, codes, rare terms. Its weakness is vocabulary mismatch: different words for the same thing."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 87.388,
+      "end": 115.542,
+      "text": "Dense retrieval replaces those sparse vectors with learned embeddings. In two thousand twenty, Vladimir Karpukhin and colleagues at Facebook introduced Dense Passage Retrieval, or DPR. Two BERT encoders: one for questions, one for passages. Encode every passage in the collection in advance, and store the vectors. At query time, encode the question and fetch the passages with the highest dot product."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 115.542,
+      "end": 115.995
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 115.995,
+      "end": 133.995,
+      "text": "Training is contrastive, exactly like last episode. Each question's correct passage is the positive. Other passages in the batch are negatives. Plus one hard negative per question: a passage that BM25 ranks highly, but that doesn't contain the answer."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 135.505,
+      "end": 147.043,
+      "text": "On open-domain question answering, DPR beat a strong BM25 system by nine to nineteen points in how often the top twenty passages contained the answer."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "pause",
+      "start": 147.043,
+      "end": 148.129
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 149.613,
+      "end": 170.382,
+      "text": "But there was a catch. When Nandan Thakur and colleagues tested retrievers across many domains in the BEIR benchmark, dense models trained on one dataset often lost to BM25 on unfamiliar domains, like biomedical text or arguments. They didn't generalize well outside their training data."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 170.382,
+      "end": 170.772
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 170.772,
+      "end": 194.31,
+      "text": "One answer was to pre-train retrievers without labels. Contriever, from Gautier Izacard and colleagues, trained contrastively on pairs of random crops from the same document, before any fine-tuning. And as we'll see in module seven, modern embedders solved much of the problem by training on huge, diverse collections of text pairs."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 195.643,
+      "end": 222.874,
+      "text": "In real systems, retrieval is usually a pipeline. First, a fast stage gathers a hundred, or a thousand, candidates. Often that stage is hybrid: BM25 and a dense retriever together, so you get both exact matches and meaning. A simple and robust way to merge their results is reciprocal rank fusion, which combines rank positions instead of raw scores."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 222.874,
+      "end": 223.334
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 223.334,
+      "end": 249.642,
+      "text": "Then a cross-encoder re-ranks the candidates. Remember from episode twenty-one: it reads the query and the passage together, so it's much more precise, but far too slow to run over millions of documents. On a hundred, it's fine. Rodrigo Nogueira and Kyunghyun Cho showed early on that a BERT re-ranker gives big gains on top of BM25."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 251.075,
+      "end": 267.229,
+      "text": "A common mistake is to replace keyword search entirely with embeddings. For product codes, names, legal citations, or brand-new terms the embedder never saw, BM25 is often better. Hybrid search is usually the safest default."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 267.229,
+      "end": 268.365
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 269.978,
+      "end": 278.747,
+      "text": "Let's build the whole pipeline from this episode, on SciFact: scientific claims as queries, and paper abstracts as documents."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "beat",
+      "start": 278.747,
+      "end": 279.197
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 279.197,
+      "end": 308.274,
+      "text": "The first panel builds two retrievers. BM25, with the bm25s library: tokenize the abstracts, index them, and retrieve the top hundred for a query. Then a dense retriever: a small sentence-transformers model encodes every abstract once, and a query becomes one dot product against all of them. The vectors are normalized, so the dot product is the cosine, exactly as in episode two."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 309.671,
+      "end": 333.209,
+      "text": "The second panel fuses the two lists with reciprocal rank fusion. Each document earns one over sixty plus its rank in each list, and the sums decide the new order. No score calibration needed, only ranks. Then a cross-encoder rereads the top twenty, each query and abstract together, and reorders them."
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "para",
+      "start": 333.209,
+      "end": 333.473
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 333.473,
+      "end": 344.55,
+      "text": "That gives us four systems: BM25 alone, dense alone, the fusion, and the fusion plus the cross-encoder. Predict their order by nDCG at ten."
+    },
+    {
+      "id": "s10_k04",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 344.55,
+      "end": 346.752
+    },
+    {
+      "id": "s10_k05",
+      "scene": "s10",
+      "type": "speech",
+      "start": 346.752,
+      "end": 371.675,
+      "text": "On SciFact, BM25 is famously hard to beat, and a small general-purpose dense model may not win on its own. The fusion is usually at least as good as the better of the two. And the cross-encoder often adds a further gain on top, at the cost of running a model on every candidate."
+    },
+    {
+      "id": "s10_k06",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "para",
+      "start": 371.675,
+      "end": 371.907
+    },
+    {
+      "id": "s10_k07",
+      "scene": "s10",
+      "type": "speech",
+      "start": 371.907,
+      "end": 395.445,
+      "text": "The notebook computes the real numbers with BEIR's relevance judgments, so your results, not my predictions, have the final word. Then change one thing at a time: a bigger dense model, the top fifty instead of twenty for reranking, or a k other than sixty. That's how real search teams work."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 397.182,
+      "end": 424.413,
+      "text": "Let's recap. BM25 is strong on exact matches but blind to synonyms. Dense retrieval encodes queries and passages into vectors and searches by similarity; DPR trained it contrastively, with hard negatives. Generalizing to new domains was a weakness, addressed by unsupervised pre-training and diverse data. And real systems chain the stages: a hybrid first stage, then a cross-encoder re-ranker."
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "para",
+      "start": 424.413,
+      "end": 424.684
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 424.684,
+      "end": 434.838,
+      "text": "Next: what if a single vector per passage is too little? Two influential answers. ColBERT's late interaction, and SPLADE's learned sparse vectors."
+    }
+  ]
+}

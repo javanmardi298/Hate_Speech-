@@ -1,0 +1,475 @@
+{
+  "episode": 2,
+  "title": "From One-Hot to Similarity: Vectors, Dot Products and Cosine",
+  "module": 1,
+  "module_title": "Meaning as geometry",
+  "target": "7–8 min",
+  "goals": "explain one-hot encoding and why it fails, compute a dot product and a cosine similarity by hand, and say when cosine and distance disagree.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A vocabulary list scrolls past: “aardvark … cat … dog … zebra”. Each word receives an index number.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "aardvark … cat … dog … zebra"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Let's give every English word a number. \"Aardvark\" is word one. \"Cat\" is word nine thousand and something. \"Dog\" is word eleven thousand."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Easy. But we've just made a mistake. It's the mistake this whole field had to escape."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 2”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 2"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time, we said an embedding is a list of numbers where similar meanings land close together. Today we'll build the tools to measure \"close\"... and see why the obvious first attempt, called one-hot encoding, can't do the job."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Arrow: a 2D plane; an arrow grows from the origin to the point (3, 2). The coordinates appear beside the tip.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "First, vectors. A vector is just an ordered list of numbers. With two numbers, you can draw it as an arrow from the origin. Three to the right, two up."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "Every arrow has a length and a direction. Hold on to those two words, length and direction. Everything in embeddings comes back to them."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A very long row of boxes labeled “50,000 slots”. One box lights up for “cat”. Then a different single box lights up for “dog”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "50,000 slots",
+        "cat",
+        "dog"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Now, the simplest way to turn a word into a vector is called one-hot encoding. Make a vector as long as your vocabulary, say fifty thousand slots. For \"cat\", put a one in the cat slot and zeros everywhere else. For \"dog\", a one in the dog slot."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "It works for telling words apart. But look at what it says about meaning."
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k05",
+          "type": "speech",
+          "text": "Every word is exactly as far from every other word. \"Cat\" is as different from \"dog\" as it is from \"democracy\". Geometrically, all these vectors stand at right angles to each other."
+        },
+        {
+          "id": "s04_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "“On-screen: Every word equally different.” Then: “On-screen: 50,000 numbers. One is useful.”",
+      "motifs": [],
+      "onscreen": [
+        "Every word equally different.",
+        "50,000 numbers. One is useful."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "There's a practical problem too. Fifty thousand numbers per word, almost all zeros. And a model can't share anything it learns between words. If it learns something useful about \"dog\", the word \"puppy\" gets no benefit at all."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Two arrows, a and b, from the origin. Their components multiply pairwise and the products slide together into a sum.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "So how do we measure similarity between two vectors? The workhorse is the dot product. Multiply the two vectors position by position, then add up the results."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "When two vectors point the same way, the products add up to a large positive number. When they stand at right angles, the sum is zero. When they point in opposite directions, it's negative."
+        },
+        {
+          "id": "s06_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s06_k05",
+          "type": "speech",
+          "text": "And now you can see exactly why one-hot vectors fail. The dot product of any two different one-hot vectors is always zero. To the math, no two words are related at all.",
+          "emphasis": [
+            "different"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "The Dial appears under the arrows. As arrow b rotates around arrow a, the needle moves from 1, to 0 at a right angle, to −1 when opposite.",
+      "motifs": [
+        "Arrow",
+        "Dial"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "The dot product has one quirk. It also grows with length. A long vector gets big dot products with everything. In count-based vectors, frequent words get long vectors, so they would look similar to everything."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "The fix is to divide by the two lengths. What's left depends only on the angle between the arrows. That's cosine similarity. It's one for the same direction, zero for unrelated, minus one for opposite."
+        },
+        {
+          "id": "s07_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "The formula builds term by term, each part colored like its arrow: “cos(a, b) = a · b / (‖a‖ ‖b‖)”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "cos(a, b) = a · b / (‖a‖ ‖b‖)"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Cosine similarity will be our ruler for the entire series. When someone says two embeddings are \"close\", they almost always mean the cosine between them is high."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "A small notation card slides in and stays in the corner: “v = a word's vector · d = dimensions · V = vocabulary size”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "v = a word's vector · d = dimensions · V = vocabulary size"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Here's the notation we'll use from now on. We'll call a word's vector \"v\", the number of dimensions \"d\", and the size of the vocabulary \"capital V\". A typical word embedding has a few hundred dimensions, while the vocabulary can hold fifty thousand words or more."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "So our goal is clear. Replace a one-hot vector as long as the vocabulary with a short, dense vector, where similar words point in similar directions."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "visual": "Two arrows of very different lengths pointing the same way. “On-screen: Cosine ignores length.” A dashed segment joins their tips.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [
+        "Cosine ignores length."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now, a common mistake: assuming that cosine and distance always agree. The straight-line distance between the tips of two arrows does care about length. Two vectors can point the same way, so their cosine is one, while their tips are far apart."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "That's why many modern embedding models scale every vector to length one. On that sphere, cosine and distance tell the same story, and the plain dot product is the cosine. You'll see that trick again when we get to search.",
+          "emphasis": [
+            "is"
+          ]
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. On the right, the arrows a and b from this episode redraw themselves from the numbers in the code, with the Dial underneath reading the cosine.",
+      "motifs": [
+        "Arrow",
+        "Dial",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import numpy as np",
+          "",
+          "a = np.array([3.0, 2.0])",
+          "b = np.array([1.0, 2.5])",
+          "print(a @ b)                                  # dot product: 8.0",
+          "norms = np.linalg.norm(a) * np.linalg.norm(b)",
+          "print(round(a @ b / norms, 3))                # cosine",
+          "print(round(np.linalg.norm(a - b), 3))        # distance between tips"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Now let's do all of this in a few lines of Python, with numpy."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Two small vectors. a points to three, two, just like our arrow, and b points to one, two and a half. The at sign is Python's way of writing a dot product: multiply the matching numbers and add them up. Three plus five, so eight. Divide by the two lengths, and we get the cosine. Then the plain distance between the two tips, for comparison."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A strip of 50,000 boxes appears twice, with one lit box in each, at different positions.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "cat = np.zeros(50_000); cat[9_000] = 1        # one-hot \"cat\"",
+          "dog = np.zeros(50_000); dog[11_000] = 1       # one-hot \"dog\"",
+          "print(cat @ dog)                              # 0.0",
+          "",
+          "unit = lambda v: v / np.linalg.norm(v)",
+          "print(round(unit(a) @ unit(b), 3))            # same as the cosine"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Here's a prediction to make before we run the next lines. Two one-hot vectors, fifty thousand slots each, one for \"cat\" and one for \"dog\". What will their dot product be?"
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Zero. And it would be zero for \"cat\" and \"carburetor\", too. That's the whole problem with one-hot vectors, in a single number."
+        },
+        {
+          "id": "s12_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k05",
+          "type": "speech",
+          "text": "The last line shrinks both of our small vectors to length one, and takes the plain dot product. It matches the cosine exactly. That's why so many systems normalize their embeddings once, up front, and then use the fast dot product forever after."
+        },
+        {
+          "id": "s12_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s12_k07",
+          "type": "speech",
+          "text": "In the notebook, change the numbers, rotate b around a, and watch the cosine travel from one, through zero, to minus one."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s13_k01",
+          "type": "speech",
+          "text": "Let's recap. Vectors have a length and a direction. One-hot vectors keep words apart but make every pair equally unrelated. Cosine similarity measures the angle between vectors, and it's the standard ruler for embeddings."
+        },
+        {
+          "id": "s13_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s13_k03",
+          "type": "speech",
+          "text": "Next time: if we can't hand-pick the numbers, where do good ones come from? The answer starts with an idea from nineteen-fifties linguistics. You can know a word by the company it keeps."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 5 \"Embeddings\" (cosine similarity). [Book site](https://web.stanford.edu/~jurafsky/slp3/)",
+    "Manning, Raghavan & Schütze (2008), *Introduction to Information Retrieval*, Ch. 6 (vector space model and cosine). [nlp.stanford.edu/IR-book](https://nlp.stanford.edu/IR-book/)",
+    "Goldberg (2016). A Primer on Neural Network Models for Natural Language Processing (one-hot versus dense features). [arXiv:1510.00726](https://arxiv.org/abs/1510.00726)",
+    "Zhang et al., *Dive into Deep Learning*, Sec. 15.1 (why one-hot vectors are a bad choice). [d2l.ai 15.1](https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec.html)"
+  ],
+  "source_links": [
+    "https://web.stanford.edu/~jurafsky/slp3/",
+    "https://nlp.stanford.edu/IR-book/",
+    "https://arxiv.org/abs/1510.00726",
+    "https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec.html"
+  ],
+  "practice": "in numpy, compute the dot product, cosine similarity and Euclidean distance for three toy vectors and for two one-hot vectors; then normalize the vectors and check that dot product equals cosine.",
+  "short": "\"Why 'cat' and 'democracy' look equally different to a computer.\" (one-hot vectors)",
+  "word_count": 872,
+  "word_count_handson": 197
+}

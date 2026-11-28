@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Cold open",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "The Arrow: a 2D plane",
+      "role": "beat1"
+    },
+    {
+      "scene": "s05",
+      "title": "Every word equally different",
+      "role": "beat2"
+    },
+    {
+      "scene": "s07",
+      "title": "The Dial appears under the",
+      "role": "beat3"
+    },
+    {
+      "scene": "s10",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s11",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s13",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

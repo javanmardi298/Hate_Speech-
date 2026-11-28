@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "What gets lost in the",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "who · wrote · moby",
+      "role": "beat1"
+    },
+    {
+      "scene": "s04",
+      "title": "bi-encoder · fast, coarse",
+      "role": "beat2"
+    },
+    {
+      "scene": "s06",
+      "title": "Side by side: a dense",
+      "role": "beat3"
+    },
+    {
+      "scene": "s08",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s09",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s11",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

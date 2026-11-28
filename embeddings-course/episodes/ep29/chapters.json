@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Cold open",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "memory",
+      "role": "beat1"
+    },
+    {
+      "scene": "s05",
+      "title": "dimensions: 256",
+      "role": "beat2"
+    },
+    {
+      "scene": "s08",
+      "title": "binary alone ≈ 92.5%",
+      "role": "beat3"
+    },
+    {
+      "scene": "s10",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s11",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s13",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

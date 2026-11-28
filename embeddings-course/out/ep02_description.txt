@@ -1,0 +1,24 @@
+By the end of this episode you can explain one-hot encoding and why it fails, compute a dot product and a cosine similarity by hand, and say when cosine and distance disagree.
+
+Chapters
+00:00 Cold open
+00:42 The Arrow: a 2D plane
+01:55 Every word equally different
+02:59 The Dial appears under the
+04:23 A common mistake
+05:04 Hands-on in Python
+06:42 Recap and next
+
+Sources (textbooks and papers)
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 5 "Embeddings" (cosine similarity). https://web.stanford.edu/~jurafsky/slp3/
+- Manning, Raghavan & Schütze (2008), Introduction to Information Retrieval, Ch. 6 (vector space model and cosine). https://nlp.stanford.edu/IR-book/
+- Goldberg (2016). A Primer on Neural Network Models for Natural Language Processing (one-hot versus dense features). https://arxiv.org/abs/1510.00726
+- Zhang et al., Dive into Deep Learning, Sec. 15.1 (why one-hot vectors are a bad choice). https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec.html
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module1.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

@@ -1,0 +1,28 @@
+By the end of this episode you can explain averaging and SIF, doc2vec, Skip-Thought, InferSent and the Universal Sentence Encoder, and say what each one misses.
+
+Chapters
+00:00 So how do you turn
+00:44 a cat is sitting on
+01:54 ¶42
+03:03 u, v, |u − v|
+04:40 A common mistake
+05:08 Hands-on in Python
+06:40 Recap and next
+
+Sources (textbooks and papers)
+- Arora, S., Liang, Y. & Ma, T. (2017). A Simple but Tough-to-Beat Baseline for Sentence Embeddings. ICLR. https://openreview.net/forum?id=SyK00v5xx
+- Le, Q. & Mikolov, T. (2014). Distributed Representations of Sentences and Documents. ICML. https://arxiv.org/abs/1405.4053
+- Lau, J. H. & Baldwin, T. (2016). An Empirical Evaluation of doc2vec with Practical Insights into Document Embedding Generation. RepL4NLP. https://aclanthology.org/W16-1609/
+- Kiros, R. et al. (2015). Skip-Thought Vectors. NeurIPS. https://arxiv.org/abs/1506.06726
+- Conneau, A., Kiela, D., Schwenk, H., Barrault, L. & Bordes, A. (2017). Supervised Learning of Universal Sentence Representations from Natural Language Inference Data (InferSent). EMNLP. https://aclanthology.org/D17-1070/
+- Bowman, S., Angeli, G., Potts, C. & Manning, C. (2015). A large annotated corpus for learning natural language inference (SNLI). EMNLP. https://aclanthology.org/D15-1075/
+- Cer, D. et al. (2018). Universal Sentence Encoder. https://arxiv.org/abs/1803.11175
+- Conneau, A. & Kiela, D. (2018). SentEval: An Evaluation Toolkit for Universal Sentence Representations. LREC. https://aclanthology.org/L18-1269/
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module4.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

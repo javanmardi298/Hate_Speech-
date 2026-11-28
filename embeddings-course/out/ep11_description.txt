@@ -1,0 +1,27 @@
+By the end of this episode you can explain vector-offset analogies, how the standard analogy test is scored, and three reasons analogy results overstate what embeddings know.
+
+Chapters
+00:00 Cold open
+00:37 man
+01:46 Athens : Greece :: Oslo
+02:53 shortcut
+04:25 A common mistake
+04:45 Hands-on in Python
+06:37 Recap and next
+
+Sources (textbooks and papers)
+- Mikolov, T., Yih, W. & Zweig, G. (2013c). Linguistic Regularities in Continuous Space Word Representations. NAACL. https://aclanthology.org/N13-1090/
+- Mikolov et al. (2013a) (the Google analogy dataset). https://arxiv.org/abs/1301.3781
+- Levy, O. & Goldberg, Y. (2014). Linguistic Regularities in Sparse and Explicit Word Representations (3CosMul). CoNLL. https://aclanthology.org/W14-1618/
+- Linzen, T. (2016). Issues in evaluating semantic spaces using word analogies. RepEval workshop. https://aclanthology.org/W16-2503/
+- Gladkova, A., Drozd, A. & Matsuoka, S. (2016). Analogy-based detection of morphological and semantic relations with word embeddings (the BATS dataset). NAACL SRW. https://aclanthology.org/N16-2002/
+- Nissim, M., van Noord, R. & van der Goot, R. (2020). Fair Is Better than Sensational: Man Is to Doctor as Woman Is to Doctor. Computational Linguistics 46(2). https://arxiv.org/abs/1905.09866
+- Zhang et al., Dive into Deep Learning, Sec. 15.7 "Word Similarity and Analogy". https://d2l.ai/chapter_natural-language-processing-pretraining/similarity-analogy.html
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module3.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

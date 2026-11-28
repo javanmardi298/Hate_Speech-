@@ -1,0 +1,380 @@
+{
+  "episode": 28,
+  "engine": "estimate",
+  "estimated": true,
+  "voice": {
+    "wpm": 130
+  },
+  "seed": 1028,
+  "total_sec": 442.686,
+  "speech_sec": 393.691,
+  "words": 851,
+  "wpm": 129.7,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 0.0,
+      "end": 23.149,
+      "lead_in": 1.231
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 23.149,
+      "end": 40.334,
+      "lead_in": 3.5
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 40.334,
+      "end": 86.165,
+      "lead_in": 1.315
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 86.165,
+      "end": 117.058,
+      "lead_in": 1.449
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 117.058,
+      "end": 151.843,
+      "lead_in": 1.273
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 151.843,
+      "end": 192.278,
+      "lead_in": 1.012
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 192.278,
+      "end": 236.844,
+      "lead_in": 1.387
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 236.844,
+      "end": 255.413,
+      "lead_in": 1.465
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 255.413,
+      "end": 279.332,
+      "lead_in": 1.465
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 279.332,
+      "end": 340.156,
+      "lead_in": 1.287
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 340.156,
+      "end": 386.888,
+      "lead_in": 1.446
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 386.888,
+      "end": 422.686,
+      "lead_in": 1.087
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 422.686,
+      "end": 442.686,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 1.231,
+      "end": 10.0,
+      "text": "Ask a question in Persian, and get the best answer from an article written in English... or in German."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 10.0,
+      "end": 10.387
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 10.387,
+      "end": 22.849,
+      "text": "For that to work, the question and the answers have to land in the same place, even though they share no words, and not even an alphabet."
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 26.649,
+      "end": 40.034,
+      "text": "So far: mostly English, mostly short texts, and only text. Today we widen the frame. Multilingual embeddings, long documents, and embeddings that put images and words in one space."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 41.649,
+      "end": 52.264,
+      "text": "Multilingual sentence embeddings put sentences from many languages into one space, so that a sentence and its translation get nearly the same vector."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 52.264,
+      "end": 52.634
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 52.634,
+      "end": 85.865,
+      "text": "LASER, from Mikel Artetxe and Holger Schwenk at Facebook, trained a single encoder across ninety-three languages by learning to translate, and used the encoder's output as a language-independent sentence vector. LaBSE, from Fangxiaoyu Feng and colleagues at Google, trained a BERT-style dual encoder on translation pairs with in-batch negatives, the idea from episode twenty-two, across more than a hundred languages. Both became standard tools for finding translated sentence pairs on the web."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 87.614,
+      "end": 115.768,
+      "text": "Today's general-purpose embedders are mostly multilingual from the start. Multilingual E5 extended the E5 recipe to around a hundred languages. And in the broad multilingual evaluation of the MMTEB benchmark, its instruction-tuned large version came out as the best publicly available model across languages at the time of the study, ahead of much larger LLM-based models on that wide view."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "pause",
+      "start": 115.768,
+      "end": 116.758
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 118.331,
+      "end": 138.639,
+      "text": "Second: length. Classic BERT-based embedders read at most five hundred and twelve tokens, roughly a page. Anything longer was simply cut off. Newer models stretch this. Jina's second-generation embeddings and BGE-M3 handle about eight thousand tokens, and some recent models go to thirty-two thousand."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 138.639,
+      "end": 139.081
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 139.081,
+      "end": 151.543,
+      "text": "But one vector for a fifty-page document is a blurry summary. So in practice, long documents are split into chunks, and each chunk gets its own vector."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 152.855,
+      "end": 163.932,
+      "text": "Chunking creates its own problem. A chunk that says \"It was founded in nineteen ninety-eight\" has lost the company name mentioned three pages earlier."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 163.932,
+      "end": 164.286
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 164.286,
+      "end": 191.978,
+      "text": "Two recent fixes. Late chunking, proposed by researchers at Jina AI, runs the whole document through a long-context model first, and only then pools the token vectors into chunk vectors, so every chunk carries context from the whole document. Contextual retrieval, described by Anthropic, adds a short, model-written description of where the chunk sits in the document before embedding it."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 193.665,
+      "end": 216.28,
+      "text": "Third: images. In two thousand twenty-one, OpenAI's CLIP trained an image encoder and a text encoder together on four hundred million image–caption pairs from the web, with exactly the contrastive objective we know: each image should match its own caption more than every other caption in the batch."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 216.28,
+      "end": 216.698
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 216.698,
+      "end": 236.544,
+      "text": "The result is one shared space for pictures and words. You can search images with text. You can classify an image by comparing it with descriptions like \"a photo of a dog\", even for categories the model was never explicitly trained to recognize."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 238.309,
+      "end": 254.001,
+      "text": "The newest models embed whole document pages as images, charts and tables included, in the same space as text. Jina's fourth-generation model, for example, offers both single-vector and late-interaction outputs for text and images."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 254.001,
+      "end": 255.113
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 256.878,
+      "end": 279.032,
+      "text": "A common mistake: assuming a \"multilingual\" model is equally good in every language. Quality usually drops for languages with less training data, and for scripts or dialects that are rare on the web. Benchmarks like MMTEB exist precisely to show those gaps. Check your own languages specifically."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 280.619,
+      "end": 285.234,
+      "text": "Two small experiments: one across languages, and one across modalities."
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "beat",
+      "start": 285.234,
+      "end": 285.583
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 285.583,
+      "end": 308.66,
+      "text": "The first panel takes fifty English sentences with their German and Persian translations, in the same order. LaBSE embeds all of them into one space. For each English sentence, we find the nearest German sentence and check whether it's the true translation, and then we do the same for Persian."
+    },
+    {
+      "id": "s10_k04",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "para",
+      "start": 308.66,
+      "end": 308.88
+    },
+    {
+      "id": "s10_k05",
+      "scene": "s10",
+      "type": "speech",
+      "start": 308.88,
+      "end": 313.495,
+      "text": "Before you look: will Persian score as well as German?"
+    },
+    {
+      "id": "s10_k06",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 313.495,
+      "end": 315.856
+    },
+    {
+      "id": "s10_k07",
+      "scene": "s10",
+      "type": "speech",
+      "start": 315.856,
+      "end": 339.856,
+      "text": "On simple sentences like these, both are often high, but check carefully. If one language scores lower, look at which sentences fail. Long sentences, idioms, names and numbers are the usual suspects. And with only fifty sentences, a single mistake moves the score by two percentage points, so don't over-read small differences."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 341.602,
+      "end": 365.14,
+      "text": "The second panel uses CLIP, through the same library. We embed a folder of your own photos once, then search them with a sentence: \"a dog playing in the snow\". No labels, no tags, no captions. Your photos were never paired with any text; the model's shared space does the matching."
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "para",
+      "start": 365.14,
+      "end": 365.357
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 365.357,
+      "end": 386.588,
+      "text": "Try odd queries: colors, moods, \"a blurry photo\". Some work surprisingly well. Others fail in revealing ways. CLIP can be confused by counting, by negation, and by text written inside an image. Every one of those failures connects to the limits we'll study in episode thirty-one."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 387.975,
+      "end": 411.513,
+      "text": "Let's recap. Multilingual embedders map translations to nearby vectors, from LASER and LaBSE to multilingual E5. Long-context models read thousands of tokens, but chunking is still standard, improved by late chunking and contextual retrieval. And contrastive training on image–text pairs, starting with CLIP, built shared spaces for pictures and words."
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "para",
+      "start": 411.513,
+      "end": 411.771
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 411.771,
+      "end": 422.386,
+      "text": "Next: making embeddings cheap. How can a vector shrink from a thousand numbers to sixty-four, or even to single bits, and still work?"
+    }
+  ]
+}

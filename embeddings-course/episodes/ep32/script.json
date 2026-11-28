@@ -1,0 +1,527 @@
+{
+  "episode": 32,
+  "title": "Capstone: Choosing, Fine-tuning and Shipping an Embedding Model",
+  "module": 8,
+  "module_title": "The state of the art",
+  "target": "7–8 min",
+  "goals": "run the full workflow for a real embedding system: define the requirements, build a test set, compare baselines, choose and fine-tune a model, and ship it with versioning, monitoring and privacy safeguards.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "The empty Meaning Map from Episode 1. One by one, the motifs of the series fly in and settle around it: Arrow, Window, Grid, Dial, Loop, Library.",
+      "motifs": [
+        "MeaningMap",
+        "Arrow",
+        "Grid",
+        "Dial"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Thirty-one episodes ago, we asked how a computer could know that \"cat\" is closer to \"dog\" than to \"carburetor.\""
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "We've come a long way since then. Today, we'll use all of it to build something real."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 32”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 32"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Here's the project: a search box for a help center with ten thousand articles, in English and German. People type questions, and we must return the right article. Six steps."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Step card “1 · Define the job”. A checklist fills in: “languages”, “query style”, “document length”, “speed”, “cost”, “where it runs”, “privacy”, “license”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "1 · Define the job",
+        "languages",
+        "query style",
+        "document length",
+        "speed",
+        "cost",
+        "where it runs",
+        "privacy",
+        "license"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Step one: define the job before you touch a model. Which languages? Short questions or long ones? How long are the articles? How fast must results appear, and at what cost? Can the data leave your servers, or must the model run on your own machines? And which licenses allow your use?"
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "These answers will rule out half the leaderboard before you start."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Step card “2 · Build the test”. A notebook page with a hundred query rows, each linked to one or more article IDs. Two metric badges: “recall@10”, “nDCG@10”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "2 · Build the test",
+        "recall@10",
+        "nDCG@10"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Step two: build your test set first. A hundred real questions from search logs or support tickets, each paired with the articles that answer it. If you don't have logs, write questions yourself, or let a language model draft them, and check every one by hand."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "This is the benchmark from episode thirty that really matters."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Step card “3 · Baselines”. A bar chart builds, marked “illustrative”: “BM25”, “small embedder”, “large embedder”, “hybrid”, “hybrid + reranker”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "3 · Baselines",
+        "illustrative",
+        "BM25",
+        "small embedder",
+        "large embedder",
+        "hybrid",
+        "hybrid + reranker"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Step three: baselines. Start with BM25. Then a small open embedder, and a larger one. Then hybrid search, fusing keyword and dense results with reciprocal rank fusion. Then a cross-encoder reranker on the top candidates."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Quite often, a modest embedder inside a hybrid pipeline with a reranker beats the biggest model on its own. Measure; don't assume."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Step card “4 · Choose”. A model card zooms in with highlighted fields: “license”, “languages”, “max tokens”, “prefix or instruction”, “pooling”, “Matryoshka dims”, “quantization”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "4 · Choose",
+        "license",
+        "languages",
+        "max tokens",
+        "prefix or instruction",
+        "pooling",
+        "Matryoshka dims",
+        "quantization"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Step four: choose the model with your test set in one hand and the model card in the other. Check the license, the languages, the maximum input length, the required prefixes or instructions, and whether it supports truncation and quantization. Remember episode twenty-six: a missing prefix can quietly cost you."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "Step card “5 · Fine-tune, if needed”. Articles flow into a language model that writes questions; a filter drops the bad ones; the pairs feed a training loop with in-batch negatives; mined hard negatives join in, and a few false negatives are caught and discarded. A nesting-doll icon marks the loss.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "5 · Fine-tune, if needed"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Step five: fine-tune, but only if the gap is worth it. Without labeled data, borrow the idea behind GPL, InPars and Promptagator: let a language model generate questions for your own documents. Promptagator showed that with no more than eight examples, prompting could create training data good enough for simple dual-encoder retrievers to beat heavily engineered models trained on MS MARCO."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "Then train with the contrastive recipe from episode twenty-two: in-batch negatives plus mined hard negatives, with the false ones filtered out. Wrap the loss in Matryoshka training, and you get vectors you can truncate later. The Sentence Transformers library has all of these building blocks."
+        },
+        {
+          "id": "s07_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k05",
+          "type": "speech",
+          "text": "And keep checking your held-out test set, including general questions, so you don't fix one problem by creating another."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "Step card “6 · Ship”. Two paths animate. Documents: “chunk” → “embed in batches” → “normalize” → “quantize” → “index (HNSW)”. Queries: “add prefix” → “embed” → “top 100” → “fuse with BM25” → “rerank top 20” → “results”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "6 · Ship",
+        "chunk",
+        "embed in batches",
+        "normalize",
+        "quantize",
+        "index (HNSW)",
+        "add prefix",
+        "embed",
+        "top 100",
+        "fuse with BM25",
+        "rerank top 20",
+        "results"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Step six: ship it. Documents are chunked, embedded in batches, normalized, optionally quantized, and indexed, for example with HNSW. At query time: add the right prefix, embed, fetch the top hundred approximate neighbors, fuse them with keyword results, rerank the top twenty, and return."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "A tag is stapled to the index: “model · version · prefix · pooling · chunking”. A small dashboard shows three lights: “ANN recall”, “latency”, “test-set score”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "model · version · prefix · pooling · chunking",
+        "ANN recall",
+        "latency",
+        "test-set score"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Then run it responsibly. Store the model name, version, prefixes, pooling, normalization and chunking settings next to the index. Monitor approximate-search recall, latency and your test-set score over time. Protect the vector store like the text itself, and when a person's data must be deleted, delete their vectors too. And repeat a bias check with group-swapped queries, like the tests from episode thirteen."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A configuration card types in, field by field; when it is complete, it clips itself to the side of an empty index box like a label.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import json, faiss",
+          "from sentence_transformers import SentenceTransformer",
+          "",
+          "config = {\"model\": \"intfloat/multilingual-e5-base\", \"revision\": REV,",
+          "          \"query_prefix\": \"query: \", \"doc_prefix\": \"passage: \",",
+          "          \"normalize\": True, \"chunk_tokens\": 256, \"overlap\": 32}",
+          "model = SentenceTransformer(config[\"model\"], revision=REV)"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Here's the skeleton of the whole system, in three panels."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The first panel is a configuration, and it comes before anything else. It records the model name, the exact model revision, both prefixes, whether the vectors are normalized, and how the documents are chunked. Then the model is loaded from exactly that revision."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Help-center chunks pour into the index box, which fills with glowing points; the box and its label are saved together as two files side by side.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "vecs = model.encode([config[\"doc_prefix\"] + c for c in chunks],",
+          "                    normalize_embeddings=True)",
+          "index = faiss.IndexHNSWFlat(vecs.shape[1], 32)",
+          "index.add(vecs)",
+          "faiss.write_index(index, \"help_center.index\")",
+          "json.dump(config, open(\"help_center.index.json\", \"w\"), indent=2)"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "The second panel embeds every chunk with the passage prefix, builds an HNSW index, and saves the index together with its configuration file. Six months from now, when someone asks how this index was made, the answer sits right beside it."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "visual": "The Notebook, third panel. The six step cards from this episode line up as a pipeline; a question travels through them, and ten result cards come out the other end.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 3,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def search(question, k=10):",
+          "    q = model.encode(config[\"query_prefix\"] + question,",
+          "                     normalize_embeddings=True)",
+          "    _, dense = index.search(q[None, :], 100)",
+          "    lexical = bm25_search(question, 100)           # Episode 23",
+          "    top = rrf(list(dense[0]), list(lexical))[:20]  # hybrid fusion",
+          "    s = reranker.predict([(question, chunks[c]) for c in top])",
+          "    return [top[i] for i in s.argsort()[::-1][:k]]"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "The third panel is the search function: the query side of this episode, compressed. Embed the question with the query prefix. Fetch a hundred neighbors from the dense index, and a hundred from BM25. Fuse them. Rerank the top twenty with a cross-encoder. Return the best ten."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Quick check before we move on. If you switch to a newer embedding model next year, which of these files must you rebuild?"
+        },
+        {
+          "id": "s12_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s12_k05",
+          "type": "speech",
+          "text": "The vector index and its configuration, every single vector. The BM25 index can stay as it is. Keep that answer in mind, because it's exactly the mistake we're about to look at."
+        },
+        {
+          "id": "s12_k06",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k07",
+          "type": "speech",
+          "text": "The capstone notebook wraps all of this into a small project: your own test set, the baselines, an optional fine-tuning run, and a final table to publish. It's the kind of project you can put in a portfolio."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "scene",
+      "visual": "Two Meaning Maps from two different models are overlaid; the same word lands in two unrelated places. Red lines join old and new vectors inside one index. “On-screen: New model? Re-embed everything.”",
+      "motifs": [
+        "MeaningMap"
+      ],
+      "onscreen": [
+        "New model? Re-embed everything."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s13_k01",
+          "type": "speech",
+          "text": "The common mistake: upgrading the model only for new documents. Vectors from different models, or even different versions of the same model, live in different spaces. Mixing them in one index silently breaks search. Change the model, re-embed everything."
+        },
+        {
+          "id": "s13_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "scene",
+      "visual": "The whole series in fifteen seconds: one-hot → co-occurrence → PMI and SVD → word2vec, GloVe, fastText → subwords → ELMo and BERT → SBERT and SimCSE → DPR, ColBERT, SPLADE → E5, GTE, BGE → LLM embedders → Matryoshka and quantization → benchmarks and limits. Everything folds back into the Meaning Map.",
+      "motifs": [
+        "MeaningMap"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s14_k01",
+          "type": "speech",
+          "text": "Let's look back. We started by counting neighbors, compressed the counts into dense vectors, and then learned vectors by prediction. Context made them change with every sentence. Contrastive learning taught them what to pull together and what to push apart. Search taught us speed and scale, and large language models brought new power, at a new cost."
+        },
+        {
+          "id": "s14_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s14_k03",
+          "type": "speech",
+          "text": "Through all of it, one idea held: meaning, learned from context and contrast, stored as geometry."
+        },
+        {
+          "id": "s14_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s14_k05",
+          "type": "speech",
+          "text": "Thank you for learning with me. If you'd like a follow-up series, maybe retrieval-augmented generation from end to end, tell me in the comments."
+        },
+        {
+          "id": "s14_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s14_k07",
+          "type": "speech",
+          "text": "Now go build something."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "kind": "end_screen",
+      "visual": "End screen with the series playlist.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Wang, K., Thakur, N., Reimers, N. & Gurevych, I. (2022). GPL: Generative Pseudo Labeling for Unsupervised Domain Adaptation of Dense Retrieval. *NAACL*. [arXiv:2112.07577](https://arxiv.org/abs/2112.07577)",
+    "Bonifacio, L., Abonizio, H., Fadaee, M. & Nogueira, R. (2022). InPars: Data Augmentation for Information Retrieval using Large Language Models. [arXiv:2202.05144](https://arxiv.org/abs/2202.05144)",
+    "Dai, Z. et al. (2023). Promptagator: Few-shot Dense Retrieval From 8 Examples. *ICLR*. [arXiv:2209.11755](https://arxiv.org/abs/2209.11755)",
+    "Aarsen, T. (2024). Training and Finetuning Embedding Models with Sentence Transformers v3. Hugging Face blog. [huggingface.co/blog/train-sentence-transformers](https://huggingface.co/blog/train-sentence-transformers)",
+    "Sentence Transformers documentation: [Training Overview](https://sbert.net/docs/training/overview.html) and [Loss Overview](https://sbert.net/docs/training/loss_overview.html)",
+    "Cormack, G., Clarke, C. & Büttcher, S. (2009). Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. *SIGIR*. [doi.org/10.1145/1571941.1572114](https://doi.org/10.1145/1571941.1572114)",
+    "Nogueira, R. & Cho, K. (2019). Passage Re-ranking with BERT. [arXiv:1901.04085](https://arxiv.org/abs/1901.04085)",
+    "Lewis, P. et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. *NeurIPS*. [arXiv:2005.11401](https://arxiv.org/abs/2005.11401)",
+    "Morris, J. X. et al. (2023). Text Embeddings Reveal (Almost) As Much As Text. *EMNLP*. [arXiv:2310.06816](https://arxiv.org/abs/2310.06816)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 11 \"Information Retrieval and RAG\". [Book site](https://web.stanford.edu/~jurafsky/slp3/)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2112.07577",
+    "https://arxiv.org/abs/2202.05144",
+    "https://arxiv.org/abs/2209.11755",
+    "https://huggingface.co/blog/train-sentence-transformers",
+    "https://sbert.net/docs/training/overview.html",
+    "https://sbert.net/docs/training/loss_overview.html",
+    "https://doi.org/10.1145/1571941.1572114",
+    "https://arxiv.org/abs/1901.04085",
+    "https://arxiv.org/abs/2005.11401",
+    "https://arxiv.org/abs/2310.06816",
+    "https://web.stanford.edu/~jurafsky/slp3/"
+  ],
+  "practice": "on a BEIR dataset such as SciFact or FiQA, or on your own documents: build a 100-query test set; compare BM25, two embedders, hybrid fusion and a cross-encoder reranker; fine-tune the better embedder on LLM-generated questions with in-batch negatives, mined hard negatives and a Matryoshka loss; then quantize and index with HNSW. Report nDCG@10, recall@10, latency and memory in one table, and publish the notebook.",
+  "short": "\"The six-step checklist for shipping semantic search.\"",
+  "word_count": 898,
+  "word_count_handson": 234
+}

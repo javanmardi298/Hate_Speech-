@@ -1,0 +1,26 @@
+By the end of this episode you can explain negative sampling, the three-quarter-power noise distribution, subsampling of frequent words, hierarchical softmax and phrase detection, and why negative sampling is not a true probability model.
+
+Chapters
+00:00 Cold open
+00:41 (fox, quick) · real →
+01:57 the
+03:33 about 17 decisions, not 100,000
+04:36 A common mistake
+04:59 Hands-on in Python
+06:48 Recap and next
+
+Sources (textbooks and papers)
+- Mikolov et al. (2013b). Distributed Representations of Words and Phrases and their Compositionality (negative sampling, subsampling, phrases). https://arxiv.org/abs/1310.4546
+- Goldberg, Y. & Levy, O. (2014). word2vec Explained: Deriving Mikolov et al.'s Negative-Sampling Word-Embedding Method. https://arxiv.org/abs/1402.3722
+- Gutmann, M. & Hyvärinen, A. (2010). Noise-Contrastive Estimation: A New Estimation Principle for Unnormalized Statistical Models. AISTATS. https://proceedings.mlr.press/v9/gutmann10a.html
+- Morin, F. & Bengio, Y. (2005). Hierarchical Probabilistic Neural Network Language Model. AISTATS. https://proceedings.mlr.press/r5/morin05a.html
+- Zhang et al., Dive into Deep Learning, Sec. 15.2 "Approximate Training". https://d2l.ai/chapter_natural-language-processing-pretraining/approx-training.html
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 5. https://web.stanford.edu/~jurafsky/slp3/
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module2.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

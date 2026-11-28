@@ -1,0 +1,60 @@
+{
+  "episode": 6,
+  "date": "2026-11-28T09:04:24",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s11",
+      "panel": 1,
+      "code": [
+        "from gensim.models import Word2Vec",
+        "from gensim.models.word2vec import Text8Corpus",
+        "",
+        "corpus = Text8Corpus(\"text8\")",
+        "for sg in (0, 1):                            # 0 = CBOW, 1 = skip-gram",
+        "    for window in (2, 10):",
+        "        m = Word2Vec(corpus, vector_size=100, window=window, sg=sg,",
+        "                     min_count=5, workers=4, seed=0)",
+        "        print(sg, window, [w for w, _ in m.wv.most_similar(\"wolf\")][:5])",
+        "        if sg == 1 and window == 10: m.save(\"w2v_skipgram_w10.model\")"
+      ],
+      "status": "ok",
+      "seconds": 378.16,
+      "output": [
+        "0 2 ['frog', 'robe', 'eyed', 'bearded', 'pink']",
+        "0 10 ['lion', 'eyed', 'lizard', 'haired', 'winged']",
+        "1 2 ['howlin', 'halfdan', 'bionic', 'eyed', 'sexy']",
+        "1 10 ['shepherd', 'howlin', 'tomte', 'ghouls', 'werewolves']"
+      ],
+      "output_trimmed": false,
+      "output_full": "0 2 ['frog', 'robe', 'eyed', 'bearded', 'pink']\n0 10 ['lion', 'eyed', 'lizard', 'haired', 'winged']\n1 2 ['howlin', 'halfdan', 'bionic', 'eyed', 'sexy']\n1 10 ['shepherd', 'howlin', 'tomte', 'ghouls', 'werewolves']\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

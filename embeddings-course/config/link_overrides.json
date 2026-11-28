@@ -1,0 +1,4 @@
+{
+  "notes": "Links that block automated checks (HTTP 403/429) but were opened by hand. Format: URL -> date checked (YYYY-MM-DD).",
+  "checked_by_hand": {}
+}

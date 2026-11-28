@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Cold open",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "(fox, quick) · real →",
+      "role": "beat1"
+    },
+    {
+      "scene": "s06",
+      "title": "the",
+      "role": "beat2"
+    },
+    {
+      "scene": "s08",
+      "title": "about 17 decisions, not 100,000",
+      "role": "beat3"
+    },
+    {
+      "scene": "s11",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s12",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s14",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

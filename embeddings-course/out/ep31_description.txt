@@ -1,0 +1,33 @@
+By the end of this episode you can explain the dimension-bound limit on single-vector retrieval shown by the LIMIT study, recognize three practical weak spots (negation, reasoning, exact matches), treat embeddings as sensitive data, and summarize the open directions named by recent surveys.
+
+Chapters
+00:00 The question: Who likes apples?
+00:43 dimensions
+02:55 not
+04:04 A vector on the Meaning
+06:13 A common mistake
+06:30 Hands-on in Python
+07:43 Recap and next
+
+Sources (textbooks and papers)
+- Weller, O., Boratko, M., Naim, I. & Lee, J. (2026). On the Theoretical Limitations of Embedding-Based Retrieval. ICLR. https://arxiv.org/abs/2508.21038
+- Weller, O., Lawrie, D. & Van Durme, B. (2024). NevIR: Negation in Neural Information Retrieval. EACL. https://aclanthology.org/2024.eacl-long.139/
+- van den Elsen, C. et al. (2025). Reproducing NevIR: Negation in Neural Information Retrieval. SIGIR. https://arxiv.org/abs/2502.13506
+- Su, H. et al. (2025). BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval. ICLR. https://arxiv.org/abs/2407.12883
+- Shao, R. et al. (2025). ReasonIR: Training Retrievers for Reasoning Tasks. https://arxiv.org/abs/2504.20595
+- Weller, O. et al. (2025). Promptriever: Instruction-Trained Retrievers Can Be Prompted Like Language Models. ICLR. https://arxiv.org/abs/2409.11136
+- Morris, J. X., Kuleshov, V., Shmatikov, V. & Rush, A. M. (2023). Text Embeddings Reveal (Almost) As Much As Text. EMNLP. https://arxiv.org/abs/2310.06816
+- May, C. et al. (2019). On Measuring Social Biases in Sentence Encoders. NAACL. https://aclanthology.org/N19-1063/
+- Cao, H. (2024). Recent advances in universal text embeddings: A Comprehensive Review of Top-Performing Methods on the MTEB Benchmark. https://arxiv.org/abs/2406.01607
+- Nie, Z. et al. (2024). When Text Embedding Meets Large Language Model: A Comprehensive Survey. https://arxiv.org/abs/2412.09165
+- Tao, C. et al. (2025). LLMs are Also Effective Embedding Models: An In-depth Overview. https://arxiv.org/abs/2412.12591
+- Zhang, M. et al. (2025). On The Role of Pretrained Language Models in General-Purpose Text Embeddings: A Survey. https://arxiv.org/abs/2507.20783
+- Wei, Y., Song, T., Zhang, S. & Zhao, Y. (2026). A Survey of Reasoning-Intensive Retrieval: Progress and Challenges. ACL. https://arxiv.org/abs/2605.00063
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module8.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

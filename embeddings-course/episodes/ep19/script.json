@@ -1,0 +1,473 @@
+{
+  "episode": 19,
+  "title": "Inside BERT: Layers, Pooling and Probing",
+  "module": 4,
+  "module_title": "Sentences and context",
+  "target": "7–8 min",
+  "goals": "describe BERT's pre-training, choose layers and pooling to extract vectors, explain what probing studies found, and say why raw BERT vectors are poor for sentence similarity.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A sentence with one hidden token: “The chef tasted the [MASK] and added more salt.” Guesses float above the blank with probability bars: “soup”, “sauce”, “dish”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "The chef tasted the [MASK] and added more salt.",
+        "soup",
+        "sauce",
+        "dish"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Hide one word and ask a model to guess it from both sides. \"The chef tasted the... blank... and added more salt.\""
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Soup? Sauce? To answer, the model has to understand the whole sentence. Train on billions of puzzles like this, and you get BERT."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 19”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 19"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time, the Transformer. Today, BERT: the encoder that shaped NLP from two thousand eighteen on. How it was trained, what its embeddings look like, which ones to use, and what researchers found when they looked inside."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "About fifteen percent of the tokens in a sentence flip: most become “[MASK]”, a few become a random token, a few stay as they are. The model predicts the originals. Below, a second panel: two segments joined by “[SEP]” with a verdict “is next / not next”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "[MASK]",
+        "[SEP]",
+        "is next / not next"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "BERT, from Jacob Devlin and colleagues at Google, stands for Bidirectional Encoder Representations from Transformers. It was pre-trained with two tasks."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "The main one is masked language modeling. Pick about fifteen percent of the tokens. Most are replaced with a special mask token, some with a random token, and some are left unchanged. The model must recover the originals, using context from both sides at once."
+        },
+        {
+          "id": "s03_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s03_k05",
+          "type": "speech",
+          "text": "The second task was next-sentence prediction: given two segments of text, decide whether the second really followed the first. Later work, like RoBERTa, found this second task wasn't needed."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Two stacks side by side: “BERT-base · 12 layers · 768 numbers · 110M parameters” and “BERT-large · 24 layers · 1,024 numbers · 340M parameters”. A chip: “about 30,000 WordPiece tokens”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "BERT-base · 12 layers · 768 numbers · 110M parameters",
+        "BERT-large · 24 layers · 1,024 numbers · 340M parameters",
+        "about 30,000 WordPiece tokens"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "BERT came in two sizes. Base, with twelve layers and vectors of seven hundred and sixty-eight numbers. And large, with twenty-four layers and vectors of one thousand and twenty-four. Its vocabulary held about thirty thousand WordPiece tokens."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Input: “[CLS] the chef tasted the soup [SEP]”. Above every token, a column of 13 vectors appears: the input layer plus 12 Transformer layers. The top vector above “[CLS]” is highlighted.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "[CLS] the chef tasted the soup [SEP]",
+        "[CLS]"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "For each input, BERT gives you a vector for every token, at every layer: the input embedding layer plus twelve Transformer layers in the base model."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "At the front of every input sits a special token called CLS, short for classification. In pre-training, its top vector was used for next-sentence prediction. When BERT is fine-tuned for a classification task, that vector is the standard input to the classifier. So it's tempting to treat it as \"the sentence embedding\"."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Three pooling options animate one after another: “take the CLS vector”, “average all token vectors”, “take the maximum per dimension”. A layer selector clicks through “last”, “second-to-last”, “last four combined”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "take the CLS vector",
+        "average all token vectors",
+        "take the maximum per dimension",
+        "last",
+        "second-to-last",
+        "last four combined"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "To get one vector for a word or a sentence, you make two choices. Which layer? And how to pool the tokens: take the CLS vector, average all the token vectors, or take a maximum. For a word split into several pieces, you usually average its pieces."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "For word-level features, the original paper found that combining the last four layers worked best on a named-entity task, almost as well as fine-tuning the whole model."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A frozen BERT. A tiny linear classifier, the probe, clips onto one layer at a time and tries to predict parts of speech, syntax and coreference. A heat map shows lower layers best for parts of speech, middle layers for syntax, higher layers for relations between phrases.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "What do these vectors know? Researchers answer with probes: small, simple classifiers trained on frozen vectors to predict some property. If a simple probe succeeds, the information is easy to read out of the vectors.",
+          "emphasis": [
+            "probes"
+          ]
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "Ian Tenney and colleagues found that BERT's layers roughly follow the classic NLP pipeline: parts of speech in lower layers, syntax in the middle, and higher-level relations, like which phrases refer to the same thing, further up. The information overlaps a lot, but the trend is clear."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A dependency tree drawn over a sentence. After a linear transformation, the distances between the word vectors line up with the distances in the tree.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "John Hewitt and Christopher Manning found a structural probe: a linear transformation under which distances between word vectors approximate distances in the sentence's syntax tree."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "Anna Rogers, Olga Kovaleva and Anna Rumshisky gathered hundreds of findings like these in a survey with a memorable title: \"A Primer in BERTology\"."
+        },
+        {
+          "id": "s08_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "Two sentence pairs: a paraphrase pair and an unrelated pair. Raw BERT gives both pairs high cosine scores, nearly the same. Citation chip: “Reimers & Gurevych, 2019”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Reimers & Gurevych, 2019"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Now the surprise that matters most for this series. Take raw BERT vectors, either the CLS vector or the average of all tokens, and compare sentences with cosine similarity. The results are poor. In the Sentence-BERT paper, both did worse on standard similarity benchmarks than simply averaging GloVe vectors."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "BERT knows a lot about language. But its vector space isn't organized for comparing sentences with cosine. Next episode, we'll see why. The geometry of contextual space is strange."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "visual": "“On-screen: Raw CLS ≠ a sentence embedding.”",
+      "motifs": [],
+      "onscreen": [
+        "Raw CLS ≠ a sentence embedding."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "So here's the common mistake: using the CLS vector of a pre-trained BERT, as it is, as a sentence embedding for search or similarity. Without further training, it's one of the weakest options. It becomes useful after the model is trained for the task you care about."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A padded batch of three sentences appears as rows of token cells, with padding cells grayed out. The CLS cell of each row glows for one option; for the other, all non-gray cells pulse together and merge into one vector.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def embed(sentences, pooling):",
+          "    enc = tok(sentences, padding=True, truncation=True,",
+          "              return_tensors=\"pt\")",
+          "    with torch.no_grad():",
+          "        h = bert(**enc).last_hidden_state",
+          "    if pooling == \"cls\":",
+          "        return h[:, 0]                          # the first token",
+          "    mask = enc.attention_mask.unsqueeze(-1)     # 1 = real token",
+          "    return (h * mask).sum(1) / mask.sum(1)      # mean of real tokens"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's put raw BERT to the test it famously struggles with: sentence similarity."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "The first panel turns a batch of sentences into one vector each, in two ways. The \"cls\" option takes the vector of the special first token. The \"mean\" option averages all the token vectors, using the attention mask so that padding doesn't count. That mask line is easy to forget, and forgetting it quietly hurts your results."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Two bars, “CLS” and “mean”, rise on a Spearman scale from 0 to 1; a dashed reference line marks “averaged GloVe”.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "CLS",
+        "mean",
+        "averaged GloVe"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from datasets import load_dataset",
+          "from scipy.stats import spearmanr",
+          "import torch.nn.functional as F",
+          "",
+          "sts = load_dataset(\"sentence-transformers/stsb\", split=\"test\")",
+          "for pooling in (\"cls\", \"mean\"):",
+          "    a = embed(sts[\"sentence1\"], pooling)",
+          "    b = embed(sts[\"sentence2\"], pooling)",
+          "    cos = F.cosine_similarity(a, b)",
+          "    print(pooling, round(spearmanr(cos, sts[\"score\"])[0], 3))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "The second panel runs both options on the STS-B test set: about fourteen hundred sentence pairs with human similarity scores. For each pair we compute the cosine, and then the Spearman correlation with the human scores."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Here's the prediction. Which will score higher, the CLS token or the mean? And how will either compare with simply averaging GloVe vectors?"
+        },
+        {
+          "id": "s12_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s12_k05",
+          "type": "speech",
+          "text": "Mean pooling usually beats CLS by a clear margin. And in the Sentence-BERT paper, both did worse than plain averaged GloVe vectors. A model that understands sentences well enough to fill in blanks doesn't automatically produce vectors that compare well with cosine."
+        },
+        {
+          "id": "s12_k06",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k07",
+          "type": "speech",
+          "text": "The notebook also runs the probing experiment: a simple classifier that reads part-of-speech tags off different layers. Try it, and see which layers know the most about grammar."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s13_k01",
+          "type": "speech",
+          "text": "Let's recap. BERT was pre-trained with masked language modeling on huge amounts of text. It produces a contextual vector for every token at every layer. Probes show its layers capture a rough pipeline of linguistic information. But raw BERT vectors are poor for sentence similarity."
+        },
+        {
+          "id": "s13_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s13_k03",
+          "type": "speech",
+          "text": "Next: why? We'll look at the shape of contextual embedding space: a property called anisotropy, and how to fix it."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Devlin, J., Chang, M.-W., Lee, K. & Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. *NAACL*. [ACL Anthology N19-1423](https://aclanthology.org/N19-1423/)",
+    "Liu, Y. et al. (2019). RoBERTa: A Robustly Optimized BERT Pretraining Approach. [arXiv:1907.11692](https://arxiv.org/abs/1907.11692)",
+    "Tenney, I., Das, D. & Pavlick, E. (2019). BERT Rediscovers the Classical NLP Pipeline. *ACL*. [ACL Anthology P19-1452](https://aclanthology.org/P19-1452/)",
+    "Hewitt, J. & Manning, C. (2019). A Structural Probe for Finding Syntax in Word Representations. *NAACL*. [ACL Anthology N19-1419](https://aclanthology.org/N19-1419/)",
+    "Rogers, A., Kovaleva, O. & Rumshisky, A. (2020). A Primer in BERTology: What We Know About How BERT Works. *TACL* 8. [ACL Anthology 2020.tacl-1.54](https://aclanthology.org/2020.tacl-1.54/)",
+    "Reimers, N. & Gurevych, I. (2019). Sentence-BERT (comparison with raw BERT and GloVe averages). *EMNLP*. [ACL Anthology D19-1410](https://aclanthology.org/D19-1410/)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 9 \"Masked Language Models\". [Book site](https://web.stanford.edu/~jurafsky/slp3/)",
+    "Zhang et al., *Dive into Deep Learning*, Sec. 15.8 \"BERT\". [d2l.ai 15.8](https://d2l.ai/chapter_natural-language-processing-pretraining/bert.html)"
+  ],
+  "source_links": [
+    "https://aclanthology.org/N19-1423/",
+    "https://arxiv.org/abs/1907.11692",
+    "https://aclanthology.org/P19-1452/",
+    "https://aclanthology.org/N19-1419/",
+    "https://aclanthology.org/2020.tacl-1.54/",
+    "https://aclanthology.org/D19-1410/",
+    "https://web.stanford.edu/~jurafsky/slp3/",
+    "https://d2l.ai/chapter_natural-language-processing-pretraining/bert.html"
+  ],
+  "practice": "with `bert-base-uncased`, train a logistic-regression probe for part-of-speech tags on layers 1, 6 and 12; then compare raw BERT (CLS and mean pooling) with averaged GloVe on the STS-B benchmark.",
+  "short": "\"Why BERT's famous CLS vector is bad at comparing sentences.\"",
+  "word_count": 886,
+  "word_count_handson": 199
+}

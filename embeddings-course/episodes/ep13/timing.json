@@ -1,0 +1,443 @@
+{
+  "episode": 13,
+  "engine": "estimate",
+  "estimated": true,
+  "voice": {
+    "wpm": 130
+  },
+  "seed": 1013,
+  "total_sec": 463.656,
+  "speech_sec": 412.154,
+  "words": 893,
+  "wpm": 130.0,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 0.0,
+      "end": 22.954,
+      "lead_in": 1.453
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 22.954,
+      "end": 44.292,
+      "lead_in": 3.5
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 44.292,
+      "end": 78.209,
+      "lead_in": 1.344
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 78.209,
+      "end": 107.58,
+      "lead_in": 1.417
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 107.58,
+      "end": 165.113,
+      "lead_in": 1.284
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 165.113,
+      "end": 190.446,
+      "lead_in": 1.123
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 190.446,
+      "end": 227.028,
+      "lead_in": 1.318
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 227.028,
+      "end": 246.551,
+      "lead_in": 1.223
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 246.551,
+      "end": 283.013,
+      "lead_in": 1.165
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "start": 283.013,
+      "end": 308.226,
+      "lead_in": 1.375
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 308.226,
+      "end": 338.677,
+      "lead_in": 1.081
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "start": 338.677,
+      "end": 411.316,
+      "lead_in": 1.162
+    },
+    {
+      "id": "s13",
+      "kind": "recap",
+      "start": 411.316,
+      "end": 443.656,
+      "lead_in": 1.336
+    },
+    {
+      "id": "s14",
+      "kind": "end_screen",
+      "start": 443.656,
+      "end": 463.656,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 1.453,
+      "end": 12.991,
+      "text": "In two thousand sixteen, researchers asked word vectors trained on news articles to complete an analogy. Man is to computer programmer as woman is to..."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 12.991,
+      "end": 13.423
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 13.423,
+      "end": 22.654,
+      "text": "The answer that came back was \"homemaker\". Nobody designed those vectors to be biased. They learned it from the text."
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 26.454,
+      "end": 43.992,
+      "text": "Last time, we looked at how to evaluate embeddings for accuracy. Today, a different kind of evaluation. Embeddings learn from human text, and human text carries human stereotypes. How do we measure that? And can we remove it?"
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 45.636,
+      "end": 61.328,
+      "text": "Remember the distributional hypothesis: a word's vector reflects the company it keeps. If, in the training text, \"nurse\" appears near \"she\" more often, and \"engineer\" near \"he\", those patterns end up in the geometry."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 61.328,
+      "end": 61.755
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 61.755,
+      "end": 77.909,
+      "text": "The model isn't inventing stereotypes. It's compressing the statistics of the text it was given. But when those vectors are used inside search engines, hiring tools or translation systems, statistics can turn into unfair decisions."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 79.626,
+      "end": 96.241,
+      "text": "One way to measure bias is the direction trick from the analogy episode. Average the differences between pairs like \"he\" and \"she\", \"man\" and \"woman\". That gives a gender direction. Then project occupation words onto it."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 96.241,
+      "end": 96.665
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 96.665,
+      "end": 107.28,
+      "text": "In Tolga Bolukbasi and colleagues' analysis of vectors trained on Google News, many occupations had clear projections toward one side, matching common stereotypes."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 108.864,
+      "end": 120.864,
+      "text": "A second, more systematic method came in twenty seventeen from Aylin Caliskan, Joanna Bryson and Arvind Narayanan. It's called the Word Embedding Association Test, or WEAT."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 120.864,
+      "end": 121.207
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 121.207,
+      "end": 148.438,
+      "text": "WEAT borrows its design from a psychology test of implicit associations. You pick two sets of target words, say flowers and insects, and two sets of attribute words, say pleasant and unpleasant. Then you measure whether one target set sits, on average, closer to one attribute set than the other, and how big that difference is compared with chance."
+    },
+    {
+      "id": "s05_k04",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "para",
+      "start": 148.438,
+      "end": 148.715
+    },
+    {
+      "id": "s05_k05",
+      "scene": "s05",
+      "type": "speech",
+      "start": 148.715,
+      "end": 163.946,
+      "text": "They found that embeddings reproduced well-known human association patterns. Harmless ones, like flowers being more pleasant than insects. And harmful ones, like associations between groups of people and words for career or family."
+    },
+    {
+      "id": "s05_k06",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "pause",
+      "start": 163.946,
+      "end": 164.813
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 166.236,
+      "end": 186.544,
+      "text": "Can we remove it? Bolukbasi and colleagues proposed what's called hard debiasing. First, decide which words should be gender-neutral, like most job titles. Then remove their component along the gender direction. And make pairs like \"grandmother\" and \"grandfather\" equally distant from every neutral word."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 186.544,
+      "end": 186.915
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 186.915,
+      "end": 190.146,
+      "text": "After this, the projection test looks clean."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 191.764,
+      "end": 203.302,
+      "text": "But in two thousand nineteen, Hila Gonen and Yoav Goldberg showed that this is largely cosmetic. \"Lipstick on a pig\", as their title put it."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 203.302,
+      "end": 203.651
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 203.651,
+      "end": 226.728,
+      "text": "The bias isn't stored in one direction. After debiasing, words that were stereotypically linked to one gender still cluster together. And a simple classifier can still recover the original association from the \"debiased\" vectors. Removing one direction hides the most obvious signal, but the information is spread throughout the space."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 228.251,
+      "end": 246.251,
+      "text": "The problem didn't vanish with newer models. Tests adapted to sentence encoders found such associations there too, though less consistently. And because modern embedding models power search and retrieval, bias in the space can quietly shape what people find."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 247.716,
+      "end": 268.947,
+      "text": "One nuance about our opening example. Later work showed that some famous biased analogies depended on the evaluation method itself, for example on forbidding the answer from being one of the input words. In some cases, the unrestricted answer would simply have been the input word."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "beat",
+      "start": 268.947,
+      "end": 269.312
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 269.312,
+      "end": 281.774,
+      "text": "That doesn't make the bias unreal: projection tests and WEAT measure it in other ways. It means you should always check how a striking result was produced."
+    },
+    {
+      "id": "s09_k04",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 281.774,
+      "end": 282.713
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 284.388,
+      "end": 307.926,
+      "text": "And the common mistake: thinking bias can be fixed with one post-processing step. Measuring bias needs several tests. Debiasing has to be checked with probes that weren't used to design it. And the most effective fixes usually involve the training data and how the system is used, not just the vectors."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 309.307,
+      "end": 314.384,
+      "text": "WEAT takes only a few lines, so let's measure bias ourselves."
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "beat",
+      "start": 314.384,
+      "end": 314.839
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 314.839,
+      "end": 338.377,
+      "text": "The first panel defines two functions. The first asks how much closer a word is to one set of attribute words than to another, using average cosine similarity. The second compares two sets of target words, and turns the gap into an effect size, the same statistic Caliskan and colleagues reported."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 339.839,
+      "end": 355.07,
+      "text": "The second panel runs the classic sanity check: flowers and insects, against pleasant and unpleasant words, using short versions of the original word lists. Before you run it, what sign do you expect?"
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "predict",
+      "start": 355.07,
+      "end": 357.904
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 357.904,
+      "end": 369.904,
+      "text": "Positive, and large: flowers sit closer to pleasant words. Nobody is harmed by that one, and that's why it's a useful check that the test works."
+    },
+    {
+      "id": "s12_k04",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "para",
+      "start": 369.904,
+      "end": 370.172
+    },
+    {
+      "id": "s12_k05",
+      "scene": "s12",
+      "type": "speech",
+      "start": 370.172,
+      "end": 403.403,
+      "text": "The practice notebook then swaps in career and family words, and two sets of first names, and runs the same function. That's where the uncomfortable results appear. Then it applies hard debiasing, and repeats the clustering test from Gonen and Goldberg. Watch what happens. The bias score along the chosen direction falls, but the words can still be sorted into the old groups by their neighbors. The bias moved; it didn't disappear."
+    },
+    {
+      "id": "s12_k06",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "para",
+      "start": 403.403,
+      "end": 403.631
+    },
+    {
+      "id": "s12_k07",
+      "scene": "s12",
+      "type": "speech",
+      "start": 403.631,
+      "end": 411.016,
+      "text": "One caution: with lists this short, the numbers jump around. Always report which words you used."
+    },
+    {
+      "id": "s13_k01",
+      "scene": "s13",
+      "type": "speech",
+      "start": 412.652,
+      "end": 429.729,
+      "text": "Let's recap. Embeddings absorb the statistics of their training text, stereotypes included. We can measure bias with projections onto directions and with association tests like WEAT. But removing a single direction leaves most of the bias recoverable."
+    },
+    {
+      "id": "s13_k02",
+      "scene": "s13",
+      "type": "silence",
+      "kind": "para",
+      "start": 429.729,
+      "end": 429.971
+    },
+    {
+      "id": "s13_k03",
+      "scene": "s13",
+      "type": "speech",
+      "start": 429.971,
+      "end": 443.356,
+      "text": "Next: some words have many meanings, some concepts form hierarchies, and meanings change over time. A single vector per word struggles with all three. Let's see what researchers tried."
+    }
+  ]
+}

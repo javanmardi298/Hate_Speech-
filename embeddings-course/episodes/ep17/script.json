@@ -1,0 +1,444 @@
+{
+  "episode": 17,
+  "title": "Context Changes Everything: ELMo",
+  "module": 4,
+  "module_title": "Sentences and context",
+  "target": "7–8 min",
+  "goals": "explain what makes an embedding contextual, describe ELMo's bidirectional language model and layer mixing, and say what lower and higher layers capture.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Two sentences: “She sat on the river bank.” and “She deposited cash at the bank.” The word “bank” glows in each, and two separate dots appear on the Meaning Map: one near “river”, one near “money”.",
+      "motifs": [
+        "MeaningMap"
+      ],
+      "onscreen": [],
+      "labels": [
+        "She sat on the river bank.",
+        "She deposited cash at the bank.",
+        "bank",
+        "river",
+        "money"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "In episode fourteen, \"bank\" was stuck between two meanings. Now watch. In these two sentences, \"bank\" gets two different vectors, computed on the fly from the words around it."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "That's a contextual embedding."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 17”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 17"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Today: the shift from static embeddings to contextual ones, through the model that made it famous in two thousand eighteen. ELMo."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Left: a lookup table, one row per word. Right: a box labeled “f(sentence, position)” that takes a whole sentence and outputs one vector per word.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "f(sentence, position)"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Every embedding so far was a lookup table: one row per word, the same no matter the context. A contextual embedding is a function instead. It takes the whole sentence and returns a vector for each word in it. Same word, different sentence, different vector.",
+          "emphasis": [
+            "function"
+          ]
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "A year earlier, a model called CoVe had shown the idea could work, using vectors from a machine-translation encoder. ELMo turned it into a general recipe."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A sentence enters from the left. Each word's characters pass through a small character network, producing the first layer. Above it, two stacked layers of left-to-right arrows and two of right-to-left arrows.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "ELMo, from Matthew Peters and colleagues at the Allen Institute for AI, stands for Embeddings from Language Models. Its core is a language model trained on a large collection of text, but in both directions.",
+          "emphasis": [
+            "both"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "One LSTM reads the sentence left to right, predicting each next word. Another reads right to left, predicting each previous word. Each has two layers. And at the bottom, instead of a word lookup table, ELMo builds each token's first representation from its characters, so there are no unknown words."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "At the position of “bank”, three vectors stack up: “layer 0 · characters”, “layer 1”, “layer 2”. Three weights and a scale factor blend them into a single vector.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "bank",
+        "layer 0 · characters",
+        "layer 1",
+        "layer 2"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "So for every word in a sentence, ELMo gives you not one vector, but a stack. The character-based one, plus one from each LSTM layer, each combining the forward and the backward reading."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Which one should you use? ELMo's answer: let the task decide. Each downstream task learns its own weighted mix of the layers, plus an overall scale."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Layer 1 gets a tag “syntax · parts of speech”. Layer 2 gets a tag “meaning · word sense”. Small bars show different tasks putting their weight on different layers.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "syntax · parts of speech",
+        "meaning · word sense"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "The authors probed what each layer captures. The lower LSTM layer was better for syntax, like parts of speech. The top layer was better for meaning, like telling which sense of a word is being used."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A row of six task icons lights up one after another: “questions”, “entailment”, “roles”, “coreference”, “names”, “sentiment”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "questions",
+        "entailment",
+        "roles",
+        "coreference",
+        "names",
+        "sentiment"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Adding ELMo vectors to existing models improved results across a wide range of tasks at once: answering questions, textual entailment, labeling semantic roles, resolving coreference, finding names, and sentiment. It made a convincing case that you should pre-train a language model first, then reuse its internal representations."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "Around the same time, ULMFiT, from Jeremy Howard and Sebastian Ruder, showed a related idea: fine-tune the whole pre-trained language model on your task."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "Two stages joined by an arrow: “pre-train on lots of raw text” → “reuse for many tasks”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "pre-train on lots of raw text",
+        "reuse for many tasks"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "That two-stage pattern, pre-train on lots of raw text and then reuse it for specific tasks, is the foundation of everything that followed: BERT, GPT, and modern embedding models."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "“On-screen: Contextual ≠ a good sentence vector.”",
+      "motifs": [],
+      "onscreen": [
+        "Contextual ≠ a good sentence vector."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A common mistake: assuming that because ELMo gives great word vectors in context, averaging them gives a great sentence vector. Not necessarily. These models were trained to predict words, not to compare sentences. We'll meet this problem again with BERT, and see how it was solved."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Beside the helper function, the sentence “She sat on the river bank.” is split into tokens; an arrow picks out the row for “bank” from a tall stack of token vectors.",
+      "motifs": [
+        "Arrow",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "She sat on the river bank.",
+        "bank"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import torch",
+          "from transformers import AutoTokenizer, AutoModel",
+          "tok = AutoTokenizer.from_pretrained(\"bert-base-uncased\")",
+          "bert = AutoModel.from_pretrained(\"bert-base-uncased\")",
+          "def word_vector(sentence, word=\"bank\"):",
+          "    enc = tok(sentence, return_tensors=\"pt\")",
+          "    with torch.no_grad():",
+          "        hidden = bert(**enc).last_hidden_state[0]   # one row per token",
+          "    word_id = tok.convert_tokens_to_ids(word)",
+          "    return hidden[enc.input_ids[0].tolist().index(word_id)]"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's watch one word get two meanings. ELMo itself is rarely used today, so we'll borrow a newer contextual encoder, BERT, which we'll meet properly in episode nineteen. For this experiment it plays the same role: it reads the whole sentence, and gives every word a vector that depends on its neighbors."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The first panel loads BERT and defines one helper function. It takes a sentence, runs it through the model, and returns the vector at the position of the word \"bank\". Notice the line with \"no_grad\": we're not training anything, only reading the model's output. And notice that we find the word by its token ID. That works here because \"bank\" is a single token. A longer word might be split into several pieces, and then you'd average the pieces."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Twenty sentence cards, shuffled, each with “bank” highlighted. As k-means runs, the cards drift into two piles; on the Meaning Map, their dots split into a group near “river” and a group near “money”.",
+      "motifs": [
+        "MeaningMap",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "bank",
+        "river",
+        "money"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import numpy as np",
+          "from sklearn.cluster import KMeans",
+          "vecs = np.stack([word_vector(s).numpy() for s in bank_sentences])",
+          "km = KMeans(n_clusters=2, n_init=10, random_state=0)",
+          "labels = km.fit_predict(vecs)",
+          "for s, label in zip(bank_sentences, labels):",
+          "    print(label, s)",
+          "",
+          "print(\"river\", glove.similarity(\"bank\", \"river\"))",
+          "print(\"money\", glove.similarity(\"bank\", \"money\"))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "The second panel feeds in twenty sentences. Ten use the river sense, like \"the boat drifted toward the bank\", and ten use the money sense, like \"she opened an account at the bank\". The sentences are shuffled, and the model never sees our labels. We get twenty vectors for the same word, and ask k-means to split them into two groups."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Prediction: will the two clusters match the two meanings?"
+        },
+        {
+          "id": "s11_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k05",
+          "type": "speech",
+          "text": "With sentences this clear, they usually match perfectly, or nearly. One spelling, two neighborhoods, found without any labels. That's exactly what a single static vector can't do."
+        },
+        {
+          "id": "s11_k06",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k07",
+          "type": "speech",
+          "text": "The last two lines are there for contrast: the one GloVe vector for \"bank\", compared with \"river\" and with \"money\". Expect it to lean toward money, since that sense dominates news text, with the river sense pulled in only weakly. One point on the map, forced to compromise."
+        },
+        {
+          "id": "s11_k08",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k09",
+          "type": "speech",
+          "text": "Two experiments to try next. First, write a few ambiguous sentences, like \"they sat by the bank all afternoon\", and see which cluster each one joins. Second, take the vectors from a middle layer instead of the last one; the notebook has a switch for that. Middle layers often separate word senses differently from the top layer, which echoes the layer findings from this episode, and hints at what's coming in episode nineteen."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. Contextual embeddings compute a vector for every occurrence of a word, from its sentence. ELMo did it with forward and backward LSTM language models and character inputs, and let each task mix its layers. Lower layers lean toward syntax, higher layers toward meaning."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "But LSTMs read text one word at a time, which is slow and makes long-distance connections hard. Next episode: the architecture that replaced them. The Transformer, in one picture."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Peters, M. et al. (2018). Deep Contextualized Word Representations (ELMo). *NAACL*. [ACL Anthology N18-1202](https://aclanthology.org/N18-1202/)",
+    "McCann, B., Bradbury, J., Xiong, C. & Socher, R. (2017). Learned in Translation: Contextualized Word Vectors (CoVe). *NeurIPS*. [arXiv:1708.00107](https://arxiv.org/abs/1708.00107)",
+    "Howard, J. & Ruder, S. (2018). Universal Language Model Fine-tuning for Text Classification (ULMFiT). *ACL*. [ACL Anthology P18-1031](https://aclanthology.org/P18-1031/)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 14 \"RNNs and LSTMs\". [Book site](https://web.stanford.edu/~jurafsky/slp3/)",
+    "Pilehvar & Camacho-Collados (2020), chapter on contextualized embeddings. [doi.org/10.1007/978-3-031-02177-0](https://doi.org/10.1007/978-3-031-02177-0)"
+  ],
+  "source_links": [
+    "https://aclanthology.org/N18-1202/",
+    "https://arxiv.org/abs/1708.00107",
+    "https://aclanthology.org/P18-1031/",
+    "https://web.stanford.edu/~jurafsky/slp3/",
+    "https://doi.org/10.1007/978-3-031-02177-0"
+  ],
+  "practice": "with any contextual encoder (for example `bert-base-uncased`, introduced in Episode 19), extract the vector of \"bank\" in 20 sentences, cluster them, and compare with the single static GloVe vector for \"bank\".",
+  "short": "\"Same word, two meanings, two vectors.\"",
+  "word_count": 874,
+  "word_count_handson": 349
+}

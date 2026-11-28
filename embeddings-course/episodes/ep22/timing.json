@@ -1,0 +1,451 @@
+{
+  "episode": 22,
+  "engine": "estimate",
+  "estimated": true,
+  "voice": {
+    "wpm": 130
+  },
+  "seed": 1022,
+  "total_sec": 474.304,
+  "speech_sec": 422.311,
+  "words": 906,
+  "wpm": 128.7,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 0.0,
+      "end": 23.511,
+      "lead_in": 1.066
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 23.511,
+      "end": 51.311,
+      "lead_in": 3.5
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 51.311,
+      "end": 95.692,
+      "lead_in": 1.181
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 95.692,
+      "end": 126.442,
+      "lead_in": 1.272
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 126.442,
+      "end": 158.078,
+      "lead_in": 1.429
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 158.078,
+      "end": 195.778,
+      "lead_in": 1.027
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 195.778,
+      "end": 242.895,
+      "lead_in": 1.365
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 242.895,
+      "end": 264.149,
+      "lead_in": 1.062
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 264.149,
+      "end": 299.559,
+      "lead_in": 1.485
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "start": 299.559,
+      "end": 319.35,
+      "lead_in": 1.029
+    },
+    {
+      "id": "s11",
+      "kind": "scene",
+      "start": 319.35,
+      "end": 339.054,
+      "lead_in": 1.427
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "start": 339.054,
+      "end": 421.192,
+      "lead_in": 1.158
+    },
+    {
+      "id": "s13",
+      "kind": "recap",
+      "start": 421.192,
+      "end": 454.304,
+      "lead_in": 1.175
+    },
+    {
+      "id": "s14",
+      "kind": "end_screen",
+      "start": 454.304,
+      "end": 474.304,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 1.066,
+      "end": 9.374,
+      "text": "Picture a room full of people. Your job: stand close to your friend, and far from everyone else."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 9.374,
+      "end": 9.826
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 9.826,
+      "end": 23.211,
+      "text": "Now do that for every person in the room at the same time, and you've described the training method behind almost every modern embedding model. It's called contrastive learning."
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 27.011,
+      "end": 51.011,
+      "text": "Last time, Sentence-BERT learned from labeled sentence pairs. Today: the general principle of contrastive learning, the loss at its heart, why it fixes the anisotropy problem, and SimCSE, which trains surprisingly good sentence embeddings with no labels at all. Plus hard negatives: the detail that separates good embedders from great ones."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 52.492,
+      "end": 68.646,
+      "text": "Contrastive learning needs three ingredients. An anchor: say, a question. A positive: something that should be close to it, like its answer. And negatives: things that should be far away, like answers to other questions."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 68.646,
+      "end": 69.084
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 69.084,
+      "end": 95.392,
+      "text": "The most common loss is called InfoNCE, from the contrastive predictive coding paper by Aäron van den Oord and colleagues in two thousand eighteen. Compute the anchor's similarity with the positive and with every negative. Turn those similarities into probabilities with a softmax. The loss is low when the positive takes nearly all of the probability."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 96.964,
+      "end": 110.349,
+      "text": "There's one more knob: the temperature. Dividing the similarities by a small temperature sharpens the softmax, so the model focuses harder on the negatives that are closest to winning."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 110.349,
+      "end": 110.768
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 110.768,
+      "end": 125.076,
+      "text": "And notice, this is a multiple-choice question again. Remember negative sampling in word2vec? \"Contrast real against noise.\" InfoNCE is its grown-up version: pick the right partner out of a lineup."
+    },
+    {
+      "id": "s04_k04",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "pause",
+      "start": 125.076,
+      "end": 126.142
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 127.871,
+      "end": 153.256,
+      "text": "Where do the negatives come from? A cheap and powerful trick: in-batch negatives. Put many pairs in one training batch. For each question, its own answer is the positive, and every other answer in the batch is a negative. A batch of a thousand pairs gives each question nine hundred and ninety-nine negatives, for free."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 153.256,
+      "end": 153.624
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 153.624,
+      "end": 157.778,
+      "text": "That's one reason larger batches often train better embedders."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 159.105,
+      "end": 178.028,
+      "text": "Why does this work so well? Tongzhou Wang and Phillip Isola gave a beautiful answer. The contrastive loss rewards two properties at once. Alignment: positive pairs should be close. And uniformity: all the vectors together should spread evenly over the sphere."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 178.028,
+      "end": 178.401
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 178.401,
+      "end": 195.478,
+      "text": "Uniformity is exactly the cure for the anisotropy from episode twenty. Pushing every negative away spreads the cloud out of its narrow cone. So contrastive training doesn't just put similar things close together. It fixes the geometry."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 197.143,
+      "end": 209.605,
+      "text": "Now, SimCSE, from Tianyu Gao, Xingcheng Yao and Danqi Chen, in two thousand twenty-one. Its unsupervised version asks: without labels, where do positive pairs come from?"
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 209.605,
+      "end": 210.046
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 210.046,
+      "end": 234.046,
+      "text": "The answer is almost cheeky. Feed the same sentence into the encoder twice. Because of dropout, a technique that randomly switches off small parts of the network during training, the two outputs come out slightly different. Treat those two as a positive pair, and the other sentences in the batch as negatives."
+    },
+    {
+      "id": "s07_k04",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "para",
+      "start": 234.046,
+      "end": 234.287
+    },
+    {
+      "id": "s07_k05",
+      "scene": "s07",
+      "type": "speech",
+      "start": 234.287,
+      "end": 242.595,
+      "text": "That's it. No data augmentation, no labels. And it beat far more complicated unsupervised methods on similarity benchmarks."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 243.957,
+      "end": 262.88,
+      "text": "The supervised version uses natural language inference data in a clever way. For each premise, the sentence it entails is the positive, and the sentence that contradicts it is a hard negative: close in topic and wording, but opposite in meaning."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 262.88,
+      "end": 263.849
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 265.634,
+      "end": 289.172,
+      "text": "That's the idea of hard negatives, and it matters enormously. Random negatives are easy. Telling \"symptoms of a cold\" apart from football scores teaches the model very little. Hard negatives share words or topic but are wrong, like \"how to keep food cold\". They force the model to learn fine distinctions."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "beat",
+      "start": 289.172,
+      "end": 289.567
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 289.567,
+      "end": 299.259,
+      "text": "Modern embedders mine hard negatives on purpose, often by using an existing retriever to find passages that look relevant but aren't."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 300.588,
+      "end": 319.05,
+      "text": "There's a trap, though. Some \"hard negatives\" are actually correct answers that simply weren't labeled. Train on those, and you teach the model to push good results away. Good pipelines filter them out, often by checking candidates with a cross-encoder."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 320.777,
+      "end": 337.854,
+      "text": "A common mistake is assuming contrastive learning just needs more negatives. Quantity helps, but quality matters more: hard, correctly labeled negatives, and diverse positive pairs. That insight drives the data pipelines of every model in module seven."
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "pause",
+      "start": 337.854,
+      "end": 338.754
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 340.212,
+      "end": 346.212,
+      "text": "Unsupervised SimCSE sounds almost too simple to work, so let's try it."
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "beat",
+      "start": 346.212,
+      "end": 346.665
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 346.665,
+      "end": 373.434,
+      "text": "We take a hundred thousand sentences from Wikipedia, and pair every sentence with... itself. The anchor and the positive are identical text. The loss is called multiple negatives ranking: the library's name for InfoNCE with in-batch negatives. Its default scale of twenty is a temperature of point zero five, the same value the SimCSE paper used."
+    },
+    {
+      "id": "s12_k04",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "para",
+      "start": 373.434,
+      "end": 373.694
+    },
+    {
+      "id": "s12_k05",
+      "scene": "s12",
+      "type": "speech",
+      "start": 373.694,
+      "end": 380.156,
+      "text": "So where does the learning signal come from, if the two inputs are identical?"
+    },
+    {
+      "id": "s12_k06",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "predict",
+      "start": 380.156,
+      "end": 382.798
+    },
+    {
+      "id": "s12_k07",
+      "scene": "s12",
+      "type": "speech",
+      "start": 382.798,
+      "end": 403.567,
+      "text": "From dropout. During training, the model randomly switches off small parts of the network on every pass, so the same sentence comes out as two slightly different vectors. The model learns to keep those two together, while pushing apart every other sentence in the batch."
+    },
+    {
+      "id": "s12_k08",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "para",
+      "start": 403.567,
+      "end": 403.815
+    },
+    {
+      "id": "s12_k09",
+      "scene": "s12",
+      "type": "speech",
+      "start": 403.815,
+      "end": 420.892,
+      "text": "One epoch is enough to see a clear gain over raw BERT on STS-B. Then the notebook trains the supervised version, with entailment pairs as positives and contradictions as hard negatives, so you can compare all three."
+    },
+    {
+      "id": "s13_k01",
+      "scene": "s13",
+      "type": "speech",
+      "start": 422.367,
+      "end": 445.444,
+      "text": "Let's recap. Contrastive learning pulls positives together and pushes negatives apart, usually with the InfoNCE loss. In-batch negatives make it cheap. It optimizes alignment and uniformity, which also cures anisotropy. SimCSE showed that even dropout noise can create useful positive pairs. And hard negatives teach the fine distinctions."
+    },
+    {
+      "id": "s13_k02",
+      "scene": "s13",
+      "type": "silence",
+      "kind": "para",
+      "start": 445.444,
+      "end": 445.696
+    },
+    {
+      "id": "s13_k03",
+      "scene": "s13",
+      "type": "speech",
+      "start": 445.696,
+      "end": 454.004,
+      "text": "Next module: embeddings for search. How do these trained encoders find the right answer among millions of documents?"
+    }
+  ]
+}

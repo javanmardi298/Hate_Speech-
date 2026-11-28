@@ -1,0 +1,17 @@
+# downloads, trained models and caches from the notebooks
+notebooks/work/
+# generated audio and renders (large; keep them in release assets or cloud storage)
+episodes/*/audio/
+episodes/*/narration*.wav
+out/*.mp4
+out/*.wav
+out/*_check.json
+episodes/*/data/handson.quick.json
+# remotion
+remotion/node_modules/
+remotion/public/ep*/
+remotion/public/index.json
+remotion/public/music/
+remotion/out/
+__pycache__/
+.pytest_cache/

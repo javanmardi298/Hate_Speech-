@@ -1,0 +1,443 @@
+{
+  "episode": 20,
+  "title": "The Shape of Contextual Space: Anisotropy and Whitening",
+  "module": 4,
+  "module_title": "Sentences and context",
+  "target": "7–8 min",
+  "goals": "define anisotropy, explain why it breaks cosine similarity, name its suspected causes, and describe all-but-the-top, BERT-flow and whitening.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Random sentence pairs, like “I love pizza.” and “The stock market fell.”, each shown with a surprisingly high cosine score. Then the whole cloud of sentence vectors appears, squeezed into one narrow cone.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "I love pizza.",
+        "The stock market fell."
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Take two completely unrelated sentences, run them through a pre-trained BERT, and compare their vectors. The cosine similarity is often surprisingly high."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Almost every vector points in roughly the same direction. Why?"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 20”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 20"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time, we learned that raw BERT vectors are poor for sentence similarity. Today we find out why: the geometry of contextual embedding space is lopsided. It's called anisotropy. And we'll look at the fixes that came before a better kind of training took over."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Two spheres. Left, labeled “isotropic”: points spread evenly over the surface. Right, labeled “anisotropic”: points crowded into a small cap.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "isotropic",
+        "anisotropic"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "\"Isotropic\" means the same in every direction. An isotropic set of vectors is spread evenly around the space. \"Anisotropic\" means the opposite: the vectors crowd into a narrow cone."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "In two thousand nineteen, Kawin Ethayarajh measured this in contextual models: ELMo, BERT and GPT-2. Representations of randomly chosen words were, on average, far more similar to each other than they should be, and the effect grew stronger in the upper layers. He also found that upper layers are more context-specific: the same word's vectors vary more from sentence to sentence as you go up."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Inside the cone, the angle between any two points is tiny, and the Dial stays pinned near the top for every pair.",
+      "motifs": [
+        "Dial"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Why is that a problem? Cosine similarity measures angles. If all vectors are crammed into a narrow cone, all angles are small, and all cosines are high. The differences that carry meaning become tiny compared with the direction everything shares."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A token-frequency bar chart. Rare tokens drift together in one shared direction, away from the frequent ones. Citation chip: “Gao et al., 2019”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Gao et al., 2019"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Several causes have been proposed. One is word frequency. When a model is trained with a softmax over the vocabulary, how a token's vector gets pushed depends strongly on how frequent it is, and rare tokens drift in a shared direction. Jun Gao and colleagues called this \"representation degeneration\"."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Even static word vectors show a version of this. Jiaqi Mu and Pramod Viswanath found that a few dominant directions are shared by all words and mostly encode frequency. Their fix was refreshingly simple: subtract the mean vector, then remove the top few principal directions. They called it \"all-but-the-top\"."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "The cone of vectors passes through a smooth, invertible transformation and comes out as an evenly spread round ball. Label: “BERT-flow, 2020”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "BERT-flow, 2020"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "For BERT, two post-processing fixes stood out. In two thousand twenty, Bohan Li and colleagues proposed BERT-flow. It learns an invertible transformation, called a normalizing flow, that maps BERT's sentence vectors onto a nicely spread-out Gaussian distribution, without any labeled data."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "Then in two thousand twenty-one, Jianlin Su and colleagues showed that a much simpler method works as well or better: whitening."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "Whitening in three steps on a tilted, off-center 2D ellipse: step 1, it slides to the origin; step 2, it rotates to line up with the axes; step 3, it is stretched into a circle. A fourth step drops the weakest axes.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Whitening is a classic statistics trick. Subtract the mean of all the sentence vectors. Rotate to their main directions of variation. Then rescale every direction to have the same spread. The stretched, off-center cloud becomes a round ball centered at zero."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "As a bonus, you can keep only the strongest directions, which also makes the vectors shorter."
+        },
+        {
+          "id": "s07_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s07_k05",
+          "type": "speech",
+          "text": "After whitening, cosine similarities between raw BERT sentence vectors became much more meaningful on similarity benchmarks."
+        },
+        {
+          "id": "s07_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "Two roads toward “good sentence embeddings”: the first labeled “fix the geometry afterwards”, the second labeled “train the geometry directly”. The second road lights up.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "good sentence embeddings",
+        "fix the geometry afterwards",
+        "train the geometry directly"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "These fixes helped, and they're still useful tricks. But they treat the symptom. The space was never trained for comparing sentences. The real leap came from training the space directly for similarity. And as we'll see in episode twenty-two, the best training objective fixes anisotropy as a side effect: it explicitly spreads the vectors apart."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "The problem hasn't gone away, by the way. Recent surveys note that large decoder language models show the same anisotropy in their native vector spaces."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "Two models' similarity scales side by side: in one, “0.8” means nearly identical; in the other, “0.8” means unrelated. “On-screen: Compare rankings, not raw cosines.”",
+      "motifs": [],
+      "onscreen": [
+        "Compare rankings, not raw cosines."
+      ],
+      "labels": [
+        "0.8",
+        "0.8"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A common mistake is to judge an embedding model by its absolute cosine values. A cosine of zero point eight might mean \"nearly identical\" in one model, and \"unrelated\" in another. What matters is the ranking: does the similar pair score higher than the unrelated one? If you need thresholds, calibrate them separately for each model."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A thousand pairs of arrows flash on a sphere, almost all bunched into a narrow cone; a gauge labeled “average cosine” climbs well above zero.",
+      "motifs": [
+        "Arrow",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "average cosine"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import numpy as np",
+          "",
+          "X = embed(random_sentences, \"mean\").numpy()   # 2,000 sentences",
+          "Xn = X / np.linalg.norm(X, axis=1, keepdims=True)",
+          "i, j = np.random.default_rng(0).integers(0, len(X), size=(2, 1000))",
+          "print(\"average cosine:\", np.mean(np.sum(Xn[i] * Xn[j], axis=1)))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's measure the cone, and then flatten it."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The first panel takes two thousand random sentences, embeds them with the raw, mean-pooled BERT from episode nineteen, and computes the cosine for a thousand random pairs. These sentences have nothing to do with each other."
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "So what should the average cosine be? For truly unrelated directions in seven hundred and sixty-eight dimensions, close to zero. Now guess what BERT gives.",
+          "emphasis": [
+            "should"
+          ]
+        },
+        {
+          "id": "s10_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k07",
+          "type": "speech",
+          "text": "Something far higher. Unrelated sentences look substantially similar, because almost every vector points into the same narrow cone. That's anisotropy, measured in four lines."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. The cone shifts to the center of the sphere, then stretches into a round cloud; the gauge falls back toward zero.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "mu = X.mean(axis=0)",
+          "U, S, _ = np.linalg.svd(np.cov((X - mu).T))",
+          "Xw = (X - mu) @ (U / np.sqrt(S))[:, :256]     # whiten, keep 256 dims",
+          "Xw /= np.linalg.norm(Xw, axis=1, keepdims=True)",
+          "print(\"after whitening:\", np.mean(np.sum(Xw[i] * Xw[j], axis=1)))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "The second panel applies whitening. Subtract the mean, which removes the shared direction everything points along. Then compute the covariance, rotate onto its principal axes, and rescale each axis so it has the same spread. Keep the first two hundred and fifty-six axes, normalize, and measure again."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "The average cosine for random pairs should now sit near zero. The space has been spread out, and in the notebook you'll see the STS-B correlation improve too, often clearly."
+        },
+        {
+          "id": "s11_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k05",
+          "type": "speech",
+          "text": "Two cautions. Whitening is fit on a sample of your data, so if the sample is small or unrepresentative, the fix can hurt. And it treats the symptom. As we'll see in episode twenty-two, contrastive training spreads the vectors apart by design. Try both, and compare."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. Contextual embeddings are anisotropic: they crowd into a narrow cone, so cosines are high for everything. Frequency effects are one key cause. Post-processing, like all-but-the-top, BERT-flow and whitening, spreads the vectors out and improves similarity. But the lasting solution was to train the space for similarity directly."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Next module: how we learned to train sentence embeddings. First stop, Sentence-BERT."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Ethayarajh, K. (2019). How Contextual are Contextualized Word Representations? Comparing the Geometry of BERT, ELMo, and GPT-2 Embeddings. *EMNLP*. [ACL Anthology D19-1006](https://aclanthology.org/D19-1006/)",
+    "Gao, J. et al. (2019). Representation Degeneration Problem in Training Natural Language Generation Models. *ICLR*. [arXiv:1907.12009](https://arxiv.org/abs/1907.12009)",
+    "Mu, J. & Viswanath, P. (2018). All-but-the-Top: Simple and Effective Postprocessing for Word Representations. *ICLR*. [arXiv:1702.01417](https://arxiv.org/abs/1702.01417)",
+    "Li, B. et al. (2020). On the Sentence Embeddings from Pre-trained Language Models (BERT-flow). *EMNLP*. [arXiv:2011.05864](https://arxiv.org/abs/2011.05864)",
+    "Su, J., Cao, J., Liu, W. & Ou, Y. (2021). Whitening Sentence Representations for Better Semantics and Faster Retrieval. [arXiv:2103.15316](https://arxiv.org/abs/2103.15316)",
+    "Nie et al. (2024–2025). When Text Embedding Meets Large Language Model: A Comprehensive Survey (anisotropy in LLM embedding spaces). [arXiv:2412.09165](https://arxiv.org/abs/2412.09165)"
+  ],
+  "source_links": [
+    "https://aclanthology.org/D19-1006/",
+    "https://arxiv.org/abs/1907.12009",
+    "https://arxiv.org/abs/1702.01417",
+    "https://arxiv.org/abs/2011.05864",
+    "https://arxiv.org/abs/2103.15316",
+    "https://arxiv.org/abs/2412.09165"
+  ],
+  "practice": "measure the average cosine between 1,000 random sentence pairs for raw mean-pooled BERT; then apply mean-centering, all-but-the-top and whitening (with and without keeping 256 dimensions) and compare STS-B scores.",
+  "short": "\"Why an AI might think every sentence is similar to every other sentence.\"",
+  "word_count": 857,
+  "word_count_handson": 216
+}

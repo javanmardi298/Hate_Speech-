@@ -1,0 +1,28 @@
+{
+  "engine": "kokoro",
+  "wpm": 151.9,
+  "notes": "Set by 'python tools/tts.py calibrate --engine <name>'. Pick one engine and voice for the whole series and never change it (3.3).",
+  "kokoro": {
+    "voice": "af_heart",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8
+    ],
+    "calibrated_wpm": 151.9
+  },
+  "chatterbox": {
+    "device": "cpu",
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "audio_prompt_path": null,
+    "calibration_speeds": [
+      1.0
+    ]
+  },
+  "recorded": {}
+}

@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "How do you turn a",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "average all tokens",
+      "role": "beat1"
+    },
+    {
+      "scene": "s05",
+      "title": "LLM2Vec in three steps: (1)",
+      "role": "beat2"
+    },
+    {
+      "scene": "s08",
+      "title": "Gemini Embedding · 2025",
+      "role": "beat3"
+    },
+    {
+      "scene": "s10",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s11",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s12",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

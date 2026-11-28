@@ -1,0 +1,10 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dataset": "sentences written for the episode",
+  "date": "2026-11-28",
+  "quick_run": false,
+  "data": {
+    "tire_vs_bike": 0.443408340215683,
+    "tire_vs_cooking": 0.2035546451807022
+  }
+}

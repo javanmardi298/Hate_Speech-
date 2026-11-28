@@ -1,0 +1,197 @@
+{
+  "title": "Embeddings, Explained",
+  "episodes": [
+    {
+      "episode": 1,
+      "title": "What Is an Embedding?",
+      "module": 1,
+      "module_title": "Meaning as geometry"
+    },
+    {
+      "episode": 2,
+      "title": "From One-Hot to Similarity: Vectors, Dot Products and Cosine",
+      "module": 1,
+      "module_title": "Meaning as geometry"
+    },
+    {
+      "episode": 3,
+      "title": "Know a Word by Its Company: Co-occurrence and PMI",
+      "module": 1,
+      "module_title": "Meaning as geometry"
+    },
+    {
+      "episode": 4,
+      "title": "Compressing Meaning: SVD and Latent Semantic Analysis",
+      "module": 1,
+      "module_title": "Meaning as geometry"
+    },
+    {
+      "episode": 5,
+      "title": "Neural Language Models: Embeddings as Learned Parameters",
+      "module": 2,
+      "module_title": "Learning word vectors with neural networks"
+    },
+    {
+      "episode": 6,
+      "title": "word2vec, Part 1: Skip-gram and CBOW",
+      "module": 2,
+      "module_title": "Learning word vectors with neural networks"
+    },
+    {
+      "episode": 7,
+      "title": "word2vec, Part 2: Negative Sampling and the Training Tricks",
+      "module": 2,
+      "module_title": "Learning word vectors with neural networks"
+    },
+    {
+      "episode": 8,
+      "title": "GloVe: Meaning from Co-occurrence Ratios",
+      "module": 2,
+      "module_title": "Learning word vectors with neural networks"
+    },
+    {
+      "episode": 9,
+      "title": "Count or Predict? word2vec as Matrix Factorization",
+      "module": 2,
+      "module_title": "Learning word vectors with neural networks"
+    },
+    {
+      "episode": 10,
+      "title": "Subwords: fastText, BPE, WordPiece and SentencePiece",
+      "module": 2,
+      "module_title": "Learning word vectors with neural networks"
+    },
+    {
+      "episode": 11,
+      "title": "The Geometry of Meaning: Analogies and Their Limits",
+      "module": 3,
+      "module_title": "Understanding and evaluating word vectors"
+    },
+    {
+      "episode": 12,
+      "title": "Evaluating Word Embeddings (and Visualization Traps)",
+      "module": 3,
+      "module_title": "Understanding and evaluating word vectors"
+    },
+    {
+      "episode": 13,
+      "title": "Bias in Embeddings: Measuring It and the Limits of Debiasing",
+      "module": 3,
+      "module_title": "Understanding and evaluating word vectors"
+    },
+    {
+      "episode": 14,
+      "title": "Beyond One Vector per Word: Senses, Hyperbolic Space and Semantic Change",
+      "module": 3,
+      "module_title": "Understanding and evaluating word vectors"
+    },
+    {
+      "episode": 15,
+      "title": "Cross-lingual Embeddings: One Space for Many Languages",
+      "module": 3,
+      "module_title": "Understanding and evaluating word vectors"
+    },
+    {
+      "episode": 16,
+      "title": "Sentence Embeddings Before Transformers",
+      "module": 4,
+      "module_title": "Sentences and context"
+    },
+    {
+      "episode": 17,
+      "title": "Context Changes Everything: ELMo",
+      "module": 4,
+      "module_title": "Sentences and context"
+    },
+    {
+      "episode": 18,
+      "title": "Transformers in One Picture: How Tokens Become Contextual Vectors",
+      "module": 4,
+      "module_title": "Sentences and context"
+    },
+    {
+      "episode": 19,
+      "title": "Inside BERT: Layers, Pooling and Probing",
+      "module": 4,
+      "module_title": "Sentences and context"
+    },
+    {
+      "episode": 20,
+      "title": "The Shape of Contextual Space: Anisotropy and Whitening",
+      "module": 4,
+      "module_title": "Sentences and context"
+    },
+    {
+      "episode": 21,
+      "title": "Sentence-BERT: Siamese Networks for Similarity",
+      "module": 5,
+      "module_title": "Learning sentence embeddings"
+    },
+    {
+      "episode": 22,
+      "title": "Contrastive Learning, SimCSE and Hard Negatives",
+      "module": 5,
+      "module_title": "Learning sentence embeddings"
+    },
+    {
+      "episode": 23,
+      "title": "Dense Retrieval: Bi-encoders, Cross-encoders, DPR and Contriever",
+      "module": 6,
+      "module_title": "Embeddings for search"
+    },
+    {
+      "episode": 24,
+      "title": "Late Interaction and Learned Sparse: ColBERT and SPLADE",
+      "module": 6,
+      "module_title": "Embeddings for search"
+    },
+    {
+      "episode": 25,
+      "title": "Vector Search at Scale: ANN, HNSW and Product Quantization",
+      "module": 6,
+      "module_title": "Embeddings for search"
+    },
+    {
+      "episode": 26,
+      "title": "General-Purpose Embedders: E5, GTE, BGE and Instructions",
+      "module": 7,
+      "module_title": "Modern embedders (2022–2026)"
+    },
+    {
+      "episode": 27,
+      "title": "LLMs as Embedding Models",
+      "module": 7,
+      "module_title": "Modern embedders (2022–2026)"
+    },
+    {
+      "episode": 28,
+      "title": "Multilingual, Long-Context and Multimodal Embeddings",
+      "module": 7,
+      "module_title": "Modern embedders (2022–2026)"
+    },
+    {
+      "episode": 29,
+      "title": "Efficient Embeddings: Matryoshka and Quantization",
+      "module": 7,
+      "module_title": "Modern embedders (2022–2026)"
+    },
+    {
+      "episode": 30,
+      "title": "Benchmarks: MTEB, MMTEB and BEIR, and How to Read a Leaderboard",
+      "module": 8,
+      "module_title": "The state of the art"
+    },
+    {
+      "episode": 31,
+      "title": "The Limits of Embeddings and What the Surveys Say",
+      "module": 8,
+      "module_title": "The state of the art"
+    },
+    {
+      "episode": 32,
+      "title": "Capstone: Choosing, Fine-tuning and Shipping an Embedding Model",
+      "module": 8,
+      "module_title": "The state of the art"
+    }
+  ]
+}

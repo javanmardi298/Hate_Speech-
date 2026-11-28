@@ -1,0 +1,85 @@
+{
+  "episode": 3,
+  "date": "2026-11-28T09:02:11",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "from collections import Counter",
+        "import numpy as np",
+        "",
+        "words = open(\"text8\").read().split()[:1_000_000]",
+        "vocab = [w for w, _ in Counter(words).most_common(5_000)]",
+        "idx = {w: i for i, w in enumerate(vocab)}",
+        "C = np.zeros((5_000, 5_000), dtype=np.float32)",
+        "for i, w in enumerate(words):                 # window of 2 each side",
+        "    for c in words[max(0, i - 2):i] + words[i + 1:i + 3]:",
+        "        if w in idx and c in idx: C[idx[w], idx[c]] += 1"
+      ],
+      "status": "ok",
+      "seconds": 3.51,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "P = C / C.sum()",
+        "pw = P.sum(axis=1, keepdims=True)             # P(word)",
+        "pc = C.sum(axis=0) ** 0.75",
+        "pc = pc / pc.sum()                            # smoothed P(context)",
+        "with np.errstate(divide=\"ignore\"):",
+        "    ppmi = np.maximum(np.log(P / (pw * pc)), 0)",
+        "",
+        "U = ppmi / (np.linalg.norm(ppmi, axis=1, keepdims=True) + 1e-9)",
+        "sims = U @ U[idx[\"music\"]]",
+        "print([vocab[j] for j in sims.argsort()[::-1][1:9]])"
+      ],
+      "status": "ok",
+      "seconds": 0.29,
+      "output": [
+        "['dance', 'jazz', 'pop', 'art', 'modern', 'album', 'american', 'abba']"
+      ],
+      "output_trimmed": false,
+      "output_full": "['dance', 'jazz', 'pop', 'art', 'modern', 'album', 'american', 'abba']\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 2.85,
+    "log": "[setup] downloading http://mattmahoney.net/dc/text8.zip\n",
+    "error": null
+  },
+  "extras": {
+    "status": "ok",
+    "seconds": 0.0,
+    "output": "[setup] saved episodes/ep03/data/cooccurrence.json\n",
+    "error": null
+  }
+}

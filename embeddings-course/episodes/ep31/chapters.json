@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "The question: Who likes apples?",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "dimensions",
+      "role": "beat1"
+    },
+    {
+      "scene": "s06",
+      "title": "not",
+      "role": "beat2"
+    },
+    {
+      "scene": "s09",
+      "title": "A vector on the Meaning",
+      "role": "beat3"
+    },
+    {
+      "scene": "s12",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s13",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s14",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

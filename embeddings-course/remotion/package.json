@@ -1,0 +1,26 @@
+{
+  "name": "embeddings-course-remotion",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Motion graphics for 'Embeddings, Explained' (guide 3.10, Step 4\u20135).",
+  "scripts": {
+    "sync": "node scripts/sync-public.mjs",
+    "studio": "npm run sync && remotion studio src/index.ts",
+    "animatic": "npm run sync && remotion render src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "cues": "node scripts/export-cues.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/media": "4.0.547",
+    "@remotion/media-utils": "4.0.547",
+    "katex": "0.19.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "5.9.3"
+  }
+}

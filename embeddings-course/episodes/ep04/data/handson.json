@@ -1,0 +1,87 @@
+{
+  "episode": 4,
+  "date": "2026-11-28T09:02:19",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "from sklearn.decomposition import TruncatedSVD",
+        "from sklearn.preprocessing import normalize",
+        "",
+        "for k in (50, 100, 300):",
+        "    svd = TruncatedSVD(n_components=k, random_state=0)",
+        "    W = normalize(svd.fit_transform(ppmi))     # one row per word",
+        "    sims = W @ W[idx[\"car\"]]",
+        "    print(k, [vocab[j] for j in sims.argsort()[::-1][1:7]])"
+      ],
+      "status": "ok",
+      "seconds": 6.08,
+      "output": [
+        "50 ['racing', 'cars', 'stock', 'driver', 'audi', 'auto']",
+        "100 ['racing', 'cars', 'driver', 'auto', 'stock', 'audi']",
+        "300 ['racing', 'cars', 'driver', 'audi', 'automobile', 'auto']"
+      ],
+      "output_trimmed": false,
+      "output_full": "50 ['racing', 'cars', 'stock', 'driver', 'audi', 'auto']\n100 ['racing', 'cars', 'driver', 'auto', 'stock', 'audi']\n300 ['racing', 'cars', 'driver', 'audi', 'automobile', 'auto']\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "pairs = [(\"car\", \"vehicle\"), (\"big\", \"large\"),",
+        "         (\"city\", \"town\"), (\"car\", \"music\")]   # the last is a control",
+        "R = normalize(ppmi)                            # raw PPMI rows",
+        "for x, y in pairs:",
+        "    raw = R[idx[x]] @ R[idx[y]]",
+        "    svd300 = W[idx[x]] @ W[idx[y]]             # W from k = 300",
+        "    print(f\"{x}-{y}: raw {raw:.2f}  compressed {svd300:.2f}\")"
+      ],
+      "status": "ok",
+      "seconds": 0.06,
+      "output": [
+        "car-vehicle: raw 0.12  compressed 0.26",
+        "big-large: raw 0.08  compressed 0.21",
+        "city-town: raw 0.17  compressed 0.54",
+        "car-music: raw 0.08  compressed 0.15"
+      ],
+      "output_trimmed": false,
+      "output_full": "car-vehicle: raw 0.12  compressed 0.26\nbig-large: raw 0.08  compressed 0.21\ncity-town: raw 0.17  compressed 0.54\ncar-music: raw 0.08  compressed 0.15\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  },
+  "extras": {
+    "status": "ok",
+    "seconds": 2.61,
+    "output": "[setup] saved episodes/ep04/data/singular_values.json\n",
+    "error": null
+  }
+}

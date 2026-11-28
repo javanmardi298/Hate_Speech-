@@ -1,0 +1,456 @@
+{
+  "episode": 9,
+  "title": "Count or Predict? word2vec as Matrix Factorization",
+  "module": 2,
+  "module_title": "Learning word vectors with neural networks",
+  "target": "7–8 min",
+  "goals": "state the Levy–Goldberg result (SGNS implicitly factorizes a shifted PMI matrix), explain why hyperparameters made early comparisons unfair, and apply that lesson to modern leaderboards.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A boxing ring. Left corner: “COUNT” with a matrix icon. Right corner: “PREDICT” with a small network icon. A title chip drops in: “Don't count, predict! (2014)”.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "COUNT",
+        "PREDICT",
+        "Don't count, predict! (2014)"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "In two thousand fourteen, a paper announced its verdict in the title: \"Don't count, predict!\" Prediction-based vectors like word2vec seemed to beat counting methods across the board."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "The same year, two researchers proved the two sides were much closer than anyone thought."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 9”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 9"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time, GloVe tried to unite the counting world and the predicting world. Today we look at the result that connected them mathematically, and the lesson that came with it. Often, the tricks matter more than the model."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "A bar chart with five benchmark groups; “predict” bars stand taller than “count” bars in almost every group.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "predict",
+        "count"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Marco Baroni, Georgiana Dinu and Germán Kruszewski compared many count-based and prediction-based vectors across a range of tests. The predictive ones won almost every comparison."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "It looked like the old counting approach was finished."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "The skip-gram negative-sampling objective from Episode 7 morphs into a large matrix: rows are words, columns are contexts, and each cell reads “PMI(w, c) − log k”. The matrix then splits into two thin matrices, “word vectors” times “context vectors”.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "PMI(w, c) − log k",
+        "word vectors",
+        "context vectors"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Then Omer Levy and Yoav Goldberg asked a sharp question. What is skip-gram with negative sampling actually optimizing?"
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "They showed that, under idealized conditions, its best solution is reached when the dot product of a word vector and a context vector equals the PMI of the two words, minus a constant: the logarithm of the number of negative samples."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "“On-screen: v·u ≈ PMI(w,c) − log k”.",
+      "motifs": [],
+      "onscreen": [
+        "v·u ≈ PMI(w,c) − log k"
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "In other words, word2vec is implicitly factorizing a matrix. Not a table of raw counts, but a shifted PMI table: the same kind of table we built back in episode three, just shifted down a little.",
+          "emphasis": [
+            "implicitly factorizing a matrix"
+          ]
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "That's a remarkable connection. The \"prediction\" model and the \"counting\" model are two roads to similar destinations. word2vec streams through the text one window at a time. Counting methods build the table first and then compress it."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Two roads from “text” converge on one point labeled “shifted PMI structure”: one road through “windows, one at a time”, the other through “table, then SVD”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "text",
+        "shifted PMI structure",
+        "windows, one at a time",
+        "table, then SVD"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "So they tried the direct road. Build the shifted, positive PMI table, and factorize it exactly with SVD. On word-similarity tests, it did at least as well as word2vec. On analogy questions, word2vec stayed ahead."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "So the two are not identical in practice. But the gap was far smaller than \"don't count, predict\" suggested."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A row of switches lights up one by one: “subsampling”, “dynamic window”, “context smoothing 0.75”, “add context vectors”, “eigenvalue weighting”, “number of negatives”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "subsampling",
+        "dynamic window",
+        "context smoothing 0.75",
+        "add context vectors",
+        "eigenvalue weighting",
+        "number of negatives"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "The deeper lesson came a year later, in a follow-up paper with Ido Dagan. word2vec arrived with a set of design choices that nobody thought of as part of \"the model\". Randomly skipping frequent words. A window whose size varies at random. Smoothing the context distribution with that three-quarter power. Adding the context vectors to the word vectors at the end."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "What happens if you give the counting methods the same tricks? Many of the advantages shrink, or disappear. With careful tuning, PPMI and SVD become competitive with word2vec and GloVe on many tasks."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "The bar chart rebuilds under the label “same tricks, same tuning”: the bars become roughly equal.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "same tricks, same tuning"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Their conclusion, roughly: these small choices often matter as much as the choice of algorithm. And a comparison is only fair when every method gets the same tricks and the same tuning budget."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "A lab notebook page fills in three checkboxes: “same data”, “same tuning budget”, “same evaluation”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "same data",
+        "same tuning budget",
+        "same evaluation"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Why should you care, if nobody trains word2vec anymore? Because this pattern repeats in every era of embeddings. When a new model tops a leaderboard, part of the gain often comes from training data, training tricks and evaluation details, not from the headline idea. We'll see it again with sentence embedders, and again with modern benchmarks."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "visual": "“On-screen: ‘Equivalent in theory’ ≠ ‘identical in practice’.”",
+      "motifs": [],
+      "onscreen": [
+        "‘Equivalent in theory’ ≠ ‘identical in practice’."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now, the common mistake: saying \"word2vec is just SVD\". That's not quite right. The equivalence holds under idealized conditions: enough dimensions, and the objective optimized perfectly. Real word2vec uses few dimensions and noisy, step-by-step training, and it weights each cell of the table differently. So in practice the two can behave differently, especially for rare words."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. The PMI Grid appears; a slider labeled “− log 5” pulls every cell down, and cells that cross zero go dark. Then the Grid splits into three thin matrices, the SVD.",
+      "motifs": [
+        "Grid",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "− log 5"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import numpy as np",
+          "from sklearn.utils.extmath import randomized_svd",
+          "",
+          "with np.errstate(divide=\"ignore\"):",
+          "    pmi = np.log(P / (pw * pc))           # P, pw, pc: Episode 3",
+          "sppmi = np.maximum(pmi - np.log(5), 0)    # shift by log k, k = 5",
+          "U, S, _ = randomized_svd(sppmi, n_components=300, random_state=0)",
+          "W = U * np.sqrt(S)                        # symmetric weighting"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's test the Levy–Goldberg idea directly: build the shifted PMI matrix ourselves, factorize it, and put it head to head with skip-gram."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "The first panel starts from the probabilities we computed in episode three. We take the log ratio, that's PMI, and subtract the log of five, because our skip-gram model used five negative samples. Anything below zero becomes zero. That's the shifted positive PMI matrix from the paper. Then a randomized SVD keeps three hundred dimensions, and we weight the axes by the square root of their singular values, one of the tuned choices from Levy, Goldberg and Dagan's follow-up study."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Two score bars, “SVD of SPPMI” and “skip-gram”, rise side by side; a small badge reads “same 5,000 words”.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "SVD of SPPMI",
+        "skip-gram",
+        "same 5,000 words"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from gensim.models import KeyedVectors",
+          "from gensim.test.utils import datapath",
+          "",
+          "def as_kv(vectors):                         # same 5,000 words for both",
+          "    kv = KeyedVectors(vectors.shape[1])",
+          "    kv.add_vectors(vocab, vectors)",
+          "    return kv",
+          "for name, kv in [(\"SVD\", as_kv(W)), (\"skip-gram\", as_kv(w2v[vocab]))]:",
+          "    rho = kv.evaluate_word_pairs(datapath(\"wordsim353.tsv\"))[1][0]",
+          "    print(name, round(rho, 3))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Now the fair part. The second panel puts both models on exactly the same five thousand words, so neither gets an advantage from a bigger vocabulary. Then both are scored on WordSim-353: human similarity ratings for pairs of words, compared with each model's cosine scores using Spearman correlation. Pairs with missing words are skipped for both."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "So, which one wins? Take a guess."
+        },
+        {
+          "id": "s12_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s12_k05",
+          "type": "speech",
+          "text": "Honestly, it depends. On a corpus this small, the two scores usually land in the same neighborhood, and small changes, like the window size, the shift or that square root, can flip the winner. Which is exactly the point of this episode: when two methods are close, the settings decide the race."
+        },
+        {
+          "id": "s12_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s12_k07",
+          "type": "speech",
+          "text": "Try removing the square-root weighting, and run it again. Then change the shift. You're doing, in miniature, what that paper did for the whole field."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s13_k01",
+          "type": "speech",
+          "text": "Let's recap. Prediction-based methods seemed to beat counting. Levy and Goldberg showed that skip-gram with negative sampling implicitly factorizes a shifted PMI matrix. And a careful study showed that hyperparameters often matter as much as the algorithm."
+        },
+        {
+          "id": "s13_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s13_k03",
+          "type": "speech",
+          "text": "Next: what about words a model has never seen? \"Unfriendliness\". A brand-new product name. A typo. The answer is to look inside words: subwords, fastText, and the tokenizers behind every modern model.",
+          "emphasis": [
+            "inside"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Baroni, M., Dinu, G. & Kruszewski, G. (2014). Don't count, predict! A systematic comparison of context-counting vs. context-predicting semantic vectors. *ACL*. [ACL Anthology P14-1023](https://aclanthology.org/P14-1023/)",
+    "Levy, O. & Goldberg, Y. (2014). Neural Word Embedding as Implicit Matrix Factorization. *NeurIPS 27*. [proceedings.neurips.cc](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html)",
+    "Levy, O., Goldberg, Y. & Dagan, I. (2015). Improving Distributional Similarity with Lessons Learned from Word Embeddings. *TACL* 3. [ACL Anthology Q15-1016](https://aclanthology.org/Q15-1016/)",
+    "Eisenstein (2019), *Introduction to NLP*, Ch. 14. [Open draft (PDF)](https://github.com/jacobeisenstein/gt-nlp-class/blob/master/notes/eisenstein-nlp-notes.pdf)"
+  ],
+  "source_links": [
+    "https://aclanthology.org/P14-1023/",
+    "https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html",
+    "https://aclanthology.org/Q15-1016/",
+    "https://github.com/jacobeisenstein/gt-nlp-class/blob/master/notes/eisenstein-nlp-notes.pdf"
+  ],
+  "practice": "build an SPPMI matrix (shift log 5) from `text8`, factorize it with SVD at 300 dimensions, and compare it with your skip-gram model on WordSim-353 and on a slice of the Google analogy set.",
+  "short": "\"The 2014 proof that two rival AI methods were secretly the same.\"",
+  "word_count": 851,
+  "word_count_handson": 243
+}

@@ -1,0 +1,30 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Cold open",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "1 · Define the job",
+      "role": "beat1"
+    },
+    {
+      "scene": "s06",
+      "title": "4 · Choose",
+      "role": "beat2"
+    },
+    {
+      "scene": "s08",
+      "title": "6 · Ship",
+      "role": "beat3"
+    },
+    {
+      "scene": "s10",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    }
+  ]
+}

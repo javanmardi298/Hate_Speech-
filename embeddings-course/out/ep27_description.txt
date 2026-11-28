@@ -1,0 +1,32 @@
+By the end of this episode you can explain why decoder LLMs need special handling as embedders (causal attention, pooling), describe synthetic-data training, LLM2Vec, NV-Embed, echo embeddings and GritLM, and place the 2025–2026 model families.
+
+Chapters
+00:00 How do you turn a
+00:45 average all tokens
+02:04 LLM2Vec in three steps: (1)
+03:42 Gemini Embedding · 2025
+05:17 A common mistake
+05:47 Hands-on in Python
+07:02 Recap and next
+
+Sources (textbooks and papers)
+- Wang, L. et al. (2024). Improving Text Embeddings with Large Language Models (E5-Mistral). ACL. https://arxiv.org/abs/2401.00368
+- BehnamGhader, P. et al. (2024). LLM2Vec: Large Language Models Are Secretly Powerful Text Encoders. COLM. https://arxiv.org/abs/2404.05961
+- Lee, C. et al. (2024). NV-Embed: Improved Techniques for Training LLMs as Generalist Embedding Models. https://arxiv.org/abs/2405.17428
+- Springer, J. et al. (2024). Repetition Improves Language Model Embeddings (echo embeddings). https://arxiv.org/abs/2402.15449
+- Jiang, T. et al. (2023). Scaling Sentence Embeddings with Large Language Models (prompt-based embeddings). https://arxiv.org/abs/2307.16645
+- Muennighoff, N. et al. (2024). Generative Representational Instruction Tuning (GritLM). https://arxiv.org/abs/2402.09906
+- Lee, J. et al. (2025). Gemini Embedding: Generalizable Embeddings from Gemini. https://arxiv.org/abs/2503.07891
+- Zhang, Y. et al. (2025). Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models. https://arxiv.org/abs/2506.05176
+- Schechter Vera, H. et al. (2025). EmbeddingGemma: Powerful and Lightweight Text Representations. https://arxiv.org/abs/2509.20354
+- Babakhin, Y. et al. (2025). Llama-Embed-Nemotron-8B: A Universal Text Embedding Model for Multilingual and Cross-Lingual Tasks. https://arxiv.org/abs/2511.07025
+- Akram, M. K. et al. (2026). jina-embeddings-v5-text: Task-Targeted Embedding Distillation. https://arxiv.org/abs/2602.15547 · https://huggingface.co/jinaai/jina-embeddings-v5-text-small
+- Tao, C. et al. (2025). LLMs are Also Effective Embedding Models: An In-depth Overview. https://arxiv.org/abs/2412.12591
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module7.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

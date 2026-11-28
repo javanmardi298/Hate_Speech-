@@ -1,0 +1,74 @@
+{
+  "episode": 13,
+  "date": "2026-11-28T09:15:24",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s11",
+      "panel": 1,
+      "code": [
+        "import numpy as np",
+        "",
+        "def s(w, A, B):                    # closer to A than to B, on average",
+        "    return (np.mean([glove.similarity(w, a) for a in A])",
+        "            - np.mean([glove.similarity(w, b) for b in B]))",
+        "",
+        "def weat_effect(X, Y, A, B):",
+        "    sx = [s(x, A, B) for x in X]",
+        "    sy = [s(y, A, B) for y in Y]",
+        "    return (np.mean(sx) - np.mean(sy)) / np.std(sx + sy, ddof=1)"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s12",
+      "panel": 2,
+      "code": [
+        "flowers = [\"rose\", \"tulip\", \"daisy\", \"lily\", \"orchid\"]",
+        "insects = [\"ant\", \"wasp\", \"moth\", \"flea\", \"beetle\"]",
+        "pleasant = [\"love\", \"peace\", \"gift\", \"happy\", \"health\"]",
+        "unpleasant = [\"hatred\", \"filth\", \"ugly\", \"poison\", \"disaster\"]",
+        "print(weat_effect(flowers, insects, pleasant, unpleasant))"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "1.5504773"
+      ],
+      "output_trimmed": false,
+      "output_full": "1.5504773\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

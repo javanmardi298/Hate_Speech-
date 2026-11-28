@@ -1,0 +1,24 @@
+# Exact versions for the practice notebooks and run_handson.py (guide 3.9 item 15, 3.10 Step 3).
+# These versions resolve together (checked 2026-11-28, Python 3.13). The complete
+# transitive lock is in requirements.lock.txt. Re-run every Hands-on panel after
+# changing any line here: check_episode.py rejects outputs made with another file.
+numpy==2.5.5
+scipy==1.18.1
+torch==2.11.0
+transformers==5.3.0
+tokenizers==0.22.2
+sentence-transformers==5.3.0
+accelerate==1.16.0
+datasets==5.2.0
+huggingface_hub==1.33.0
+gensim==4.4.0
+scikit-learn==1.9.1
+umap-learn==0.6.0
+faiss-cpu==1.16.0
+hnswlib==0.8.0
+bm25s==0.3.17
+mteb==2.27.26
+pylate==1.6.0
+pillow==13.0.0
+matplotlib==3.11.2
+pandas==3.1.1

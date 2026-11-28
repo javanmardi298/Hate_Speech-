@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Cold open",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "… the nurse said she",
+      "role": "beat1"
+    },
+    {
+      "scene": "s05",
+      "title": "flowers",
+      "role": "beat2"
+    },
+    {
+      "scene": "s07",
+      "title": "Gonen & Goldberg, 2019",
+      "role": "beat3"
+    },
+    {
+      "scene": "s10",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s11",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s13",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

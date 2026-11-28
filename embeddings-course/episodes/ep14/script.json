@@ -1,0 +1,454 @@
+{
+  "episode": 14,
+  "title": "Beyond One Vector per Word: Senses, Hyperbolic Space and Semantic Change",
+  "module": 3,
+  "module_title": "Understanding and evaluating word vectors",
+  "target": "7–8 min",
+  "goals": "explain multi-sense embeddings, why Gaussian and hyperbolic embeddings exist, and how aligned historical embeddings reveal semantic change.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "The word “bank” splits into two icons: a river bank and a bank building. On the Meaning Map, one dot “bank” sits awkwardly between a cluster “river, shore, water” and a cluster “money, loan, account”.",
+      "motifs": [
+        "MeaningMap"
+      ],
+      "onscreen": [],
+      "labels": [
+        "bank",
+        "bank",
+        "river, shore, water",
+        "money, loan, account"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Where should the word \"bank\" go on the map? Near \"river\" and \"shore\"? Or near \"money\" and \"loan\"?"
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "A static embedding gives it exactly one point, so it ends up somewhere in between. Close to neither."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 14”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 14"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "So far, every word got exactly one vector. Today, three ways that assumption breaks: words with several meanings, concepts that form hierarchies, and meanings that change over time. Researchers built clever fixes for each, and those fixes set the stage for contextual embeddings."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Many occurrences of “bank” from different sentences appear as small dots. They gather into two groups, and each group gets its own vector: “bank₁” and “bank₂”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "bank",
+        "bank₁",
+        "bank₂"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "First, polysemy: one word, several meanings. A static vector for \"bank\" averages all its uses, weighted by how often each meaning appears."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "One family of fixes learns several vectors per word. In two thousand ten, Joseph Reisinger and Raymond Mooney clustered the contexts in which a word appears and built one vector per cluster. Later models, like the multi-sense skip-gram of Arvind Neelakantan and colleagues, did the clustering during training: for each occurrence, pick the sense whose vector best matches the context, and update only that sense."
+        },
+        {
+          "id": "s03_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k05",
+          "type": "speech",
+          "text": "Another family links vectors to a dictionary of senses, like WordNet, so that every listed sense gets its own vector."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "“On-screen: How many senses? Nobody agrees.”",
+      "motifs": [],
+      "onscreen": [
+        "How many senses? Nobody agrees."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "These approaches worked, but they raised hard questions. How many senses does a word have? Dictionaries disagree. And any system using sense vectors first had to decide which sense was meant. In the next module, contextual models solve this more elegantly: they compute a fresh vector for every occurrence."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Words become soft, fuzzy ellipses instead of points. “animal” is a wide ellipse; smaller ellipses “dog” and “cat” sit inside it.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "animal",
+        "dog",
+        "cat"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Second: a point can't express breadth. \"Animal\" is a broader concept than \"dog\". In two thousand fifteen, Luke Vilnis and Andrew McCallum represented each word as a Gaussian: a fuzzy cloud with a center and a spread. General words get wide clouds, specific words get narrow ones, and specific clouds can sit inside general ones."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A Poincaré disk. A tree's root sits at the center; its branches spread outward, and the leaves crowd toward the boundary without overlapping.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Some data is shaped like a tree. Think of a taxonomy: animal, mammal, dog, terrier. The number of nodes grows exponentially as you go down, and in flat space you run out of room."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "In two thousand seventeen, Maximilian Nickel and Douwe Kiela embedded hierarchies in hyperbolic space. You can picture it as a disk where distances grow rapidly toward the edge, so there's exponentially more room near the boundary. Trees fit naturally. They reported that a handful of hyperbolic dimensions could represent a large hierarchy, like WordNet's nouns, better than far more flat dimensions."
+        },
+        {
+          "id": "s06_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "Three Meaning Maps in a row, labeled “1850”, “1900”, “1990”, aligned to each other. “broadcast” moves from near “seed, sow” toward “radio, television”; “awful” moves from near “awe-inspiring, solemn” toward “terrible”.",
+      "motifs": [
+        "MeaningMap"
+      ],
+      "onscreen": [],
+      "labels": [
+        "1850",
+        "1900",
+        "1990",
+        "broadcast",
+        "seed, sow",
+        "radio, television",
+        "awful",
+        "awe-inspiring, solemn",
+        "terrible"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Third: meanings change. If you train separate embeddings on books from different decades, you can watch words move. In two thousand sixteen, William Hamilton, Jure Leskovec and Dan Jurafsky did exactly that with historical text. \"Broadcast\" moved from the neighborhood of sowing seeds to radio and television. \"Awful\" moved from \"awe-inspiring\" to \"terrible\"."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "There's a technical catch. Each decade's space comes out in an arbitrary orientation, so you can't compare coordinates directly. They aligned the spaces with a rotation that best matches the words they share, called orthogonal Procrustes. Remember that rotation. It's the key tool in the next episode."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "Two small charts: “frequent words → change slowly” and “words with many senses → change faster”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "frequent words → change slowly",
+        "words with many senses → change faster"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "With aligned spaces, they proposed two statistical laws. Frequent words change meaning more slowly. And words with more senses change faster."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "“On-screen: Fancier geometry ≠ better everywhere.”",
+      "motifs": [],
+      "onscreen": [
+        "Fancier geometry ≠ better everywhere."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "The common mistake is assuming these richer representations replaced simple vectors everywhere. Mostly, they didn't. They shine on specific problems: hierarchies, deciding which sense is meant, studying language change. For general use, simple vectors plus context won out, as we'll see next module."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Two Meaning Maps, “earlier news” and “later news”, sit side by side at random angles; when the Procrustes line runs, the left map rotates until most dots line up with their partners on the right.",
+      "motifs": [
+        "MeaningMap",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "earlier news",
+        "later news"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import numpy as np",
+          "from gensim.models import Word2Vec",
+          "from scipy.linalg import orthogonal_procrustes",
+          "opts = dict(vector_size=100, window=5, min_count=20, seed=0)",
+          "old = Word2Vec(early_news, **opts).wv           # first period",
+          "new = Word2Vec(late_news, **opts).wv            # second period",
+          "shared = [w for w in old.index_to_key if w in new.key_to_index]",
+          "A = np.stack([old.get_vector(w, norm=True) for w in shared])",
+          "B = np.stack([new.get_vector(w, norm=True) for w in shared])",
+          "R, _ = orthogonal_procrustes(A, B)              # rotate old onto new"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's catch words changing meaning, with two word2vec models and one rotation."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "In the first panel, we train two models on the same kind of text from two periods: earlier news and later news. Same settings, same seed. But each model starts from random numbers, so their axes point in arbitrary directions. You can't compare a word's vector in one space with its vector in the other. Not yet."
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "That's what orthogonal Procrustes is for. We take the words both models know, stack their vectors, and solve for the single rotation that best lines up the old space with the new one. It can rotate, but not stretch, so the distances inside each space stay exactly as they were."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A ranked list of twenty words scrolls up; each word has a small bar showing how far it moved. Two of the bars are tagged “check: rare?”.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "check: rare?"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "shift = 1 - np.sum((A @ R) * B, axis=1)         # cosine distance",
+          "for i in np.argsort(shift)[::-1][:20]:",
+          "    print(shared[i], round(float(shift[i]), 2))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "The second panel measures, for every shared word, how far its rotated old vector sits from its new vector, and prints the twenty words that moved the most."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Before you look, what kinds of words do you think will top that list?"
+        },
+        {
+          "id": "s11_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k05",
+          "type": "speech",
+          "text": "Typically you'll see two kinds. Real changes, like technology words that picked up new meanings. And noise: rare words whose vectors were never stable in the first place. That's a well-known trap in this research. Frequency and randomness can look like meaning change."
+        },
+        {
+          "id": "s11_k06",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k07",
+          "type": "speech",
+          "text": "So the notebook adds a control: train two models on the same period with different seeds, align them, and see which words \"move\" anyway. Those words aren't changing meaning; they're just unstable. A word only counts as a real change if it moves much more than that.",
+          "emphasis": [
+            "same"
+          ]
+        },
+        {
+          "id": "s11_k08",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s11_k09",
+          "type": "speech",
+          "text": "Pick a word you suspect has changed, perhaps \"cloud\" or \"stream\", and check it yourself."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. One vector per word blurs multiple meanings, can't express breadth, and ignores time. Multi-sense vectors, Gaussian and hyperbolic embeddings, and aligned historical embeddings each tackle one of these problems."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Next: what if the spaces we want to align aren't different decades, but different languages? Can we put English, German and Persian words into one shared space, even without a dictionary?"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Camacho-Collados, J. & Pilehvar, M. T. (2018). From Word to Sense Embeddings: A Survey on Vector Representations of Meaning. *JAIR* 63. [arXiv:1805.04032](https://arxiv.org/abs/1805.04032)",
+    "Reisinger, J. & Mooney, R. (2010). Multi-Prototype Vector-Space Models of Word Meaning. *NAACL*. [ACL Anthology N10-1013](https://aclanthology.org/N10-1013/)",
+    "Huang, E., Socher, R., Manning, C. & Ng, A. (2012). Improving Word Representations via Global Context and Multiple Word Prototypes. *ACL*. [ACL Anthology P12-1092](https://aclanthology.org/P12-1092/)",
+    "Neelakantan, A., Shankar, J., Passos, A. & McCallum, A. (2014). Efficient Non-parametric Estimation of Multiple Embeddings per Word in Vector Space. *EMNLP*. [ACL Anthology D14-1113](https://aclanthology.org/D14-1113/)",
+    "Vilnis, L. & McCallum, A. (2015). Word Representations via Gaussian Embedding. *ICLR*. [arXiv:1412.6623](https://arxiv.org/abs/1412.6623)",
+    "Nickel, M. & Kiela, D. (2017). Poincaré Embeddings for Learning Hierarchical Representations. *NeurIPS*. [arXiv:1705.08039](https://arxiv.org/abs/1705.08039)",
+    "Hamilton, W., Leskovec, J. & Jurafsky, D. (2016). Diachronic Word Embeddings Reveal Statistical Laws of Semantic Change. *ACL*. [ACL Anthology P16-1141](https://aclanthology.org/P16-1141/)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Appendix I \"Word Senses and WordNet\". [Book site](https://web.stanford.edu/~jurafsky/slp3/)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/1805.04032",
+    "https://aclanthology.org/N10-1013/",
+    "https://aclanthology.org/P12-1092/",
+    "https://aclanthology.org/D14-1113/",
+    "https://arxiv.org/abs/1412.6623",
+    "https://arxiv.org/abs/1705.08039",
+    "https://aclanthology.org/P16-1141/",
+    "https://web.stanford.edu/~jurafsky/slp3/"
+  ],
+  "practice": "train two skip-gram models on two halves of a dated news corpus, align them with orthogonal Procrustes over shared words, and list the 20 words whose vectors moved the most.",
+  "short": "\"Watch the word 'awful' change its meaning over two centuries.\"",
+  "word_count": 877,
+  "word_count_handson": 266
+}

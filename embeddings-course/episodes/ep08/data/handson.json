@@ -1,0 +1,78 @@
+{
+  "episode": 8,
+  "date": "2026-11-28T09:17:15",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import gensim.downloader as api",
+        "from gensim.models import Word2Vec",
+        "",
+        "glove = api.load(\"glove-wiki-gigaword-100\")       # 400,000 words",
+        "w2v = Word2Vec.load(\"w2v_skipgram_w10.model\").wv  # from Episode 6",
+        "",
+        "for name, kv in [(\"GloVe\", glove), (\"word2vec\", w2v)]:",
+        "    print(name, [w for w, _ in kv.most_similar(\"ice\", topn=6)])"
+      ],
+      "status": "ok",
+      "seconds": 38.3,
+      "output": [
+        "GloVe ['melting', 'snow', 'cream', 'hot', 'hockey', 'water']",
+        "word2vec ['frozen', 'melt', 'melts', 'rink', 'glaciers', 'hockey']"
+      ],
+      "output_trimmed": false,
+      "output_full": "GloVe ['melting', 'snow', 'cream', 'hot', 'hockey', 'water']\nword2vec ['frozen', 'melt', 'melts', 'rink', 'glaciers', 'hockey']\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "for k in [\"solid\", \"gas\", \"water\", \"fashion\"]:",
+        "    s_ice = glove.similarity(\"ice\", k)",
+        "    s_steam = glove.similarity(\"steam\", k)",
+        "    print(f\"{k:8} ice {s_ice:.2f}  steam {s_steam:.2f}  \"",
+        "          f\"diff {s_ice - s_steam:+.2f}\")"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "solid    ice 0.42  steam 0.38  diff +0.04",
+        "gas      ice 0.42  steam 0.45  diff -0.03",
+        "water    ice 0.61  steam 0.54  diff +0.07",
+        "fashion  ice 0.32  steam 0.09  diff +0.22"
+      ],
+      "output_trimmed": false,
+      "output_full": "solid    ice 0.42  steam 0.38  diff +0.04\ngas      ice 0.42  steam 0.45  diff -0.03\nwater    ice 0.61  steam 0.54  diff +0.07\nfashion  ice 0.32  steam 0.09  diff +0.22\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

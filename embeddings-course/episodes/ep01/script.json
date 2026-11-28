@@ -1,0 +1,528 @@
+{
+  "episode": 1,
+  "title": "What Is an Embedding?",
+  "module": 1,
+  "module_title": "Meaning as geometry",
+  "target": "7–8 min",
+  "goals": "explain an embedding as a list of numbers that places meaning in a space where nearness means similarity, and name the four eras of embedding methods.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Dark screen. Three words fade in one after another: “cat”, “dog”, “carburetor”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "cat",
+        "dog",
+        "carburetor"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Here are three words. Two of them belong together."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "You knew which two before I finished the sentence."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s01_k05",
+          "type": "speech",
+          "text": "But a computer doesn't see meaning. It sees symbols. A \"c\", an \"a\", a \"t\". To a machine, \"cat\" is no closer to \"dog\" than it is to \"carburetor\"."
+        },
+        {
+          "id": "s01_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        },
+        {
+          "id": "s01_k07",
+          "type": "speech",
+          "text": "So how do search engines, translation tools and chatbots know that some words, and some sentences, mean similar things?"
+        },
+        {
+          "id": "s01_k08",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k09",
+          "type": "speech",
+          "text": "The answer is one idea. This whole series is about it. It's called an embedding."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Embeddings, Explained · Episode 1”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Embeddings, Explained · Episode 1"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "An embedding is a list of numbers that stands for a piece of language. A word, a sentence, a whole document."
+        },
+        {
+          "id": "s02_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s02_k03",
+          "type": "speech",
+          "text": "That's it. A list of numbers. Maybe three hundred of them. Maybe a thousand."
+        },
+        {
+          "id": "s02_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s02_k05",
+          "type": "speech",
+          "text": "Here's the trick, though. The numbers are chosen so that things with similar meanings get similar lists. And when two lists of numbers are similar, we can measure it."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Meaning Map: an empty dark plane with a faint grid. Dots fly in and settle: “cat”, “dog”, “puppy” cluster together; “carburetor”, “engine”, “piston” settle far away.",
+      "motifs": [
+        "MeaningMap",
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "cat",
+        "dog",
+        "puppy",
+        "carburetor",
+        "engine",
+        "piston"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Think of each list as a location. With two numbers, you get a point on a flat map. With three, a point in a room. With three hundred, a point in a space nobody can picture... but the math works exactly the same way."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "On this map, \"cat\" and \"dog\" land close together. \"Engine\" and \"carburetor\" land somewhere else. Distance becomes a stand-in for difference in meaning."
+        },
+        {
+          "id": "s03_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        },
+        {
+          "id": "s03_k05",
+          "type": "speech",
+          "text": "Why is that useful? Because once meaning is geometry, a computer can work with it. It can find the nearest neighbors of a word. It can group documents by topic without being told the topics. And it can find an answer even when the answer uses completely different words from your question."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A card “How do I fix a flat tire?” lands on the map next to a card “Repairing a punctured bike wheel”. A thin line connects them. “On-screen: No shared keywords. Still close.”",
+      "motifs": [],
+      "onscreen": [
+        "No shared keywords. Still close."
+      ],
+      "labels": [
+        "How do I fix a flat tire?",
+        "Repairing a punctured bike wheel"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Look at these two sentences. They share almost no words. A keyword search would miss the connection."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "An embedding search finds it, because both sentences land in the same neighborhood of meaning."
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s04_k05",
+          "type": "speech",
+          "text": "So where do these numbers come from? Nobody types them in by hand. They're learned from text. A lot of text."
+        },
+        {
+          "id": "s04_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k07",
+          "type": "speech",
+          "text": "And the core insight is old. Much older than deep learning."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A timeline grows from left to right. Points light up: “1954 · Harris”, “1957 · Firth”, “1990 · LSA”, “2003 · Neural language model”, “2013 · word2vec”, “2018 · ELMo, BERT”, “2019 · Sentence-BERT”, “2022+ · General-purpose embedders”, “2024+ · LLM-based embedders”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "1954 · Harris",
+        "1957 · Firth",
+        "1990 · LSA",
+        "2003 · Neural language model",
+        "2013 · word2vec",
+        "2018 · ELMo, BERT",
+        "2019 · Sentence-BERT",
+        "2022+ · General-purpose embedders",
+        "2024+ · LLM-based embedders"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "In the nineteen-fifties, linguists noticed that words used in similar contexts tend to have similar meanings. In J. R. Firth's famous words: you shall know a word by the company it keeps."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "In nineteen ninety, researchers turned that idea into big tables of word counts and compressed them. That was Latent Semantic Analysis."
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s05_k05",
+          "type": "speech",
+          "text": "In two thousand three, a neural network learned word vectors as a side effect of predicting the next word."
+        },
+        {
+          "id": "s05_k06",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s05_k07",
+          "type": "speech",
+          "text": "In two thousand thirteen, word2vec made this fast enough to train on billions of words. And a strange result, \"king\" minus \"man\" plus \"woman\" lands near \"queen\", made embeddings famous."
+        },
+        {
+          "id": "s05_k08",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s05_k09",
+          "type": "speech",
+          "text": "Then came context. In two thousand eighteen, models like ELMo and BERT gave the same word different vectors in different sentences. The bank of a river and the bank that holds your money finally got different points."
+        },
+        {
+          "id": "s05_k10",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s05_k11",
+          "type": "speech",
+          "text": "From two thousand nineteen on, the focus moved to whole sentences and passages, trained so that a question lands near its answer."
+        },
+        {
+          "id": "s05_k12",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k13",
+          "type": "speech",
+          "text": "And today, large language models themselves are being turned into embedding models."
+        },
+        {
+          "id": "s05_k14",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "The timeline folds into four colored bands: “Counting”, “Static word vectors”, “Contextual vectors”, “Sentence and retrieval embedders”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Counting",
+        "Static word vectors",
+        "Contextual vectors",
+        "Sentence and retrieval embedders"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "So you can think of the history in four eras. Counting. Static word vectors. Contextual vectors. And general-purpose embedders built for search. This series walks through all four, in that order, and finishes with what the latest research surveys say is settled... and what is still open."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "Before we go, let's clear up one common misunderstanding."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A single dot “cat” with its numbers beside it: “0.21, −0.73, 0.05, …”. A magnifier hovers over “−0.73”. “On-screen: Is number 2 ‘animal-ness’? Usually not.”",
+      "motifs": [],
+      "onscreen": [
+        "Is number 2 ‘animal-ness’? Usually not."
+      ],
+      "labels": [
+        "cat",
+        "0.21, −0.73, 0.05, …",
+        "−0.73"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "People often assume each number in an embedding means something on its own. Number seven is \"animal-ness\", number twelve is \"size\"."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "Usually, it doesn't work that way. The meaning lives in the relationships between vectors: their distances and directions, not any single coordinate. Later we'll see that some directions do carry meaning, but you have to find them. They don't come labeled.",
+          "emphasis": [
+            "directions"
+          ]
+        },
+        {
+          "id": "s07_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "notebook",
+      "visual": "The Notebook slides in from the right while the two tire cards from the cold open shrink into the corner. Lines type in one at a time; the current line glows.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from sentence_transformers import SentenceTransformer",
+          "",
+          "model = SentenceTransformer(\"all-MiniLM-L6-v2\")",
+          "a = \"How do I fix a flat tire?\"",
+          "b = \"Repairing a punctured bike wheel\"",
+          "",
+          "emb = model.encode([a, b])",
+          "print(emb.shape)                      # (2, 384)",
+          "print(model.similarity(emb[0], emb[1]))",
+          "print(set(a.lower().split()) & set(b.lower().split()))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Let's see this for real. You don't need to train anything today: a small, free model will do."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "We load a model called all-MiniLM, give it our two sentences about the tire and the bike wheel, and ask for their embeddings. Each sentence comes back as a list of three hundred and eighty-four numbers. That's the \"list of numbers\" from the start of this episode, made real."
+        },
+        {
+          "id": "s08_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s08_k05",
+          "type": "speech",
+          "text": "The next line compares the two lists with cosine similarity, a measure we'll unpack properly in the next episode. For now, higher means closer."
+        },
+        {
+          "id": "s08_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k07",
+          "type": "speech",
+          "text": "Before we look, a quick prediction. How many words do these two sentences have in common?"
+        },
+        {
+          "id": "s08_k08",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s08_k09",
+          "type": "speech",
+          "text": "Just one: the word \"a\". A keyword search would see two unrelated sentences. But the similarity score should come out clearly positive, far above what you'd get for two unrelated sentences. Swap in a sentence about cooking, and watch the score fall."
+        },
+        {
+          "id": "s08_k10",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s08_k11",
+          "type": "speech",
+          "text": "The notebook for this episode is linked in the description, so you can type your own sentences and see where they land."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's recap. An embedding is a list of numbers that represents a piece of language. Similar meanings get nearby points. And those points are learned from the way words are used in real text."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Next time, we'll build the tools to measure \"nearby\": vectors, dot products and cosine similarity. And we'll see why the most obvious way to turn words into numbers fails completely."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "end_screen",
+      "visual": "End screen: next episode and the series playlist.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Jurafsky & Martin, *Speech and Language Processing* (3rd ed. draft, Aug 2026), Ch. 5 \"Embeddings\". [web.stanford.edu/~jurafsky/slp3](https://web.stanford.edu/~jurafsky/slp3/)",
+    "Harris, Z. (1954). Distributional Structure. *Word* 10(2–3). [doi.org/10.1080/00437956.1954.11659520](https://doi.org/10.1080/00437956.1954.11659520)",
+    "Firth, J. R. (1957). A synopsis of linguistic theory 1930–1955. In *Studies in Linguistic Analysis*. Oxford: Blackwell. (Cited in SLP3 Ch. 5.)",
+    "Pilehvar & Camacho-Collados (2020). *Embeddings in Natural Language Processing*, Ch. 1–2. [doi.org/10.1007/978-3-031-02177-0](https://doi.org/10.1007/978-3-031-02177-0)",
+    "Nie et al. (2024–2025). When Text Embedding Meets Large Language Model: A Comprehensive Survey (history section). [arXiv:2412.09165](https://arxiv.org/abs/2412.09165)"
+  ],
+  "source_links": [
+    "https://web.stanford.edu/~jurafsky/slp3/",
+    "https://doi.org/10.1080/00437956.1954.11659520",
+    "https://doi.org/10.1007/978-3-031-02177-0",
+    "https://arxiv.org/abs/2412.09165"
+  ],
+  "practice": "with the `sentence-transformers` library and the small `all-MiniLM-L6-v2` model, compute the cosine similarity of the two tire sentences, then compare with a simple word-overlap score.",
+  "short": "\"Two sentences share no words, yet a computer knows they mean the same thing.\" (30 s)",
+  "word_count": 854,
+  "word_count_handson": 171
+}

@@ -1,0 +1,25 @@
+By the end of this episode you can explain an embedding as a list of numbers that places meaning in a space where nearness means similarity, and name the four eras of embedding methods.
+
+Chapters
+00:00 So how do search engines
+01:15 cat
+02:13 No shared keywords. Still close
+04:10 Counting
+04:37 A common mistake
+05:09 Hands-on in Python
+06:33 Recap and next
+
+Sources (textbooks and papers)
+- Jurafsky & Martin, Speech and Language Processing (3rd ed. draft, Aug 2026), Ch. 5 "Embeddings". https://web.stanford.edu/~jurafsky/slp3/
+- Harris, Z. (1954). Distributional Structure. Word 10(2–3). https://doi.org/10.1080/00437956.1954.11659520
+- Firth, J. R. (1957). A synopsis of linguistic theory 1930–1955. In Studies in Linguistic Analysis. Oxford: Blackwell. (Cited in SLP3 Ch. 5.)
+- Pilehvar & Camacho-Collados (2020). Embeddings in Natural Language Processing, Ch. 1–2. https://doi.org/10.1007/978-3-031-02177-0
+- Nie et al. (2024–2025). When Text Embedding Meets Large Language Model: A Comprehensive Survey (history section). https://arxiv.org/abs/2412.09165
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module1.ipynb
+Series playlist: <series playlist link>
+Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

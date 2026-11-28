@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "What if we could simply",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "cat – Katze",
+      "role": "beat1"
+    },
+    {
+      "scene": "s05",
+      "title": "mapped English",
+      "role": "beat2"
+    },
+    {
+      "scene": "s07",
+      "title": "Søgaard et al., 2018",
+      "role": "beat3"
+    },
+    {
+      "scene": "s09",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s10",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s12",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+  "episode": 3,
+  "title": "Know a Word by Its Company: Co-occurrence and PMI",
+  "module": 1,
+  "module_title": "Meaning as geometry",
+  "target": "7–8 min",
+  "goals": "state the distributional hypothesis, build a word–context co-occurrence matrix, and explain why PPMI weighting beats raw counts.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Three sentences appear one by one, each with the made-up word “florp” highlighted: “She sliced the florp into the salad.” “Florp is rich in vitamin C.” “The market had fresh florp today.”",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "florp",
+        "She sliced the florp into the salad.",
+        "Florp is rich in vitamin C.",
+        "The market had fresh florp today."
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "You've never seen the word \"florp\". It doesn't exist; I made it up."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "But listen to how it's used. \"She sliced the florp into the salad.\" \"Florp is rich in vitamin C.\" \"The market had fresh florp today.\""
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s01_k05",
+          "type": "speech",
+          "text": "You already have a guess. Some kind of fruit or vegetable."
+        },
+        {
+          "id": "s01_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k07",
+          "type": "speech",
+          "text": "You just learned a meaning from context alone."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 3”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 3"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time, one-hot vectors made every word equally unrelated. Today we build vectors that actually capture meaning, using nothing but counting."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Two citation chips appear: “Harris, 1954” and “Firth, 1957”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Harris, 1954",
+        "Firth, 1957"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "In nineteen fifty-four, the linguist Zellig Harris argued that differences in meaning go together with differences in the contexts where words appear. A few years later, J. R. Firth gave it a memorable form: you shall know a word by the company it keeps."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "This is the distributional hypothesis. Every method in this series rests on it. word2vec, GloVe, BERT, modern sentence embedders: all of them learn meaning from context."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "The Window slides over the sentence “the cat sat on the soft mat”. With “cat” at the center, the words within two positions on each side light up.",
+      "motifs": [
+        "Window"
+      ],
+      "onscreen": [],
+      "labels": [
+        "the cat sat on the soft mat",
+        "cat"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Let's turn the idea into numbers. Take a big pile of text and pick a window: say, two words on each side. Every time a word appears, look at the words inside its window and count them."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "Do that for every word in the collection, and you get a table. One row per word, one column per context word. Each cell says how often the two appeared near each other."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "The Grid fills in. Rows: “cat”, “dog”, “engine”. Columns: “pet”, “fur”, “vet”, “fuel”, “oil”. The “cat” and “dog” rows light up in the same columns; the “engine” row lights up under “fuel” and “oil”.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "cat",
+        "dog",
+        "engine",
+        "pet",
+        "fur",
+        "vet",
+        "fuel",
+        "oil",
+        "cat",
+        "dog",
+        "engine",
+        "fuel",
+        "oil"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Now each row is a vector. And look: the rows for \"cat\" and \"dog\" have big numbers in the same columns. \"Pet\", \"fur\", \"vet\". The row for \"engine\" lights up somewhere else entirely."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Take the cosine between the rows, and \"cat\" and \"dog\" come out similar. We have meaning from counting."
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        },
+        {
+          "id": "s05_k05",
+          "type": "speech",
+          "text": "There's a sister version of this table used in search, where the columns are documents instead of words. That's a term-document matrix, and it's how classic search engines represent text. Same idea, different notion of context."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A new column labeled “the” glows huge across every row. “On-screen: ‘the’ is everywhere.”",
+      "motifs": [],
+      "onscreen": [
+        "‘the’ is everywhere."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "But raw counts have a problem. The biggest numbers belong to words like \"the\", \"of\" and \"and\". They appear next to everything, so they tell us almost nothing."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "We need a better question. Not \"how often do these two words appear together?\" but \"how much more often than we'd expect by chance?\"",
+          "emphasis": [
+            "more"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A balance scale. Left pan: “seen together”. Right pan: “expected if unrelated”. The ratio forms between them, then a logarithm wraps around it.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "seen together",
+        "expected if unrelated"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "That's what pointwise mutual information, or PMI, measures. Take the probability of seeing the two words together. Divide it by what you'd expect if they were unrelated: the probability of the first word times the probability of the second. Then take the logarithm."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "If two words appear together more often than chance, PMI is positive. Exactly as often as chance, zero. Less often, negative."
+        },
+        {
+          "id": "s07_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s07_k05",
+          "type": "speech",
+          "text": "In practice, the negative values are unreliable. To be sure two words avoid each other, you'd need enormous amounts of text. So we usually clip negative values to zero. That version is called positive PMI, or PPMI.",
+          "emphasis": [
+            "avoid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "The grid re-colors with PPMI: the “the” column fades to dark; “fur”, “vet” and “pet” brighten in the “cat” and “dog” rows.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "the",
+        "fur",
+        "vet",
+        "pet",
+        "cat",
+        "dog"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Re-weight the table with PPMI, and the useless columns fade, while the informative ones stand out."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "In search, the same instinct gave us TF-IDF. A word counts more if it's frequent in this document but rare across the whole collection. Different formula, same spirit: reward what's informative, discount what's everywhere."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "A single, very bright cell: row “aardwolf”, column “termites”. “On-screen: PMI loves rare words.”",
+      "motifs": [],
+      "onscreen": [
+        "PMI loves rare words."
+      ],
+      "labels": [
+        "aardwolf",
+        "termites"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Now, one trap. PMI is biased toward rare words. \"Aardwolf\" is a rare animal that eats termites. If it shows up only a handful of times, always next to \"termites\", its PMI looks enormous, even though we have very little evidence."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "A common fix is to smooth the probabilities of the context words, for example by raising their counts to the power of three quarters before normalizing. Remember that three quarters. We'll meet it again inside word2vec."
+        },
+        {
+          "id": "s09_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. As the loop line types in, the Window slides along a strip of text8 words, and cells of a small Grid tick upward.",
+      "motifs": [
+        "Window",
+        "Grid",
+        "Loop",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from collections import Counter",
+          "import numpy as np",
+          "",
+          "words = open(\"text8\").read().split()[:1_000_000]",
+          "vocab = [w for w, _ in Counter(words).most_common(5_000)]",
+          "idx = {w: i for i, w in enumerate(vocab)}",
+          "C = np.zeros((5_000, 5_000), dtype=np.float32)",
+          "for i, w in enumerate(words):                 # window of 2 each side",
+          "    for c in words[max(0, i - 2):i] + words[i + 1:i + 3]:",
+          "        if w in idx and c in idx: C[idx[w], idx[c]] += 1"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Time to count some contexts ourselves. We'll use text8, a free sample of English Wikipedia that word-vector tutorials have used for years."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The first panel reads a million words and keeps the five thousand most frequent ones. Then it slides a window of two words on each side across the text, and adds one to a cell every time two words meet. That loop is the entire counting idea from this episode. It takes a little while to run, so it's a good moment to refill your coffee."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. The Grid's raw counts dim and re-light as PPMI values; then a short list of neighbor words appears beside “music”.",
+      "motifs": [
+        "Grid",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "music"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "P = C / C.sum()",
+          "pw = P.sum(axis=1, keepdims=True)             # P(word)",
+          "pc = C.sum(axis=0) ** 0.75",
+          "pc = pc / pc.sum()                            # smoothed P(context)",
+          "with np.errstate(divide=\"ignore\"):",
+          "    ppmi = np.maximum(np.log(P / (pw * pc)), 0)",
+          "",
+          "U = ppmi / (np.linalg.norm(ppmi, axis=1, keepdims=True) + 1e-9)",
+          "sims = U @ U[idx[\"music\"]]",
+          "print([vocab[j] for j in sims.argsort()[::-1][1:9]])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "The second panel turns counts into PPMI. We divide by the total to get probabilities, compare each pair with what chance would predict, take the log, and set the negative values to zero. Notice the little power of three-quarters on the context counts. That's the smoothing that stops rare contexts from getting huge scores."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Then we normalize every row and ask for the nearest neighbors of \"music\". Before we run it, what do you expect to see?"
+        },
+        {
+          "id": "s11_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k05",
+          "type": "speech",
+          "text": "Words from the same world should rise to the top: genres, instruments, words like \"songs\" or \"album\". Now try the experiment from the practice task. Remove the three-quarter power, run it again, and see whether rare, noisy words start creeping into the list."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. Meaning lives in context. Counting contexts gives every word a vector. Weighting the counts with PPMI makes those vectors far more informative than raw counts."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "There's still a catch. These vectors are as long as the vocabulary, and mostly zeros. Next episode, we'll squeeze them into a few hundred dense dimensions with a classic tool from linear algebra: the singular value decomposition."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Harris, Z. (1954). Distributional Structure. *Word* 10(2–3). [doi.org/10.1080/00437956.1954.11659520](https://doi.org/10.1080/00437956.1954.11659520)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 5 \"Embeddings\" and Appendix J \"PPMI\". [Book site](https://web.stanford.edu/~jurafsky/slp3/)",
+    "Church, K. & Hanks, P. (1990). Word Association Norms, Mutual Information, and Lexicography. *Computational Linguistics* 16(1). [ACL Anthology J90-1003](https://aclanthology.org/J90-1003/)",
+    "Turney, P. & Pantel, P. (2010). From Frequency to Meaning: Vector Space Models of Semantics. *JAIR* 37. [arXiv:1003.1141](https://arxiv.org/abs/1003.1141)",
+    "Levy, O., Goldberg, Y. & Dagan, I. (2015). Improving Distributional Similarity with Lessons Learned from Word Embeddings (context distribution smoothing). *TACL*. [ACL Anthology Q15-1016](https://aclanthology.org/Q15-1016/)",
+    "Manning, Raghavan & Schütze (2008), *Introduction to Information Retrieval*, Ch. 6 (tf-idf). [nlp.stanford.edu/IR-book](https://nlp.stanford.edu/IR-book/)"
+  ],
+  "source_links": [
+    "https://doi.org/10.1080/00437956.1954.11659520",
+    "https://web.stanford.edu/~jurafsky/slp3/",
+    "https://aclanthology.org/J90-1003/",
+    "https://arxiv.org/abs/1003.1141",
+    "https://aclanthology.org/Q15-1016/",
+    "https://nlp.stanford.edu/IR-book/"
+  ],
+  "practice": "build a word–context matrix (window ±2) on a small corpus such as `text8`, convert it to PPMI with and without the 0.75 smoothing, and list the nearest neighbors of five words in each version.",
+  "short": "\"Learn the meaning of a word that doesn't exist, in 20 seconds.\" (the distributional hypothesis)",
+  "word_count": 857,
+  "word_count_handson": 208
+}

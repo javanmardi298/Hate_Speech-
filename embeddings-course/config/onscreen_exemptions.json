@@ -1,0 +1,9 @@
+{
+  "notes": "On-screen strings over 8 words that the owner accepts, with the reason. Token strips are shown one token per chip (Window motif), not as a caption. Add a string here only after the owner approves it.",
+  "strings": {
+    "the quick brown fox jumps over the lazy dog": "token strip for the Window motif (Ep 6)",
+    "The cup didn't fit in the box because it was too big.": "token strip for the attention picture (Ep 18)",
+    "The chef tasted the [MASK] and added more salt.": "token strip with the [MASK] token (Ep 19)",
+    "Instruct: Given a web search query, retrieve relevant passages": "input template shown in monospace, like code (Ep 26)"
+  }
+}

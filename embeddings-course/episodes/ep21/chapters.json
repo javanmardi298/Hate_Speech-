@@ -1,0 +1,40 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Cold open",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "Left: a cross-encoder — two",
+      "role": "beat1"
+    },
+    {
+      "scene": "s04",
+      "title": "u, v, |u − v|",
+      "role": "beat2"
+    },
+    {
+      "scene": "s06",
+      "title": "semantic similarity benchmarks",
+      "role": "beat3"
+    },
+    {
+      "scene": "s08",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s09",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s11",
+      "title": "Recap and next",
+      "role": "recap"
+    }
+  ]
+}

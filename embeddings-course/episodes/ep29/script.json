@@ -1,0 +1,501 @@
+{
+  "episode": 29,
+  "title": "Efficient Embeddings: Matryoshka and Quantization",
+  "module": 7,
+  "module_title": "Modern embedders (2022–2026)",
+  "target": "7–8 min",
+  "goals": "name the three costs of an embedding system, explain how Matryoshka training makes vectors safe to truncate, describe int8 and binary quantization with rescoring, and say when a distilled or static model is the right choice.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A storage meter fills as document cards pour in: “100 M docs × 1,024 numbers × 4 bytes”. The needle stops at “≈ 410 GB”. Then it drops in three quick steps: “102 GB”, “13 GB”, “3 GB”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "100 M docs × 1,024 numbers × 4 bytes",
+        "≈ 410 GB",
+        "102 GB",
+        "13 GB",
+        "3 GB"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "A hundred million documents. Each one stored as a thousand and twenty-four numbers, at four bytes per number. That's about four hundred gigabytes of vectors, and for fast search you want most of it in memory."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "By the end of this episode, you'll know how to fit the same collection into about thirteen gigabytes, or even three... and what each step costs you in quality."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 29”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 29"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time, we went multilingual, long and multimodal. Today, we make embeddings cheap: shorter vectors, fewer bits per number, and faster models."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Three meters side by side: “memory”, “search time”, “encoding time”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "memory",
+        "search time",
+        "encoding time"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "An embedding system costs you in three places. Memory, because every vector has to be stored. Search time, because every comparison touches every dimension. And encoding time, because every document and every query must pass through the model."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "Let's shrink all three."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A 1,024-number bar. Scissors cut it at 256. On an ordinary model, the Meaning Map scrambles and neighbors fly apart. Then a row of nesting dolls opens, and the bar gains nested brackets: 64 ⊂ 128 ⊂ 256 ⊂ 512 ⊂ 1,024.",
+      "motifs": [
+        "MeaningMap"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "First: shorter vectors. In an ordinary model, information is spread across all the dimensions. Cut the vector in half, and you damage it badly."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "Matryoshka Representation Learning, from Aditya Kusupati and colleagues in two thousand twenty-two, changes the training. Named after Russian nesting dolls, it asks the model to make the first sixty-four numbers a usable embedding on their own, the first hundred and twenty-eight a better one, and so on, up to the full vector. In practice, you compute the same training loss on several prefixes of the vector, and add those losses together."
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k05",
+          "type": "speech",
+          "text": "The most important information gets packed into the front."
+        },
+        {
+          "id": "s04_k06",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s04_k07",
+          "type": "speech",
+          "text": "The paper reported embeddings up to fourteen times smaller for image classification at the same accuracy, and up to fourteen times real-world speed-ups for large-scale retrieval."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "An API request card with one highlighted field: “dimensions: 256”. Two bars: “3-large · 256 dims” stands slightly taller than “ada-002 · 1,536 dims”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "dimensions: 256",
+        "3-large · 256 dims",
+        "ada-002 · 1,536 dims"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "The idea caught on fast. In January two thousand twenty-four, OpenAI said its third-generation embedding models were trained this way. Their larger model, shortened to just two hundred and fifty-six dimensions, still beat the previous generation's full fifteen-hundred-dimensional vectors on the MTEB benchmark. Many open models now support truncation too."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A funnel: a million candidates scanned with short 64-number vectors; the top thousand re-scored with full vectors; the top ten shown.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "It also enables a funnel: search everything with short vectors, then re-score only the best candidates with the full ones."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A single number “0.7183” in a four-byte box. It snaps onto a ruler with 256 ticks: one byte. Then onto a two-way switch, plus or minus: one bit. Size labels: “32 bits → 8 bits → 1 bit”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "0.7183",
+        "32 bits → 8 bits → 1 bit"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Second: fewer bits per number. That's quantization."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "Scalar quantization to eight-bit integers maps each dimension's typical range, measured on a sample of your embeddings, onto two hundred and fifty-six levels. Four times smaller."
+        },
+        {
+          "id": "s07_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s07_k05",
+          "type": "speech",
+          "text": "Binary quantization goes all the way: keep only the sign of each number. Positive becomes one, negative becomes zero. Thirty-two times smaller.",
+          "emphasis": [
+            "sign"
+          ]
+        },
+        {
+          "id": "s07_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k07",
+          "type": "speech",
+          "text": "And comparing two binary vectors means counting the bits that differ, which computers do extremely fast."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "Two-stage search: binary codes find the top candidates in a flash; the full-precision query re-scores them, and the order shuffles slightly. Two gauges: “binary alone ≈ 92.5%”, “with rescoring ≈ 96%”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "binary alone ≈ 92.5%",
+        "with rescoring ≈ 96%"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Does it still work? In a study by Hugging Face and mixedbread, binary vectors alone kept about ninety-two and a half percent of retrieval performance. Adding a rescoring step, where the full-precision query re-scores the top candidates, brought that to about ninety-six percent, with retrieval up to about forty-five times faster. Eight-bit vectors kept about ninety-seven percent."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "Stack these tricks, together with Matryoshka truncation and the product quantization from episode twenty-five, and you get the drops from the opening... trading a little more quality at every step."
+        },
+        {
+          "id": "s08_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s08_k05",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "A large model box shrinks into a small one, labeled “distillation”. Then the small box turns into the lookup table from Module 2: rows of token vectors. “On-screen: The lookup table is back.”",
+      "motifs": [],
+      "onscreen": [
+        "The lookup table is back."
+      ],
+      "labels": [
+        "distillation"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Third: faster models. We've already met distillation, where small models like EmbeddingGemma learn from much larger embedders."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "But here's a twist that brings us full circle. What's the fastest possible embedding model? A lookup table... just like word2vec. Model2Vec, from MinishLab, distills a sentence transformer into one fixed vector per token. And in early two thousand twenty-five, the Sentence Transformers team trained static models directly, with modern contrastive learning. They reported models a hundred to four hundred times faster on a CPU than common small transformer embedders, while reaching at least eighty-five percent of their quality."
+        },
+        {
+          "id": "s09_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s09_k05",
+          "type": "speech",
+          "text": "No attention, no context. Just averaged token vectors, trained with everything the field has learned since word2vec."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "visual": "Scissors cut an ordinary model's vector; a red warning flashes. Then a truncated Matryoshka vector whose arrow falls short of the unit circle. “On-screen: Truncate trained models only. Re-normalize.”",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [
+        "Truncate trained models only. Re-normalize."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "A common mistake: truncating a model that wasn't trained for it, or forgetting to re-normalize after truncating. A chopped vector no longer has length one, so dot product and cosine stop agreeing. Check the model card, and normalize again."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A long vector bar is cut at 768, 256 and 128 numbers; beside each cut, a byte counter ticks down. Then the last bar turns into a strip of single bits and the counter drops again.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from sentence_transformers import SentenceTransformer",
+          "from sentence_transformers.quantization import quantize_embeddings",
+          "",
+          "for dim in (768, 256, 128):",
+          "    m = SentenceTransformer(\"google/embeddinggemma-300m\",",
+          "                            truncate_dim=dim)",
+          "    v = m.encode_document(passages, normalize_embeddings=True)",
+          "    print(dim, v.nbytes // len(v), \"bytes per vector\")",
+          "b = quantize_embeddings(v, precision=\"ubinary\")    # 1 bit per number",
+          "print(\"binary\", b.nbytes // len(b), \"bytes per vector\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's shrink some vectors, and watch the bytes fall."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "The first panel loads EmbeddingGemma three times, each time truncated to fewer dimensions: seven hundred and sixty-eight, two hundred and fifty-six, and a hundred and twenty-eight. Normalization runs after truncation, which avoids this episode's common mistake. Then we print the size of each vector in bytes. Last comes binary quantization: every number becomes one bit, packed eight bits to a byte."
+        },
+        {
+          "id": "s11_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k05",
+          "type": "speech",
+          "text": "Predict the final size of a hundred-and-twenty-eight-dimensional binary vector."
+        },
+        {
+          "id": "s11_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k07",
+          "type": "speech",
+          "text": "Sixteen bytes, down from three thousand and seventy-two for the full vector in standard precision. The notebook measures nDCG at ten at every step, with and without rescoring, so you can see exactly what each saving costs."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Two progress bars race across the same stack of passages, one labeled “static” and one labeled “transformer”; the static bar finishes almost instantly.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "static",
+        "transformer"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import time",
+          "",
+          "static = SentenceTransformer(",
+          "    \"sentence-transformers/static-retrieval-mrl-en-v1\", device=\"cpu\")",
+          "m = m.to(\"cpu\")                          # same machine, same CPU",
+          "for name, encode in [(\"static\", static.encode),",
+          "                     (\"transformer\", m.encode_document)]:",
+          "    t = time.time()",
+          "    encode(passages)",
+          "    print(name, f\"{time.time() - t:.1f} s\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "The second panel races a static model against the transformer, on the same passages and the same CPU. The difference in time is dramatic. Whether the quality is good enough is a question for your own test set, which is exactly the subject of the next episode."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s13_k01",
+          "type": "speech",
+          "text": "Let's recap. Matryoshka training makes the front of a vector useful on its own, so you can cut it short. Quantization stores fewer bits per number, with rescoring to win back quality. And distilled or static models make encoding itself fast."
+        },
+        {
+          "id": "s13_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s13_k03",
+          "type": "speech",
+          "text": "Next, the final module: the state of the art. How do we know which model is best? Benchmarks, leaderboards, and how to read them without being fooled."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Kusupati, A. et al. (2022). Matryoshka Representation Learning. *NeurIPS*. [arXiv:2205.13147](https://arxiv.org/abs/2205.13147)",
+    "OpenAI (2024). New embedding models and API updates. [openai.com](https://openai.com/index/new-embedding-models-and-api-updates/)",
+    "Shakir, A., Aarsen, T. & Lee, S. (2024). Binary and Scalar Embedding Quantization for Significantly Faster & Cheaper Retrieval. Hugging Face blog. [huggingface.co/blog/embedding-quantization](https://huggingface.co/blog/embedding-quantization)",
+    "Aarsen, T. (2025). Train 400x faster Static Embedding Models with Sentence Transformers. Hugging Face blog. [huggingface.co/blog/static-embeddings](https://huggingface.co/blog/static-embeddings)",
+    "MinishLab (2024). Model2Vec: Distill a Small Fast Model from any Sentence Transformer. Hugging Face blog. [huggingface.co/blog/Pringled/model2vec](https://huggingface.co/blog/Pringled/model2vec)",
+    "Sentence Transformers documentation: [Matryoshka Embeddings](https://sbert.net/examples/training/matryoshka/README.html) and [Embedding Quantization](https://sbert.net/examples/applications/embedding-quantization/README.html)",
+    "Schechter Vera, H. et al. (2025). EmbeddingGemma: Powerful and Lightweight Text Representations. [arXiv:2509.20354](https://arxiv.org/abs/2509.20354)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2205.13147",
+    "https://openai.com/index/new-embedding-models-and-api-updates/",
+    "https://huggingface.co/blog/embedding-quantization",
+    "https://huggingface.co/blog/static-embeddings",
+    "https://huggingface.co/blog/Pringled/model2vec",
+    "https://sbert.net/examples/training/matryoshka/README.html",
+    "https://sbert.net/examples/applications/embedding-quantization/README.html",
+    "https://arxiv.org/abs/2509.20354"
+  ],
+  "practice": "with a Matryoshka-trained model, measure nDCG@10 on a BEIR dataset at 1,024, 512, 256, 128 and 64 dimensions (re-normalizing each time); repeat with int8 and binary quantization, with and without rescoring, and plot quality against bytes per vector. Finally, time a static model against a small transformer on a CPU.",
+  "short": "\"Shrink your vectors 32 times and keep most of the quality.\"",
+  "word_count": 870,
+  "word_count_handson": 163
+}

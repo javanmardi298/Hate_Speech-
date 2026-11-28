@@ -1,0 +1,410 @@
+{
+  "episode": 23,
+  "title": "Dense Retrieval: Bi-encoders, Cross-encoders, DPR and Contriever",
+  "module": 6,
+  "module_title": "Embeddings for search",
+  "target": "7–8 min",
+  "goals": "explain BM25 and its strengths, how DPR trains a dense retriever, why dense retrievers struggled out of domain, and how hybrid search and cross-encoder re-ranking fit into a pipeline.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A search box: “Who wrote the novel about a whale?”. Keyword results light up pages full of the word “whale”: whale-watching tours, whale facts. Off to the side, a passage that never uses the phrase “novel about a whale” holds the answer: “Moby-Dick … by Herman Melville”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Who wrote the novel about a whale?",
+        "whale",
+        "novel about a whale",
+        "Moby-Dick … by Herman Melville"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Search for \"who wrote the novel about a whale?\" A keyword engine looks for \"wrote\", \"novel\" and \"whale\"... and happily returns whale-watching tours."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "The passage that actually answers you might be about Moby-Dick and Herman Melville, and never phrase it your way. Today: searching by meaning."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 23”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 23"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "This module is about embeddings for search: the use case that put embeddings everywhere. Today: dense retrieval with bi-encoders, how it compares with classic keyword search, and how cross-encoders re-rank the results."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "An inverted index: each word points to a list of documents. Three sliders labeled “term frequency (with diminishing returns)”, “rarity of the word”, “document length”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "term frequency (with diminishing returns)",
+        "rarity of the word",
+        "document length"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Classic search engines use sparse retrieval. Each document is a huge vector with one slot per vocabulary word, mostly zeros: the term-document idea from episode three. The standard scoring function is BM25, a refined TF-IDF. It rewards query words that appear in a document, with diminishing returns for repeats. It gives more weight to rare words. And it adjusts for document length.",
+          "emphasis": [
+            "sparse"
+          ]
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "BM25 is fast, needs no training, and is very hard to beat on exact matches: names, codes, rare terms. Its weakness is vocabulary mismatch: different words for the same thing."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Two encoder towers: “question encoder” and “passage encoder”. Passages are encoded ahead of time and shelved in the Library as vectors. A question vector arrives and the nearest passages glow.",
+      "motifs": [
+        "Library"
+      ],
+      "onscreen": [],
+      "labels": [
+        "question encoder",
+        "passage encoder"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Dense retrieval replaces those sparse vectors with learned embeddings. In two thousand twenty, Vladimir Karpukhin and colleagues at Facebook introduced Dense Passage Retrieval, or DPR. Two BERT encoders: one for questions, one for passages. Encode every passage in the collection in advance, and store the vectors. At query time, encode the question and fetch the passages with the highest dot product."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "Training is contrastive, exactly like last episode. Each question's correct passage is the positive. Other passages in the batch are negatives. Plus one hard negative per question: a passage that BM25 ranks highly, but that doesn't contain the answer."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Two bars labeled “top-20 retrieval accuracy”: BM25 and DPR; the DPR bar is clearly taller. Chip: “9–19 points better (open-domain QA)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "top-20 retrieval accuracy",
+        "9–19 points better (open-domain QA)"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "On open-domain question answering, DPR beat a strong BM25 system by nine to nineteen points in how often the top twenty passages contained the answer."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Library shelves labeled by domain: “biomedical”, “finance”, “arguments”, “tweets”. A dense retriever trained on Wikipedia questions stumbles on several shelves, while BM25 walks steadily along all of them. Chip: “BEIR, 2021”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "biomedical",
+        "finance",
+        "arguments",
+        "tweets",
+        "BEIR, 2021"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "But there was a catch. When Nandan Thakur and colleagues tested retrievers across many domains in the BEIR benchmark, dense models trained on one dataset often lost to BM25 on unfamiliar domains, like biomedical text or arguments. They didn't generalize well outside their training data."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "One answer was to pre-train retrievers without labels. Contriever, from Gautier Izacard and colleagues, trained contrastively on pairs of random crops from the same document, before any fine-tuning. And as we'll see in module seven, modern embedders solved much of the problem by training on huge, diverse collections of text pairs."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A pipeline assembles: query → “BM25 + dense (hybrid)” → top 100 → “cross-encoder re-ranker” → top 10.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "BM25 + dense (hybrid)",
+        "cross-encoder re-ranker"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "In real systems, retrieval is usually a pipeline. First, a fast stage gathers a hundred, or a thousand, candidates. Often that stage is hybrid: BM25 and a dense retriever together, so you get both exact matches and meaning. A simple and robust way to merge their results is reciprocal rank fusion, which combines rank positions instead of raw scores.",
+          "emphasis": [
+            "hybrid"
+          ]
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "Then a cross-encoder re-ranks the candidates. Remember from episode twenty-one: it reads the query and the passage together, so it's much more precise, but far too slow to run over millions of documents. On a hundred, it's fine. Rodrigo Nogueira and Kyunghyun Cho showed early on that a BERT re-ranker gives big gains on top of BM25."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: Dense isn't always better than BM25.”",
+      "motifs": [],
+      "onscreen": [
+        "Dense isn't always better than BM25."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to replace keyword search entirely with embeddings. For product codes, names, legal citations, or brand-new terms the embedder never saw, BM25 is often better. Hybrid search is usually the safest default."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Two retrievers build side by side: a keyword index made of word cards on the left, and the Library of glowing vectors on the right. One query produces two ranked lists of a hundred results.",
+      "motifs": [
+        "Library",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import bm25s",
+          "from sentence_transformers import SentenceTransformer, CrossEncoder",
+          "bm25 = bm25s.BM25()",
+          "bm25.index(bm25s.tokenize(corpus_texts, stopwords=\"en\"))",
+          "hits, _ = bm25.retrieve(bm25s.tokenize([query], stopwords=\"en\"), k=100)",
+          "bm25_ids = list(hits[0])",
+          "dense = SentenceTransformer(\"all-MiniLM-L6-v2\")",
+          "docs = dense.encode(corpus_texts, normalize_embeddings=True)",
+          "q = dense.encode(query, normalize_embeddings=True)",
+          "dense_ids = list((docs @ q).argsort()[::-1][:100])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's build the whole pipeline from this episode, on SciFact: scientific claims as queries, and paper abstracts as documents."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "The first panel builds two retrievers. BM25, with the bm25s library: tokenize the abstracts, index them, and retrieve the top hundred for a query. Then a dense retriever: a small sentence-transformers model encodes every abstract once, and a query becomes one dot product against all of them. The vectors are normalized, so the dot product is the cosine, exactly as in episode two."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. The two ranked lists merge: each document collects small score chips from both lists and rises or sinks. Then the top twenty cards pass through a cross-encoder, which reads query and card together, and they reorder once more.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def rrf(*rankings, k=60):                       # reciprocal rank fusion",
+          "    score = {}",
+          "    for ranking in rankings:",
+          "        for rank, doc in enumerate(ranking, start=1):",
+          "            score[doc] = score.get(doc, 0) + 1 / (k + rank)",
+          "    return sorted(score, key=score.get, reverse=True)",
+          "top = rrf(bm25_ids, dense_ids)[:20]",
+          "ce = CrossEncoder(\"cross-encoder/ms-marco-MiniLM-L-6-v2\")",
+          "ce_scores = ce.predict([(query, corpus_texts[d]) for d in top])",
+          "reranked = [top[i] for i in ce_scores.argsort()[::-1]]"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "The second panel fuses the two lists with reciprocal rank fusion. Each document earns one over sixty plus its rank in each list, and the sums decide the new order. No score calibration needed, only ranks. Then a cross-encoder rereads the top twenty, each query and abstract together, and reorders them."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "That gives us four systems: BM25 alone, dense alone, the fusion, and the fusion plus the cross-encoder. Predict their order by nDCG at ten."
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "On SciFact, BM25 is famously hard to beat, and a small general-purpose dense model may not win on its own. The fusion is usually at least as good as the better of the two. And the cross-encoder often adds a further gain on top, at the cost of running a model on every candidate."
+        },
+        {
+          "id": "s10_k06",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k07",
+          "type": "speech",
+          "text": "The notebook computes the real numbers with BEIR's relevance judgments, so your results, not my predictions, have the final word. Then change one thing at a time: a bigger dense model, the top fifty instead of twenty for reranking, or a k other than sixty. That's how real search teams work."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. BM25 is strong on exact matches but blind to synonyms. Dense retrieval encodes queries and passages into vectors and searches by similarity; DPR trained it contrastively, with hard negatives. Generalizing to new domains was a weakness, addressed by unsupervised pre-training and diverse data. And real systems chain the stages: a hybrid first stage, then a cross-encoder re-ranker."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Next: what if a single vector per passage is too little? Two influential answers. ColBERT's late interaction, and SPLADE's learned sparse vectors."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Robertson, S. & Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in IR* 3(4). [doi.org/10.1561/1500000019](https://doi.org/10.1561/1500000019)",
+    "Karpukhin, V. et al. (2020). Dense Passage Retrieval for Open-Domain Question Answering. *EMNLP*. [arXiv:2004.04906](https://arxiv.org/abs/2004.04906)",
+    "Thakur, N. et al. (2021). BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models. *NeurIPS Datasets and Benchmarks*. [arXiv:2104.08663](https://arxiv.org/abs/2104.08663)",
+    "Izacard, G. et al. (2022). Unsupervised Dense Information Retrieval with Contrastive Learning (Contriever). *TMLR*. [arXiv:2112.09118](https://arxiv.org/abs/2112.09118)",
+    "Nogueira, R. & Cho, K. (2019). Passage Re-ranking with BERT. [arXiv:1901.04085](https://arxiv.org/abs/1901.04085)",
+    "Cormack, G., Clarke, C. & Büttcher, S. (2009). Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. *SIGIR*. [doi.org/10.1145/1571941.1572114](https://doi.org/10.1145/1571941.1572114)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 11 \"Information Retrieval and RAG\". [Book site](https://web.stanford.edu/~jurafsky/slp3/)",
+    "Manning, Raghavan & Schütze (2008), *Introduction to Information Retrieval*, Ch. 11 (Okapi BM25). [nlp.stanford.edu/IR-book](https://nlp.stanford.edu/IR-book/)"
+  ],
+  "source_links": [
+    "https://doi.org/10.1561/1500000019",
+    "https://arxiv.org/abs/2004.04906",
+    "https://arxiv.org/abs/2104.08663",
+    "https://arxiv.org/abs/2112.09118",
+    "https://arxiv.org/abs/1901.04085",
+    "https://doi.org/10.1145/1571941.1572114",
+    "https://web.stanford.edu/~jurafsky/slp3/",
+    "https://nlp.stanford.edu/IR-book/"
+  ],
+  "practice": "on a BEIR dataset such as SciFact, build BM25 and a dense retriever with a small sentence-transformers model, fuse them with reciprocal rank fusion, add a cross-encoder re-ranker, and compare nDCG@10 for all four systems.",
+  "short": "\"Why your search engine shows you whale-watching tours.\"",
+  "word_count": 885,
+  "word_count_handson": 262
+}

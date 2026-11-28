@@ -1,0 +1,411 @@
+{
+  "episode": 21,
+  "title": "Sentence-BERT: Siamese Networks for Similarity",
+  "module": 5,
+  "module_title": "Learning sentence embeddings",
+  "target": "7–8 min",
+  "goals": "contrast cross-encoders and bi-encoders, explain Sentence-BERT's Siamese training with classification, regression and triplet objectives, and describe the retrieve-then-rerank pattern.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A pile of 10,000 sentence cards. Counter: “pairs to compare: about 50 million”; a clock spins to “≈ 65 hours”. Then a second clock: “≈ 5 seconds”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "pairs to compare: about 50 million",
+        "≈ 65 hours",
+        "≈ 5 seconds"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Suppose you have ten thousand sentences, and you want the two that are most similar. Feed every possible pair into BERT together, and that's about fifty million comparisons: around sixty-five hours on a GPU of the time, according to the Sentence-BERT paper."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "With Sentence-BERT, it takes about five seconds."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 21”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 21"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Over the last two episodes, we learned that raw BERT vectors are poor for comparing sentences. Today: the fix that turned BERT into a practical sentence embedder. Sentence-BERT, by Nils Reimers and Iryna Gurevych, in two thousand nineteen."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Left: a cross-encoder — two sentences are joined into a single input to one BERT, which outputs one score. Right: a bi-encoder — each sentence goes through its own copy of BERT, producing two vectors compared with the Dial.",
+      "motifs": [
+        "Dial"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "First, two ways to compare sentences with a Transformer. A cross-encoder feeds both sentences into the model together, so every word of one can attend to every word of the other. It's very accurate. But it produces a score, not a vector. To compare a new sentence against a million others, you have to run the model a million times.",
+          "emphasis": [
+            "cross-encoder"
+          ]
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "A bi-encoder encodes each sentence separately into a vector. Comparing is then just cosine similarity. You can encode a million sentences once, store the vectors, and compare a new query against all of them in milliseconds. The cost is some accuracy: the two sentences never see each other inside the model.",
+          "emphasis": [
+            "bi-encoder"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Two identical BERT towers linked by a chain icon (shared weights). Each output passes through mean pooling into vectors u and v. A small classifier takes “u, v, |u − v|” and predicts “entails / contradicts / neutral”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "u, v, |u − v|",
+        "entails / contradicts / neutral"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Sentence-BERT is a bi-encoder trained the way InferSent was, back in episode sixteen. Two sentences pass through the same BERT. It's called a Siamese network, because the two copies share every weight. Each output is pooled into one vector; by default, the average of the token vectors."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "For natural language inference data, the two vectors u and v, plus their element-wise difference, go into a small classifier that predicts entailment, contradiction or neutral."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A second panel: the Dial between u and v, with a target marker at a human similarity score; the needle is nudged toward the target. A third panel: an anchor pulled toward a positive and pushed away from a negative.",
+      "motifs": [
+        "Dial"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "For similarity data, the model directly adjusts the cosine between u and v to match human similarity scores. And there's a triplet version: pull an anchor sentence toward a positive example and push it away from a negative one."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "After training, the classifier is thrown away. What's left is a BERT whose pooled outputs live in a space where cosine similarity actually means similarity in meaning."
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A bar chart with qualitative heights only, labeled “semantic similarity benchmarks”: “averaged GloVe”, “BERT CLS”, “BERT mean”, “InferSent”, “Universal Sentence Encoder”, and “SBERT”, the tallest.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "semantic similarity benchmarks",
+        "averaged GloVe",
+        "BERT CLS",
+        "BERT mean",
+        "InferSent",
+        "Universal Sentence Encoder",
+        "SBERT"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "The effect was dramatic. On standard semantic-similarity benchmarks, SBERT clearly beat raw BERT vectors, averaged GloVe, InferSent and the Universal Sentence Encoder. The authors also compared pooling strategies, and in their experiments, averaging the token vectors worked better than using the CLS token."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "They released the sentence-transformers library, which made training and using sentence embedders easy. It grew into the standard toolkit, and many of the models we'll meet later in this series are distributed through it."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "An English “teacher” model and a multilingual “student” model. An English sentence and its German translation both flow into the student, which learns to land both on the teacher's vector for the English sentence.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "teacher",
+        "student"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "A year later, the same authors extended this to many languages with a neat trick. A multilingual student model learns to reproduce the English teacher's vector, both for an English sentence and for its translations. Now a German sentence and its English translation land in the same place."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A pipeline: millions of documents → bi-encoder → top 100 → cross-encoder → top 10. “On-screen: Bi-encoder for recall. Cross-encoder for precision.”",
+      "motifs": [],
+      "onscreen": [
+        "Bi-encoder for recall. Cross-encoder for precision."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to think you must choose: bi-encoder or cross-encoder. In practice, you combine them. The bi-encoder quickly pulls the top hundred candidates out of millions, and the cross-encoder carefully re-ranks those hundred. We'll build exactly that pipeline in module six."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Two copies of BERT with shared weights sit side by side, the Siamese setup; an NLI pair flows in, and the vectors u, v and |u − v| feed a small three-way classifier: “entailment · neutral · contradiction”.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "entailment · neutral · contradiction"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from datasets import load_dataset",
+          "from sentence_transformers import (SentenceTransformer,",
+          "                                   SentenceTransformerTrainer, losses)",
+          "model = SentenceTransformer(\"bert-base-uncased\")   # + mean pooling",
+          "nli = load_dataset(\"sentence-transformers/all-nli\", \"pair-class\",",
+          "                   split=\"train\")",
+          "loss = losses.SoftmaxLoss(model, sentence_embedding_dimension=768,",
+          "                          num_labels=3)",
+          "SentenceTransformerTrainer(model=model, train_dataset=nli,",
+          "                           loss=loss).train()"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's train a Sentence-BERT model ourselves. With the sentence-transformers library, the whole recipe fits on two small panels."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "In the first panel we start from plain BERT. The library adds a mean-pooling layer on top automatically, so we already have a bi-encoder: one sentence in, one vector out. Then we load natural language inference data, sentence pairs labeled entailment, neutral or contradiction, and use the classification objective from this episode. Under the hood, the two sentence vectors and the absolute difference between them are joined and fed to a small classifier. The trainer handles the batching, the optimizer and the saving."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. STS-B pairs flow in with their human scores; then a column of a few thousand FAQ cards is encoded once into the Library, and a new question lights up its three best matches.",
+      "motifs": [
+        "Library",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "stsb = load_dataset(\"sentence-transformers/stsb\", split=\"train\")",
+          "cos_loss = losses.CosineSimilarityLoss(model)    # cosine matches score",
+          "SentenceTransformerTrainer(model=model, train_dataset=stsb,",
+          "                           loss=cos_loss).train()",
+          "",
+          "faq = model.encode(faq_questions)                # encoded once, stored",
+          "query = model.encode(\"How do I reset my password?\")",
+          "print(model.similarity(query, faq).topk(3))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "The second panel continues training on STS-B with the regression objective: the cosine between two sentence vectors should match the human similarity score. That's the original Sentence-BERT order: first NLI, then STS-B."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "Then the payoff. We encode a few thousand FAQ questions once, store the vectors, and answer a new question with one similarity call. That's the bi-encoder advantage in practice: documents are encoded ahead of time, so each new query costs one encoding plus fast comparisons."
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "Before you run the evaluation in the notebook, predict the order of three models on the STS-B test set: raw mean-pooled BERT, the model after NLI only, and the model after NLI plus STS-B."
+        },
+        {
+          "id": "s10_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k07",
+          "type": "speech",
+          "text": "Raw BERT comes last, by a wide margin. NLI training alone gives a big jump. And adding STS-B on top usually gives the best score, because it's trained on the same kind of data as the test. That's also a warning: a model tuned on one benchmark can look better on that benchmark than it really is anywhere else."
+        },
+        {
+          "id": "s10_k08",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k09",
+          "type": "speech",
+          "text": "On a free cloud GPU, the NLI step takes a while, so the notebook includes a smaller sample for a quick run. A model you can actually use, trained in an afternoon: that's what Sentence-BERT made possible."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. Cross-encoders are accurate but slow; bi-encoders produce reusable vectors. Sentence-BERT fine-tuned BERT as a Siamese bi-encoder on sentence pairs, with mean pooling, and made cosine similarity meaningful."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "But it relied on labeled sentence pairs. Next: contrastive learning, the training idea behind nearly every modern embedding model, and SimCSE, which works even without labels."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Reimers, N. & Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. *EMNLP*. [ACL Anthology D19-1410](https://aclanthology.org/D19-1410/)",
+    "Reimers, N. & Gurevych, I. (2020). Making Monolingual Sentence Embeddings Multilingual using Knowledge Distillation. *EMNLP*. [arXiv:2004.09813](https://arxiv.org/abs/2004.09813)",
+    "Humeau, S., Shuster, K., Lachaux, M.-A. & Weston, J. (2020). Poly-encoders: Architectures and Pre-training Strategies for Fast and Accurate Multi-sentence Scoring. *ICLR*. [arXiv:1905.01969](https://arxiv.org/abs/1905.01969)",
+    "Cer, D. et al. (2017). SemEval-2017 Task 1: Semantic Textual Similarity (the STS benchmark). [ACL Anthology S17-2001](https://aclanthology.org/S17-2001/)",
+    "Sentence Transformers documentation. [sbert.net](https://sbert.net)"
+  ],
+  "source_links": [
+    "https://aclanthology.org/D19-1410/",
+    "https://arxiv.org/abs/2004.09813",
+    "https://arxiv.org/abs/1905.01969",
+    "https://aclanthology.org/S17-2001/",
+    "https://sbert.net"
+  ],
+  "practice": "fine-tune a small BERT with `sentence-transformers` on NLI (classification objective) and on STS-B (cosine objective); compare both with raw mean-pooled BERT on the STS-B test set.",
+  "short": "\"From 65 hours to 5 seconds: the trick behind sentence search.\"",
+  "word_count": 868,
+  "word_count_handson": 308
+}

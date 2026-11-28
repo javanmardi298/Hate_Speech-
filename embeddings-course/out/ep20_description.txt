@@ -1,0 +1,26 @@
+By the end of this episode you can define anisotropy, explain why it breaks cosine similarity, name its suspected causes, and describe all-but-the-top, BERT-flow and whitening.
+
+Chapters
+00:00 Why?
+00:41 isotropic
+01:48 Gao et al., 2019
+03:05 Whitening in three steps on
+04:21 A common mistake
+04:49 Hands-on in Python
+06:35 Recap and next
+
+Sources (textbooks and papers)
+- Ethayarajh, K. (2019). How Contextual are Contextualized Word Representations? Comparing the Geometry of BERT, ELMo, and GPT-2 Embeddings. EMNLP. https://aclanthology.org/D19-1006/
+- Gao, J. et al. (2019). Representation Degeneration Problem in Training Natural Language Generation Models. ICLR. https://arxiv.org/abs/1907.12009
+- Mu, J. & Viswanath, P. (2018). All-but-the-Top: Simple and Effective Postprocessing for Word Representations. ICLR. https://arxiv.org/abs/1702.01417
+- Li, B. et al. (2020). On the Sentence Embeddings from Pre-trained Language Models (BERT-flow). EMNLP. https://arxiv.org/abs/2011.05864
+- Su, J., Cao, J., Liu, W. & Ou, Y. (2021). Whitening Sentence Representations for Better Semantics and Faster Retrieval. https://arxiv.org/abs/2103.15316
+- Nie et al. (2024–2025). When Text Embedding Meets Large Language Model: A Comprehensive Survey (anisotropy in LLM embedding spaces). https://arxiv.org/abs/2412.09165
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module4.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

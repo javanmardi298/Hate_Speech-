@@ -1,0 +1,443 @@
+{
+  "episode": 18,
+  "title": "Transformers in One Picture: How Tokens Become Contextual Vectors",
+  "module": 4,
+  "module_title": "Sentences and context",
+  "target": "7–8 min",
+  "goals": "explain token and position embeddings, self-attention with queries, keys and values, multi-head attention, residual layers, and the difference between encoders and decoders.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "The sentence “The cup didn't fit in the box because it was too big.” The word “it” sends glowing lines to every other word; the brightest line goes to “cup”. Then “big” changes to “small”, and the brightest line swings to “box”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "The cup didn't fit in the box because it was too big.",
+        "it",
+        "cup",
+        "big",
+        "small",
+        "box"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "In this sentence, what does \"it\" refer to? The cup."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Change one word, \"big\" to \"small\", and now \"it\" means the box. To build a good vector for \"it\", a model has to look at the whole sentence and decide what matters. That's attention."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 18”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 18"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time, ELMo built contextual vectors with LSTMs that read one word at a time. Today: the Transformer, the architecture behind BERT, GPT and nearly every modern embedding model. We'll focus on one question. How does it turn tokens into contextual vectors?"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The sentence splits into subword tokens; each token pulls a vector from the embedding table of Episode 10. A thin wave pattern, representing position, adds onto each vector.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Step one is familiar. Split the text into subword tokens, and look up a vector for each token in an embedding table."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "But a table lookup knows nothing about order. \"Dog bites man\" and \"man bites dog\" would get the same set of vectors. So the Transformer adds position information to each token's vector. The original design used patterns of sine waves; many later models learn their position signals, or encode the relative distance between tokens."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "From the vector of “it”, three arrows sprout: a query in amber, a key in teal, a value in lavender. Every other token sprouts the same three. The query of “it” is compared with every key; the scores pass through a softmax into weights; the values blend by those weights into a new vector for “it”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "it",
+        "it",
+        "it"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Step two is the heart of it: self-attention. Each token's vector is projected into three new vectors. A query: what am I looking for? A key: what do I contain? And a value: what will I contribute if someone pays attention to me?",
+          "emphasis": [
+            "query",
+            "key",
+            "value"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "To update the token \"it\", take its query and compute a dot product with every token's key. Those scores say how relevant each token is. A softmax turns them into weights that add up to one. Then \"it\" becomes a weighted mix of all the values."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "The formula builds with a label under each part: “softmax(Q Kᵀ / √d) V” — “match”, “keep the numbers in range”, “turn into weights”, “mix the values”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "softmax(Q Kᵀ / √d) V",
+        "match",
+        "keep the numbers in range",
+        "turn into weights",
+        "mix the values"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Here's the whole thing in one line. Dot products of queries with keys. Divide by the square root of the vector size, so the numbers don't grow too large. A softmax. And a weighted sum of the values."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Notice the familiar tool: the dot product, as a measure of match. The same idea we've used since episode two, now deciding what each word should pay attention to."
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Several attention “heads” run side by side, each with its own color of lines: one links “it” to nouns, another links each word to its neighbors.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "heads",
+        "it"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "And this is done several times in parallel, with different projections. Each copy is called a head. One head might link pronouns to the nouns they refer to; another might focus on neighboring words. Their outputs are combined."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A block assembles: attention → add the result back → a small feed-forward network → add the result back. The block copies itself upward twelve times; the vector for “it” changes color a little at each level.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "it"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "After attention, each token's vector passes through a small feed-forward network on its own. Both steps add their result back onto the vector they started from. That's called a residual connection, and it keeps information flowing through many layers."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "That's one layer. Stack twelve, or twenty-four, or many more. At every layer, every token can look at every other token. By the top, each token's vector reflects its whole context. Those top-layer vectors are the contextual embeddings."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "Two attention grids. Encoder: every cell is lit (all tokens see all tokens). Decoder: only the lower triangle is lit (each token sees only earlier tokens).",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "There's one important variation. In an encoder, like BERT, every token can attend to every other token, to its left and its right. In a decoder, like GPT, each token can only attend to the tokens before it, because it's trained to predict the next word.",
+          "emphasis": [
+            "encoder",
+            "decoder"
+          ]
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "That difference will matter in module seven, when people turn decoder models into embedding models."
+        },
+        {
+          "id": "s08_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s08_k05",
+          "type": "speech",
+          "text": "Why did Transformers replace LSTMs? All tokens are processed at the same time, which suits modern hardware. And any two words can connect in a single step, however far apart they are."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "An attention heat map with a caption chip: “On-screen: Attention weights ≠ explanation.”",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [
+        "Attention weights ≠ explanation."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A common mistake is to read attention weights as the explanation of a model's decision. They show where information was mixed, in one layer and one head. Researchers have debated how far attention can explain a model, and the cautious conclusion is: treat attention maps as hints, not proofs.",
+          "emphasis": [
+            "the explanation"
+          ]
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Six token chips sit in a row; as the code runs, each chip sprouts three small arrows labeled q, k and v, and a six-by-six Grid of weights fills in, row by row.",
+      "motifs": [
+        "Arrow",
+        "Grid",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import numpy as np",
+          "rng = np.random.default_rng(0)",
+          "X = rng.normal(size=(6, 16))             # 6 tokens, 16 numbers each",
+          "Wq, Wk, Wv = (rng.normal(size=(16, 8)) / 4 for _ in range(3))",
+          "Q, K, V = X @ Wq, X @ Wk, X @ Wv",
+          "scores = Q @ K.T / np.sqrt(8)            # every token vs every token",
+          "weights = np.exp(scores)",
+          "weights /= weights.sum(axis=1, keepdims=True)   # softmax per row",
+          "out = weights @ V                        # mixes of the values",
+          "print(np.round(weights, 2))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Self-attention looks intimidating on paper. In code, it's about ten lines of numpy."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "We take six tokens, and give each one a random vector of sixteen numbers. In a real model these come from the embedding table plus positions, but random numbers are enough to see the mechanics. Three small random matrices turn every token into a query, a key and a value."
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "Then the heart of it. Every query is compared with every key using dot products, scaled by the square root of the key size. A softmax turns each row into weights that add up to one. And each output is a weighted mix of the values. That's the Grid you've seen all episode, as a six-by-six table of numbers."
+        },
+        {
+          "id": "s10_k06",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s10_k07",
+          "type": "speech",
+          "text": "Print the weights, and you'll see each row spreading its attention across the six tokens. With random matrices, the pattern means nothing yet. Training is what teaches \"it\" to look at \"cup\"."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A triangular mask slides over the Grid; every cell above the diagonal drops to zero and goes dark.",
+      "motifs": [
+        "Grid",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "mask = np.triu(np.ones((6, 6), dtype=bool), k=1)   # future positions",
+          "causal = np.exp(np.where(mask, -np.inf, scores))",
+          "causal /= causal.sum(axis=1, keepdims=True)",
+          "print(np.round(causal, 2))               # zeros above the diagonal"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "The second panel adds the causal mask. Before running it, predict which part of the table turns to zero."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Everything above the diagonal. The first token can only attend to itself, the second to the first two, and so on. That one line is the difference between an encoder, which reads in both directions, and a decoder, which only looks back. Hold on to it: in episode twenty-seven, this mask becomes the central problem when we turn decoders into embedding models."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. Transformers start from subword token embeddings plus position information. Self-attention lets each token rebuild its vector as a weighted mix of all tokens, using query–key dot products. Stacking layers produces contextual vectors. Encoders look both ways; decoders look only back."
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Next episode: inside BERT, the encoder that defined the field. Which layer's vectors should you use? What's that special CLS token? And what do these vectors actually know?"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Vaswani, A. et al. (2017). Attention Is All You Need. *NeurIPS*. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 7 \"Transformers and Pretraining\". [Book site](https://web.stanford.edu/~jurafsky/slp3/)",
+    "Zhang et al., *Dive into Deep Learning*, Ch. 11 \"Attention Mechanisms and Transformers\". [d2l.ai Ch. 11](https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html)",
+    "Jain, S. & Wallace, B. (2019). Attention is not Explanation. *NAACL*. [ACL Anthology N19-1357](https://aclanthology.org/N19-1357/)",
+    "Wiegreffe, S. & Pinter, Y. (2019). Attention is not not Explanation. *EMNLP*. [ACL Anthology D19-1002](https://aclanthology.org/D19-1002/)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/1706.03762",
+    "https://web.stanford.edu/~jurafsky/slp3/",
+    "https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html",
+    "https://aclanthology.org/N19-1357/",
+    "https://aclanthology.org/D19-1002/"
+  ],
+  "practice": "implement one self-attention head in numpy for a 6-token sentence with random projections, print the weight matrix, then apply a causal mask and compare.",
+  "short": "\"How an AI figures out what 'it' refers to.\"",
+  "word_count": 881,
+  "word_count_handson": 235
+}

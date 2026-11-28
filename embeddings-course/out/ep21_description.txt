@@ -1,0 +1,25 @@
+By the end of this episode you can contrast cross-encoders and bi-encoders, explain Sentence-BERT's Siamese training with classification, regression and triplet objectives, and describe the retrieve-then-rerank pattern.
+
+Chapters
+00:00 Cold open
+00:46 Left: a cross-encoder — two
+01:39 u, v, |u − v|
+02:48 semantic similarity benchmarks
+03:49 A common mistake
+04:12 Hands-on in Python
+06:40 Recap and next
+
+Sources (textbooks and papers)
+- Reimers, N. & Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. EMNLP. https://aclanthology.org/D19-1410/
+- Reimers, N. & Gurevych, I. (2020). Making Monolingual Sentence Embeddings Multilingual using Knowledge Distillation. EMNLP. https://arxiv.org/abs/2004.09813
+- Humeau, S., Shuster, K., Lachaux, M.-A. & Weston, J. (2020). Poly-encoders: Architectures and Pre-training Strategies for Fast and Accurate Multi-sentence Scoring. ICLR. https://arxiv.org/abs/1905.01969
+- Cer, D. et al. (2017). SemEval-2017 Task 1: Semantic Textual Similarity (the STS benchmark). https://aclanthology.org/S17-2001/
+- Sentence Transformers documentation. https://sbert.net
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module5.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

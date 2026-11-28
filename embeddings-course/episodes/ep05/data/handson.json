@@ -1,0 +1,85 @@
+{
+  "episode": 5,
+  "date": "2026-11-28T09:02:27",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import torch, torch.nn as nn",
+        "class TinyLM(nn.Module):                     # 3 words in, 1 word out",
+        "    def __init__(self, V, d=50, h=128):",
+        "        super().__init__()",
+        "        self.emb = nn.Embedding(V, d)        # the table we want",
+        "        self.hidden = nn.Linear(3 * d, h)",
+        "        self.out = nn.Linear(h, V)           # a score for every word",
+        "    def forward(self, x):                    # x: (batch, 3) word ids",
+        "        e = self.emb(x).flatten(1)",
+        "        return self.out(torch.tanh(self.hidden(e)))"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "model = TinyLM(V=len(vocab))",
+        "opt = torch.optim.Adam(model.parameters(), lr=1e-3)",
+        "for x, y in batches:                         # 3 previous words -> next",
+        "    loss = nn.functional.cross_entropy(model(x), y)",
+        "    opt.zero_grad(); loss.backward(); opt.step()",
+        "",
+        "E = model.emb.weight.detach()",
+        "E = E / E.norm(dim=1, keepdim=True)",
+        "near = (E @ E[idx[\"three\"]]).argsort(descending=True)[1:6]",
+        "print([vocab[j] for j in near])"
+      ],
+      "status": "ok",
+      "seconds": 114.91,
+      "output": [
+        "['ix', 'confused', 'struck', 'vast', 'uk']"
+      ],
+      "output_trimmed": false,
+      "output_full": "['ix', 'confused', 'struck', 'vast', 'uk']\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 1.62,
+    "log": "",
+    "error": null
+  },
+  "extras": {
+    "status": "ok",
+    "seconds": 0.02,
+    "output": "[setup] saved episodes/ep05/data/embedding_table_pca.json\n",
+    "error": null
+  }
+}
