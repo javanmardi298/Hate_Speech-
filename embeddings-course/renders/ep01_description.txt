@@ -2,12 +2,12 @@ By the end of this episode you can explain an embedding as a list of numbers tha
 
 Chapters
 00:00 Can math know meaning?
-01:12 Meaning as a map
+01:12 Meaning as geometry
 02:09 No shared words, still close
-02:38 A short history of embeddings
+02:39 A short history
 04:42 A common mistake
-05:17 Hands-on in Python
-06:40 Recap and next
+05:16 Hands-on in Python
+06:31 Recap
 
 Sources (textbooks and papers)
 - Jurafsky & Martin, Speech and Language Processing (3rd ed. draft, Aug 2026), Ch. 5 "Embeddings". https://web.stanford.edu/~jurafsky/slp3/

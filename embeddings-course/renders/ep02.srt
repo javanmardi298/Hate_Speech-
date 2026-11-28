@@ -1,0 +1,378 @@
+1
+00:00:04,760 --> 00:00:10,241
+Let's give every English word a number.
+"Aardvark" is word one.
+
+2
+00:00:10,241 --> 00:00:16,593
+"Cat" is word nine thousand and something.
+"Dog" is word eleven thousand.
+
+3
+00:00:16,984 --> 00:00:19,613
+Easy. But we've just made a mistake.
+
+4
+00:00:19,613 --> 00:00:23,119
+It's the mistake this whole field had to
+escape.
+
+5
+00:00:24,529 --> 00:00:25,337
+Last time,
+
+6
+00:00:25,337 --> 00:00:31,400
+we said an embedding is a list of numbers
+where similar meanings land close
+
+7
+00:00:31,400 --> 00:00:36,169
+together. Today we'll build the tools to
+measure "close"...
+
+8
+00:00:36,169 --> 00:00:42,716
+and see why the obvious first attempt,
+called one-hot encoding, can't do the job.
+
+9
+00:00:46,581 --> 00:00:53,171
+First, vectors. A vector is just an
+ordered list of numbers. With two numbers,
+
+10
+00:00:53,171 --> 00:00:59,254
+you can draw it as an arrow from the
+origin. Three to the right, two up.
+
+11
+00:00:59,652 --> 00:01:05,110
+Every arrow has a length and a direction.
+Hold on to those two words,
+
+12
+00:01:05,110 --> 00:01:10,330
+length and direction. Everything in
+embeddings comes back to them.
+
+13
+00:01:11,943 --> 00:01:18,638
+Now, the simplest way to turn a word into
+a vector is called one-hot encoding.
+
+14
+00:01:18,638 --> 00:01:25,333
+Make a vector as long as your vocabulary,
+say fifty thousand slots. For "cat",
+
+15
+00:01:25,333 --> 00:01:30,741
+put a one in the cat slot and zeros
+everywhere else. For "dog",
+
+16
+00:01:30,741 --> 00:01:32,629
+a one in the dog slot.
+
+17
+00:01:32,888 --> 00:01:37,796
+It works for telling words apart. But look
+at what it says about meaning.
+
+18
+00:01:38,221 --> 00:01:42,724
+Every word is exactly as far from every
+other word.
+
+19
+00:01:42,724 --> 00:01:49,258
+"Cat" is as different from "dog" as it is
+from "democracy". Geometrically,
+
+20
+00:01:49,258 --> 00:01:54,026
+all these vectors stand at right angles to
+each other.
+
+21
+00:01:56,331 --> 00:02:01,921
+There's a practical problem too. Fifty
+thousand numbers per word,
+
+22
+00:02:01,921 --> 00:02:08,371
+almost all zeros. And a model can't share
+anything it learns between words.
+
+23
+00:02:08,371 --> 00:02:15,509
+If it learns something useful about "dog",
+the word "puppy" gets no benefit at all.
+
+24
+00:02:19,422 --> 00:02:24,015
+So how do we measure similarity between
+two vectors?
+
+25
+00:02:24,015 --> 00:02:31,080
+The workhorse is the dot product. Multiply
+the two vectors position by position,
+
+26
+00:02:31,080 --> 00:02:33,200
+then add up the results.
+
+27
+00:02:33,635 --> 00:02:36,559
+When two vectors point the same way,
+
+28
+00:02:36,559 --> 00:02:43,056
+the products add up to a large positive
+number. When they stand at right angles,
+
+29
+00:02:43,056 --> 00:02:48,823
+the sum is zero. When they point in
+opposite directions, it's negative.
+
+30
+00:02:49,067 --> 00:02:53,828
+And now you can see exactly why one-hot
+vectors fail.
+
+31
+00:02:53,828 --> 00:02:59,936
+The dot product of any two different
+one-hot vectors is always zero.
+
+32
+00:02:59,936 --> 00:03:03,978
+To the math, no two words are related at
+all.
+
+33
+00:03:05,561 --> 00:03:10,407
+The dot product has one quirk. It also
+grows with length.
+
+34
+00:03:10,407 --> 00:03:16,868
+A long vector gets big dot products with
+everything. In count-based vectors,
+
+35
+00:03:16,868 --> 00:03:23,159
+frequent words get long vectors, so they
+would look similar to everything.
+
+36
+00:03:23,580 --> 00:03:27,159
+The fix is to divide by the two lengths.
+
+37
+00:03:27,159 --> 00:03:32,260
+What's left depends only on the angle
+between the arrows.
+
+38
+00:03:32,260 --> 00:03:39,240
+That's cosine similarity. It's one for the
+same direction, zero for unrelated,
+
+39
+00:03:39,240 --> 00:03:41,298
+minus one for opposite.
+
+40
+00:03:43,756 --> 00:03:48,504
+Cosine similarity will be our ruler for
+the entire series.
+
+41
+00:03:48,504 --> 00:03:52,188
+When someone says two embeddings are
+"close",
+
+42
+00:03:52,188 --> 00:03:56,772
+they almost always mean the cosine between
+them is high.
+
+43
+00:03:58,305 --> 00:04:04,567
+Here's the notation we'll use from now on.
+We'll call a word's vector "v",
+
+44
+00:04:04,567 --> 00:04:10,743
+the number of dimensions "d", and the size
+of the vocabulary "capital V".
+
+45
+00:04:10,743 --> 00:04:15,313
+A typical word embedding has a few hundred
+dimensions,
+
+46
+00:04:15,313 --> 00:04:20,305
+while the vocabulary can hold fifty
+thousand words or more.
+
+47
+00:04:20,723 --> 00:04:22,524
+So our goal is clear.
+
+48
+00:04:22,524 --> 00:04:29,215
+Replace a one-hot vector as long as the
+vocabulary with a short, dense vector,
+
+49
+00:04:29,215 --> 00:04:33,332
+where similar words point in similar
+directions.
+
+50
+00:04:35,099 --> 00:04:41,062
+Now, a common mistake: assuming that
+cosine and distance always agree.
+
+51
+00:04:41,062 --> 00:04:47,963
+The straight-line distance between the
+tips of two arrows does care about length.
+
+52
+00:04:47,963 --> 00:04:52,989
+Two vectors can point the same way, so
+their cosine is one,
+
+53
+00:04:52,989 --> 00:04:55,630
+while their tips are far apart.
+
+54
+00:04:56,004 --> 00:05:01,890
+That's why many modern embedding models
+scale every vector to length one.
+
+55
+00:05:01,890 --> 00:05:06,406
+On that sphere, cosine and distance tell
+the same story,
+
+56
+00:05:06,406 --> 00:05:09,631
+and the plain dot product is the cosine.
+
+57
+00:05:09,631 --> 00:05:13,663
+You'll see that trick again when we get to
+search.
+
+58
+00:05:19,007 --> 00:05:23,795
+Now let's do all of this in a few lines of
+Python, with numpy.
+
+59
+00:05:24,198 --> 00:05:30,933
+Two small vectors. a points to three, two,
+just like our arrow, and b points to one,
+
+60
+00:05:30,933 --> 00:05:36,465
+two and a half. The at sign is Python's
+way of writing a dot product:
+
+61
+00:05:36,465 --> 00:05:42,318
+multiply the matching numbers and add them
+up. Three plus five, so eight.
+
+62
+00:05:42,318 --> 00:05:46,247
+Divide by the two lengths, and we get the
+cosine.
+
+63
+00:05:46,247 --> 00:05:51,138
+Then the plain distance between the two
+tips, for comparison.
+
+64
+00:05:52,727 --> 00:05:59,404
+Here's a prediction to make before we run
+the next lines. Two one-hot vectors,
+
+65
+00:05:59,404 --> 00:06:04,455
+fifty thousand slots each, one for "cat"
+and one for "dog".
+
+66
+00:06:04,455 --> 00:06:07,109
+What will their dot product be?
+
+67
+00:06:09,936 --> 00:06:14,621
+Zero. And it would be zero for "cat" and
+"carburetor", too.
+
+68
+00:06:14,621 --> 00:06:19,861
+That's the whole problem with one-hot
+vectors, in a single number.
+
+69
+00:06:20,107 --> 00:06:25,368
+The last line shrinks both of our small
+vectors to length one,
+
+70
+00:06:25,368 --> 00:06:30,713
+and takes the plain dot product. It
+matches the cosine exactly.
+
+71
+00:06:30,713 --> 00:06:36,568
+That's why so many systems normalize their
+embeddings once, up front,
+
+72
+00:06:36,568 --> 00:06:40,641
+and then use the fast dot product forever
+after.
+
+73
+00:06:41,016 --> 00:06:45,417
+In the notebook, change the numbers,
+rotate b around a,
+
+74
+00:06:45,417 --> 00:06:50,618
+and watch the cosine travel from one,
+through zero, to minus one.
+
+75
+00:06:52,317 --> 00:06:56,734
+Let's recap. Vectors have a length and a
+direction.
+
+76
+00:06:56,734 --> 00:07:02,882
+One-hot vectors keep words apart but make
+every pair equally unrelated.
+
+77
+00:07:02,882 --> 00:07:07,472
+Cosine similarity measures the angle
+between vectors,
+
+78
+00:07:07,472 --> 00:07:11,196
+and it's the standard ruler for
+embeddings.

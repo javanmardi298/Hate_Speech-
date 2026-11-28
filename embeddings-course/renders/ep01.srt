@@ -1,423 +1,399 @@
 1
-00:00:01,398 --> 00:00:05,029
+00:00:04,898 --> 00:00:08,581
 Here are three words. Two of them belong
 together.
 
 2
-00:00:05,376 --> 00:00:08,703
+00:00:08,928 --> 00:00:12,268
 You knew which two before I finished the
 sentence.
 
 3
-00:00:08,973 --> 00:00:15,467
+00:00:12,538 --> 00:00:18,731
 But a computer doesn't see meaning. It
 sees symbols. A "c", an "a", a "t".
 
 4
-00:00:15,467 --> 00:00:21,522
+00:00:18,731 --> 00:00:24,506
 To a machine, "cat" is no closer to "dog"
 than it is to "carburetor".
 
 5
-00:00:22,631 --> 00:00:29,389
+00:00:25,615 --> 00:00:32,339
 So how do search engines, translation
 tools and chatbots know that some words,
 
 6
-00:00:29,389 --> 00:00:32,855
+00:00:32,339 --> 00:00:35,787
 and some sentences, mean similar things?
 
 7
-00:00:33,206 --> 00:00:39,466
+00:00:36,138 --> 00:00:42,300
 The answer is one idea. This whole series
 is about it. It's called an embedding.
 
 8
-00:00:43,266 --> 00:00:49,746
+00:00:44,051 --> 00:00:50,419
 An embedding is a list of numbers that
 stands for a piece of language. A word,
 
 9
-00:00:49,746 --> 00:00:52,155
+00:00:50,419 --> 00:00:52,786
 a sentence, a whole document.
 
 10
-00:00:52,603 --> 00:00:58,708
+00:00:53,220 --> 00:00:59,083
 That's it. A list of numbers. Maybe three
 hundred of them. Maybe a thousand.
 
 11
-00:00:58,979 --> 00:01:00,868
+00:00:59,326 --> 00:01:01,160
 Here's the trick, though.
 
 12
-00:01:00,868 --> 00:01:06,760
+00:01:01,160 --> 00:01:06,881
 The numbers are chosen so that things with
 similar meanings get similar lists.
 
 13
-00:01:06,760 --> 00:01:11,368
+00:01:06,881 --> 00:01:11,356
 And when two lists of numbers are similar,
 we can measure it.
 
 14
-00:01:12,871 --> 00:01:19,849
+00:01:15,343 --> 00:01:22,042
 Think of each list as a location. With two
 numbers, you get a point on a flat map.
 
 15
-00:01:19,849 --> 00:01:24,103
+00:01:22,042 --> 00:01:26,127
 With three, a point in a room. With three
 hundred,
 
 16
-00:01:24,103 --> 00:01:30,996
+00:01:26,127 --> 00:01:32,744
 a point in a space nobody can picture...
 but the math works exactly the same way.
 
 17
-00:01:31,381 --> 00:01:35,575
+00:01:33,162 --> 00:01:37,118
 On this map, "cat" and "dog" land close
 together.
 
 18
-00:01:35,575 --> 00:01:39,513
+00:01:37,118 --> 00:01:40,831
 "Engine" and "carburetor" land somewhere
 else.
 
 19
-00:01:39,513 --> 00:01:44,135
+00:01:40,831 --> 00:01:45,191
 Distance becomes a stand-in for difference
 in meaning.
 
 20
-00:01:45,180 --> 00:01:51,859
+00:01:46,161 --> 00:01:52,691
 Why is that useful? Because once meaning
 is geometry, a computer can work with it.
 
 21
-00:01:51,859 --> 00:01:55,442
+00:01:52,691 --> 00:01:56,194
 It can find the nearest neighbors of a
 word.
 
 22
-00:01:55,442 --> 00:02:00,492
+00:01:56,194 --> 00:02:01,131
 It can group documents by topic without
 being told the topics.
 
 23
-00:02:00,492 --> 00:02:06,845
+00:02:01,131 --> 00:02:07,342
 And it can find an answer even when the
 answer uses completely different words
 
 24
-00:02:06,845 --> 00:02:08,392
+00:02:07,342 --> 00:02:08,855
 from your question.
 
 25
-00:02:09,892 --> 00:02:14,227
+00:02:10,441 --> 00:02:14,734
 Look at these two sentences. They share
 almost no words.
 
 26
-00:02:14,227 --> 00:02:17,556
+00:02:14,734 --> 00:02:18,030
 A keyword search would miss the
 connection.
 
 27
-00:02:17,965 --> 00:02:20,026
+00:02:18,443 --> 00:02:20,445
 An embedding search finds it,
 
 28
-00:02:20,026 --> 00:02:24,575
+00:02:20,445 --> 00:02:24,864
 because both sentences land in the same
 neighborhood of meaning.
 
 29
-00:02:24,833 --> 00:02:29,806
+00:02:25,080 --> 00:02:30,156
 So where do these numbers come from?
 Nobody types them in by hand.
 
 30
-00:02:29,806 --> 00:02:32,895
+00:02:30,156 --> 00:02:33,309
 They're learned from text. A lot of text.
 
 31
-00:02:33,241 --> 00:02:37,618
+00:02:33,737 --> 00:02:38,242
 And the core insight is old. Much older
 than deep learning.
 
 32
-00:02:39,287 --> 00:02:41,360
+00:02:42,396 --> 00:02:44,404
 In the nineteen-fifties,
 
 33
-00:02:41,360 --> 00:02:47,753
+00:02:44,404 --> 00:02:50,593
 linguists noticed that words used in
 similar contexts tend to have similar
 
 34
-00:02:47,753 --> 00:02:51,209
+00:02:50,593 --> 00:02:53,939
 meanings. In J. R. Firth's famous words:
 
 35
-00:02:51,209 --> 00:02:55,183
+00:02:53,939 --> 00:02:57,787
 you shall know a word by the company it
 keeps.
 
 36
-00:02:55,608 --> 00:02:57,297
+00:02:58,238 --> 00:02:59,900
 In nineteen ninety,
 
 37
-00:02:57,297 --> 00:03:04,411
+00:02:59,900 --> 00:03:06,896
 researchers turned that idea into big
 tables of word counts and compressed them.
 
 38
-00:03:04,411 --> 00:03:07,434
+00:03:06,896 --> 00:03:09,870
 That was Latent Semantic Analysis.
 
 39
-00:03:07,716 --> 00:03:09,541
+00:03:10,136 --> 00:03:11,975
 In two thousand three,
 
 40
-00:03:09,541 --> 00:03:16,427
+00:03:11,975 --> 00:03:18,915
 a neural network learned word vectors as a
 side effect of predicting the next word.
 
 41
-00:03:16,693 --> 00:03:18,903
+00:03:19,177 --> 00:03:21,339
 In two thousand thirteen,
 
 42
-00:03:18,903 --> 00:03:26,239
+00:03:21,339 --> 00:03:28,519
 word2vec made this fast enough to train on
 billions of words. And a strange result,
 
 43
-00:03:26,239 --> 00:03:32,869
+00:03:28,519 --> 00:03:35,006
 "king" minus "man" plus "woman" lands near
 "queen", made embeddings famous.
 
 44
-00:03:33,131 --> 00:03:36,871
+00:03:35,274 --> 00:03:38,923
 Then came context. In two thousand
 eighteen,
 
 45
-00:03:36,871 --> 00:03:43,245
+00:03:38,923 --> 00:03:45,144
 models like ELMo and BERT gave the same
 word different vectors in different
 
 46
-00:03:43,245 --> 00:03:44,095
+00:03:45,144 --> 00:03:45,973
 sentences.
 
 47
-00:03:44,095 --> 00:03:50,554
+00:03:45,973 --> 00:03:52,276
 The bank of a river and the bank that
 holds your money finally got different
 
 48
-00:03:50,554 --> 00:03:51,354
+00:03:52,276 --> 00:03:53,076
 points.
 
 49
-00:03:51,417 --> 00:03:58,012
+00:03:53,084 --> 00:03:59,546
 From two thousand nineteen on, the focus
 moved to whole sentences and passages,
 
 50
-00:03:58,012 --> 00:04:02,102
+00:03:59,546 --> 00:04:03,554
 trained so that a question lands near its
 answer.
 
 51
-00:04:02,465 --> 00:04:03,308
+00:04:03,954 --> 00:04:04,789
 And today,
 
 52
-00:04:03,308 --> 00:04:09,375
+00:04:04,789 --> 00:04:10,805
 large language models themselves are being
 turned into embedding models.
 
 53
-00:04:12,124 --> 00:04:18,816
+00:04:13,687 --> 00:04:19,946
 So you can think of the history in four
 eras. Counting. Static word vectors.
 
 54
-00:04:18,816 --> 00:04:24,715
+00:04:19,946 --> 00:04:25,464
 Contextual vectors. And general-purpose
 embedders built for search.
 
 55
-00:04:24,715 --> 00:04:29,118
+00:04:25,464 --> 00:04:29,582
 This series walks through all four, in
 that order,
 
 56
-00:04:29,118 --> 00:04:35,105
+00:04:29,582 --> 00:04:35,182
 and finishes with what the latest research
 surveys say is settled...
 
 57
-00:04:35,105 --> 00:04:37,130
+00:04:35,182 --> 00:04:37,076
 and what is still open.
 
 58
-00:04:37,412 --> 00:04:41,986
+00:04:37,290 --> 00:04:41,759
 Before we go, let's clear up one common
 misunderstanding.
 
 59
-00:04:43,295 --> 00:04:49,493
+00:04:43,498 --> 00:04:49,599
 People often assume each number in an
 embedding means something on its own.
 
 60
-00:04:49,493 --> 00:04:54,039
+00:04:49,599 --> 00:04:54,073
 Number seven is "animal-ness", number
 twelve is "size".
 
 61
-00:04:54,484 --> 00:04:57,329
+00:04:54,489 --> 00:04:57,193
 Usually, it doesn't work that way.
 
 62
-00:04:57,329 --> 00:05:01,931
+00:04:57,193 --> 00:05:01,567
 The meaning lives in the relationships
 between vectors:
 
 63
-00:05:01,931 --> 00:05:06,784
+00:05:01,567 --> 00:05:06,180
 their distances and directions, not any
 single coordinate.
 
 64
-00:05:06,784 --> 00:05:13,562
+00:05:06,180 --> 00:05:12,622
 Later we'll see that some directions do
 carry meaning, but you have to find them.
 
 65
-00:05:13,562 --> 00:05:15,570
+00:05:12,622 --> 00:05:14,531
 They don't come labeled.
 
 66
-00:05:18,114 --> 00:05:23,579
+00:05:19,368 --> 00:05:24,815
 Let's see this for real. You don't need to
 train anything today: a small,
 
 67
-00:05:23,579 --> 00:05:25,002
+00:05:24,815 --> 00:05:26,233
 free model will do.
 
 68
-00:05:25,358 --> 00:05:28,128
+00:05:26,677 --> 00:05:29,366
 We load a model called all-MiniLM,
 
 69
-00:05:28,128 --> 00:05:33,015
+00:05:29,366 --> 00:05:34,111
 give it our two sentences about the tire
 and the bike wheel,
 
 70
-00:05:33,015 --> 00:05:35,377
+00:05:34,111 --> 00:05:36,405
 and ask for their embeddings.
 
 71
-00:05:35,377 --> 00:05:41,568
+00:05:36,405 --> 00:05:42,416
 Each sentence comes back as a list of
 three hundred and eighty-four numbers.
 
 72
-00:05:41,568 --> 00:05:47,352
+00:05:42,416 --> 00:05:48,031
 That's the "list of numbers" from the
 start of this episode, made real.
 
 73
-00:05:47,629 --> 00:05:52,811
+00:05:48,263 --> 00:05:53,378
 The next line compares the two lists with
 cosine similarity,
 
 74
-00:05:52,811 --> 00:05:58,080
+00:05:53,378 --> 00:05:58,578
 a measure we'll unpack properly in the
 next episode. For now,
 
 75
-00:05:58,080 --> 00:05:59,807
+00:05:58,578 --> 00:06:00,283
 higher means closer.
 
 76
-00:06:00,177 --> 00:06:02,917
+00:06:00,694 --> 00:06:03,434
 Before we look, a quick prediction.
 
 77
-00:06:02,917 --> 00:06:07,066
+00:06:03,434 --> 00:06:07,582
 How many words do these two sentences have
 in common?
 
 78
-00:06:09,636 --> 00:06:16,223
+00:06:09,763 --> 00:06:16,087
 Just one: the word "a". A keyword search
 would see two unrelated sentences.
 
 79
-00:06:16,223 --> 00:06:21,318
+00:06:16,087 --> 00:06:20,978
 But the similarity score should come out
 clearly positive,
 
 80
-00:06:21,318 --> 00:06:25,973
+00:06:20,978 --> 00:06:25,447
 far above what you'd get for two unrelated
 sentences.
 
 81
-00:06:25,973 --> 00:06:31,155
+00:06:25,447 --> 00:06:30,422
 Swap in a sentence about cooking, and
 watch the score fall.
 
 82
-00:06:31,373 --> 00:06:35,775
-The notebook for this episode is linked in
-the description,
-
-83
-00:06:35,775 --> 00:06:40,177
-so you can type your own sentences and see
-where they land.
-
-84
-00:06:41,755 --> 00:06:42,809
+00:06:32,000 --> 00:06:33,010
 Let's recap.
 
-85
-00:06:42,809 --> 00:06:48,956
+83
+00:06:33,010 --> 00:06:38,899
 An embedding is a list of numbers that
 represents a piece of language.
 
-86
-00:06:48,956 --> 00:06:52,030
+84
+00:06:38,899 --> 00:06:41,843
 Similar meanings get nearby points.
 
-87
-00:06:52,030 --> 00:06:58,177
+85
+00:06:41,843 --> 00:06:47,732
 And those points are learned from the way
 words are used in real text.
-
-88
-00:06:58,419 --> 00:07:03,740
-Next time, we'll build the tools to
-measure "nearby": vectors,
-
-89
-00:07:03,740 --> 00:07:06,744
-dot products and cosine similarity.
-
-90
-00:07:06,744 --> 00:07:13,868
-And we'll see why the most obvious way to
-turn words into numbers fails completely.
