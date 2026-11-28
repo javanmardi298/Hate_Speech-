@@ -48,7 +48,7 @@ python tools/tts.py --episodes 1                  # or --engine recorded for you
 cd remotion && npm ci && npm run sync
 npx remotion studio src/index.ts                  # preview
 cd .. && make animatic EP=1                       # review gate 2: half-resolution animatic
-make render EP=1 && make captions EP=1 && make description EP=1
+make render EP=1 && make captions EP=1 && make description EP=1   # render also masters the audio
 make check-final EP=1
 ```
 
@@ -69,10 +69,10 @@ make check-final EP=1
 | --- | --- |
 | Parser, timing estimate, captions, description, checks | done, tested (`tests/`) |
 | All 32 episodes parsed; plan-stage checks | 31 pass; Ep 7 has one on-screen string over 8 words (owner decision) |
-| Hands-on panels executed for real | see `docs/owner-review.md` (which ran here, which need a GPU) |
+| Hands-on panels executed for real | Ep 1–13, 16–20, 23, 24, 31 (CPU); the rest need a GPU or owner input (`docs/owner-review.md`) |
 | Notebooks for modules 1–8 | generated; Colab bootstrap cell included |
-| Remotion motif library + Episode 1 pilot scenes | done; stills checked |
-| Voice | Kokoro calibration in `config/voice.json` |
+| Remotion motif library + Episode 1 pilot | rendered end to end (7:34, Kokoro voice, −14 LUFS); passes every final check except your chapter approval |
+| Voice | Kokoro `af_heart` at speed 0.73 = 126.8 wpm on the full Episode 1 (`config/voice.json`) |
 | Episodes 2–32 scenes | not built yet: they render as animatics with placeholders until their `EpNN.tsx` exists |
 
 **Read `docs/owner-review.md` first**: it lists the decisions only the owner can make, the places where

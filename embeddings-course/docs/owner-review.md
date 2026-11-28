@@ -18,8 +18,15 @@ For each one, either change the narration in the guide (owner), or accept a note
 | 9 | the SVD and skip-gram scores "usually land in the same neighborhood" | `SVD 0.453` vs `skip-gram 0.721` on WordSim-353 (same 5,000 words) | none honest: the gap is real at this corpus size. Suggest narration: "skip-gram usually wins here, but the settings can narrow the gap" |
 | 10 | "langauge" should land near "language" | fastText (3 epochs, text8): `('lange', 0.87), ('langmuir', 0.85), …`; "beautifull" → "beautiful" works | raise `epochs=3` to 5–10 in the panel (code only) and re-check, or pick a typo that works |
 
-Episodes 14–32 have not been executed here yet (several need a GPU or gated models, see A6); the same review
-is needed for each of them after `run_handson.py` runs on Colab.
+| 20 | whitening improves the STS-B correlation "often clearly" | average random cosine 0.506 → −0.002 (as narrated), but STS-B Spearman only 0.473 → 0.477 | fit the whitening on more sentences (e.g. 20,000) in the setup and re-check, or soften the sentence |
+| 23 | the cross-encoder "often adds a further gain" over the fusion | BM25 0.662, dense 0.648, fusion 0.690, fusion + cross-encoder 0.686 (SciFact nDCG@10) | hedged ("often"), so acceptable; the predicted order otherwise holds |
+
+**Ran here and match the narration:** Ep 1, 2, 3, 4, 5 (after the `lr` fix), 7, 11, 12, 13, 16, 17, 18, 19
+(after the `datasets` fix), 24, 31. The Ep 8 count ratios (extras) also reproduce the classic pattern:
+solid 3.44, gas 0.20, water 0.88.
+
+**Not run here** (need a GPU, gated models, your photos, or long downloads): 14, 15, 21, 22, 25, 26, 27,
+28, 29, 30, 32. Run them on Colab with `tools/run_handson.py` and review the outputs the same way.
 
 ### A2. On-screen text over 8 words (3.2 rule 3)
 

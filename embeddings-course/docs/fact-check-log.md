@@ -1,6 +1,6 @@
 # Fact-check log
 
-One section per episode (guide 3.5 step 2, 3.9 item 5). For every claim in the narration, note the source and the page or section that supports it. The Hands-on lines are filled in by `tools/run_handson.py` results; everything else is filled in by hand while checking.
+One section per episode. For every claim in the narration, note the source and the page or section that supports it. The Hands-on lines come from `tools/run_handson.py` (regenerate with `tools/make_factcheck.py --force`).
 
 ## Episode 1 · What Is an Embedding?
 
@@ -19,6 +19,7 @@ Sources listed in the guide:
 Hands-on (real output, pinned environment):
 
 - panel 1 (ok, 2026-11-28, cpu): `(2, 384) / tensor([[0.4434]]) / {'a'}`
+- notebook extras: `tire vs bike: 0.443408340215683 · tire vs cooking: 0.2035546451807022`
 
 ## Episode 2 · From One-Hot to Similarity: Vectors, Dot Products and Cosine
 
@@ -37,6 +38,7 @@ Hands-on (real output, pinned environment):
 
 - panel 1 (ok, 2026-11-28, cpu): `8.0 / 0.824 / 2.062`
 - panel 2 (ok, 2026-11-28, cpu): `0.0 / 0.824`
+- notebook extras: `  0°  cosine +1.000 /  45°  cosine +0.707 /  90°  cosine +0.000 / 135°  cosine -0.707 / 180°  cosine -1.000`
 
 ## Episode 3 · Know a Word by Its Company: Co-occurrence and PMI
 
@@ -57,6 +59,7 @@ Hands-on (real output, pinned environment):
 
 - panel 1 (ok, 2026-11-28, cpu): `(prints nothing)`
 - panel 2 (ok, 2026-11-28, cpu): `['dance', 'jazz', 'pop', 'art', 'modern', 'album', 'american', 'abba']`
+- notebook extras: ``
 
 ## Episode 4 · Compressing Meaning: SVD and Latent Semantic Analysis
 
@@ -77,6 +80,7 @@ Hands-on (real output, pinned environment):
 
 - panel 1 (ok, 2026-11-28, cpu): `50 ['racing', 'cars', 'stock', 'driver', 'audi', 'auto'] / 100 ['racing', 'cars', 'driver', 'auto', 'stock', 'audi'] / 300 ['racing', 'cars', 'driver', 'audi', 'automobile', 'auto']`
 - panel 2 (ok, 2026-11-28, cpu): `car-vehicle: raw 0.12  compressed 0.26 / big-large: raw 0.08  compressed 0.21 / city-town: raw 0.17  compressed 0.54 / car-music: raw 0.08  compressed 0.15`
+- notebook extras: ``
 
 ## Episode 5 · Neural Language Models: Embeddings as Learned Parameters
 
@@ -96,7 +100,8 @@ Sources listed in the guide:
 Hands-on (real output, pinned environment):
 
 - panel 1 (ok, 2026-11-28, cpu): `(prints nothing)`
-- panel 2 (ok, 2026-11-28, cpu): `['ix', 'confused', 'struck', 'vast', 'uk']`
+- panel 2 (ok, 2026-11-28, cpu): `['five', 'four', 'six', 'eight', 'seven']`
+- notebook extras: ``
 
 ## Episode 6 · word2vec, Part 1: Skip-gram and CBOW
 
@@ -155,6 +160,7 @@ Hands-on (real output, pinned environment):
 
 - panel 1 (ok, 2026-11-28, cpu): `GloVe ['melting', 'snow', 'cream', 'hot', 'hockey', 'water'] / word2vec ['frozen', 'melt', 'melts', 'rink', 'glaciers', 'hockey']`
 - panel 2 (ok, 2026-11-28, cpu): `solid    ice 0.42  steam 0.38  diff +0.04 / gas      ice 0.42  steam 0.45  diff -0.03 / water    ice 0.61  steam 0.54  diff +0.07 / fashion  ice 0.32  steam 0.09  diff +0.22`
+- notebook extras: `solid    P(k|ice) 0.00082  P(k|steam) 0.00024  ratio 3.44 / gas      P(k|ice) 0.00029  P(k|steam) 0.00142  ratio 0.20 / water    P(k|ice) 0.00460  P(k|steam) 0.00521  ratio 0.88 / fashion  P(k|ice) 0.00006  P(k|steam) 0.00000  ratio inf`
 
 ## Episode 9 · Count or Predict? word2vec as Matrix Factorization
 
@@ -237,6 +243,7 @@ Hands-on (real output, pinned environment):
 
 - panel 1 (ok, 2026-11-28, cpu): `GloVe     WordSim 0.53  SimLex 0.30  missing 0% / word2vec  WordSim 0.70  SimLex 0.30  missing 1% / SVD       WordSim 0.45  SimLex 0.11  missing 65%`
 - panel 2 (ok, 2026-11-28, cpu): `(prints nothing)`
+- notebook extras: ``
 
 ## Episode 13 · Bias in Embeddings: Measuring It and the Limits of Debiasing
 
@@ -319,7 +326,9 @@ Sources listed in the guide:
 
 Hands-on (real output, pinned environment):
 
-- not run yet
+- panel 1 (ok, 2026-11-28, cpu): `(prints nothing)`
+- panel 2 (ok, 2026-11-28, cpu): `1.0 1.0 / 0.963 0.836`
+- notebook extras: `average STS-B test Spearman: 0.43 / SIF STS-B test Spearman: 0.571`
 
 ## Episode 17 · Context Changes Everything: ELMo
 
@@ -337,7 +346,9 @@ Sources listed in the guide:
 
 Hands-on (real output, pinned environment):
 
-- not run yet
+- panel 1 (ok, 2026-11-28, cpu): `(prints nothing)`
+- panel 2 (ok, 2026-11-28, cpu): `1 She opened an account at the bank. / 1 She works as a teller at the bank. / 1 Robbers broke into the bank last night. / 1 I need to call the bank about my card. / 0 The boat drifted toward the bank. / 1 The bank closes at five on Fridays.`
+- notebook extras: `layer 6 clusters: [1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1]`
 
 ## Episode 18 · Transformers in One Picture: How Tokens Become Contextual Vectors
 
@@ -355,7 +366,8 @@ Sources listed in the guide:
 
 Hands-on (real output, pinned environment):
 
-- not run yet
+- panel 1 (ok, 2026-11-28, cpu): `[[0.03 0.08 0.24 0.11 0.44 0.1 ] /  [0.07 0.18 0.17 0.12 0.37 0.1 ] /  [0.32 0.09 0.06 0.38 0.03 0.12] /  [0.1  0.13 0.2  0.17 0.14 0.26] /  [0.09 0.2  0.13 0.04 0.47 0.07] /  [0.1  0.1  0.11 0.45 0.08 0.17]]`
+- panel 2 (ok, 2026-11-28, cpu): `[[1.   0.   0.   0.   0.   0.  ] /  [0.28 0.72 0.   0.   0.   0.  ] /  [0.68 0.2  0.13 0.   0.   0.  ] /  [0.17 0.21 0.33 0.28 0.   0.  ] /  [0.1  0.22 0.14 0.04 0.51 0.  ] /  [0.1  0.1  0.11 0.45 0.08 0.17]]`
 
 ## Episode 19 · Inside BERT: Layers, Pooling and Probing
 
@@ -376,7 +388,9 @@ Sources listed in the guide:
 
 Hands-on (real output, pinned environment):
 
-- not run yet
+- panel 1 (ok, 2026-11-28, cpu): `(prints nothing)`
+- panel 2 (ok, 2026-11-28, cpu): `cls 0.203 / mean 0.473`
+- notebook extras: `layer  0: part-of-speech accuracy 0.788 / layer  4: part-of-speech accuracy 0.859 / layer  8: part-of-speech accuracy 0.865 / layer 12: part-of-speech accuracy 0.848`
 
 ## Episode 20 · The Shape of Contextual Space: Anisotropy and Whitening
 
@@ -395,7 +409,9 @@ Sources listed in the guide:
 
 Hands-on (real output, pinned environment):
 
-- not run yet
+- panel 1 (ok, 2026-11-28, cpu): `average cosine: 0.50576967`
+- panel 2 (ok, 2026-11-28, cpu): `after whitening: -0.0019434436740589746`
+- notebook extras: `STS-B Spearman, raw: 0.473 · whitened: 0.477`
 
 ## Episode 21 · Sentence-BERT: Siamese Networks for Similarity
 
@@ -454,7 +470,9 @@ Sources listed in the guide:
 
 Hands-on (real output, pinned environment):
 
-- not run yet
+- panel 1 (ok, 2026-11-28, cpu): `(prints nothing)`
+- panel 2 (ok, 2026-11-28, cpu): `(prints nothing)`
+- notebook extras: `BM25                     nDCG@10 0.662 / dense                    nDCG@10 0.648 / fusion                   nDCG@10 0.690 / fusion + cross-encoder   nDCG@10 0.686`
 
 ## Episode 24 · Late Interaction and Learned Sparse: ColBERT and SPLADE
 
@@ -474,7 +492,8 @@ Sources listed in the guide:
 
 Hands-on (real output, pinned environment):
 
-- not run yet
+- panel 1 (ok, 2026-11-28, cpu): `['hub', 'shuttle', '##ble', 'telescope', 'discovery', 'galaxies', 'spac…`
+- panel 2 (ok, 2026-11-28, cpu): `MaxSim: 9.41687297821045 / matches: [1, 1, 8, 8, 3, 8, 8, 11, 6, 6]`
 
 ## Episode 25 · Vector Search at Scale: ANN, HNSW and Product Quantization
 
@@ -631,7 +650,8 @@ Sources listed in the guide:
 
 Hands-on (real output, pinned environment):
 
-- not run yet
+- panel 1 (ok, 2026-11-28, cpu): `bi-encoder: tensor([[0.8239, 0.8263]]) / cross-encoder: [4.8590274 7.8089366]`
+- notebook extras: `bi-encoder    picks the right document in 14 of 20 pairs / cross-encoder picks the right document in 20 of 20 pairs / BM25          picks the right document in 20 of 20 pairs / LIMIT-small recall@2  all-MiniLM-L6-v2  0.162 / LIMIT-small recall@2  BM25              0.991`
 
 ## Episode 32 · Capstone: Choosing, Fine-tuning and Shipping an Embedding Model
 
