@@ -3,103 +3,103 @@
   "engine": "estimate",
   "estimated": true,
   "voice": {
-    "wpm": 130
+    "wpm": 131.9
   },
   "seed": 1018,
-  "total_sec": 456.258,
-  "speech_sec": 406.613,
-  "words": 881,
-  "wpm": 130.0,
+  "total_sec": 456.035,
+  "speech_sec": 388.022,
+  "words": 853,
+  "wpm": 131.9,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
-      "start": 0.0,
-      "end": 22.237,
+      "start": 3.5,
+      "end": 25.445,
       "lead_in": 1.197
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 22.237,
-      "end": 45.422,
-      "lead_in": 3.5
+      "start": 25.445,
+      "end": 46.205,
+      "lead_in": 1.355
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 45.422,
-      "end": 82.575,
-      "lead_in": 1.355
+      "start": 48.705,
+      "end": 85.349,
+      "lead_in": 1.338
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 82.575,
-      "end": 125.723,
-      "lead_in": 1.393
+      "start": 85.349,
+      "end": 127.72,
+      "lead_in": 1.158
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 125.723,
-      "end": 159.684,
-      "lead_in": 1.368
+      "start": 127.72,
+      "end": 161.067,
+      "lead_in": 1.093
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 159.684,
-      "end": 178.894,
-      "lead_in": 1.372
+      "start": 161.067,
+      "end": 179.761,
+      "lead_in": 1.108
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 178.894,
-      "end": 216.27,
-      "lead_in": 1.108
+      "start": 182.261,
+      "end": 219.318,
+      "lead_in": 1.376
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 216.27,
-      "end": 261.247,
-      "lead_in": 1.057
+      "start": 219.318,
+      "end": 263.984,
+      "lead_in": 1.356
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 261.247,
-      "end": 286.602,
-      "lead_in": 1.388
+      "start": 263.984,
+      "end": 288.803,
+      "lead_in": 1.336
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 286.602,
-      "end": 359.973,
-      "lead_in": 1.072
+      "start": 291.303,
+      "end": 363.825,
+      "lead_in": 1.193
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 359.973,
-      "end": 401.709,
-      "lead_in": 1.481
+      "start": 363.825,
+      "end": 404.684,
+      "lead_in": 1.297
     },
     {
       "id": "s12",
       "kind": "recap",
-      "start": 401.709,
-      "end": 436.258,
-      "lead_in": 1.194
+      "start": 404.684,
+      "end": 426.035,
+      "lead_in": 1.491
     },
     {
       "id": "s13",
       "kind": "end_screen",
-      "start": 436.258,
-      "end": 456.258,
+      "start": 436.035,
+      "end": 456.035,
       "lead_in": 20.0
     }
   ],
@@ -108,8 +108,8 @@
       "id": "s01_k01",
       "scene": "s01",
       "type": "speech",
-      "start": 1.197,
-      "end": 5.812,
+      "start": 4.697,
+      "end": 9.246,
       "text": "In this sentence, what does \"it\" refer to? The cup."
     },
     {
@@ -117,31 +117,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 5.812,
-      "end": 6.245
+      "start": 9.246,
+      "end": 9.679
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 6.245,
-      "end": 21.937,
+      "start": 9.679,
+      "end": 25.145,
       "text": "Change one word, \"big\" to \"small\", and now \"it\" means the box. To build a good vector for \"it\", a model has to look at the whole sentence and decide what matters. That's attention."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 25.737,
-      "end": 45.122,
+      "start": 26.8,
+      "end": 45.905,
       "text": "Last time, ELMo built contextual vectors with LSTMs that read one word at a time. Today: the Transformer, the architecture behind BERT, GPT and nearly every modern embedding model. We'll focus on one question. How does it turn tokens into contextual vectors?"
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 46.777,
-      "end": 56.931,
+      "start": 50.043,
+      "end": 60.051,
       "text": "Step one is familiar. Split the text into subword tokens, and look up a vector for each token in an embedding table."
     },
     {
@@ -149,23 +149,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 56.931,
-      "end": 57.352
+      "start": 60.051,
+      "end": 60.485
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 57.352,
-      "end": 82.275,
+      "start": 60.485,
+      "end": 85.049,
       "text": "But a table lookup knows nothing about order. \"Dog bites man\" and \"man bites dog\" would get the same set of vectors. So the Transformer adds position information to each token's vector. The original design used patterns of sine waves; many later models learn their position signals, or encode the relative distance between tokens."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 83.968,
-      "end": 103.814,
+      "start": 86.507,
+      "end": 106.067,
       "text": "Step two is the heart of it: self-attention. Each token's vector is projected into three new vectors. A query: what am I looking for? A key: what do I contain? And a value: what will I contribute if someone pays attention to me?"
     },
     {
@@ -173,23 +173,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 103.814,
-      "end": 104.192
+      "start": 106.067,
+      "end": 106.495
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 104.192,
-      "end": 125.423,
+      "start": 106.495,
+      "end": 127.42,
       "text": "To update the token \"it\", take its query and compute a dot product with every token's key. Those scores say how relevant each token is. A softmax turns them into weights that add up to one. Then \"it\" becomes a weighted mix of all the values."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 127.091,
-      "end": 144.629,
+      "start": 128.813,
+      "end": 146.099,
       "text": "Here's the whole thing in one line. Dot products of queries with keys. Divide by the square root of the vector size, so the numbers don't grow too large. A softmax. And a weighted sum of the values."
     },
     {
@@ -197,15 +197,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 144.629,
-      "end": 144.991
+      "start": 146.099,
+      "end": 146.502
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 144.991,
-      "end": 158.376,
+      "start": 146.502,
+      "end": 159.694,
       "text": "Notice the familiar tool: the dot product, as a measure of match. The same idea we've used since episode two, now deciding what each word should pay attention to."
     },
     {
@@ -213,23 +213,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "pause",
-      "start": 158.376,
-      "end": 159.384
+      "start": 159.694,
+      "end": 160.767
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 161.056,
-      "end": 178.594,
+      "start": 162.175,
+      "end": 179.461,
       "text": "And this is done several times in parallel, with different projections. Each copy is called a head. One head might link pronouns to the nouns they refer to; another might focus on neighboring words. Their outputs are combined."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 180.002,
-      "end": 198.002,
+      "start": 183.637,
+      "end": 201.378,
       "text": "After attention, each token's vector passes through a small feed-forward network on its own. Both steps add their result back onto the vector they started from. That's called a residual connection, and it keeps information flowing through many layers."
     },
     {
@@ -237,23 +237,23 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 198.002,
-      "end": 198.432
+      "start": 201.378,
+      "end": 201.732
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 198.432,
-      "end": 215.97,
+      "start": 201.732,
+      "end": 219.018,
       "text": "That's one layer. Stack twelve, or twenty-four, or many more. At every layer, every token can look at every other token. By the top, each token's vector reflects its whole context. Those top-layer vectors are the contextual embeddings."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 217.327,
-      "end": 238.558,
+      "start": 220.674,
+      "end": 241.599,
       "text": "There's one important variation. In an encoder, like BERT, every token can attend to every other token, to its left and its right. In a decoder, like GPT, each token can only attend to the tokens before it, because it's trained to predict the next word."
     },
     {
@@ -261,15 +261,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "beat",
-      "start": 238.558,
-      "end": 238.983
+      "start": 241.599,
+      "end": 242.034
     },
     {
       "id": "s08_k03",
       "scene": "s08",
       "type": "speech",
-      "start": 238.983,
-      "end": 245.906,
+      "start": 242.034,
+      "end": 248.857,
       "text": "That difference will matter in module seven, when people turn decoder models into embedding models."
     },
     {
@@ -277,23 +277,23 @@
       "scene": "s08",
       "type": "silence",
       "kind": "para",
-      "start": 245.906,
-      "end": 246.178
+      "start": 248.857,
+      "end": 249.128
     },
     {
       "id": "s08_k05",
       "scene": "s08",
       "type": "speech",
-      "start": 246.178,
-      "end": 260.947,
+      "start": 249.128,
+      "end": 263.684,
       "text": "Why did Transformers replace LSTMs? All tokens are processed at the same time, which suits modern hardware. And any two words can connect in a single step, however far apart they are."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 262.635,
-      "end": 285.25,
+      "start": 265.32,
+      "end": 287.61,
       "text": "A common mistake is to read attention weights as the explanation of a model's decision. They show where information was mixed, in one layer and one head. Researchers have debated how far attention can explain a model, and the cautious conclusion is: treat attention maps as hints, not proofs."
     },
     {
@@ -301,15 +301,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "pause",
-      "start": 285.25,
-      "end": 286.302
+      "start": 287.61,
+      "end": 288.503
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 287.674,
-      "end": 293.674,
+      "start": 292.496,
+      "end": 298.41,
       "text": "Self-attention looks intimidating on paper. In code, it's about ten lines of numpy."
     },
     {
@@ -317,15 +317,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "beat",
-      "start": 293.674,
-      "end": 294.06
+      "start": 298.41,
+      "end": 298.82
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 294.06,
-      "end": 317.137,
+      "start": 298.82,
+      "end": 321.565,
       "text": "We take six tokens, and give each one a random vector of sixteen numbers. In a real model these come from the embedding table plus positions, but random numbers are enough to see the mechanics. Three small random matrices turn every token into a query, a key and a value."
     },
     {
@@ -333,15 +333,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "para",
-      "start": 317.137,
-      "end": 317.393
+      "start": 321.565,
+      "end": 321.845
     },
     {
       "id": "s10_k05",
       "scene": "s10",
       "type": "speech",
-      "start": 317.393,
-      "end": 344.624,
+      "start": 321.845,
+      "end": 348.684,
       "text": "Then the heart of it. Every query is compared with every key using dot products, scaled by the square root of the key size. A softmax turns each row into weights that add up to one. And each output is a weighted mix of the values. That's the Grid you've seen all episode, as a six-by-six table of numbers."
     },
     {
@@ -349,23 +349,23 @@
       "scene": "s10",
       "type": "silence",
       "kind": "para",
-      "start": 344.624,
-      "end": 344.904
+      "start": 348.684,
+      "end": 348.969
     },
     {
       "id": "s10_k07",
       "scene": "s10",
       "type": "speech",
-      "start": 344.904,
-      "end": 359.673,
+      "start": 348.969,
+      "end": 363.525,
       "text": "Print the weights, and you'll see each row spreading its attention across the six tokens. With random matrices, the pattern means nothing yet. Training is what teaches \"it\" to look at \"cup\"."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 361.454,
-      "end": 370.223,
+      "start": 365.122,
+      "end": 373.765,
       "text": "The second panel adds the causal mask. Before running it, predict which part of the table turns to zero."
     },
     {
@@ -373,40 +373,66 @@
       "scene": "s11",
       "type": "silence",
       "kind": "predict",
-      "start": 370.223,
-      "end": 372.794
+      "start": 373.765,
+      "end": 376.181
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 372.794,
-      "end": 401.409,
+      "start": 376.181,
+      "end": 404.384,
       "text": "Everything above the diagonal. The first token can only attend to itself, the second to the first two, and so on. That one line is the difference between an encoder, which reads in both directions, and a decoder, which only looks back. Hold on to it: in episode twenty-seven, this mask becomes the central problem when we turn decoders into embedding models."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 402.903,
-      "end": 422.749,
+      "start": 406.175,
+      "end": 425.735,
       "text": "Let's recap. Transformers start from subword token embeddings plus position information. Self-attention lets each token rebuild its vector as a weighted mix of all tokens, using query–key dot products. Stacking layers produces contextual vectors. Encoders look both ways; decoders look only back."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
     },
     {
-      "id": "s12_k02",
-      "scene": "s12",
-      "type": "silence",
-      "kind": "para",
-      "start": 422.749,
-      "end": 423.035
+      "type": "section",
+      "before": "s03",
+      "start": 46.205,
+      "end": 48.705,
+      "title": "The sentence splits into subword",
+      "subtitle": "",
+      "index": 1,
+      "of": 3
     },
     {
-      "id": "s12_k03",
-      "scene": "s12",
-      "type": "speech",
-      "start": 423.035,
-      "end": 435.958,
-      "text": "Next episode: inside BERT, the encoder that defined the field. Which layer's vectors should you use? What's that special CLS token? And what do these vectors actually know?"
+      "type": "section",
+      "before": "s07",
+      "start": 179.761,
+      "end": 182.261,
+      "title": "it",
+      "subtitle": "",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 288.803,
+      "end": 291.303,
+      "title": "Hands-on",
+      "subtitle": "",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 426.035,
+      "end": 436.035
     }
   ]
 }

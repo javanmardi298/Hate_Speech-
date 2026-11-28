@@ -379,17 +379,6 @@
           "id": "s11_k01",
           "type": "speech",
           "text": "Let's recap. ColBERT keeps one vector per token and scores with MaxSim: late interaction, between bi-encoders and cross-encoders. SPLADE learns sparse, expandable term weights that work with inverted indexes and can be read by people. Both often generalize better than single-vector retrievers, and modern models combine all three kinds of output."
-        },
-        {
-          "id": "s11_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s11_k03",
-          "type": "speech",
-          "text": "Next: once you have millions, or billions, of vectors, how do you search them in milliseconds? Approximate nearest-neighbor search: HNSW, product quantization, and FAISS."
         }
       ]
     },
@@ -425,6 +414,6 @@
   ],
   "practice": "run a small ColBERT model (for example through the PyLate library) and a SPLADE model on SciFact; print SPLADE's top expansion terms for five documents; compare nDCG@10 with the systems from Episode 23.",
   "short": "\"One vector per word instead of one per document: why it works.\"",
-  "word_count": 877,
+  "word_count": 853,
   "word_count_handson": 291
 }

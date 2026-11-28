@@ -3,103 +3,103 @@
   "engine": "estimate",
   "estimated": true,
   "voice": {
-    "wpm": 130
+    "wpm": 131.9
   },
   "seed": 1015,
-  "total_sec": 447.213,
-  "speech_sec": 397.845,
-  "words": 861,
-  "wpm": 129.8,
+  "total_sec": 450.969,
+  "speech_sec": 380.743,
+  "words": 836,
+  "wpm": 131.7,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
-      "start": 0.0,
-      "end": 23.882,
+      "start": 3.5,
+      "end": 27.063,
       "lead_in": 1.052
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 23.882,
-      "end": 43.836,
-      "lead_in": 3.5
+      "start": 27.063,
+      "end": 44.751,
+      "lead_in": 1.467
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 43.836,
-      "end": 81.539,
-      "lead_in": 1.467
+      "start": 47.251,
+      "end": 84.246,
+      "lead_in": 1.243
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 81.539,
-      "end": 110.907,
-      "lead_in": 1.359
+      "start": 84.246,
+      "end": 113.224,
+      "lead_in": 1.38
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 110.907,
-      "end": 155.768,
-      "lead_in": 1.218
+      "start": 113.224,
+      "end": 157.536,
+      "lead_in": 1.331
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 155.768,
-      "end": 193.649,
-      "lead_in": 1.153
+      "start": 157.536,
+      "end": 195.1,
+      "lead_in": 1.367
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 193.649,
-      "end": 224.679,
-      "lead_in": 1.312
+      "start": 197.6,
+      "end": 228.012,
+      "lead_in": 1.005
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 224.679,
-      "end": 254.477,
-      "lead_in": 1.453
+      "start": 228.012,
+      "end": 257.049,
+      "lead_in": 1.055
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 254.477,
-      "end": 273.136,
-      "lead_in": 1.206
+      "start": 257.049,
+      "end": 275.491,
+      "lead_in": 1.248
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 273.136,
-      "end": 317.744,
-      "lead_in": 1.206
+      "start": 277.991,
+      "end": 321.954,
+      "lead_in": 1.165
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 317.744,
-      "end": 391.96,
-      "lead_in": 1.115
+      "start": 321.954,
+      "end": 395.594,
+      "lead_in": 1.116
     },
     {
       "id": "s12",
       "kind": "recap",
-      "start": 391.96,
-      "end": 427.213,
-      "lead_in": 1.466
+      "start": 395.594,
+      "end": 418.569,
+      "lead_in": 1.295
     },
     {
       "id": "s13",
       "kind": "end_screen",
-      "start": 427.213,
-      "end": 447.213,
+      "start": 430.969,
+      "end": 450.969,
       "lead_in": 20.0
     }
   ],
@@ -108,8 +108,8 @@
       "id": "s01_k01",
       "scene": "s01",
       "type": "speech",
-      "start": 1.052,
-      "end": 13.052,
+      "start": 4.552,
+      "end": 16.379,
       "text": "Here's an English word space, and a German one. Each was trained separately, on text in its own language. They were never told about each other."
     },
     {
@@ -117,31 +117,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 13.052,
-      "end": 13.428
+      "start": 16.379,
+      "end": 16.755
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 13.428,
-      "end": 23.582,
+      "start": 16.755,
+      "end": 26.763,
       "text": "But look at the shapes. Animals cluster here, numbers there... in both. What if we could simply rotate one onto the other?"
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 27.382,
-      "end": 43.536,
+      "start": 28.53,
+      "end": 44.451,
       "text": "Last episode, we aligned embedding spaces from different decades with a rotation. Today we align spaces from different languages. That lets a model translate words, and transfer what it learned in one language to another."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 45.303,
-      "end": 66.072,
+      "start": 48.494,
+      "end": 68.964,
       "text": "In two thousand thirteen, Tomas Mikolov, Quoc Le and Ilya Sutskever noticed that word spaces for different languages have similar geometry. So they learned a linear map, a matrix, from one space to the other, using a seed dictionary of a few thousand word pairs."
     },
     {
@@ -149,23 +149,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 66.072,
-      "end": 66.47
+      "start": 68.964,
+      "end": 69.39
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 66.47,
-      "end": 81.239,
+      "start": 69.39,
+      "end": 83.946,
       "text": "To translate a new English word, map its vector into the German space and take the nearest German word. It worked surprisingly well for related languages, and even for some distant ones."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 82.898,
-      "end": 97.206,
+      "start": 85.626,
+      "end": 99.728,
       "text": "Soon after, researchers found it works better when the map is restricted to a pure rotation, called an orthogonal matrix. A rotation keeps every distance and angle inside each language intact."
     },
     {
@@ -173,15 +173,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 97.206,
-      "end": 97.637
+      "start": 99.728,
+      "end": 100.116
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 97.637,
-      "end": 109.637,
+      "start": 100.116,
+      "end": 111.943,
       "text": "And the best rotation has a neat closed-form solution, called orthogonal Procrustes: compute one SVD, and you're done. The same tool we used to align decades."
     },
     {
@@ -189,15 +189,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "pause",
-      "start": 109.637,
-      "end": 110.607
+      "start": 111.943,
+      "end": 112.924
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 112.125,
-      "end": 143.971,
+      "start": 114.555,
+      "end": 145.942,
       "text": "Then came a bold question. Can we align two languages with no dictionary at all? In two thousand eighteen, Alexis Conneau, Guillaume Lample and colleagues showed a method, released as MUSE, that starts with adversarial training. A mapper rotates the English space, while a discriminator tries to tell mapped English vectors from real German ones. When the discriminator can no longer tell them apart, the two spaces roughly overlap."
     },
     {
@@ -205,23 +205,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 143.971,
-      "end": 144.391
+      "start": 145.942,
+      "end": 146.319
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 144.391,
-      "end": 155.468,
+      "start": 146.319,
+      "end": 157.236,
       "text": "Then the method takes the most confident word pairs as a home-made dictionary, refines the rotation with Procrustes, and repeats this a few times."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 156.921,
-      "end": 178.613,
+      "start": 158.903,
+      "end": 180.283,
       "text": "They also fixed a subtle problem called hubness. In high-dimensional spaces, some words become the nearest neighbor of a huge number of other words, and get picked as translations far too often. Their fix, cross-domain similarity local scaling, or CSLS, penalizes words that are close to everything."
     },
     {
@@ -229,23 +229,23 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 178.613,
-      "end": 179.041
+      "start": 180.283,
+      "end": 180.698
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 179.041,
-      "end": 193.349,
+      "start": 180.698,
+      "end": 194.8,
       "text": "The same year, Mikel Artetxe and colleagues proposed VecMap: a self-learning method that starts from a rough guess, then repeatedly improves its own dictionary. It proved more robust in hard cases."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 194.961,
-      "end": 216.192,
+      "start": 198.605,
+      "end": 219.53,
       "text": "But there are limits. Anders Søgaard, Sebastian Ruder and Ivan Vulić showed that unsupervised alignment often fails for languages that are very different from each other, or when the two text collections come from different domains. The \"similar shapes\" assumption, called isomorphism, is only approximately true."
     },
     {
@@ -253,23 +253,23 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 216.192,
-      "end": 216.533
+      "start": 219.53,
+      "end": 219.979
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 216.533,
-      "end": 224.379,
+      "start": 219.979,
+      "end": 227.712,
       "text": "In practice, even a small seed dictionary of a few hundred pairs makes alignment far more reliable."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 226.132,
-      "end": 241.824,
+      "start": 229.067,
+      "end": 244.533,
       "text": "Why does this matter? With a shared space, a model trained on labeled data in one language can be applied to another. That's cross-lingual transfer, and it's crucial for languages with little labeled data."
     },
     {
@@ -277,23 +277,23 @@
       "scene": "s08",
       "type": "silence",
       "kind": "beat",
-      "start": 241.824,
-      "end": 242.177
+      "start": 244.533,
+      "end": 244.922
     },
     {
       "id": "s08_k03",
       "scene": "s08",
       "type": "speech",
-      "start": 242.177,
-      "end": 254.177,
+      "start": 244.922,
+      "end": 256.749,
       "text": "Today's multilingual sentence embedders, which we'll meet in module seven, descend from this idea, but they're trained jointly on many languages instead of being aligned afterwards."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 255.683,
-      "end": 271.837,
+      "start": 258.297,
+      "end": 274.218,
       "text": "The common mistake is expecting word-level alignment to give good translation. It gives good word translation, mostly for frequent words. Word order, grammar, idioms and multiple meanings are out of reach for a single rotation."
     },
     {
@@ -301,15 +301,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "pause",
-      "start": 271.837,
-      "end": 272.836
+      "start": 274.218,
+      "end": 275.191
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 274.342,
-      "end": 288.188,
+      "start": 279.156,
+      "end": 292.803,
       "text": "Let's rotate English onto German ourselves. We need fastText vectors for both languages, and a bilingual dictionary from the MUSE project, which comes with separate training and test pairs."
     },
     {
@@ -317,15 +317,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "beat",
-      "start": 288.188,
-      "end": 288.568
+      "start": 292.803,
+      "end": 293.22
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 288.568,
-      "end": 311.183,
+      "start": 293.22,
+      "end": 315.51,
       "text": "The first panel stacks five thousand English words with their German translations. Then comes the entire Procrustes solution: one matrix multiplication and one SVD. U times V-transpose is the rotation that best maps the English vectors onto their German partners. No training loop, no learning rate. Just linear algebra."
     },
     {
@@ -333,23 +333,23 @@
       "scene": "s10",
       "type": "silence",
       "kind": "para",
-      "start": 311.183,
-      "end": 311.444
+      "start": 315.51,
+      "end": 315.74
     },
     {
       "id": "s10_k05",
       "scene": "s10",
       "type": "speech",
-      "start": 311.444,
-      "end": 317.444,
+      "start": 315.74,
+      "end": 321.654,
       "text": "Next, we map the English test words through the rotation, and normalize everything."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 318.859,
-      "end": 349.321,
+      "start": 323.07,
+      "end": 353.093,
       "text": "The second panel compares two ways of picking a translation. Plain nearest neighbor takes the German word with the highest cosine. CSLS subtracts a penalty for crowded neighborhoods: for each English word, how close its ten nearest German words are on average, and for each German word, how close its ten nearest English words are. A hub, a word that's close to everything, gets marked down."
     },
     {
@@ -357,15 +357,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 349.321,
-      "end": 349.551
+      "start": 353.093,
+      "end": 353.309
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 349.551,
-      "end": 353.243,
+      "start": 353.309,
+      "end": 356.948,
       "text": "So, which method gets more translations exactly right?"
     },
     {
@@ -373,15 +373,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "predict",
-      "start": 353.243,
-      "end": 355.402
+      "start": 356.948,
+      "end": 359.531
     },
     {
       "id": "s11_k05",
       "scene": "s11",
       "type": "speech",
-      "start": 355.402,
-      "end": 366.479,
+      "start": 359.531,
+      "end": 370.448,
       "text": "CSLS, usually by several points. The hubs that steal answers under plain nearest neighbor are pushed down, and the right translation gets its chance."
     },
     {
@@ -389,40 +389,66 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 366.479,
-      "end": 366.737
+      "start": 370.448,
+      "end": 370.73
     },
     {
       "id": "s11_k07",
       "scene": "s11",
       "type": "speech",
-      "start": 366.737,
-      "end": 391.66,
+      "start": 370.73,
+      "end": 395.294,
       "text": "Now try a harder pair. Swap German for a language that's further from English, perhaps Japanese or Finnish, and watch precision drop. Then shrink the dictionary to a few hundred pairs. You'll feel why unsupervised alignment, with no dictionary at all, was such an ambitious idea, and why it often fails for distant languages."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 393.426,
-      "end": 415.118,
+      "start": 396.889,
+      "end": 418.269,
       "text": "Let's recap. Word spaces in different languages share structure. A linear map, ideally a rotation found with Procrustes, can align them using a seed dictionary. Methods like MUSE and VecMap can work even without one, though they struggle with distant languages. And shared spaces enable cross-lingual transfer."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
     },
     {
-      "id": "s12_k02",
-      "scene": "s12",
-      "type": "silence",
-      "kind": "para",
-      "start": 415.118,
-      "end": 415.375
+      "type": "section",
+      "before": "s03",
+      "start": 44.751,
+      "end": 47.251,
+      "title": "cat – Katze",
+      "subtitle": "",
+      "index": 1,
+      "of": 3
     },
     {
-      "id": "s12_k03",
-      "scene": "s12",
-      "type": "speech",
-      "start": 415.375,
-      "end": 426.913,
-      "text": "That completes our look at static word vectors. Next, a new unit: sentences. How do you get one vector for a whole sentence, before Transformers?"
+      "type": "section",
+      "before": "s07",
+      "start": 195.1,
+      "end": 197.6,
+      "title": "Søgaard et al., 2018",
+      "subtitle": "",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 275.491,
+      "end": 277.991,
+      "title": "Hands-on",
+      "subtitle": "",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 418.569,
+      "end": 430.969
     }
   ]
 }

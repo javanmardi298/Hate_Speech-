@@ -1,5 +1,15 @@
 # Changelog
 
+## Guide 1.2 (28 November 2026, owner review of the Episode 1 pilot)
+
+- Male narrator (Kokoro `am_michael`).
+- The title is the very first thing on screen; the old title-sting scene now shows the title as a header.
+- Two or three main topics per episode, each opening with a 2.5 s topic title card (the pause between topics).
+- Slightly more motion: a calm moving background, short scene fades, a slow camera drift on illustrations.
+- No reference to the video description in the narration (removed from Episode 1).
+- No mention of the next video in the closing: the last "Next…" paragraph of the recap was removed in Episodes 1–31; the end screen no longer names the next episode.
+- Source names on the relevant scenes, and all sources listed again before the end screen.
+
 Corrections to the guide and the pipeline. Errata for published episodes also go into the pinned comment and
 the next episode's recap (guide 3.9 item 9).
 

@@ -419,20 +419,6 @@
           "id": "s13_k01",
           "type": "speech",
           "text": "Let's recap. Word vectors often encode relationships as roughly consistent directions, which is why vector arithmetic can solve some analogies. But the standard test excludes the input words, simple shortcuts do surprisingly well, and analogy scores say little about usefulness."
-        },
-        {
-          "id": "s13_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s13_k03",
-          "type": "speech",
-          "text": "Next episode: if analogies aren't enough, how should we evaluate embeddings? Similarity tests, real tasks, and the visualization traps that fool almost everyone.",
-          "emphasis": [
-            "should"
-          ]
         }
       ]
     },
@@ -468,6 +454,6 @@
   ],
   "practice": "with `glove.6B.100d`, run 200 analogy questions with and without excluding the input words, and with 3CosAdd versus 3CosMul; report all four accuracies.",
   "short": "\"The famous 'king − man + woman' trick has a secret rule.\"",
-  "word_count": 860,
+  "word_count": 837,
   "word_count_handson": 232
 }

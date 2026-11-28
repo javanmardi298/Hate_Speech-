@@ -1,0 +1,22 @@
+{
+  "approved": false,
+  "draft": true,
+  "notes": "Automatic draft; titles are rewritten when the episode is built.",
+  "sections": [
+    {
+      "scene": "s03",
+      "title": "memory",
+      "subtitle": ""
+    },
+    {
+      "scene": "s08",
+      "title": "binary alone ≈ 92.5%",
+      "subtitle": ""
+    },
+    {
+      "scene": "s11",
+      "title": "Hands-on",
+      "subtitle": ""
+    }
+  ]
+}

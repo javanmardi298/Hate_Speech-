@@ -1,0 +1,22 @@
+{
+  "approved": false,
+  "draft": true,
+  "notes": "Automatic draft; titles are rewritten when the episode is built.",
+  "sections": [
+    {
+      "scene": "s03",
+      "title": "term frequency (with diminishing returns)",
+      "subtitle": ""
+    },
+    {
+      "scene": "s07",
+      "title": "BM25 + dense (hybrid)",
+      "subtitle": ""
+    },
+    {
+      "scene": "s09",
+      "title": "Hands-on",
+      "subtitle": ""
+    }
+  ]
+}

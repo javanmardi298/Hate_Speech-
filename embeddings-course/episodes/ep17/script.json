@@ -397,17 +397,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. Contextual embeddings compute a vector for every occurrence of a word, from its sentence. ELMo did it with forward and backward LSTM language models and character inputs, and let each task mix its layers. Lower layers lean toward syntax, higher layers toward meaning."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "But LSTMs read text one word at a time, which is slow and makes long-distance connections hard. Next episode: the architecture that replaced them. The Transformer, in one picture."
         }
       ]
     },
@@ -439,6 +428,6 @@
   ],
   "practice": "with any contextual encoder (for example `bert-base-uncased`, introduced in Episode 19), extract the vector of \"bank\" in 20 sentences, cluster them, and compare with the single static GloVe vector for \"bank\".",
   "short": "\"Same word, two meanings, two vectors.\"",
-  "word_count": 874,
+  "word_count": 845,
   "word_count_handson": 349
 }

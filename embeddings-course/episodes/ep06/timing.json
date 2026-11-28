@@ -3,103 +3,103 @@
   "engine": "estimate",
   "estimated": true,
   "voice": {
-    "wpm": 130
+    "wpm": 131.9
   },
   "seed": 1006,
-  "total_sec": 451.343,
-  "speech_sec": 401.076,
-  "words": 869,
-  "wpm": 130.0,
+  "total_sec": 454.144,
+  "speech_sec": 385.292,
+  "words": 847,
+  "wpm": 131.9,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
-      "start": 0.0,
-      "end": 18.917,
+      "start": 3.5,
+      "end": 22.171,
       "lead_in": 1.173
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 18.917,
-      "end": 40.255,
-      "lead_in": 3.5
+      "start": 22.171,
+      "end": 40.763,
+      "lead_in": 1.006
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 40.255,
-      "end": 66.475,
-      "lead_in": 1.006
+      "start": 43.263,
+      "end": 69.516,
+      "lead_in": 1.465
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 66.475,
-      "end": 92.738,
-      "lead_in": 1.161
+      "start": 69.516,
+      "end": 95.29,
+      "lead_in": 1.0
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 92.738,
-      "end": 124.545,
-      "lead_in": 1.105
+      "start": 95.29,
+      "end": 126.849,
+      "lead_in": 1.259
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 124.545,
-      "end": 162.603,
-      "lead_in": 1.381
+      "start": 126.849,
+      "end": 164.142,
+      "lead_in": 1.154
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 162.603,
-      "end": 201.773,
-      "lead_in": 1.076
+      "start": 164.142,
+      "end": 202.98,
+      "lead_in": 1.035
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 201.773,
-      "end": 207.663,
-      "lead_in": 1.436
+      "start": 205.48,
+      "end": 211.028,
+      "lead_in": 1.154
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 207.663,
-      "end": 241.797,
-      "lead_in": 1.154
+      "start": 211.028,
+      "end": 244.764,
+      "lead_in": 1.136
     },
     {
       "id": "s10",
       "kind": "scene",
-      "start": 241.797,
-      "end": 275.56,
-      "lead_in": 1.492
+      "start": 244.764,
+      "end": 277.958,
+      "lead_in": 1.369
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 275.56,
-      "end": 396.089,
-      "lead_in": 1.367
+      "start": 280.458,
+      "end": 398.5,
+      "lead_in": 1.02
     },
     {
       "id": "s12",
       "kind": "recap",
-      "start": 396.089,
-      "end": 431.343,
-      "lead_in": 1.451
+      "start": 398.5,
+      "end": 422.944,
+      "lead_in": 1.399
     },
     {
       "id": "s13",
       "kind": "end_screen",
-      "start": 431.343,
-      "end": 451.343,
+      "start": 434.144,
+      "end": 454.144,
       "lead_in": 20.0
     }
   ],
@@ -108,8 +108,8 @@
       "id": "s01_k01",
       "scene": "s01",
       "type": "speech",
-      "start": 1.173,
-      "end": 13.173,
+      "start": 4.673,
+      "end": 16.5,
       "text": "In two thousand thirteen, a paper claimed you could learn high-quality word vectors from one point six billion words of text... in less than a day."
     },
     {
@@ -117,31 +117,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 13.173,
-      "end": 13.54
+      "start": 16.5,
+      "end": 16.867
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 13.54,
-      "end": 18.617,
+      "start": 16.867,
+      "end": 21.871,
       "text": "The trick wasn't a bigger network. It was a smaller one."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 22.417,
-      "end": 39.955,
+      "start": 23.177,
+      "end": 40.463,
       "text": "Last time, we saw that neural language models learn word vectors as a by-product of prediction, but they're slow. Today: word2vec. How Tomas Mikolov and colleagues at Google simplified the model, and the two training tasks behind it."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 41.261,
-      "end": 60.646,
+      "start": 44.728,
+      "end": 63.833,
       "text": "The insight was radical simplification. Drop the hidden layer. Drop the goal of being a full language model. Keep only what matters for learning good vectors: a table of word vectors, and a task that forces similar words to get similar vectors."
     },
     {
@@ -149,23 +149,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 60.646,
-      "end": 61.098
+      "start": 63.833,
+      "end": 64.212
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 61.098,
-      "end": 66.175,
+      "start": 64.212,
+      "end": 69.216,
       "text": "word2vec offers two such tasks. They're mirror images of each other."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 67.636,
-      "end": 87.944,
+      "start": 70.516,
+      "end": 90.531,
       "text": "The first is called continuous bag of words, or CBOW. Hide the word in the middle of a window, and predict it from the words around it. The context vectors are simply averaged, so their order doesn't matter. That's the \"bag of words\" part."
     },
     {
@@ -173,23 +173,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 87.944,
-      "end": 88.284
+      "start": 90.531,
+      "end": 90.896
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 88.284,
-      "end": 92.438,
+      "start": 90.896,
+      "end": 94.99,
       "text": "CBOW is fast, and slightly better for frequent words."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 93.843,
-      "end": 115.535,
+      "start": 96.549,
+      "end": 117.929,
       "text": "The second is called skip-gram, and it flips the task. Take the word in the middle and predict each word around it. Every window becomes a handful of simple training pairs: a center word and a context word. \"Fox\" and \"quick\". \"Fox\" and \"brown\". And so on."
     },
     {
@@ -197,23 +197,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 115.535,
-      "end": 115.937
+      "start": 117.929,
+      "end": 118.361
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 115.937,
-      "end": 124.245,
+      "start": 118.361,
+      "end": 126.549,
       "text": "Skip-gram is slower, but it works well with smaller amounts of data, and it represents rare words better."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 125.926,
-      "end": 141.618,
+      "start": 128.003,
+      "end": 143.469,
       "text": "Here's the mechanical heart of skip-gram. Every word actually gets two vectors. One for when it's the center word; we'll call it v. One for when it's a context word; we'll call it u."
     },
     {
@@ -221,23 +221,23 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 141.618,
-      "end": 141.995
+      "start": 143.469,
+      "end": 143.827
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 141.995,
-      "end": 162.303,
+      "start": 143.827,
+      "end": 163.842,
       "text": "To score how likely \"quick\" is to appear near \"fox\", we take the dot product of fox's center vector with quick's context vector. A big dot product means \"likely neighbors\". Then a softmax turns the scores for every word in the vocabulary into probabilities."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 163.679,
-      "end": 182.602,
+      "start": 165.177,
+      "end": 183.827,
       "text": "Read this formula as a competition. The real context word should win, so its score sits on top. Every word in the vocabulary sits in the denominator, competing for probability. Training pushes the real neighbor's score up, and everyone else's down."
     },
     {
@@ -245,31 +245,31 @@
       "scene": "s07",
       "type": "silence",
       "kind": "pause",
-      "start": 182.602,
-      "end": 183.473
+      "start": 183.827,
+      "end": 184.939
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 183.473,
-      "end": 201.473,
+      "start": 184.939,
+      "end": 202.68,
       "text": "Why does this produce meaningful vectors? Think about \"fox\" and \"wolf\". They appear near similar words: \"forest\", \"hunt\", \"den\". To predict those same neighbors, their center vectors have to point in similar directions. So they end up close together."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 203.209,
-      "end": 207.363,
+      "start": 206.634,
+      "end": 210.728,
       "text": "It's the distributional hypothesis, written as an optimization problem."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 208.817,
-      "end": 223.586,
+      "start": 212.164,
+      "end": 226.72,
       "text": "A few settings matter. The window size first. Small windows tend to capture words that play the same role, like \"wolf\" and \"fox\". Larger windows capture broader topics, like \"wolf\" and \"forest\"."
     },
     {
@@ -277,23 +277,23 @@
       "scene": "s09",
       "type": "silence",
       "kind": "beat",
-      "start": 223.586,
-      "end": 223.959
+      "start": 226.72,
+      "end": 227.178
     },
     {
       "id": "s09_k03",
       "scene": "s09",
       "type": "speech",
-      "start": 223.959,
-      "end": 241.497,
+      "start": 227.178,
+      "end": 244.464,
       "text": "Then the number of dimensions: usually a hundred to three hundred. And words that appear only a handful of times are usually dropped entirely. After training, most people keep only the center vectors as the final word embeddings."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 243.289,
-      "end": 257.135,
+      "start": 246.133,
+      "end": 259.78,
       "text": "Now, here's the catch I skipped over. That denominator sums over the entire vocabulary, for every single training pair. Billions of pairs, times a hundred thousand words: far too slow."
     },
     {
@@ -301,15 +301,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "beat",
-      "start": 257.135,
-      "end": 257.564
+      "start": 259.78,
+      "end": 260.212
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 257.564,
-      "end": 274.179,
+      "start": 260.212,
+      "end": 276.588,
       "text": "So the formula you just saw is not what word2vec computes in practice. It's replaced by cheaper approximations. The most famous one, negative sampling, turns the problem into a simple yes-or-no question. That's the next episode."
     },
     {
@@ -317,15 +317,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "pause",
-      "start": 274.179,
-      "end": 275.26
+      "start": 276.588,
+      "end": 277.658
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 276.927,
-      "end": 287.081,
+      "start": 281.478,
+      "end": 291.486,
       "text": "Here's the part that still surprises people. word2vec on a whole slice of Wikipedia takes a few lines and a few minutes."
     },
     {
@@ -333,15 +333,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "beat",
-      "start": 287.081,
-      "end": 287.426
+      "start": 291.486,
+      "end": 291.92
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 287.426,
-      "end": 310.964,
+      "start": 291.92,
+      "end": 315.119,
       "text": "gensim reads text8 as a stream, so nothing has to fit in memory at once. We train four models. The \"sg\" setting switches between CBOW, predicting a word from its neighbors, and skip-gram, predicting the neighbors from the word. And the window is either two words on each side, or ten."
     },
     {
@@ -349,15 +349,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 310.964,
-      "end": 311.235
+      "start": 315.119,
+      "end": 315.406
     },
     {
       "id": "s11_k05",
       "scene": "s11",
       "type": "speech",
-      "start": 311.235,
-      "end": 327.85,
+      "start": 315.406,
+      "end": 331.782,
       "text": "Everything else stays fixed: a hundred dimensions, words seen fewer than five times dropped, and a fixed seed, so a rerun gives you very similar results. Then each model prints the five nearest neighbors of \"wolf\"."
     },
     {
@@ -365,15 +365,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 327.85,
-      "end": 328.137
+      "start": 331.782,
+      "end": 332.069
     },
     {
       "id": "s11_k07",
       "scene": "s11",
       "type": "speech",
-      "start": 328.137,
-      "end": 339.675,
+      "start": 332.069,
+      "end": 343.441,
       "text": "Here's the prediction to make. Which window size will give you other animals, and which will give you words from wolf stories: forests, hunting, packs?"
     },
     {
@@ -381,15 +381,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "predict",
-      "start": 339.675,
-      "end": 342.54
+      "start": 343.441,
+      "end": 345.635
     },
     {
       "id": "s11_k09",
       "scene": "s11",
       "type": "speech",
-      "start": 342.54,
-      "end": 368.848,
+      "start": 345.635,
+      "end": 371.564,
       "text": "The small window tends to find words that could replace \"wolf\" in a sentence, so you'll typically see other animals. The big window looks at the whole neighborhood, so you'll often see topical, related words instead. Same algorithm, same data, and one setting changes what \"similar\" means. Keep that in mind for every embedding you ever use."
     },
     {
@@ -397,15 +397,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 368.848,
-      "end": 369.067
+      "start": 371.564,
+      "end": 371.823
     },
     {
       "id": "s11_k11",
       "scene": "s11",
       "type": "speech",
-      "start": 369.067,
-      "end": 381.99,
+      "start": 371.823,
+      "end": 384.56,
       "text": "Then try \"london\" and \"running\". \"Running\" is a nice one: a small window tends to group it with other verb forms, while a big window pulls in sports."
     },
     {
@@ -413,40 +413,66 @@
       "scene": "s11",
       "type": "silence",
       "kind": "beat",
-      "start": 381.99,
-      "end": 382.404
+      "start": 384.56,
+      "end": 385.008
     },
     {
       "id": "s11_k13",
       "scene": "s11",
       "type": "speech",
-      "start": 382.404,
-      "end": 395.789,
+      "start": 385.008,
+      "end": 398.2,
       "text": "The last line saves the skip-gram model with the window of ten. We'll load it again when we compare it with GloVe, and when we evaluate word vectors properly."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 397.54,
-      "end": 420.617,
+      "start": 399.899,
+      "end": 422.644,
       "text": "Let's recap. word2vec drops the hidden layer and keeps a lookup table plus a prediction task. CBOW predicts the middle word from its neighbors. Skip-gram predicts the neighbors from the middle word. And the dot product between a center vector and a context vector is the score that training shapes."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
     },
     {
-      "id": "s12_k02",
-      "scene": "s12",
-      "type": "silence",
-      "kind": "para",
-      "start": 420.617,
-      "end": 420.889
+      "type": "section",
+      "before": "s03",
+      "start": 40.763,
+      "end": 43.263,
+      "title": "The network from Episode 5",
+      "subtitle": "",
+      "index": 1,
+      "of": 3
     },
     {
-      "id": "s12_k03",
-      "scene": "s12",
-      "type": "speech",
-      "start": 420.889,
-      "end": 431.043,
-      "text": "Next time: the tricks that made it fast. And one of them hides that same mysterious three quarters from the PMI episode."
+      "type": "section",
+      "before": "s08",
+      "start": 202.98,
+      "end": 205.48,
+      "title": "forest",
+      "subtitle": "",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s11",
+      "start": 277.958,
+      "end": 280.458,
+      "title": "Hands-on",
+      "subtitle": "",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 422.944,
+      "end": 434.144
     }
   ]
 }

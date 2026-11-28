@@ -1,0 +1,22 @@
+{
+  "approved": false,
+  "draft": true,
+  "notes": "Automatic draft; titles are rewritten when the episode is built.",
+  "sections": [
+    {
+      "scene": "s03",
+      "title": "1 · Define the job",
+      "subtitle": ""
+    },
+    {
+      "scene": "s08",
+      "title": "6 · Ship",
+      "subtitle": ""
+    },
+    {
+      "scene": "s10",
+      "title": "Hands-on",
+      "subtitle": ""
+    }
+  ]
+}

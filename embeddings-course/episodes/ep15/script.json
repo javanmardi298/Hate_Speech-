@@ -403,17 +403,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. Word spaces in different languages share structure. A linear map, ideally a rotation found with Procrustes, can align them using a seed dictionary. Methods like MUSE and VecMap can work even without one, though they struggle with distant languages. And shared spaces enable cross-lingual transfer."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "That completes our look at static word vectors. Next, a new unit: sentences. How do you get one vector for a whole sentence, before Transformers?"
         }
       ]
     },
@@ -449,6 +438,6 @@
   ],
   "practice": "take fastText vectors for English and German plus the MUSE bilingual dictionary, learn a Procrustes rotation from 5,000 pairs, and report translation precision@1 with plain nearest neighbors versus CSLS.",
   "short": "\"Two languages, trained separately, turn out to have the same shape.\"",
-  "word_count": 861,
+  "word_count": 836,
   "word_count_handson": 243
 }

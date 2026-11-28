@@ -376,17 +376,6 @@
           "id": "s13_k01",
           "type": "speech",
           "text": "Let's recap. Averaging word vectors is a strong baseline, especially with SIF weighting. doc2vec learns one vector per document. And trained encoders, Skip-Thought, InferSent and the Universal Sentence Encoder, learned sentence vectors directly, with InferSent showing the power of supervised sentence pairs."
-        },
-        {
-          "id": "s13_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s13_k03",
-          "type": "speech",
-          "text": "Next: a turning point. What if the vector for a word depended on the sentence around it? Context changes everything. Next up: ELMo."
         }
       ]
     },
@@ -424,6 +413,6 @@
   ],
   "practice": "compare plain averaging, SIF and a pre-trained Universal Sentence Encoder on STS-B; then build 20 word-order and negation pairs and check which method separates them.",
   "short": "\"'The dog bit the man' and 'the man bit the dog': same vector?\"",
-  "word_count": 872,
+  "word_count": 849,
   "word_count_handson": 187
 }

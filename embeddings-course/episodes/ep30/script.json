@@ -414,17 +414,6 @@
           "id": "s13_k01",
           "type": "speech",
           "text": "Let's recap. MTEB turned eight task types into one embedding benchmark, and MMTEB scaled it to hundreds of tasks and languages. Specialist benchmarks cover languages, length, code, reasoning and images. And leaderboards have traps: averages, contamination, and the gap to your own data."
-        },
-        {
-          "id": "s13_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s13_k03",
-          "type": "speech",
-          "text": "Next: are there things a single vector can't do, no matter how good the model is? The limits of embeddings, and what the latest surveys say."
         }
       ]
     },
@@ -473,6 +462,6 @@
   ],
   "practice": "with the `mteb` package, evaluate three models (a small sentence-transformers model, `e5-base-v2` and one LLM-based embedder) on one task from each of three task types. Then build a 50-query test set from your own documents, add a BM25 baseline, and check whether the ranking of the three models changes.",
   "short": "\"Why the number-one model on the leaderboard might be wrong for you.\"",
-  "word_count": 856,
+  "word_count": 830,
   "word_count_handson": 155
 }

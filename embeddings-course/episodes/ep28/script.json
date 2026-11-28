@@ -364,17 +364,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. Multilingual embedders map translations to nearby vectors, from LASER and LaBSE to multilingual E5. Long-context models read thousands of tokens, but chunking is still standard, improved by late chunking and contextual retrieval. And contrastive training on image–text pairs, starting with CLIP, built shared spaces for pictures and words."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "Next: making embeddings cheap. How can a vector shrink from a thousand numbers to sixty-four, or even to single bits, and still work?"
         }
       ]
     },
@@ -416,6 +405,6 @@
   ],
   "practice": "with a multilingual embedder (multilingual E5 or LaBSE), embed 50 English sentences with their German and Persian translations and measure how often each translation is the nearest neighbor; then try CLIP text-to-image search over a small folder of photos.",
   "short": "\"Ask in Persian, get the answer from an English article.\"",
-  "word_count": 851,
+  "word_count": 828,
   "word_count_handson": 219
 }

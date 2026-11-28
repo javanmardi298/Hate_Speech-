@@ -413,17 +413,6 @@
           "id": "s14_k01",
           "type": "speech",
           "text": "Let's recap. Negative sampling replaces one giant multiple-choice question with a few yes-or-no questions. Negatives are drawn with frequencies raised to the power of three quarters. Frequent words are randomly skipped. And common phrases become single tokens."
-        },
-        {
-          "id": "s14_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s14_k03",
-          "type": "speech",
-          "text": "But was word2vec really so different from counting? A year later, a team at Stanford built a model from the counting side that rivaled it. Next: GloVe."
         }
       ]
     },
@@ -457,6 +446,6 @@
   ],
   "practice": "implement skip-gram with negative sampling from scratch in PyTorch on a small corpus; compare k = 2, 5 and 15 negatives, and training with and without subsampling.",
   "short": "\"The yes-or-no trick behind word2vec's speed.\"",
-  "word_count": 879,
+  "word_count": 852,
   "word_count_handson": 222
 }

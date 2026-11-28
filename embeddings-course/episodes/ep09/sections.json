@@ -1,0 +1,22 @@
+{
+  "approved": false,
+  "draft": true,
+  "notes": "Automatic draft; titles are rewritten when the episode is built.",
+  "sections": [
+    {
+      "scene": "s03",
+      "title": "predict",
+      "subtitle": ""
+    },
+    {
+      "scene": "s08",
+      "title": "same tricks, same tuning",
+      "subtitle": ""
+    },
+    {
+      "scene": "s11",
+      "title": "Hands-on",
+      "subtitle": ""
+    }
+  ]
+}

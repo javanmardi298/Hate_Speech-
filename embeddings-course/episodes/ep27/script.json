@@ -362,17 +362,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. Decoder LLMs can be strong embedders, but causal attention needs fixes: last-token pooling, enabling bidirectional attention, or tricks like echo embeddings. LLMs also generate synthetic training data. And today's families, Gemini Embedding, Qwen3 Embedding, EmbeddingGemma and others, combine big backbones, synthetic data and distillation."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "Next: beyond English, beyond short texts, beyond text itself. Multilingual, long-context and multimodal embeddings."
         }
       ]
     },
@@ -419,6 +408,6 @@
   ],
   "practice": "embed a BEIR subset with EmbeddingGemma or Qwen3-Embedding-0.6B, with and without the recommended query instruction, and compare quality and documents-per-second with `e5-base-v2`.",
   "short": "\"How to turn a chatbot's brain into a search engine.\"",
-  "word_count": 909,
+  "word_count": 895,
   "word_count_handson": 151
 }

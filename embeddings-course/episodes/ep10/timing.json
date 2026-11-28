@@ -3,103 +3,103 @@
   "engine": "estimate",
   "estimated": true,
   "voice": {
-    "wpm": 130
+    "wpm": 131.9
   },
   "seed": 1010,
-  "total_sec": 454.485,
-  "speech_sec": 404.768,
-  "words": 868,
-  "wpm": 128.7,
+  "total_sec": 457.002,
+  "speech_sec": 385.747,
+  "words": 839,
+  "wpm": 130.5,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
-      "start": 0.0,
-      "end": 24.233,
+      "start": 3.5,
+      "end": 27.414,
       "lead_in": 1.336
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 24.233,
-      "end": 50.187,
-      "lead_in": 3.5
+      "start": 27.414,
+      "end": 50.672,
+      "lead_in": 1.123
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 50.187,
-      "end": 86.575,
-      "lead_in": 1.123
+      "start": 53.172,
+      "end": 89.023,
+      "lead_in": 1.042
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 86.575,
-      "end": 136.51,
-      "lead_in": 1.217
+      "start": 89.023,
+      "end": 138.265,
+      "lead_in": 1.082
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 136.51,
-      "end": 186.078,
-      "lead_in": 1.364
+      "start": 138.265,
+      "end": 186.96,
+      "lead_in": 1.102
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 186.078,
-      "end": 199.333,
-      "lead_in": 1.417
+      "start": 186.96,
+      "end": 199.887,
+      "lead_in": 1.255
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 199.333,
-      "end": 255.575,
-      "lead_in": 1.255
+      "start": 202.387,
+      "end": 257.878,
+      "lead_in": 1.253
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 255.575,
-      "end": 278.826,
-      "lead_in": 1.288
+      "start": 257.878,
+      "end": 280.714,
+      "lead_in": 1.073
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 278.826,
-      "end": 302.215,
-      "lead_in": 1.239
+      "start": 280.714,
+      "end": 303.83,
+      "lead_in": 1.385
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 302.215,
-      "end": 358.53,
-      "lead_in": 1.184
+      "start": 306.33,
+      "end": 361.612,
+      "lead_in": 1.038
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 358.53,
-      "end": 399.168,
-      "lead_in": 1.143
+      "start": 361.612,
+      "end": 401.834,
+      "lead_in": 1.353
     },
     {
       "id": "s12",
       "kind": "recap",
-      "start": 399.168,
-      "end": 434.485,
-      "lead_in": 1.074
+      "start": 401.834,
+      "end": 423.402,
+      "lead_in": 1.253
     },
     {
       "id": "s13",
       "kind": "end_screen",
-      "start": 434.485,
-      "end": 454.485,
+      "start": 437.002,
+      "end": 457.002,
       "lead_in": 20.0
     }
   ],
@@ -108,8 +108,8 @@
       "id": "s01_k01",
       "scene": "s01",
       "type": "speech",
-      "start": 1.336,
-      "end": 15.182,
+      "start": 4.836,
+      "end": 18.483,
       "text": "word2vec has vectors for \"friend\", \"friendly\" and \"unfriendly\". But ask it about \"unfriendliness\", and if that word never showed up often enough in training, it has nothing to give you."
     },
     {
@@ -117,31 +117,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 15.182,
-      "end": 15.625
+      "start": 18.483,
+      "end": 18.926
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 15.625,
-      "end": 23.933,
+      "start": 18.926,
+      "end": 27.114,
       "text": "The same goes for new words, rare names and typos. Today: how models learned to read inside words."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 27.733,
-      "end": 49.887,
+      "start": 28.537,
+      "end": 50.372,
       "text": "So far, every model treated words as atoms: one vector per word, in a fixed vocabulary. Today we split the atom. First fastText, which builds word vectors out of pieces of words. Then the subword tokenizers, BPE, WordPiece and SentencePiece, that every modern language model relies on."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 51.31,
-      "end": 63.31,
+      "start": 54.214,
+      "end": 66.041,
       "text": "In two thousand sixteen, Piotr Bojanowski and colleagues at Facebook AI Research proposed fastText. The idea: represent every word as a bag of character pieces."
     },
     {
@@ -149,23 +149,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 63.31,
-      "end": 63.66
+      "start": 66.041,
+      "end": 66.433
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 63.66,
-      "end": 86.275,
+      "start": 66.433,
+      "end": 88.723,
       "text": "Take the word \"where\". Add a boundary mark at the start and the end. Then cut it into every chunk of three to six characters. Each chunk gets its own vector, and the word's vector is simply the sum of its chunks, plus one vector for the whole word."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 87.792,
-      "end": 100.254,
+      "start": 90.105,
+      "end": 102.387,
       "text": "Training is the same skip-gram with negative sampling from episode seven. But now, words that share pieces share parameters. \"Unfriendliness\" shares chunks with \"unfriendly\", \"friend\", even \"kindness\"."
     },
     {
@@ -173,15 +173,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 100.254,
-      "end": 100.614
+      "start": 102.387,
+      "end": 102.779
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 100.614,
-      "end": 135.229,
+      "start": 102.779,
+      "end": 136.896,
       "text": "So even if a word never appeared in training, fastText can build a vector for it from its pieces. Misspellings land near their correct spelling. Different forms of the same word land near each other. This matters most for languages that build long words from many parts, like German, Turkish, Finnish or Persian. To keep memory under control, the chunks are hashed into a fixed number of slots, about two million in the paper."
     },
     {
@@ -189,15 +189,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "pause",
-      "start": 135.229,
-      "end": 136.21
+      "start": 136.896,
+      "end": 137.965
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 137.874,
-      "end": 157.259,
+      "start": 139.367,
+      "end": 158.472,
       "text": "fastText adds pieces to words. Modern models go further, and replace words with pieces entirely. The most influential method is byte-pair encoding, or BPE. Rico Sennrich and colleagues adapted it for language in two thousand sixteen, from an old data-compression algorithm."
     },
     {
@@ -205,31 +205,31 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 157.259,
-      "end": 157.624
+      "start": 158.472,
+      "end": 158.912
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 157.624,
-      "end": 185.778,
+      "start": 158.912,
+      "end": 186.66,
       "text": "It starts with single characters. Then it repeats one simple step: find the pair of neighboring symbols that appears most often in the training text, and merge it into a new symbol. \"E\" and \"s\" become \"es\". \"Es\" and \"t\" become \"est\". After thousands of merges, frequent words are single tokens, and rare words are spelled out from a few pieces."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 187.495,
-      "end": 199.033,
+      "start": 188.215,
+      "end": 199.587,
       "text": "The result is a fixed vocabulary, often thirty thousand to a hundred thousand tokens, that can still spell any word. No more \"unknown word\" problem."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 200.588,
-      "end": 217.203,
+      "start": 203.64,
+      "end": 220.016,
       "text": "There are a few important variants. WordPiece, used by BERT, also merges pieces step by step. But it picks the merge that most improves the likelihood of the training text, instead of the most frequent pair."
     },
     {
@@ -237,15 +237,15 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 217.203,
-      "end": 217.604
+      "start": 220.016,
+      "end": 220.476
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 217.604,
-      "end": 245.296,
+      "start": 220.476,
+      "end": 247.769,
       "text": "SentencePiece, from Taku Kudo and John Richardson, treats text as a raw stream of characters, including spaces, which become a special symbol. That makes it work for languages that don't separate words with spaces, like Japanese or Chinese. It supports BPE, and a second method called the unigram language model, which starts with a large vocabulary and prunes it down."
     },
     {
@@ -253,23 +253,23 @@
       "scene": "s07",
       "type": "silence",
       "kind": "para",
-      "start": 245.296,
-      "end": 245.583
+      "start": 247.769,
+      "end": 248.025
     },
     {
       "id": "s07_k05",
       "scene": "s07",
       "type": "speech",
-      "start": 245.583,
-      "end": 255.275,
+      "start": 248.025,
+      "end": 257.578,
       "text": "And byte-level BPE works on raw bytes instead of characters, so it can represent any text in any script, emoji included."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 256.863,
-      "end": 277.632,
+      "start": 258.951,
+      "end": 279.421,
       "text": "Why does this matter for embeddings? Because from BERT onward, the embedding table of every model is a table of subword tokens, not words. When we later talk about token embeddings, or about pooling token vectors into one sentence vector, these pieces are the tokens."
     },
     {
@@ -277,15 +277,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "pause",
-      "start": 277.632,
-      "end": 278.526
+      "start": 279.421,
+      "end": 280.414
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 280.065,
-      "end": 300.834,
+      "start": 282.099,
+      "end": 302.569,
       "text": "A common mistake is to assume subword tokens are meaningful word parts. Sometimes they are, like \"un\" or \"ness\". Often they aren't. They're just frequent character sequences, and the same word can be split differently by different models. Tokenization is a statistical compromise, not linguistics."
     },
     {
@@ -293,15 +293,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "pause",
-      "start": 300.834,
-      "end": 301.915
+      "start": 302.569,
+      "end": 303.53
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 303.399,
-      "end": 308.014,
+      "start": 307.368,
+      "end": 311.917,
       "text": "Two small experiments: one for tokenizers, one for fastText."
     },
     {
@@ -309,15 +309,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "beat",
-      "start": 308.014,
-      "end": 308.363
+      "start": 311.917,
+      "end": 312.32
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 308.363,
-      "end": 327.286,
+      "start": 312.32,
+      "end": 330.97,
       "text": "In the first panel, we train two BPE tokenizers on text8 with the Hugging Face tokenizers library: one with a vocabulary of a thousand pieces, and one with eight thousand. Then we ask both to split the same words, including \"unfriendliness\"."
     },
     {
@@ -325,15 +325,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "para",
-      "start": 327.286,
-      "end": 327.538
+      "start": 330.97,
+      "end": 331.224
     },
     {
       "id": "s10_k05",
       "scene": "s10",
       "type": "speech",
-      "start": 327.538,
-      "end": 333.076,
+      "start": 331.224,
+      "end": 336.683,
       "text": "Predict before you look: which tokenizer cuts these words into more pieces?"
     },
     {
@@ -341,23 +341,23 @@
       "scene": "s10",
       "type": "silence",
       "kind": "predict",
-      "start": 333.076,
-      "end": 335.615
+      "start": 336.683,
+      "end": 339.022
     },
     {
       "id": "s10_k07",
       "scene": "s10",
       "type": "speech",
-      "start": 335.615,
-      "end": 358.23,
+      "start": 339.022,
+      "end": 361.312,
       "text": "The small vocabulary, almost always. With only a thousand pieces, BPE has learned little more than letters and very common chunks. With eight thousand, it has learned bigger pieces, like whole common words and frequent endings. Every modern embedding model makes this same trade-off, at a much larger scale."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 359.673,
-      "end": 391.058,
+      "start": 362.965,
+      "end": 393.898,
       "text": "The second panel trains fastText on text8, then feeds it three misspellings it has never seen as whole words. The middle value printed is \"False\": the word isn't in the vocabulary. And yet fastText still returns neighbors, because it builds a vector from the character pieces inside the word. \"Langauge\" should land near \"language\" and its relatives. A plain word2vec model would simply raise an error."
     },
     {
@@ -365,40 +365,66 @@
       "scene": "s11",
       "type": "silence",
       "kind": "beat",
-      "start": 391.058,
-      "end": 391.483
+      "start": 393.898,
+      "end": 394.256
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 391.483,
-      "end": 398.868,
+      "start": 394.256,
+      "end": 401.534,
       "text": "Try your own typos, names or made-up words, and see which ones fastText can rescue."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 400.242,
-      "end": 420.55,
+      "start": 403.087,
+      "end": 423.102,
       "text": "Let's recap. fastText builds word vectors from character pieces, so it can handle words it has never seen. BPE, WordPiece and SentencePiece split text into a fixed vocabulary of subword tokens. And those tokens are the units every modern embedding model works with."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
     },
     {
-      "id": "s12_k02",
-      "scene": "s12",
-      "type": "silence",
-      "kind": "para",
-      "start": 420.55,
-      "end": 420.8
+      "type": "section",
+      "before": "s03",
+      "start": 50.672,
+      "end": 53.172,
+      "title": "where",
+      "subtitle": "",
+      "index": 1,
+      "of": 3
     },
     {
-      "id": "s12_k03",
-      "scene": "s12",
-      "type": "speech",
-      "start": 420.8,
-      "end": 434.185,
-      "text": "That completes our tour of how static word vectors are built. Next, we look inside the space itself: the famous analogies, what they really show, and what they don't."
+      "type": "section",
+      "before": "s07",
+      "start": 199.887,
+      "end": 202.387,
+      "title": "WordPiece · merges chosen by",
+      "subtitle": "",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 303.83,
+      "end": 306.33,
+      "title": "Hands-on",
+      "subtitle": "",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 423.402,
+      "end": 437.002
     }
   ]
 }

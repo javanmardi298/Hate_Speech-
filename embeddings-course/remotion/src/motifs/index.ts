@@ -15,3 +15,6 @@ export { EndScreen } from "./EndScreen";
 export { Formula } from "./Formula";
 export { OnScreenText } from "./OnScreenText";
 export { AnimaticPlaceholder } from "./AnimaticPlaceholder";
+export { Background } from "./Background";
+export { SectionTitle } from "./SectionTitle";
+export { SourcesCard, plainSource } from "./SourcesCard";

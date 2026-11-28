@@ -408,17 +408,6 @@
           "id": "s13_k01",
           "type": "speech",
           "text": "Let's recap. Embeddings absorb the statistics of their training text, stereotypes included. We can measure bias with projections onto directions and with association tests like WEAT. But removing a single direction leaves most of the bias recoverable."
-        },
-        {
-          "id": "s13_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s13_k03",
-          "type": "speech",
-          "text": "Next: some words have many meanings, some concepts form hierarchies, and meanings change over time. A single vector per word struggles with all three. Let's see what researchers tried."
         }
       ]
     },
@@ -454,6 +443,6 @@
   ],
   "practice": "implement WEAT on GloVe for flowers/insects × pleasant/unpleasant and for career/family × two sets of names; apply hard debiasing; then repeat the clustering test from Gonen & Goldberg on the \"debiased\" vectors.",
   "short": "\"An AI was asked: man is to programmer as woman is to...?\"",
-  "word_count": 893,
+  "word_count": 864,
   "word_count_handson": 209
 }

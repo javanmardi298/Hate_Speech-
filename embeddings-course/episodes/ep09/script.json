@@ -408,20 +408,6 @@
           "id": "s13_k01",
           "type": "speech",
           "text": "Let's recap. Prediction-based methods seemed to beat counting. Levy and Goldberg showed that skip-gram with negative sampling implicitly factorizes a shifted PMI matrix. And a careful study showed that hyperparameters often matter as much as the algorithm."
-        },
-        {
-          "id": "s13_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s13_k03",
-          "type": "speech",
-          "text": "Next: what about words a model has never seen? \"Unfriendliness\". A brand-new product name. A typo. The answer is to look inside words: subwords, fastText, and the tokenizers behind every modern model.",
-          "emphasis": [
-            "inside"
-          ]
         }
       ]
     },
@@ -451,6 +437,6 @@
   ],
   "practice": "build an SPPMI matrix (shift log 5) from `text8`, factorize it with SVD at 300 dimensions, and compare it with your skip-gram model on WordSim-353 and on a slice of the Google analogy set.",
   "short": "\"The 2014 proof that two rival AI methods were secretly the same.\"",
-  "word_count": 851,
+  "word_count": 819,
   "word_count_handson": 243
 }

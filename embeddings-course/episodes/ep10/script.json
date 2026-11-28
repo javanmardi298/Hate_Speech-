@@ -409,17 +409,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. fastText builds word vectors from character pieces, so it can handle words it has never seen. BPE, WordPiece and SentencePiece split text into a fixed vocabulary of subword tokens. And those tokens are the units every modern embedding model works with."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "That completes our tour of how static word vectors are built. Next, we look inside the space itself: the famous analogies, what they really show, and what they don't."
         }
       ]
     },
@@ -457,6 +446,6 @@
   ],
   "practice": "train BPE tokenizers with the Hugging Face `tokenizers` library at vocabulary sizes 1,000 and 8,000 and compare how they split ten rare words; then get fastText vectors for three misspellings and check their nearest neighbors.",
   "short": "\"How AI reads words it has never seen.\"",
-  "word_count": 868,
+  "word_count": 839,
   "word_count_handson": 192
 }

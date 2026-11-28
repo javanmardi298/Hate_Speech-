@@ -28,6 +28,17 @@ from common import OUT, ep_dir, episode_numbers, fmt_ts, load_config, load_json,
 MISTAKE = re.compile(r"common (mistake|misunderstanding|misconception|trap)|a mistake people", re.I)
 
 
+def scene_starts(timing: dict) -> dict:
+    """Scene start times; a scene that opens a topic starts at its title card."""
+    start = {s["id"]: s["start"] for s in timing["scenes"]}
+    for c in timing.get("cards", []):
+        if c["type"] == "section":
+            start[c["before"]] = c["start"]
+    first = timing["scenes"][0]["id"]
+    start[first] = 0.0  # the opening title belongs to the first chapter
+    return start
+
+
 def scene_text(sc: dict) -> str:
     return " ".join(s["text"] for s in sc["segments"] if s["type"] == "speech")
 
@@ -48,7 +59,7 @@ def cold_open_question(scenes: list[dict]) -> str:
 
 def draft_chapters(script: dict, timing: dict) -> list[dict]:
     scenes = script["scenes"]
-    start = {s["id"]: s["start"] for s in timing["scenes"]}
+    start = scene_starts(timing)
     kinds = [s["kind"] for s in scenes]
     t_idx = kinds.index("title_sting") if "title_sting" in kinds else 0
     nb = [i for i, k in enumerate(kinds) if k == "notebook"]
@@ -94,7 +105,7 @@ def draft_chapters(script: dict, timing: dict) -> list[dict]:
 
 
 def validate(chapters: list[dict], timing: dict) -> list[str]:
-    start = {s["id"]: s["start"] for s in timing["scenes"]}
+    start = scene_starts(timing)
     problems = []
     times = [start[c["scene"]] for c in chapters]
     if not chapters or times[0] != 0:
@@ -122,7 +133,7 @@ def promise(goals: str) -> str:
 
 def build_description(script: dict, timing: dict, chapters: list[dict], channel: dict) -> str:
     n = script["episode"]
-    start = {s["id"]: s["start"] for s in timing["scenes"]}
+    start = scene_starts(timing)
     mod = script["module"]
     links = channel.get("episodes", {})
     prev_url = links.get(str(n - 1), "<previous episode link>") if n > 1 else None

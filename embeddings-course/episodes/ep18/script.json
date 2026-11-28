@@ -396,17 +396,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. Transformers start from subword token embeddings plus position information. Self-attention lets each token rebuild its vector as a weighted mix of all tokens, using query–key dot products. Stacking layers produces contextual vectors. Encoders look both ways; decoders look only back."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "Next episode: inside BERT, the encoder that defined the field. Which layer's vectors should you use? What's that special CLS token? And what do these vectors actually know?"
         }
       ]
     },
@@ -438,6 +427,6 @@
   ],
   "practice": "implement one self-attention head in numpy for a 6-token sentence with random projections, print the weight matrix, then apply a causal mask and compare.",
   "short": "\"How an AI figures out what 'it' refers to.\"",
-  "word_count": 881,
+  "word_count": 853,
   "word_count_handson": 235
 }

@@ -34,7 +34,8 @@ from pathlib import Path
 from common import CONFIG, count_words, ep_dir, episode_numbers, load_config, load_json, save_json
 
 SR = 48_000
-TITLE_STING_SEC = 3.5
+TITLE_STING_SEC = 3.5      # the opening title card at 0:00 (guide 1.2: title first)
+SECTION_SEC = 2.5          # topic title card = the 2–3 s pause between main topics
 END_SCREEN_SEC = 20.0
 SCENE_MIN_SEC = 3.0
 SCENE_TAIL_SEC = 0.3
@@ -182,16 +183,29 @@ def assemble(timing: dict, d: Path, room_tone_db: float = -60.0) -> Path:
 def build_timing(script: dict, engine: Engine, d: Path, pron: dict, seed: int,
                  only_missing: bool = False) -> dict:
     rng = random.Random(seed)
+    sections = load_sections(d)
     t = 0.0
-    scenes_out, segs_out = [], []
+    scenes_out, segs_out, cards = [], [], []
     spoken_sec = 0.0
     words = 0
+    # opening title card: the episode title is the very first thing on screen
+    cards.append({"type": "title", "start": 0.0, "end": TITLE_STING_SEC})
+    t = TITLE_STING_SEC
     for sc in script["scenes"]:
+        if sc["id"] in sections:   # topic title card, also the pause between topics
+            sec = sections[sc["id"]]
+            cards.append({"type": "section", "before": sc["id"], "start": round(t, 3),
+                          "end": round(t + SECTION_SEC, 3), "title": sec["title"],
+                          "subtitle": sec.get("subtitle", ""), "index": sec["index"], "of": len(sections)})
+            t += SECTION_SEC
+        if sc["kind"] == "end_screen":   # all sources again, then the end screen
+            n_src = len(script.get("sources", []))
+            dur = round(min(15.0, max(8.0, 4 + 1.2 * n_src)), 3)
+            cards.append({"type": "sources", "start": round(t, 3), "end": round(t + dur, 3)})
+            t += dur
         start = t
         if sc["kind"] == "end_screen":
             lead = END_SCREEN_SEC
-        elif sc["kind"] == "title_sting":
-            lead = TITLE_STING_SEC
         else:
             lead = round(rng.uniform(1.0, 1.5), 3)  # show, then tell
         t += lead
@@ -230,7 +244,17 @@ def build_timing(script: dict, engine: Engine, d: Path, pron: dict, seed: int,
         "wpm": round(words / spoken_sec * 60, 1) if spoken_sec else None,
         "scenes": scenes_out,
         "segments": segs_out,
+        "cards": cards,
     }
+
+
+def load_sections(d: Path) -> dict:
+    """episodes/epNN/sections.json: the 2–3 main topics, each opening with a title card."""
+    p = d / "sections.json"
+    if not p.exists():
+        return {}
+    items = load_json(p)["sections"]
+    return {x["scene"]: {**x, "index": i + 1} for i, x in enumerate(items)}
 
 
 # ---------------------------------------------------------------- calibrate

@@ -430,17 +430,6 @@
           "id": "s13_k01",
           "type": "speech",
           "text": "Let's recap. Vectors have a length and a direction. One-hot vectors keep words apart but make every pair equally unrelated. Cosine similarity measures the angle between vectors, and it's the standard ruler for embeddings."
-        },
-        {
-          "id": "s13_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s13_k03",
-          "type": "speech",
-          "text": "Next time: if we can't hand-pick the numbers, where do good ones come from? The answer starts with an idea from nineteen-fifties linguistics. You can know a word by the company it keeps."
         }
       ]
     },
@@ -470,6 +459,6 @@
   ],
   "practice": "in numpy, compute the dot product, cosine similarity and Euclidean distance for three toy vectors and for two one-hot vectors; then normalize the vectors and check that dot product equals cosine.",
   "short": "\"Why 'cat' and 'democracy' look equally different to a computer.\" (one-hot vectors)",
-  "word_count": 872,
+  "word_count": 839,
   "word_count_handson": 197
 }

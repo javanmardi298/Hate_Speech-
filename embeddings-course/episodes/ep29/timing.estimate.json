@@ -3,110 +3,110 @@
   "engine": "estimate",
   "estimated": true,
   "voice": {
-    "wpm": 130
+    "wpm": 131.9
   },
   "seed": 1029,
-  "total_sec": 455.022,
-  "speech_sec": 401.54,
-  "words": 870,
-  "wpm": 130.0,
+  "total_sec": 457.106,
+  "speech_sec": 383.473,
+  "words": 843,
+  "wpm": 131.9,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
-      "start": 0.0,
-      "end": 32.026,
+      "start": 3.5,
+      "end": 35.094,
       "lead_in": 1.302
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 32.026,
-      "end": 45.98,
-      "lead_in": 3.5
+      "start": 35.094,
+      "end": 46.664,
+      "lead_in": 1.262
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 45.98,
-      "end": 67.356,
-      "lead_in": 1.262
+      "start": 49.164,
+      "end": 70.35,
+      "lead_in": 1.373
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 67.356,
-      "end": 130.094,
-      "lead_in": 1.28
+      "start": 70.35,
+      "end": 132.328,
+      "lead_in": 1.429
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 130.094,
-      "end": 154.6,
-      "lead_in": 1.129
+      "start": 132.328,
+      "end": 156.562,
+      "lead_in": 1.189
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 154.6,
-      "end": 166.422,
-      "lead_in": 1.189
+      "start": 156.562,
+      "end": 168.513,
+      "lead_in": 1.42
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 166.422,
-      "end": 201.989,
-      "lead_in": 1.471
+      "start": 168.513,
+      "end": 203.28,
+      "lead_in": 1.137
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 201.989,
-      "end": 245.517,
-      "lead_in": 1.241
+      "start": 205.78,
+      "end": 248.765,
+      "lead_in": 1.253
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 245.517,
-      "end": 300.038,
-      "lead_in": 1.438
+      "start": 248.765,
+      "end": 302.276,
+      "lead_in": 1.099
     },
     {
       "id": "s10",
       "kind": "scene",
-      "start": 300.038,
-      "end": 319.832,
-      "lead_in": 1.494
+      "start": 302.276,
+      "end": 321.769,
+      "lead_in": 1.452
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 319.832,
-      "end": 378.474,
-      "lead_in": 1.452
+      "start": 324.269,
+      "end": 381.599,
+      "lead_in": 1.003
     },
     {
       "id": "s12",
       "kind": "notebook",
-      "start": 378.474,
-      "end": 401.799,
-      "lead_in": 1.333
+      "start": 381.599,
+      "end": 404.578,
+      "lead_in": 1.299
     },
     {
       "id": "s13",
       "kind": "recap",
-      "start": 401.799,
-      "end": 435.022,
-      "lead_in": 1.299
+      "start": 404.578,
+      "end": 424.706,
+      "lead_in": 1.178
     },
     {
       "id": "s14",
       "kind": "end_screen",
-      "start": 435.022,
-      "end": 455.022,
+      "start": 437.106,
+      "end": 457.106,
       "lead_in": 20.0
     }
   ],
@@ -115,8 +115,8 @@
       "id": "s01_k01",
       "scene": "s01",
       "type": "speech",
-      "start": 1.302,
-      "end": 17.917,
+      "start": 4.802,
+      "end": 21.178,
       "text": "A hundred million documents. Each one stored as a thousand and twenty-four numbers, at four bytes per number. That's about four hundred gigabytes of vectors, and for fast search you want most of it in memory."
     },
     {
@@ -124,31 +124,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 17.917,
-      "end": 18.341
+      "start": 21.178,
+      "end": 21.602
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 18.341,
-      "end": 31.726,
+      "start": 21.602,
+      "end": 34.794,
       "text": "By the end of this episode, you'll know how to fit the same collection into about thirteen gigabytes, or even three... and what each step costs you in quality."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 35.526,
-      "end": 45.68,
+      "start": 36.356,
+      "end": 46.364,
       "text": "Last time, we went multilingual, long and multimodal. Today, we make embeddings cheap: shorter vectors, fewer bits per number, and faster models."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 47.242,
-      "end": 64.78,
+      "start": 50.537,
+      "end": 67.823,
       "text": "An embedding system costs you in three places. Memory, because every vector has to be stored. Search time, because every comparison touches every dimension. And encoding time, because every document and every query must pass through the model."
     },
     {
@@ -156,23 +156,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 64.78,
-      "end": 65.21
+      "start": 67.823,
+      "end": 68.23
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 65.21,
-      "end": 67.056,
+      "start": 68.23,
+      "end": 70.05,
       "text": "Let's shrink all three."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 68.636,
-      "end": 79.713,
+      "start": 71.779,
+      "end": 82.696,
       "text": "First: shorter vectors. In an ordinary model, information is spread across all the dimensions. Cut the vector in half, and you damage it badly."
     },
     {
@@ -180,15 +180,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 79.713,
-      "end": 80.156
+      "start": 82.696,
+      "end": 83.132
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 80.156,
-      "end": 112.925,
+      "start": 83.132,
+      "end": 115.429,
       "text": "Matryoshka Representation Learning, from Aditya Kusupati and colleagues in two thousand twenty-two, changes the training. Named after Russian nesting dolls, it asks the model to make the first sixty-four numbers a usable embedding on their own, the first hundred and twenty-eight a better one, and so on, up to the full vector. In practice, you compute the same training loss on several prefixes of the vector, and add those losses together."
     },
     {
@@ -196,15 +196,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 112.925,
-      "end": 113.361
+      "start": 115.429,
+      "end": 115.875
     },
     {
       "id": "s04_k05",
       "scene": "s04",
       "type": "speech",
-      "start": 113.361,
-      "end": 117.515,
+      "start": 115.875,
+      "end": 119.969,
       "text": "The most important information gets packed into the front."
     },
     {
@@ -212,31 +212,31 @@
       "scene": "s04",
       "type": "silence",
       "kind": "para",
-      "start": 117.515,
-      "end": 117.794
+      "start": 119.969,
+      "end": 120.201
     },
     {
       "id": "s04_k07",
       "scene": "s04",
       "type": "speech",
-      "start": 117.794,
-      "end": 129.794,
+      "start": 120.201,
+      "end": 132.028,
       "text": "The paper reported embeddings up to fourteen times smaller for image classification at the same accuracy, and up to fourteen times real-world speed-ups for large-scale retrieval."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 131.223,
-      "end": 154.3,
+      "start": 133.517,
+      "end": 156.262,
       "text": "The idea caught on fast. In January two thousand twenty-four, OpenAI said its third-generation embedding models were trained this way. Their larger model, shortened to just two hundred and fifty-six dimensions, still beat the previous generation's full fifteen-hundred-dimensional vectors on the MTEB benchmark. Many open models now support truncation too."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 155.789,
-      "end": 165.02,
+      "start": 157.982,
+      "end": 167.08,
       "text": "It also enables a funnel: search everything with short vectors, then re-score only the best candidates with the full ones."
     },
     {
@@ -244,15 +244,15 @@
       "scene": "s06",
       "type": "silence",
       "kind": "pause",
-      "start": 165.02,
-      "end": 166.122
+      "start": 167.08,
+      "end": 168.213
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 167.893,
-      "end": 171.124,
+      "start": 169.65,
+      "end": 172.834,
       "text": "Second: fewer bits per number. That's quantization."
     },
     {
@@ -260,15 +260,15 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 171.124,
-      "end": 171.497
+      "start": 172.834,
+      "end": 173.207
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 171.497,
-      "end": 183.497,
+      "start": 173.207,
+      "end": 185.034,
       "text": "Scalar quantization to eight-bit integers maps each dimension's typical range, measured on a sample of your embeddings, onto two hundred and fifty-six levels. Four times smaller."
     },
     {
@@ -276,15 +276,15 @@
       "scene": "s07",
       "type": "silence",
       "kind": "para",
-      "start": 183.497,
-      "end": 183.73
+      "start": 185.034,
+      "end": 185.296
     },
     {
       "id": "s07_k05",
       "scene": "s07",
       "type": "speech",
-      "start": 183.73,
-      "end": 193.884,
+      "start": 185.296,
+      "end": 195.304,
       "text": "Binary quantization goes all the way: keep only the sign of each number. Positive becomes one, negative becomes zero. Thirty-two times smaller."
     },
     {
@@ -292,23 +292,23 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 193.884,
-      "end": 194.304
+      "start": 195.304,
+      "end": 195.702
     },
     {
       "id": "s07_k07",
       "scene": "s07",
       "type": "speech",
-      "start": 194.304,
-      "end": 201.689,
+      "start": 195.702,
+      "end": 202.98,
       "text": "And comparing two binary vectors means counting the bits that differ, which computers do extremely fast."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 203.23,
-      "end": 229.538,
+      "start": 207.033,
+      "end": 232.962,
       "text": "Does it still work? In a study by Hugging Face and mixedbread, binary vectors alone kept about ninety-two and a half percent of retrieval performance. Adding a rescoring step, where the full-precision query re-scores the top candidates, brought that to about ninety-six percent, with retrieval up to about forty-five times faster. Eight-bit vectors kept about ninety-seven percent."
     },
     {
@@ -316,15 +316,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "beat",
-      "start": 229.538,
-      "end": 229.939
+      "start": 232.962,
+      "end": 233.418
     },
     {
       "id": "s08_k03",
       "scene": "s08",
       "type": "speech",
-      "start": 229.939,
-      "end": 243.785,
+      "start": 233.418,
+      "end": 247.065,
       "text": "Stack these tricks, together with Matryoshka truncation and the product quantization from episode twenty-five, and you get the drops from the opening... trading a little more quality at every step."
     },
     {
@@ -332,23 +332,23 @@
       "scene": "s08",
       "type": "silence",
       "kind": "para",
-      "start": 243.785,
-      "end": 244.07
+      "start": 247.065,
+      "end": 247.352
     },
     {
       "id": "s08_k05",
       "scene": "s08",
       "type": "silence",
       "kind": "pause",
-      "start": 244.07,
-      "end": 245.217
+      "start": 247.352,
+      "end": 248.465
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 246.955,
-      "end": 254.801,
+      "start": 249.864,
+      "end": 257.597,
       "text": "Third: faster models. We've already met distillation, where small models like EmbeddingGemma learn from much larger embedders."
     },
     {
@@ -356,15 +356,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "beat",
-      "start": 254.801,
-      "end": 255.165
+      "start": 257.597,
+      "end": 258.02
     },
     {
       "id": "s09_k03",
       "scene": "s09",
       "type": "speech",
-      "start": 255.165,
-      "end": 291.627,
+      "start": 258.02,
+      "end": 293.956,
       "text": "But here's a twist that brings us full circle. What's the fastest possible embedding model? A lookup table... just like word2vec. Model2Vec, from MinishLab, distills a sentence transformer into one fixed vector per token. And in early two thousand twenty-five, the Sentence Transformers team trained static models directly, with modern contrastive learning. They reported models a hundred to four hundred times faster on a CPU than common small transformer embedders, while reaching at least eighty-five percent of their quality."
     },
     {
@@ -372,31 +372,31 @@
       "scene": "s09",
       "type": "silence",
       "kind": "para",
-      "start": 291.627,
-      "end": 291.892
+      "start": 293.956,
+      "end": 294.243
     },
     {
       "id": "s09_k05",
       "scene": "s09",
       "type": "speech",
-      "start": 291.892,
-      "end": 299.738,
+      "start": 294.243,
+      "end": 301.976,
       "text": "No attention, no context. Just averaged token vectors, trained with everything the field has learned since word2vec."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 301.532,
-      "end": 319.532,
+      "start": 303.728,
+      "end": 321.469,
       "text": "A common mistake: truncating a model that wasn't trained for it, or forgetting to re-normalize after truncating. A chopped vector no longer has length one, so dot product and cosine stop agreeing. Check the model card, and normalize again."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 321.284,
-      "end": 325.438,
+      "start": 325.272,
+      "end": 329.366,
       "text": "Let's shrink some vectors, and watch the bytes fall."
     },
     {
@@ -404,15 +404,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "beat",
-      "start": 325.438,
-      "end": 325.779
+      "start": 329.366,
+      "end": 329.723
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 325.779,
-      "end": 353.933,
+      "start": 329.723,
+      "end": 357.471,
       "text": "The first panel loads EmbeddingGemma three times, each time truncated to fewer dimensions: seven hundred and sixty-eight, two hundred and fifty-six, and a hundred and twenty-eight. Normalization runs after truncation, which avoids this episode's common mistake. Then we print the size of each vector in bytes. Last comes binary quantization: every number becomes one bit, packed eight bits to a byte."
     },
     {
@@ -420,15 +420,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 353.933,
-      "end": 354.156
+      "start": 357.471,
+      "end": 357.75
     },
     {
       "id": "s11_k05",
       "scene": "s11",
       "type": "speech",
-      "start": 354.156,
-      "end": 358.31,
+      "start": 357.75,
+      "end": 361.844,
       "text": "Predict the final size of a hundred-and-twenty-eight-dimensional binary vector."
     },
     {
@@ -436,48 +436,74 @@
       "scene": "s11",
       "type": "silence",
       "kind": "predict",
-      "start": 358.31,
-      "end": 361.097
+      "start": 361.844,
+      "end": 364.468
     },
     {
       "id": "s11_k07",
       "scene": "s11",
       "type": "speech",
-      "start": 361.097,
-      "end": 378.174,
+      "start": 364.468,
+      "end": 381.299,
       "text": "Sixteen bytes, down from three thousand and seventy-two for the full vector in standard precision. The notebook measures nDCG at ten at every step, with and without rescoring, so you can see exactly what each saving costs."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 379.807,
-      "end": 401.499,
+      "start": 382.898,
+      "end": 404.278,
       "text": "The second panel races a static model against the transformer, on the same passages and the same CPU. The difference in time is dramatic. Whether the quality is good enough is a question for your own test set, which is exactly the subject of the next episode."
     },
     {
       "id": "s13_k01",
       "scene": "s13",
       "type": "speech",
-      "start": 403.098,
-      "end": 422.021,
+      "start": 405.756,
+      "end": 424.406,
       "text": "Let's recap. Matryoshka training makes the front of a vector useful on its own, so you can cut it short. Quantization stores fewer bits per number, with rescoring to win back quality. And distilled or static models make encoding itself fast."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
     },
     {
-      "id": "s13_k02",
-      "scene": "s13",
-      "type": "silence",
-      "kind": "para",
-      "start": 422.021,
-      "end": 422.26
+      "type": "section",
+      "before": "s03",
+      "start": 46.664,
+      "end": 49.164,
+      "title": "memory",
+      "subtitle": "",
+      "index": 1,
+      "of": 3
     },
     {
-      "id": "s13_k03",
-      "scene": "s13",
-      "type": "speech",
-      "start": 422.26,
-      "end": 434.722,
-      "text": "Next, the final module: the state of the art. How do we know which model is best? Benchmarks, leaderboards, and how to read them without being fooled."
+      "type": "section",
+      "before": "s08",
+      "start": 203.28,
+      "end": 205.78,
+      "title": "binary alone ≈ 92.5%",
+      "subtitle": "",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s11",
+      "start": 321.769,
+      "end": 324.269,
+      "title": "Hands-on",
+      "subtitle": "",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 424.706,
+      "end": 437.106
     }
   ]
 }

@@ -401,17 +401,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. One vector per word blurs multiple meanings, can't express breadth, and ignores time. Multi-sense vectors, Gaussian and hyperbolic embeddings, and aligned historical embeddings each tackle one of these problems."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "Next: what if the spaces we want to align aren't different decades, but different languages? Can we put English, German and Persian words into one shared space, even without a dictionary?"
         }
       ]
     },
@@ -449,6 +438,6 @@
   ],
   "practice": "train two skip-gram models on two halves of a dated news corpus, align them with orthogonal Procrustes over shared words, and list the 20 words whose vectors moved the most.",
   "short": "\"Watch the word 'awful' change its meaning over two centuries.\"",
-  "word_count": 877,
+  "word_count": 846,
   "word_count_handson": 266
 }

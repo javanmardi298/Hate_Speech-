@@ -1,18 +1,18 @@
 // Episode 1 · What Is an Embedding? (pilot, guide 3.10 review gate 0)
 // Every time below comes from timing.json through useCues(); no hard-coded frames.
 // Choices where a VISUAL line left room (noted for the commit message):
-//   s02  after the sting, the "list of numbers" the narration describes is shown as a number strip;
+//   s02  the "list of numbers" the narration describes is shown as a number strip;
 //   s05  the timeline labels alternate above/below the line so each stays ≤ 8 words and readable.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { useCues, useEpisode, visual } from "../lib/episode";
 import { fade, lerp, progress } from "../lib/anim";
-import { MeaningMap, Notebook, OnScreenText, TitleSting, type MapPoint } from "../motifs";
+import { MeaningMap, Notebook, OnScreenText, type MapPoint } from "../motifs";
 import { color, font, safeArea, size } from "../style";
 import type { EpisodeDefinition } from "./Episode";
 
 const Bg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <AbsoluteFill style={{ background: color.background }}>{children}</AbsoluteFill>
+  <AbsoluteFill>{children}</AbsoluteFill>
 );
 
 // s01 · Three words fade in one after another.
@@ -33,16 +33,14 @@ const S01: React.FC = () => {
   );
 };
 
-// s02 · Title sting, then the list of numbers the narration defines.
+// s02 · The list of numbers the narration defines (the title itself now opens the episode).
 const S02: React.FC = () => {
   const frame = useCurrentFrame();
-  const ep = useEpisode();
   const c = useCues();
   const nums = ["0.21", "−0.73", "0.05", "0.88", "−0.12", "0.40", "−0.31", "0.67", "…"];
   const at = c.firstSpeech;
   return (
     <Bg>
-      {frame < at && <TitleSting episode={ep.script.episode} title={ep.script.title} />}
       <div style={{ position: "absolute", top: 440, width: "100%", display: "flex", justifyContent: "center", gap: 26, fontFamily: font.mono, fontSize: 56, color: color.primary }}>
         <span style={{ color: color.muted, opacity: fade(frame, at, 15) }}>[</span>
         {nums.map((n, i) => (
@@ -243,6 +241,12 @@ export const ep01: EpisodeDefinition = {
   scenes: { s01: S01, s02: S02, s03: S03, s04: S04, s05: S05, s06: S06, s07: S07, s08: S08 },
   keyScene: "s03",
   recapLabels: ["A list of numbers", "Similar meanings, nearby points", "Learned from real text"],
-  citations: { s05: "Harris, 1954 · Firth, 1957" },
+  citations: {
+    s02: "Jurafsky & Martin, SLP3, Ch. 5",
+    s03: "Jurafsky & Martin, SLP3, Ch. 5",
+    s05: ["Harris, 1954", "Firth, 1957"],
+    s06: "Nie et al., 2024–25 (survey)",
+    s07: "Pilehvar & Camacho-Collados, 2020",
+  },
   thumbnailWords: "Meaning = Distance",
 };

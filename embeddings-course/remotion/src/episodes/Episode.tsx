@@ -5,9 +5,9 @@ import { AbsoluteFill, Freeze, Sequence, staticFile, useCurrentFrame, useVideoCo
 import { Audio } from "@remotion/media";
 import { EpisodeProvider, SceneProvider, sceneFrames, useCues, useEpisode, useScene } from "../lib/episode";
 import type { EpisodeData, Scene } from "../lib/types";
-import { AnimaticPlaceholder, CitationChip, EndScreen, Notebook, RecapCard, TitleSting } from "../motifs";
+import { AnimaticPlaceholder, Background, CitationChip, EndScreen, Notebook, RecapCard, SectionTitle, SourcesCard, TitleSting } from "../motifs";
+import { fade, progress } from "../lib/anim";
 import { color, font, music, size } from "../style";
-import series from "../series.json";
 
 export type EpisodeDefinition = {
   /** scene id → component, for every scene of kind "scene" (and any override) */
@@ -17,8 +17,8 @@ export type EpisodeDefinition = {
   keyFrameSec?: number;
   /** three recap labels, ≤ 6 words each (approved at the animatic gate) */
   recapLabels: [string, string, string];
-  /** citation chips: scene id → text */
-  citations?: Record<string, string>;
+  /** source names shown on the scene where the idea is taught: scene id → one or more short citations */
+  citations?: Record<string, string | string[]>;
   /** thumbnail: at most 3 words */
   thumbnailWords: string;
 };
@@ -34,7 +34,7 @@ const DefaultNotebook: React.FC = () => {
   const predict = c.silences.find((s) => s.kind === "predict");
   const typeTo = Math.max(c.firstSpeech + 30, (firstPause?.from ?? c.duration - 15) - 6);
   return (
-    <AbsoluteFill style={{ background: color.background }}>
+    <AbsoluteFill>
       <Notebook
         lines={scene.code?.lines ?? []}
         output={out?.status === "ok" ? out.output ?? [] : ["(run tools/run_handson.py)"]}
@@ -62,7 +62,7 @@ const DefaultRecap: React.FC<{ def: EpisodeDefinition }> = ({ def }) => {
   const k = Math.max(0, sentences.findIndex((s) => /recap/i.test(s.t)) + 1);
   const at = [0, 1, 2].map((i) => sentences[Math.min(k + i, sentences.length - 1)]?.from ?? c.firstSpeech + i * 60) as [number, number, number];
   return (
-    <AbsoluteFill style={{ background: color.background }}>
+    <AbsoluteFill>
       <RecapCard
         image={Key ? <SceneProvider value={keyScene}><Freeze frame={Math.round((def.keyFrameSec ?? 0) * fps) || keyLen - 1}><Key /></Freeze></SceneProvider> : null}
         labels={def.recapLabels}
@@ -72,22 +72,48 @@ const DefaultRecap: React.FC<{ def: EpisodeDefinition }> = ({ def }) => {
   );
 };
 
-const SceneSwitch: React.FC<{ scene: Scene; def: EpisodeDefinition; next: string | null }> = ({ scene, def, next }) => {
+/** The scene that used to hold the title sting: the title already opened the episode, so this
+ *  scene shows the episode title as a calm header while the voice links back and makes its promise. */
+const PromiseCard: React.FC = () => {
   const ep = useEpisode();
+  const c = useCues();
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", fontFamily: font.sans }}>
+      <div style={{ color: color.muted, fontSize: size.label, opacity: fade(f, 0, 15) }}>Episode {ep.script.episode}</div>
+      <div style={{ color: color.text, fontSize: 76, fontWeight: 700, marginTop: 16, maxWidth: 1500, textAlign: "center", lineHeight: 1.15, opacity: fade(f, 6, 18), translate: `0px ${(1 - progress(f, 6, 22)) * 20}px` }}>{ep.script.title}</div>
+      <div style={{ width: 300 * progress(f, c.firstSpeech, 30), height: 4, background: color.primary, borderRadius: 2, marginTop: 34 }} />
+    </AbsoluteFill>
+  );
+};
+
+const SceneSwitch: React.FC<{ scene: Scene; def: EpisodeDefinition }> = ({ scene, def }) => {
   const Custom = def.scenes[scene.id];
   if (Custom) return <Custom />;
   switch (scene.kind) {
     case "title_sting":
-      return <TitleSting episode={ep.script.episode} title={ep.script.title} />;
+      return <PromiseCard />;
     case "notebook":
       return <DefaultNotebook />;
     case "recap":
       return <DefaultRecap def={def} />;
     case "end_screen":
-      return <EndScreen next={next} playlist="Embeddings, Explained · full series" />;
+      return <EndScreen series="Embeddings, Explained" playlist="The full series" />;
     default:
       return <AnimaticPlaceholder />;
   }
+};
+
+/** Scene transitions: a short fade and settle on entry, a short fade on exit, and a very slow
+ *  camera drift (≤ 2 %) on illustration scenes. Code panels stay still so they remain easy to read. */
+const SceneFrame: React.FC<{ kind: Scene["kind"]; duration: number; children: React.ReactNode }> = ({ kind, duration, children }) => {
+  const f = useCurrentFrame();
+  const enter = progress(f, 0, 12);
+  const exit = progress(f, duration - 9, 9);
+  const drift = kind === "scene" ? 1 + 0.02 * (f / Math.max(1, duration)) : 1;
+  return (
+    <AbsoluteFill style={{ opacity: enter * (1 - exit), scale: (1.012 - 0.012 * enter) * drift }}>{children}</AbsoluteFill>
+  );
 };
 
 const AnimaticCaption: React.FC = () => {
@@ -113,20 +139,32 @@ const musicVolume = (ep: EpisodeData, fps: number) => (f: number) => {
   return 10 ** (db / 20) * fadeOut;
 };
 
-export const makeEpisode = (def: EpisodeDefinition): React.FC<EpisodeProps> => ({ episode, animatic, data }) => {
+export const makeEpisode = (def: EpisodeDefinition): React.FC<EpisodeProps> => ({ animatic, data }) => {
   const { fps } = useVideoConfig();
   if (!data) throw new Error("episode data not loaded (calculateMetadata)");
-  const nextTitle = series.episodes.find((e) => e.episode === episode + 1)?.title ?? null;
+  const cards = data.timing.cards ?? [];
+  const frames = (a: number, b: number) => ({ from: Math.round(a * fps), durationInFrames: Math.max(1, Math.round(b * fps) - Math.round(a * fps)) });
   return (
     <EpisodeProvider value={data}>
-      <AbsoluteFill style={{ background: color.background, width: size.width, height: size.height }}>
+      <AbsoluteFill style={{ width: size.width, height: size.height }}>
+        <Background />
+        {cards.map((c, i) => (
+          <Sequence key={`card${i}`} {...frames(c.start, c.end)} name={`card · ${c.type}`}>
+            {c.type === "title" && <TitleSting episode={data.script.episode} title={data.script.title} />}
+            {c.type === "section" && <SectionTitle title={c.title} subtitle={c.subtitle} index={c.index} of={c.of} />}
+            {c.type === "sources" && <SourcesCard sources={data.script.sources} />}
+          </Sequence>
+        ))}
         {data.script.scenes.map((scene) => {
           const fr = sceneFrames(data, scene.id, fps);
+          const cite = def.citations?.[scene.id];
           return (
             <Sequence key={scene.id} from={fr.from} durationInFrames={fr.durationInFrames} name={`${scene.id} · ${scene.kind}`}>
               <SceneProvider value={scene}>
-                <SceneSwitch scene={scene} def={def} next={nextTitle} />
-                {def.citations?.[scene.id] && <CitationChip text={def.citations[scene.id]} at={Math.round(fr.leadIn * fps)} />}
+                <SceneFrame kind={scene.kind} duration={fr.durationInFrames}>
+                  <SceneSwitch scene={scene} def={def} />
+                </SceneFrame>
+                {cite && <CitationChip text={Array.isArray(cite) ? cite.join(" · ") : cite} at={Math.round(fr.leadIn * fps)} />}
               </SceneProvider>
             </Sequence>
           );
@@ -149,7 +187,8 @@ export const makeThumbnail = (def: EpisodeDefinition): React.FC<EpisodeProps> =>
   if (def.thumbnailWords.split(/\s+/).length > 3) console.warn("Thumbnail text over 3 words");
   return (
     <EpisodeProvider value={data}>
-      <AbsoluteFill style={{ background: color.background }}>
+      <AbsoluteFill>
+        <Background />
         {/* the scene is laid out for 1920×1080; the thumbnail is 1280×720 */}
         <div style={{ position: "absolute", left: 0, top: 0, width: size.width, height: size.height, scale: 1280 / size.width, transformOrigin: "0 0" }}>
           <SceneProvider value={keyScene}>

@@ -426,17 +426,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. GloVe starts from the observation that ratios of co-occurrence probabilities carry meaning. It fits word and context vectors so that their dot product predicts the log of the co-occurrence count, with a weighting that ignores zeros and caps very frequent pairs."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "Next: are counting and predicting really different at all? A famous result says word2vec is secretly factorizing a matrix. Let's find out which one."
         }
       ]
     },
@@ -468,6 +457,6 @@
   ],
   "practice": "load the 100-dimensional `glove.6B` vectors, compare their nearest neighbors with your word2vec model from Episode 6, and estimate the ice/steam ratio table from your own co-occurrence counts.",
   "short": "\"The difference between ice and steam hides in a ratio.\"",
-  "word_count": 852,
+  "word_count": 828,
   "word_count_handson": 232
 }

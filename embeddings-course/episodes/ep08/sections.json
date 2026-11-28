@@ -1,0 +1,22 @@
+{
+  "approved": false,
+  "draft": true,
+  "notes": "Automatic draft; titles are rewritten when the episode is built.",
+  "sections": [
+    {
+      "scene": "s03",
+      "title": "P(k | ice)",
+      "subtitle": ""
+    },
+    {
+      "scene": "s07",
+      "title": "Final vector = word +",
+      "subtitle": ""
+    },
+    {
+      "scene": "s10",
+      "title": "Hands-on",
+      "subtitle": ""
+    }
+  ]
+}

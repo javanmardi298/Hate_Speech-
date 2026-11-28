@@ -407,17 +407,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. Intrinsic tests like word similarity are quick, but small and noisy, and they reward relatedness as much as similarity. Extrinsic tests measure real usefulness. And 2D pictures of embeddings are hypotheses, not evidence."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "Next: an evaluation that isn't about accuracy at all. What social biases do embeddings learn from text, and can we remove them?"
         }
       ]
     },
@@ -455,6 +444,6 @@
   ],
   "practice": "evaluate your word2vec, SVD and GloVe vectors on WordSim-353 and SimLex-999 (Spearman correlation), then plot the same 500 words with PCA, t-SNE (perplexity 5 and 50) and UMAP and compare the pictures.",
   "short": "\"Why that AI 'map of words' might be lying to you.\"",
-  "word_count": 853,
+  "word_count": 831,
   "word_count_handson": 257
 }

@@ -435,17 +435,6 @@
           "id": "s14_k01",
           "type": "speech",
           "text": "Let's recap. A single vector has a capacity limit set by its dimension, and LIMIT exposes it with very simple queries. Negation, reasoning and exact matches are common weak spots. Embeddings can leak the text they came from, so protect them. And the surveys point toward reasoning, hybrid systems, efficiency and trust."
-        },
-        {
-          "id": "s14_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s14_k03",
-          "type": "speech",
-          "text": "Next: the final episode. We'll put everything together and ship a real embedding system, from choosing a model to fine-tuning it and running it in production."
         }
       ]
     },
@@ -493,6 +482,6 @@
   ],
   "practice": "download the small LIMIT set from the authors' repository (linked from the arXiv page) and compare one embedding model, BM25 and a cross-encoder reranker. Then write 20 sentence pairs from your own domain that differ only by a negation, and count how often your embedder ranks the right one first.",
   "short": "\"A search task a child can do, and top AI embedders fail it.\"",
-  "word_count": 1014,
+  "word_count": 988,
   "word_count_handson": 148
 }

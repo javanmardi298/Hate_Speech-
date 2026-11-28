@@ -452,14 +452,6 @@
           "type": "silence",
           "kind": "beat",
           "sec": 0.4
-        },
-        {
-          "id": "s12_k05",
-          "type": "speech",
-          "text": "In the early two-thousands, researchers asked a different question. What if, instead of counting and compressing, a neural network simply learned the vectors while trying to predict words? That's next.",
-          "emphasis": [
-            "learned"
-          ]
         }
       ]
     },
@@ -493,6 +485,6 @@
   ],
   "practice": "apply scikit-learn's `TruncatedSVD` (k = 50, 100, 300) to the PPMI matrix from Episode 3 and compare nearest neighbors and a small similarity test across the three settings.",
   "short": "\"How squeezing a giant table teaches a computer that 'car' means 'automobile'.\"",
-  "word_count": 862,
+  "word_count": 832,
   "word_count_handson": 269
 }

@@ -176,6 +176,7 @@ def check_silence(r: Report, timing: dict):
                if s["type"] == "silence" and s["kind"] in ("pause", "predict")]
     excused += [(s["start"], s["start"] + s["lead_in"]) for s in timing["scenes"]
                 if kinds[s["id"]] in ("title_sting", "end_screen")]
+    excused += [(c["start"], c["end"]) for c in timing.get("cards", [])]  # title, topic and sources cards
     end_screen = [s for s in timing["scenes"] if s["kind"] == "end_screen"]
     stop = end_screen[0]["start"] if end_screen else timing["total_sec"]
     bad = []
@@ -196,7 +197,7 @@ def check_sync(r: Report, timing: dict, n: int):
     and, when the render exported its cue list, numerically."""
     problems = []
     for s in timing["scenes"]:
-        if s["kind"] not in ("title_sting", "end_screen") and not 1.0 <= s["lead_in"] <= 1.5:
+        if s["kind"] != "end_screen" and not 1.0 <= s["lead_in"] <= 1.5:
             problems.append(f"{s['id']} lead-in {s['lead_in']} s (allowed 1.0–1.5)")
     tsx = ROOT / "remotion" / "src" / "episodes" / f"Ep{n:02d}.tsx"
     if tsx.exists():

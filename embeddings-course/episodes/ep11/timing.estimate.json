@@ -3,110 +3,110 @@
   "engine": "estimate",
   "estimated": true,
   "voice": {
-    "wpm": 130
+    "wpm": 131.9
   },
   "seed": 1011,
-  "total_sec": 447.376,
-  "speech_sec": 396.923,
-  "words": 860,
-  "wpm": 130.0,
+  "total_sec": 452.227,
+  "speech_sec": 380.745,
+  "words": 837,
+  "wpm": 131.9,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
-      "start": 0.0,
-      "end": 19.366,
+      "start": 3.5,
+      "end": 22.613,
       "lead_in": 1.183
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 19.366,
-      "end": 36.551,
-      "lead_in": 3.5
+      "start": 22.613,
+      "end": 37.194,
+      "lead_in": 1.089
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 36.551,
-      "end": 66.487,
-      "lead_in": 1.089
+      "start": 39.694,
+      "end": 69.397,
+      "lead_in": 1.221
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 66.487,
-      "end": 106.085,
-      "lead_in": 1.392
+      "start": 69.397,
+      "end": 108.312,
+      "lead_in": 1.221
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 106.085,
-      "end": 137.076,
-      "lead_in": 1.253
+      "start": 108.312,
+      "end": 138.755,
+      "lead_in": 1.089
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 137.076,
-      "end": 172.677,
-      "lead_in": 1.233
+      "start": 138.755,
+      "end": 173.846,
+      "lead_in": 1.148
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 172.677,
-      "end": 213.497,
-      "lead_in": 1.398
+      "start": 176.346,
+      "end": 216.28,
+      "lead_in": 1.19
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 213.497,
-      "end": 231.93,
-      "lead_in": 1.056
+      "start": 216.28,
+      "end": 234.517,
+      "lead_in": 1.106
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 231.93,
-      "end": 243.49,
-      "lead_in": 1.106
+      "start": 234.517,
+      "end": 246.04,
+      "lead_in": 1.215
     },
     {
       "id": "s10",
       "kind": "scene",
-      "start": 243.49,
-      "end": 265.313,
-      "lead_in": 1.215
+      "start": 246.04,
+      "end": 267.64,
+      "lead_in": 1.285
     },
     {
       "id": "s11",
       "kind": "scene",
-      "start": 265.313,
-      "end": 284.506,
-      "lead_in": 1.285
+      "start": 267.64,
+      "end": 286.411,
+      "lead_in": 1.239
     },
     {
       "id": "s12",
       "kind": "notebook",
-      "start": 284.506,
-      "end": 396.65,
-      "lead_in": 1.01
+      "start": 288.911,
+      "end": 399.973,
+      "lead_in": 1.42
     },
     {
       "id": "s13",
       "kind": "recap",
-      "start": 396.65,
-      "end": 427.376,
-      "lead_in": 1.083
+      "start": 399.973,
+      "end": 419.827,
+      "lead_in": 1.358
     },
     {
       "id": "s14",
       "kind": "end_screen",
-      "start": 427.376,
-      "end": 447.376,
+      "start": 432.227,
+      "end": 452.227,
       "lead_in": 20.0
     }
   ],
@@ -115,8 +115,8 @@
       "id": "s01_k01",
       "scene": "s01",
       "type": "speech",
-      "start": 1.183,
-      "end": 9.491,
+      "start": 4.683,
+      "end": 12.871,
       "text": "This might be the most famous equation in natural language processing. King, minus man, plus woman, equals... queen."
     },
     {
@@ -124,31 +124,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 9.491,
-      "end": 9.835
+      "start": 12.871,
+      "end": 13.215
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 9.835,
-      "end": 19.066,
+      "start": 13.215,
+      "end": 22.313,
       "text": "It's real. It's also widely misunderstood. Today we'll see why it works, and why you should never fully trust it."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 22.866,
-      "end": 36.251,
+      "start": 23.702,
+      "end": 36.894,
       "text": "We've spent several episodes building word vectors. Now let's explore the space they live in. What do directions mean? What do analogies really test? And where do they fail?"
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 37.64,
-      "end": 53.332,
+      "start": 40.915,
+      "end": 56.381,
       "text": "In two thousand thirteen, Tomas Mikolov, Wen-tau Yih and Geoffrey Zweig noticed something surprising. In their word vectors, the arrow from \"man\" to \"woman\" looked a lot like the arrow from \"king\" to \"queen\"."
     },
     {
@@ -156,23 +156,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 53.332,
-      "end": 53.725
+      "start": 56.381,
+      "end": 56.815
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 53.725,
-      "end": 66.187,
+      "start": 56.815,
+      "end": 69.097,
       "text": "So they tried arithmetic. Start at \"king\". Subtract \"man\". Add \"woman\". Then look for the word closest to the point where you land. Very often, it's \"queen\"."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 67.879,
-      "end": 81.725,
+      "start": 70.618,
+      "end": 84.265,
       "text": "The same trick works for many relationships. Countries and their capitals. Verbs and their past tenses. Adjectives and their comparatives. It suggested that word vectors encode relations as consistent directions."
     },
     {
@@ -180,23 +180,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "pause",
-      "start": 81.725,
-      "end": 82.708
+      "start": 84.265,
+      "end": 85.267
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 82.708,
-      "end": 105.785,
+      "start": 85.267,
+      "end": 108.012,
       "text": "Why would that happen? Remember that word vectors approximate PMI statistics. If \"queen\" relates to its context words the way \"king\" does, except for gender-related words like \"she\" and \"her\", then the difference between the two vectors should point roughly the same way as the difference between \"woman\" and \"man\"."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 107.338,
-      "end": 128.569,
+      "start": 109.401,
+      "end": 130.326,
       "text": "This became a standard test. The Google analogy dataset has nineteen thousand, five hundred and forty-four questions, split into semantic ones, like capitals and currencies, and syntactic ones, like plurals and tenses. A model scores a point only if the single closest word is exactly right."
     },
     {
@@ -204,23 +204,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 128.569,
-      "end": 128.93
+      "start": 130.326,
+      "end": 130.722
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 128.93,
-      "end": 136.776,
+      "start": 130.722,
+      "end": 138.455,
       "text": "For a few years, analogy accuracy was the headline number for every new set of word vectors."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 138.309,
-      "end": 156.309,
+      "start": 139.903,
+      "end": 157.644,
       "text": "Now, the caveats. First: in the standard test, the three input words are not allowed as answers. That rule matters a lot. Without it, the closest word to \"king minus man plus woman\" is very often just \"king\" itself."
     },
     {
@@ -228,23 +228,23 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 156.309,
-      "end": 156.685
+      "start": 157.644,
+      "end": 158.08
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 156.685,
-      "end": 172.377,
+      "start": 158.08,
+      "end": 173.546,
       "text": "The offset is small compared with the distances between words. The arithmetic mostly works because \"queen\" is already one of the nearest neighbors of \"king\", and the small nudge toward \"woman\" breaks the tie."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 174.075,
-      "end": 194.383,
+      "start": 177.536,
+      "end": 197.551,
       "text": "Second: in two thousand sixteen, Tal Linzen showed that simple shortcuts, like skipping the subtraction step entirely, get a surprising number of analogy questions right in some categories. So a good analogy score doesn't necessarily mean the space has a neat geometry of relations."
     },
     {
@@ -252,15 +252,15 @@
       "scene": "s07",
       "type": "silence",
       "kind": "para",
-      "start": 194.383,
-      "end": 194.624
+      "start": 197.551,
+      "end": 197.81
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 194.624,
-      "end": 212.162,
+      "start": 197.81,
+      "end": 215.096,
       "text": "Third: even the way you combine the similarities changes the score. Levy and Goldberg showed that a multiplicative way of combining them, called three-cos-mul, often beats simple addition, because it stops one large similarity from dominating the others."
     },
     {
@@ -268,39 +268,39 @@
       "scene": "s07",
       "type": "silence",
       "kind": "pause",
-      "start": 212.162,
-      "end": 213.197
+      "start": 215.096,
+      "end": 215.98
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 214.553,
-      "end": 231.63,
+      "start": 217.386,
+      "end": 234.217,
       "text": "And beyond the scoring, analogies are a narrow test. Many relations, like \"part of\" or \"opposite of\", are not consistent offsets at all. And analogy accuracy says little about how useful the vectors are for real tasks."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 233.036,
-      "end": 243.19,
+      "start": 235.732,
+      "end": 245.74,
       "text": "Finally, the uncomfortable part. Analogies can surface social biases learned from text. That's a big topic, and it gets its own episode."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 244.705,
-      "end": 265.013,
+      "start": 247.325,
+      "end": 267.34,
       "text": "That said, directions do carry meaning. Take many pairs, like \"he\" and \"she\", \"king\" and \"queen\", \"actor\" and \"actress\", and average their differences. You get a direction that reliably separates the two sides. We'll use exactly that idea to measure bias in two episodes."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 266.598,
-      "end": 283.213,
+      "start": 268.879,
+      "end": 285.255,
       "text": "Here's the common mistake: treating analogy results as proof that a model \"understands\" relationships. They show that some regularities exist in the space. They don't show that the space is organized like a dictionary of relations."
     },
     {
@@ -308,15 +308,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "pause",
-      "start": 283.213,
-      "end": 284.206
+      "start": 285.255,
+      "end": 286.111
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 285.516,
-      "end": 291.516,
+      "start": 290.331,
+      "end": 296.245,
       "text": "Let's run the famous equation ourselves, with the GloVe vectors from episode eight."
     },
     {
@@ -324,15 +324,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "beat",
-      "start": 291.516,
-      "end": 291.957
+      "start": 296.245,
+      "end": 296.684
     },
     {
       "id": "s12_k03",
       "scene": "s12",
       "type": "speech",
-      "start": 291.957,
-      "end": 312.265,
+      "start": 296.684,
+      "end": 316.699,
       "text": "The first print line is how most tutorials do it: \"king\" plus \"woman\" minus \"man\", and gensim returns the closest words. \"Queen\" comes out on top. The second line uses 3CosMul, the multiplicative version, which often does a little better on the standard test."
     },
     {
@@ -340,15 +340,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "para",
-      "start": 312.265,
-      "end": 312.54
+      "start": 316.699,
+      "end": 316.952
     },
     {
       "id": "s12_k05",
       "scene": "s12",
       "type": "speech",
-      "start": 312.54,
-      "end": 326.386,
+      "start": 316.952,
+      "end": 330.599,
       "text": "Now the honest version. The last two lines build the vector by hand, and search the whole vocabulary, with nothing excluded. Before you run it, guess which word comes first."
     },
     {
@@ -356,15 +356,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "predict",
-      "start": 326.386,
-      "end": 328.912
+      "start": 330.599,
+      "end": 333.237
     },
     {
       "id": "s12_k07",
       "scene": "s12",
       "type": "speech",
-      "start": 328.912,
-      "end": 357.527,
+      "start": 333.237,
+      "end": 361.44,
       "text": "It's very likely \"king\". The answer vector is still closest to the word we started from, and \"queen\" only comes second. The popular one-liner quietly removes the input words from the list of candidates, and that rule is doing a lot of the work. It's the first reason from this episode why analogy scores flatter embeddings, now visible in a single output."
     },
     {
@@ -372,15 +372,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "para",
-      "start": 357.527,
-      "end": 357.791
+      "start": 361.44,
+      "end": 361.692
     },
     {
       "id": "s12_k09",
       "scene": "s12",
       "type": "speech",
-      "start": 357.791,
-      "end": 374.406,
+      "start": 361.692,
+      "end": 378.068,
       "text": "The practice task makes it systematic: two hundred questions from the Google analogy set, scored four ways, with and without excluding the inputs, and with addition or multiplication. Expect the accuracy without exclusions to drop sharply."
     },
     {
@@ -388,40 +388,66 @@
       "scene": "s12",
       "type": "silence",
       "kind": "para",
-      "start": 374.406,
-      "end": 374.658
+      "start": 378.068,
+      "end": 378.293
     },
     {
       "id": "s12_k11",
       "scene": "s12",
       "type": "speech",
-      "start": 374.658,
-      "end": 396.35,
+      "start": 378.293,
+      "end": 399.673,
       "text": "And try a few analogies of your own. Some work beautifully, like countries and their capitals. Others fail in instructive ways. When one fails, look at the top five candidates, not just the first. You'll often learn more from the wrong answers than from the right one."
     },
     {
       "id": "s13_k01",
       "scene": "s13",
       "type": "speech",
-      "start": 397.733,
-      "end": 416.195,
+      "start": 401.331,
+      "end": 419.527,
       "text": "Let's recap. Word vectors often encode relationships as roughly consistent directions, which is why vector arithmetic can solve some analogies. But the standard test excludes the input words, simple shortcuts do surprisingly well, and analogy scores say little about usefulness."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
     },
     {
-      "id": "s13_k02",
-      "scene": "s13",
-      "type": "silence",
-      "kind": "para",
-      "start": 416.195,
-      "end": 416.461
+      "type": "section",
+      "before": "s03",
+      "start": 37.194,
+      "end": 39.694,
+      "title": "man",
+      "subtitle": "",
+      "index": 1,
+      "of": 3
     },
     {
-      "id": "s13_k03",
-      "scene": "s13",
-      "type": "speech",
-      "start": 416.461,
-      "end": 427.076,
-      "text": "Next episode: if analogies aren't enough, how should we evaluate embeddings? Similarity tests, real tasks, and the visualization traps that fool almost everyone."
+      "type": "section",
+      "before": "s07",
+      "start": 173.846,
+      "end": 176.346,
+      "title": "shortcut",
+      "subtitle": "",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s12",
+      "start": 286.411,
+      "end": 288.911,
+      "title": "Hands-on",
+      "subtitle": "",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 419.827,
+      "end": 432.227
     }
   ]
 }

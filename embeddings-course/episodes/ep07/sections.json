@@ -1,0 +1,22 @@
+{
+  "approved": false,
+  "draft": true,
+  "notes": "Automatic draft; titles are rewritten when the episode is built.",
+  "sections": [
+    {
+      "scene": "s03",
+      "title": "(fox, quick) · real →",
+      "subtitle": ""
+    },
+    {
+      "scene": "s08",
+      "title": "about 17 decisions, not 100,000",
+      "subtitle": ""
+    },
+    {
+      "scene": "s12",
+      "title": "Hands-on",
+      "subtitle": ""
+    }
+  ]
+}

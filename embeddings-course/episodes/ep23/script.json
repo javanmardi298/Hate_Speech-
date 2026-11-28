@@ -357,17 +357,6 @@
           "id": "s11_k01",
           "type": "speech",
           "text": "Let's recap. BM25 is strong on exact matches but blind to synonyms. Dense retrieval encodes queries and passages into vectors and searches by similarity; DPR trained it contrastively, with hard negatives. Generalizing to new domains was a weakness, addressed by unsupervised pre-training and diverse data. And real systems chain the stages: a hybrid first stage, then a cross-encoder re-ranker."
-        },
-        {
-          "id": "s11_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s11_k03",
-          "type": "speech",
-          "text": "Next: what if a single vector per passage is too little? Two influential answers. ColBERT's late interaction, and SPLADE's learned sparse vectors."
         }
       ]
     },
@@ -405,6 +394,6 @@
   ],
   "practice": "on a BEIR dataset such as SciFact, build BM25 and a dense retriever with a small sentence-transformers model, fuse them with reciprocal rank fusion, add a cross-encoder re-ranker, and compare nDCG@10 for all four systems.",
   "short": "\"Why your search engine shows you whale-watching tours.\"",
-  "word_count": 885,
+  "word_count": 863,
   "word_count_handson": 262
 }

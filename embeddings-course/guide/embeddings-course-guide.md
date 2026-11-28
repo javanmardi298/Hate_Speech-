@@ -1,7 +1,7 @@
 # Embeddings: From Words to Vectors to Today
 
 **A complete production guide for a YouTube course on embeddings in NLP**
-Language of the videos: English · Guide version 1.1 · 28 November 2026
+Language of the videos: English · Guide version 1.2 · 28 November 2026
 
 ---
 
@@ -94,14 +94,15 @@ Optional extra: a 60–90 second **series trailer** cut from episodes 1, 6, 11, 
 
 | Time | Segment | What happens |
 | --- | --- | --- |
-| 0:00–0:25 | Cold open | A question or a surprising picture, with no logo first. The question is answered by the end. |
-| 0:25–0:30 | Title sting | 3–4 s animated title. Same sound and motion every episode. |
-| 0:30–1:00 | Recap and promise | One sentence linking to the last episode and one saying what the viewer will understand by the end. |
-| 1:00–6:00 | Three beats | Three core ideas, each built visually, each closed with a one-line takeaway. |
+| 0:00–0:04 | Title | The animated series title and the episode title, the very first thing on screen (owner rule, v1.2). Same sound and motion every episode. |
+| 0:04–0:30 | Cold open | A question or a surprising picture. The question is answered by the end. |
+| 0:30–1:00 | Recap and promise | One sentence linking to the last episode and one saying what the viewer will understand by the end. The episode title stays on screen as a calm header. |
+| 1:00–6:00 | Three beats | Three core ideas, each built visually, each closed with a one-line takeaway. The two or three main topics each open with a topic title card (2.5 s, visual only), which is also the 2–3 s pause between topics. |
 | about 6:00 | Common mistake | One misconception and why it is wrong. |
 | about 6:30–8:00 | Hands-on | The idea in code. The Notebook panel types a short snippet while the voice explains it; one "predict" question and a 2–3 s countdown; then the real output animates in. In Episode 32 this segment comes before the common mistake. |
-| last 45 s | Recap and next | Three takeaways in the voice over the Recap card, then the "next episode" hook. |
-| final 20 s | End screen | Visual only: next episode and playlist. |
+| last 30 s | Recap | Three takeaways in the voice over the Recap card. No "next episode" hook (owner rule, v1.2). |
+| 8–15 s | Sources | Visual only: every source of the episode listed again. |
+| final 20 s | End screen | Visual only: the series name and space for YouTube's end-screen elements. It does not name the next video. |
 
 ### 3.2 Visual language: motion graphics, not slides
 
@@ -148,7 +149,7 @@ Optional extra: a 60–90 second **series trailer** cut from episodes 1, 6, 11, 
 
 **Option A: your own voice (recommended).** It is the strongest signal of authenticity and costs nothing. Record in a quiet, soft-furnished room, 15–20 cm from the microphone, in short paragraphs. Re-record only the sentence that went wrong.
 
-**Option B: open-source TTS that allows commercial use**
+**Option B: open-source TTS that allows commercial use.** The narrator is a male voice (owner decision, v1.2): Kokoro `am_michael`, calibrated on a full episode.
 
 | Model | License | Why use it | Notes |
 | --- | --- | --- | --- |
@@ -415,6 +416,12 @@ Video at 1920×1080, 30 fps (60 fps only for fast motion). Audio is narration pl
 
 **Rules for the agent**
 
+- Narration never refers to the video description, and never says that a notebook, code or any other resource is linked there (owner rule, v1.2).
+- The closing never mentions the next video (owner rule, v1.2).
+- Source names appear on the scenes where their ideas are taught (citation chips), and all sources are listed again before the end screen.
+- Each episode has `episodes/epNN/sections.json` with its two or three main topics; each opens with a 2.5 s topic title card.
+- Motion: a calm moving background, short fades between scenes and a slow camera drift (at most 2 %) on illustration scenes; never busy, never more than one new idea per shot.
+
 - Never change the narration text. Only the TTS input may use pronunciation respellings.
 - Build each scene from its `[VISUAL]` line. If a line is ambiguous, choose the simplest picture that matches the narration and note the choice in a commit message.
 - Never draw something the narration does not mention, and never copy figures from papers.
@@ -531,13 +538,9 @@ Before we look, a quick prediction. How many words do these two sentences have i
 
 Just one: the word "a". A keyword search would see two unrelated sentences. But the similarity score should come out clearly positive, far above what you'd get for two unrelated sentences. Swap in a sentence about cooking, and watch the score fall.
 
-The notebook for this episode is linked in the description, so you can type your own sentences and see where they land.
-
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. An embedding is a list of numbers that represents a piece of language. Similar meanings get nearby points. And those points are learned from the way words are used in real text.
-
-Next time, we'll build the tools to measure "nearby": vectors, dot products and cosine similarity. And we'll see why the most obvious way to turn words into numbers fails completely.
 
 [VISUAL] End screen: next episode and the series playlist.
 
@@ -652,8 +655,6 @@ In the notebook, change the numbers, rotate b around a, and watch the cosine tra
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. Vectors have a length and a direction. One-hot vectors keep words apart but make every pair equally unrelated. Cosine similarity measures the angle between vectors, and it's the standard ruler for embeddings.
-
-Next time: if we can't hand-pick the numbers, where do good ones come from? The answer starts with an idea from nineteen-fifties linguistics. You can know a word by the company it keeps.
 
 [VISUAL] End screen.
 
@@ -776,8 +777,6 @@ Words from the same world should rise to the top: genres, instruments, words lik
 
 Let's recap. Meaning lives in context. Counting contexts gives every word a vector. Weighting the counts with PPMI makes those vectors far more informative than raw counts.
 
-There's still a catch. These vectors are as long as the vocabulary, and mostly zeros. Next episode, we'll squeeze them into a few hundred dense dimensions with a classic tool from linear algebra: the singular value decomposition.
-
 [VISUAL] End screen.
 
 **Sources**
@@ -895,8 +894,6 @@ Four pairs is far too few for a real conclusion, of course. Episode twelve shows
 Notice what we've done in four episodes. Count the contexts. Reweight them. Compress them. That pipeline gives surprisingly strong word vectors.
 
 But it has limits. SVD on a huge table is expensive. Adding new text means recomputing everything. And every context window is treated the same way. [beat]
-
-In the early two-thousands, researchers asked a different question. What if, instead of counting and compressing, a neural network simply *learned* the vectors while trying to predict words? That's next.
 
 [VISUAL] End screen.
 
@@ -1019,8 +1016,6 @@ The notebook also projects the whole table with PCA, so you can go looking for t
 
 Let's recap. A neural language model learns a vector for every word. Similar words get similar vectors because that makes prediction easier. But computing a probability over the whole vocabulary was expensive.
 
-In two thousand thirteen, a team at Google stripped the idea down to its essentials and made it fast enough for billions of words. That's word2vec, and it's next.
-
 [VISUAL] End screen.
 
 **Sources**
@@ -1128,8 +1123,6 @@ The last line saves the skip-gram model with the window of ten. We'll load it ag
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. word2vec drops the hidden layer and keeps a lookup table plus a prediction task. CBOW predicts the middle word from its neighbors. Skip-gram predicts the neighbors from the middle word. And the dot product between a center vector and a context vector is the score that training shapes.
-
-Next time: the tricks that made it fast. And one of them hides that same mysterious three quarters from the PMI episode.
 
 [VISUAL] End screen.
 
@@ -1251,8 +1244,6 @@ Fewer negatives means less work per step. More negatives tend to help on small d
 
 Let's recap. Negative sampling replaces one giant multiple-choice question with a few yes-or-no questions. Negatives are drawn with frequencies raised to the power of three quarters. Frequent words are randomly skipped. And common phrases become single tokens.
 
-But was word2vec really so different from counting? A year later, a team at Stanford built a model from the counting side that rivaled it. Next: GloVe.
-
 [VISUAL] End screen.
 
 **Sources**
@@ -1364,8 +1355,6 @@ The notebook also computes the original ratios directly from text8 counts. With 
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. GloVe starts from the observation that ratios of co-occurrence probabilities carry meaning. It fits word and context vectors so that their dot product predicts the log of the co-occurrence count, with a weighting that ignores zeros and caps very frequent pairs.
-
-Next: are counting and predicting really different at all? A famous result says word2vec is secretly factorizing a matrix. Let's find out which one.
 
 [VISUAL] End screen.
 
@@ -1481,8 +1470,6 @@ Try removing the square-root weighting, and run it again. Then change the shift.
 
 Let's recap. Prediction-based methods seemed to beat counting. Levy and Goldberg showed that skip-gram with negative sampling implicitly factorizes a shifted PMI matrix. And a careful study showed that hyperparameters often matter as much as the algorithm.
 
-Next: what about words a model has never seen? "Unfriendliness". A brand-new product name. A typo. The answer is to look *inside* words: subwords, fastText, and the tokenizers behind every modern model.
-
 [VISUAL] End screen.
 
 **Sources**
@@ -1594,8 +1581,6 @@ Try your own typos, names or made-up words, and see which ones fastText can resc
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. fastText builds word vectors from character pieces, so it can handle words it has never seen. BPE, WordPiece and SentencePiece split text into a fixed vocabulary of subword tokens. And those tokens are the units every modern embedding model works with.
-
-That completes our tour of how static word vectors are built. Next, we look inside the space itself: the famous analogies, what they really show, and what they don't.
 
 [VISUAL] End screen.
 
@@ -1709,8 +1694,6 @@ And try a few analogies of your own. Some work beautifully, like countries and t
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. Word vectors often encode relationships as roughly consistent directions, which is why vector arithmetic can solve some analogies. But the standard test excludes the input words, simple shortcuts do surprisingly well, and analogy scores say little about usefulness.
-
-Next episode: if analogies aren't enough, how *should* we evaluate embeddings? Similarity tests, real tasks, and the visualization traps that fool almost everyone.
 
 [VISUAL] End screen.
 
@@ -1830,8 +1813,6 @@ So when someone shows you a beautiful embedding plot, ask three questions. Which
 
 Let's recap. Intrinsic tests like word similarity are quick, but small and noisy, and they reward relatedness as much as similarity. Extrinsic tests measure real usefulness. And 2D pictures of embeddings are hypotheses, not evidence.
 
-Next: an evaluation that isn't about accuracy at all. What social biases do embeddings learn from text, and can we remove them?
-
 [VISUAL] End screen.
 
 **Sources**
@@ -1948,8 +1929,6 @@ One caution: with lists this short, the numbers jump around. Always report which
 
 Let's recap. Embeddings absorb the statistics of their training text, stereotypes included. We can measure bias with projections onto directions and with association tests like WEAT. But removing a single direction leaves most of the bias recoverable.
 
-Next: some words have many meanings, some concepts form hierarchies, and meanings change over time. A single vector per word struggles with all three. Let's see what researchers tried.
-
 [VISUAL] End screen.
 
 **Sources**
@@ -2062,8 +2041,6 @@ Pick a word you suspect has changed, perhaps "cloud" or "stream", and check it y
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. One vector per word blurs multiple meanings, can't express breadth, and ignores time. Multi-sense vectors, Gaussian and hyperbolic embeddings, and aligned historical embeddings each tackle one of these problems.
-
-Next: what if the spaces we want to align aren't different decades, but different languages? Can we put English, German and Persian words into one shared space, even without a dictionary?
 
 [VISUAL] End screen.
 
@@ -2179,8 +2156,6 @@ Now try a harder pair. Swap German for a language that's further from English, p
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. Word spaces in different languages share structure. A linear map, ideally a rotation found with Procrustes, can align them using a seed dictionary. Methods like MUSE and VecMap can work even without one, though they struggle with distant languages. And shared spaces enable cross-lingual transfer.
-
-That completes our look at static word vectors. Next, a new unit: sentences. How do you get one vector for a whole sentence, before Transformers?
 
 [VISUAL] End screen.
 
@@ -2301,8 +2276,6 @@ That's the honest summary of this episode in a few numbers: strong on topic, bli
 
 Let's recap. Averaging word vectors is a strong baseline, especially with SIF weighting. doc2vec learns one vector per document. And trained encoders, Skip-Thought, InferSent and the Universal Sentence Encoder, learned sentence vectors directly, with InferSent showing the power of supervised sentence pairs.
 
-Next: a turning point. What if the vector for a word depended on the sentence around it? Context changes everything. Next up: ELMo.
-
 [VISUAL] End screen.
 
 **Sources**
@@ -2422,8 +2395,6 @@ Two experiments to try next. First, write a few ambiguous sentences, like "they 
 
 Let's recap. Contextual embeddings compute a vector for every occurrence of a word, from its sentence. ELMo did it with forward and backward LSTM language models and character inputs, and let each task mix its layers. Lower layers lean toward syntax, higher layers toward meaning.
 
-But LSTMs read text one word at a time, which is slow and makes long-distance connections hard. Next episode: the architecture that replaced them. The Transformer, in one picture.
-
 [VISUAL] End screen.
 
 **Sources**
@@ -2533,8 +2504,6 @@ Everything above the diagonal. The first token can only attend to itself, the se
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. Transformers start from subword token embeddings plus position information. Self-attention lets each token rebuild its vector as a weighted mix of all tokens, using query–key dot products. Stacking layers produces contextual vectors. Encoders look both ways; decoders look only back.
-
-Next episode: inside BERT, the encoder that defined the field. Which layer's vectors should you use? What's that special CLS token? And what do these vectors actually know?
 
 [VISUAL] End screen.
 
@@ -2657,8 +2626,6 @@ The notebook also runs the probing experiment: a simple classifier that reads pa
 
 Let's recap. BERT was pre-trained with masked language modeling on huge amounts of text. It produces a contextual vector for every token at every layer. Probes show its layers capture a rough pipeline of linguistic information. But raw BERT vectors are poor for sentence similarity.
 
-Next: why? We'll look at the shape of contextual embedding space: a property called anisotropy, and how to fix it.
-
 [VISUAL] End screen.
 
 **Sources**
@@ -2770,8 +2737,6 @@ Two cautions. Whitening is fit on a sample of your data, so if the sample is sma
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. Contextual embeddings are anisotropic: they crowd into a narrow cone, so cosines are high for everything. Frequency effects are one key cause. Post-processing, like all-but-the-top, BERT-flow and whitening, spreads the vectors out and improves similarity. But the lasting solution was to train the space for similarity directly.
-
-Next module: how we learned to train sentence embeddings. First stop, Sentence-BERT.
 
 [VISUAL] End screen.
 
@@ -2888,8 +2853,6 @@ On a free cloud GPU, the NLI step takes a while, so the notebook includes a smal
 
 Let's recap. Cross-encoders are accurate but slow; bi-encoders produce reusable vectors. Sentence-BERT fine-tuned BERT as a Siamese bi-encoder on sentence pairs, with mean pooling, and made cosine similarity meaningful.
 
-But it relied on labeled sentence pairs. Next: contrastive learning, the training idea behind nearly every modern embedding model, and SimCSE, which works even without labels.
-
 [VISUAL] End screen.
 
 **Sources**
@@ -2998,8 +2961,6 @@ One epoch is enough to see a clear gain over raw BERT on STS-B. Then the noteboo
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. Contrastive learning pulls positives together and pushes negatives apart, usually with the InfoNCE loss. In-batch negatives make it cheap. It optimizes alignment and uniformity, which also cures anisotropy. SimCSE showed that even dropout noise can create useful positive pairs. And hard negatives teach the fine distinctions.
-
-Next module: embeddings for search. How do these trained encoders find the right answer among millions of documents?
 
 [VISUAL] End screen.
 
@@ -3117,8 +3078,6 @@ The notebook computes the real numbers with BEIR's relevance judgments, so your 
 
 Let's recap. BM25 is strong on exact matches but blind to synonyms. Dense retrieval encodes queries and passages into vectors and searches by similarity; DPR trained it contrastively, with hard negatives. Generalizing to new domains was a weakness, addressed by unsupervised pre-training and diverse data. And real systems chain the stages: a hybrid first stage, then a cross-encoder re-ranker.
 
-Next: what if a single vector per passage is too little? Two influential answers. ColBERT's late interaction, and SPLADE's learned sparse vectors.
-
 [VISUAL] End screen.
 
 **Sources**
@@ -3233,8 +3192,6 @@ The price is storage. Count the rows in that document matrix: one vector per tok
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. ColBERT keeps one vector per token and scores with MaxSim: late interaction, between bi-encoders and cross-encoders. SPLADE learns sparse, expandable term weights that work with inverted indexes and can be read by people. Both often generalize better than single-vector retrievers, and modern models combine all three kinds of output.
-
-Next: once you have millions, or billions, of vectors, how do you search them in milliseconds? Approximate nearest-neighbor search: HNSW, product quantization, and FAISS.
 
 [VISUAL] End screen.
 
@@ -3362,8 +3319,6 @@ The last panel builds the compressed alternative: a thousand and twenty-four clu
 
 Let's recap. Exact search doesn't scale, so we use approximate nearest neighbors, trading a little recall for huge speed-ups. Clustering limits where we search. HNSW navigates a layered graph. Product quantization compresses vectors dramatically. FAISS and vector databases combine these pieces.
 
-Next module: the modern general-purpose embedders. E5, GTE and BGE, and how they're trained on hundreds of millions of text pairs.
-
 [VISUAL] End screen.
 
 **Sources**
@@ -3485,8 +3440,6 @@ Write your own task instructions in the notebook, and watch the scores shift. It
 
 Let's recap. Modern general-purpose embedders train in two stages: contrastive pre-training on hundreds of millions of loosely related pairs, then fine-tuning on labeled data with hard negatives. E5, GTE and BGE showed the recipe works, and E5 beat BM25 on BEIR without labeled data. Instructions let one model serve many notions of similarity.
 
-Next: the biggest shift of the last few years. What happens when the encoder isn't BERT, but a large language model?
-
 [VISUAL] End screen.
 
 **Sources**
@@ -3586,8 +3539,6 @@ The notebook measures it. Expect several times slower, sometimes much more, depe
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. Decoder LLMs can be strong embedders, but causal attention needs fixes: last-token pooling, enabling bidirectional attention, or tricks like echo embeddings. LLMs also generate synthetic training data. And today's families, Gemini Embedding, Qwen3 Embedding, EmbeddingGemma and others, combine big backbones, synthetic data and distillation.
-
-Next: beyond English, beyond short texts, beyond text itself. Multilingual, long-context and multimodal embeddings.
 
 [VISUAL] End screen.
 
@@ -3705,8 +3656,6 @@ Try odd queries: colors, moods, "a blurry photo". Some work surprisingly well. O
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. Multilingual embedders map translations to nearby vectors, from LASER and LaBSE to multilingual E5. Long-context models read thousands of tokens, but chunking is still standard, improved by late chunking and contextual retrieval. And contrastive training on image–text pairs, starting with CLIP, built shared spaces for pictures and words.
-
-Next: making embeddings cheap. How can a vector shrink from a thousand numbers to sixty-four, or even to single bits, and still work?
 
 [VISUAL] End screen.
 
@@ -3835,8 +3784,6 @@ The second panel races a static model against the transformer, on the same passa
 
 Let's recap. Matryoshka training makes the front of a vector useful on its own, so you can cut it short. Quantization stores fewer bits per number, with rescoring to win back quality. And distilled or static models make encoding itself fast.
 
-Next, the final module: the state of the art. How do we know which model is best? Benchmarks, leaderboards, and how to read them without being fooled.
-
 [VISUAL] End screen.
 
 **Sources**
@@ -3946,8 +3893,6 @@ Then comes the most important part of the notebook: your own test set. Fifty que
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. MTEB turned eight task types into one embedding benchmark, and MMTEB scaled it to hundreds of tasks and languages. Specialist benchmarks cover languages, length, code, reasoning and images. And leaderboards have traps: averages, contamination, and the gap to your own data.
-
-Next: are there things a single vector can't do, no matter how good the model is? The limits of embeddings, and what the latest surveys say.
 
 [VISUAL] End screen.
 
@@ -4061,8 +4006,6 @@ The bi-encoder's two scores will be very close, and it may well pick the wrong o
 [VISUAL] Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.
 
 Let's recap. A single vector has a capacity limit set by its dimension, and LIMIT exposes it with very simple queries. Negation, reasoning and exact matches are common weak spots. Embeddings can leak the text they came from, so protect them. And the surveys point toward reasoning, hybrid systems, efficiency and trust.
-
-Next: the final episode. We'll put everything together and ship a real embedding system, from choosing a model to fine-tuning it and running it in production.
 
 [VISUAL] End screen.
 

@@ -421,17 +421,6 @@
           "id": "s14_k01",
           "type": "speech",
           "text": "Let's recap. Exact search doesn't scale, so we use approximate nearest neighbors, trading a little recall for huge speed-ups. Clustering limits where we search. HNSW navigates a layered graph. Product quantization compresses vectors dramatically. FAISS and vector databases combine these pieces."
-        },
-        {
-          "id": "s14_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s14_k03",
-          "type": "speech",
-          "text": "Next module: the modern general-purpose embedders. E5, GTE and BGE, and how they're trained on hundreds of millions of text pairs."
         }
       ]
     },
@@ -463,6 +452,6 @@
   ],
   "practice": "with FAISS, index one million embedding vectors with Flat, IVF, HNSW and IVF-PQ; measure recall@10 against exact search and queries per second, and plot the trade-off curve.",
   "short": "\"How search engines find the closest of a billion vectors in milliseconds.\"",
-  "word_count": 898,
+  "word_count": 877,
   "word_count_handson": 231
 }

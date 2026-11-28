@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "notes": "2–3 main topics. Each opens with a 2.5 s title card, which is also the pause between topics.",
+  "sections": [
+    {"scene": "s03", "title": "Meaning as geometry", "subtitle": "Similar meanings, nearby points"},
+    {"scene": "s05", "title": "A short history", "subtitle": "Four eras of embeddings"},
+    {"scene": "s08", "title": "Hands-on", "subtitle": "Embeddings in a few lines of Python"}
+  ]
+}

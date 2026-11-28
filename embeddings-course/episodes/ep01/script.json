@@ -454,17 +454,6 @@
           "id": "s08_k09",
           "type": "speech",
           "text": "Just one: the word \"a\". A keyword search would see two unrelated sentences. But the similarity score should come out clearly positive, far above what you'd get for two unrelated sentences. Swap in a sentence about cooking, and watch the score fall."
-        },
-        {
-          "id": "s08_k10",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s08_k11",
-          "type": "speech",
-          "text": "The notebook for this episode is linked in the description, so you can type your own sentences and see where they land."
         }
       ]
     },
@@ -482,17 +471,6 @@
           "id": "s09_k01",
           "type": "speech",
           "text": "Let's recap. An embedding is a list of numbers that represents a piece of language. Similar meanings get nearby points. And those points are learned from the way words are used in real text."
-        },
-        {
-          "id": "s09_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s09_k03",
-          "type": "speech",
-          "text": "Next time, we'll build the tools to measure \"nearby\": vectors, dot products and cosine similarity. And we'll see why the most obvious way to turn words into numbers fails completely."
         }
       ]
     },
@@ -523,6 +501,6 @@
   ],
   "practice": "with the `sentence-transformers` library and the small `all-MiniLM-L6-v2` model, compute the cosine similarity of the two tire sentences, then compare with a simple word-overlap score.",
   "short": "\"Two sentences share no words, yet a computer knows they mean the same thing.\" (30 s)",
-  "word_count": 854,
-  "word_count_handson": 171
+  "word_count": 802,
+  "word_count_handson": 149
 }

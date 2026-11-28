@@ -1,0 +1,22 @@
+{
+  "approved": false,
+  "draft": true,
+  "notes": "Automatic draft; titles are rewritten when the episode is built.",
+  "sections": [
+    {
+      "scene": "s03",
+      "title": "q",
+      "subtitle": ""
+    },
+    {
+      "scene": "s08",
+      "title": "hard negative",
+      "subtitle": ""
+    },
+    {
+      "scene": "s12",
+      "title": "Hands-on",
+      "subtitle": ""
+    }
+  ]
+}

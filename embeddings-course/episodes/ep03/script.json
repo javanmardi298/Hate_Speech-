@@ -457,17 +457,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. Meaning lives in context. Counting contexts gives every word a vector. Weighting the counts with PPMI makes those vectors far more informative than raw counts."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "There's still a catch. These vectors are as long as the vocabulary, and mostly zeros. Next episode, we'll squeeze them into a few hundred dense dimensions with a classic tool from linear algebra: the singular value decomposition."
         }
       ]
     },
@@ -501,6 +490,6 @@
   ],
   "practice": "build a word–context matrix (window ±2) on a small corpus such as `text8`, convert it to PPMI with and without the 0.75 smoothing, and list the nearest neighbors of five words in each version.",
   "short": "\"Learn the meaning of a word that doesn't exist, in 20 seconds.\" (the distributional hypothesis)",
-  "word_count": 857,
+  "word_count": 820,
   "word_count_handson": 208
 }

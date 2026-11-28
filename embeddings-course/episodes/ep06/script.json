@@ -427,17 +427,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. word2vec drops the hidden layer and keeps a lookup table plus a prediction task. CBOW predicts the middle word from its neighbors. Skip-gram predicts the neighbors from the middle word. And the dot product between a center vector and a context vector is the score that training shapes."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "Next time: the tricks that made it fast. And one of them hides that same mysterious three quarters from the PMI episode."
         }
       ]
     },
@@ -471,6 +460,6 @@
   ],
   "practice": "train gensim `Word2Vec` on `text8` four ways (CBOW and skip-gram, window 2 and window 10) and compare the nearest neighbors of \"wolf\", \"london\" and \"running\".",
   "short": "\"Two guessing games that taught computers the meaning of words.\" (CBOW versus skip-gram)",
-  "word_count": 869,
+  "word_count": 847,
   "word_count_handson": 248
 }

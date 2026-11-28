@@ -424,17 +424,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. A neural language model learns a vector for every word. Similar words get similar vectors because that makes prediction easier. But computing a probability over the whole vocabulary was expensive."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "In two thousand thirteen, a team at Google stripped the idea down to its essentials and made it fast enough for billions of words. That's word2vec, and it's next."
         }
       ]
     },
@@ -468,6 +457,6 @@
   ],
   "practice": "train a tiny Bengio-style language model in PyTorch (3 previous words, 50-dimensional embeddings) on a small corpus, then plot the learned embedding table with PCA and look for clusters.",
   "short": "\"Your phone keyboard secretly knows that 'tomorrow' and 'later' are related.\"",
-  "word_count": 873,
+  "word_count": 844,
   "word_count_handson": 206
 }

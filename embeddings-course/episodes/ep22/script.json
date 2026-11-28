@@ -409,17 +409,6 @@
           "id": "s13_k01",
           "type": "speech",
           "text": "Let's recap. Contrastive learning pulls positives together and pushes negatives apart, usually with the InfoNCE loss. In-batch negatives make it cheap. It optimizes alignment and uniformity, which also cures anisotropy. SimCSE showed that even dropout noise can create useful positive pairs. And hard negatives teach the fine distinctions."
-        },
-        {
-          "id": "s13_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s13_k03",
-          "type": "speech",
-          "text": "Next module: embeddings for search. How do these trained encoders find the right answer among millions of documents?"
         }
       ]
     },
@@ -455,6 +444,6 @@
   ],
   "practice": "train unsupervised SimCSE on 100,000 Wikipedia sentences with `sentence-transformers` (identical sentence pairs, in-batch negatives) and evaluate on STS-B; then train the supervised version with NLI hard negatives and compare.",
   "short": "\"The cheeky trick: show the model the same sentence twice.\"",
-  "word_count": 906,
+  "word_count": 888,
   "word_count_handson": 164
 }

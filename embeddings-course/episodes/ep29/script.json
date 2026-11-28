@@ -449,17 +449,6 @@
           "id": "s13_k01",
           "type": "speech",
           "text": "Let's recap. Matryoshka training makes the front of a vector useful on its own, so you can cut it short. Quantization stores fewer bits per number, with rescoring to win back quality. And distilled or static models make encoding itself fast."
-        },
-        {
-          "id": "s13_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s13_k03",
-          "type": "speech",
-          "text": "Next, the final module: the state of the art. How do we know which model is best? Benchmarks, leaderboards, and how to read them without being fooled."
         }
       ]
     },
@@ -496,6 +485,6 @@
   ],
   "practice": "with a Matryoshka-trained model, measure nDCG@10 on a BEIR dataset at 1,024, 512, 256, 128 and 64 dimensions (re-normalizing each time); repeat with int8 and binary quantization, with and without rescoring, and plot quality against bytes per vector. Finally, time a static model against a small transformer on a CPU.",
   "short": "\"Shrink your vectors 32 times and keep most of the quality.\"",
-  "word_count": 870,
+  "word_count": 843,
   "word_count_handson": 163
 }

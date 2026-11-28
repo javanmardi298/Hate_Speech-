@@ -420,17 +420,6 @@
           "id": "s13_k01",
           "type": "speech",
           "text": "Let's recap. BERT was pre-trained with masked language modeling on huge amounts of text. It produces a contextual vector for every token at every layer. Probes show its layers capture a rough pipeline of linguistic information. But raw BERT vectors are poor for sentence similarity."
-        },
-        {
-          "id": "s13_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s13_k03",
-          "type": "speech",
-          "text": "Next: why? We'll look at the shape of contextual embedding space: a property called anisotropy, and how to fix it."
         }
       ]
     },
@@ -468,6 +457,6 @@
   ],
   "practice": "with `bert-base-uncased`, train a logistic-regression probe for part-of-speech tags on layers 1, 6 and 12; then compare raw BERT (CLS and mean pooling) with averaged GloVe on the STS-B benchmark.",
   "short": "\"Why BERT's famous CLS vector is bad at comparing sentences.\"",
-  "word_count": 886,
+  "word_count": 866,
   "word_count_handson": 199
 }

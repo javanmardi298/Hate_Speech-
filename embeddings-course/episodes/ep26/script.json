@@ -414,17 +414,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. Modern general-purpose embedders train in two stages: contrastive pre-training on hundreds of millions of loosely related pairs, then fine-tuning on labeled data with hard negatives. E5, GTE and BGE showed the recipe works, and E5 beat BM25 on BEIR without labeled data. Instructions let one model serve many notions of similarity."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "Next: the biggest shift of the last few years. What happens when the encoder isn't BERT, but a large language model?"
         }
       ]
     },
@@ -458,6 +447,6 @@
   ],
   "practice": "evaluate `e5-base-v2` on a BEIR dataset with and without the \"query:\"/\"passage:\" prefixes; then run an instruction-tuned model with three different instructions on the same data and compare nDCG@10.",
   "short": "\"Why some AI models need you to type 'query:' first.\"",
-  "word_count": 878,
+  "word_count": 857,
   "word_count_handson": 238
 }

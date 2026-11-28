@@ -364,17 +364,6 @@
           "id": "s11_k01",
           "type": "speech",
           "text": "Let's recap. Cross-encoders are accurate but slow; bi-encoders produce reusable vectors. Sentence-BERT fine-tuned BERT as a Siamese bi-encoder on sentence pairs, with mean pooling, and made cosine similarity meaningful."
-        },
-        {
-          "id": "s11_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s11_k03",
-          "type": "speech",
-          "text": "But it relied on labeled sentence pairs. Next: contrastive learning, the training idea behind nearly every modern embedding model, and SimCSE, which works even without labels."
         }
       ]
     },
@@ -406,6 +395,6 @@
   ],
   "practice": "fine-tune a small BERT with `sentence-transformers` on NLI (classification objective) and on STS-B (cosine objective); compare both with raw mean-pooled BERT on the STS-B test set.",
   "short": "\"From 65 hours to 5 seconds: the trick behind sentence search.\"",
-  "word_count": 868,
+  "word_count": 842,
   "word_count_handson": 308
 }

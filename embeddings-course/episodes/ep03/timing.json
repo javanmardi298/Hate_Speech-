@@ -3,103 +3,103 @@
   "engine": "estimate",
   "estimated": true,
   "voice": {
-    "wpm": 130
+    "wpm": 131.9
   },
   "seed": 1003,
-  "total_sec": 447.464,
-  "speech_sec": 397.383,
-  "words": 857,
-  "wpm": 129.4,
+  "total_sec": 444.442,
+  "speech_sec": 374.828,
+  "words": 820,
+  "wpm": 131.3,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
-      "start": 0.0,
-      "end": 28.9,
+      "start": 3.5,
+      "end": 32.022,
       "lead_in": 1.249
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 28.9,
-      "end": 42.392,
-      "lead_in": 3.5
+      "start": 32.022,
+      "end": 43.102,
+      "lead_in": 1.227
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 42.392,
-      "end": 76.57,
-      "lead_in": 1.227
+      "start": 45.602,
+      "end": 79.137,
+      "lead_in": 1.013
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 76.57,
-      "end": 110.742,
-      "lead_in": 1.167
+      "start": 79.137,
+      "end": 112.911,
+      "lead_in": 1.238
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 110.742,
-      "end": 153.712,
-      "lead_in": 1.226
+      "start": 112.911,
+      "end": 155.157,
+      "lead_in": 1.044
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 153.712,
-      "end": 179.629,
-      "lead_in": 1.169
+      "start": 155.157,
+      "end": 180.988,
+      "lead_in": 1.451
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 179.629,
-      "end": 229.027,
-      "lead_in": 1.359
+      "start": 180.988,
+      "end": 229.71,
+      "lead_in": 1.449
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 229.027,
-      "end": 254.99,
-      "lead_in": 1.114
+      "start": 232.21,
+      "end": 257.846,
+      "lead_in": 1.269
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 254.99,
-      "end": 293.245,
-      "lead_in": 1.031
+      "start": 257.846,
+      "end": 295.544,
+      "lead_in": 1.115
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 293.245,
-      "end": 335.548,
-      "lead_in": 1.0
+      "start": 298.044,
+      "end": 339.915,
+      "lead_in": 1.196
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 335.548,
-      "end": 395.738,
-      "lead_in": 1.016
+      "start": 339.915,
+      "end": 399.071,
+      "lead_in": 1.12
     },
     {
       "id": "s12",
       "kind": "recap",
-      "start": 395.738,
-      "end": 427.464,
-      "lead_in": 1.193
+      "start": 399.071,
+      "end": 413.242,
+      "lead_in": 1.134
     },
     {
       "id": "s13",
       "kind": "end_screen",
-      "start": 427.464,
-      "end": 447.464,
+      "start": 424.442,
+      "end": 444.442,
       "lead_in": 20.0
     }
   ],
@@ -108,8 +108,8 @@
       "id": "s01_k01",
       "scene": "s01",
       "type": "speech",
-      "start": 1.249,
-      "end": 7.249,
+      "start": 4.749,
+      "end": 10.663,
       "text": "You've never seen the word \"florp\". It doesn't exist; I made it up."
     },
     {
@@ -117,15 +117,15 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 7.249,
-      "end": 7.632
+      "start": 10.663,
+      "end": 11.046
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 7.632,
-      "end": 19.17,
+      "start": 11.046,
+      "end": 22.418,
       "text": "But listen to how it's used. \"She sliced the florp into the salad.\" \"Florp is rich in vitamin C.\" \"The market had fresh florp today.\""
     },
     {
@@ -133,15 +133,15 @@
       "scene": "s01",
       "type": "silence",
       "kind": "para",
-      "start": 19.17,
-      "end": 19.437
+      "start": 22.418,
+      "end": 22.685
     },
     {
       "id": "s01_k05",
       "scene": "s01",
       "type": "speech",
-      "start": 19.437,
-      "end": 24.514,
+      "start": 22.685,
+      "end": 27.689,
       "text": "You already have a guess. Some kind of fruit or vegetable."
     },
     {
@@ -149,31 +149,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 24.514,
-      "end": 24.908
+      "start": 27.689,
+      "end": 28.083
     },
     {
       "id": "s01_k07",
       "scene": "s01",
       "type": "speech",
-      "start": 24.908,
-      "end": 28.6,
+      "start": 28.083,
+      "end": 31.722,
       "text": "You just learned a meaning from context alone."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 32.4,
-      "end": 42.092,
+      "start": 33.249,
+      "end": 42.802,
       "text": "Last time, one-hot vectors made every word equally unrelated. Today we build vectors that actually capture meaning, using nothing but counting."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 43.619,
-      "end": 63.927,
+      "start": 46.615,
+      "end": 66.63,
       "text": "In nineteen fifty-four, the linguist Zellig Harris argued that differences in meaning go together with differences in the contexts where words appear. A few years later, J. R. Firth gave it a memorable form: you shall know a word by the company it keeps."
     },
     {
@@ -181,23 +181,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 63.927,
-      "end": 64.27
+      "start": 66.63,
+      "end": 67.01
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 64.27,
-      "end": 76.27,
+      "start": 67.01,
+      "end": 78.837,
       "text": "This is the distributional hypothesis. Every method in this series rests on it. word2vec, GloVe, BERT, modern sentence embedders: all of them learn meaning from context."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 77.737,
-      "end": 94.814,
+      "start": 80.375,
+      "end": 97.206,
       "text": "Let's turn the idea into numbers. Take a big pile of text and pick a window: say, two words on each side. Every time a word appears, look at the words inside its window and count them."
     },
     {
@@ -205,23 +205,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 94.814,
-      "end": 95.211
+      "start": 97.206,
+      "end": 97.6
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 95.211,
-      "end": 110.442,
+      "start": 97.6,
+      "end": 112.611,
       "text": "Do that for every word in the collection, and you get a table. One row per word, one column per context word. Each cell says how often the two appeared near each other."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 111.968,
-      "end": 127.199,
+      "start": 113.955,
+      "end": 128.966,
       "text": "Now each row is a vector. And look: the rows for \"cat\" and \"dog\" have big numbers in the same columns. \"Pet\", \"fur\", \"vet\". The row for \"engine\" lights up somewhere else entirely."
     },
     {
@@ -229,15 +229,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 127.199,
-      "end": 127.55
+      "start": 128.966,
+      "end": 129.341
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 127.55,
-      "end": 135.858,
+      "start": 129.341,
+      "end": 137.529,
       "text": "Take the cosine between the rows, and \"cat\" and \"dog\" come out similar. We have meaning from counting."
     },
     {
@@ -245,23 +245,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "pause",
-      "start": 135.858,
-      "end": 136.797
+      "start": 137.529,
+      "end": 138.481
     },
     {
       "id": "s05_k05",
       "scene": "s05",
       "type": "speech",
-      "start": 136.797,
-      "end": 153.412,
+      "start": 138.481,
+      "end": 154.857,
       "text": "There's a sister version of this table used in search, where the columns are documents instead of words. That's a term-document matrix, and it's how classic search engines represent text. Same idea, different notion of context."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 154.881,
-      "end": 167.804,
+      "start": 156.608,
+      "end": 169.345,
       "text": "But raw counts have a problem. The biggest numbers belong to words like \"the\", \"of\" and \"and\". They appear next to everything, so they tell us almost nothing."
     },
     {
@@ -269,23 +269,23 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 167.804,
-      "end": 168.252
+      "start": 169.345,
+      "end": 169.771
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 168.252,
-      "end": 179.329,
+      "start": 169.771,
+      "end": 180.688,
       "text": "We need a better question. Not \"how often do these two words appear together?\" but \"how much more often than we'd expect by chance?\""
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 180.988,
-      "end": 200.834,
+      "start": 182.437,
+      "end": 201.997,
       "text": "That's what pointwise mutual information, or PMI, measures. Take the probability of seeing the two words together. Divide it by what you'd expect if they were unrelated: the probability of the first word times the probability of the second. Then take the logarithm."
     },
     {
@@ -293,15 +293,15 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 200.834,
-      "end": 201.282
+      "start": 201.997,
+      "end": 202.341
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 201.282,
-      "end": 210.974,
+      "start": 202.341,
+      "end": 211.894,
       "text": "If two words appear together more often than chance, PMI is positive. Exactly as often as chance, zero. Less often, negative."
     },
     {
@@ -309,23 +309,23 @@
       "scene": "s07",
       "type": "silence",
       "kind": "para",
-      "start": 210.974,
-      "end": 211.189
+      "start": 211.894,
+      "end": 212.124
     },
     {
       "id": "s07_k05",
       "scene": "s07",
       "type": "speech",
-      "start": 211.189,
-      "end": 228.727,
+      "start": 212.124,
+      "end": 229.41,
       "text": "In practice, the negative values are unreliable. To be sure two words avoid each other, you'd need enormous amounts of text. So we usually clip negative values to zero. That version is called positive PMI, or PPMI."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 230.141,
-      "end": 237.987,
+      "start": 233.479,
+      "end": 241.212,
       "text": "Re-weight the table with PPMI, and the useless columns fade, while the informative ones stand out."
     },
     {
@@ -333,23 +333,23 @@
       "scene": "s08",
       "type": "silence",
       "kind": "pause",
-      "start": 237.987,
-      "end": 238.998
+      "start": 241.212,
+      "end": 242.08
     },
     {
       "id": "s08_k03",
       "scene": "s08",
       "type": "speech",
-      "start": 238.998,
-      "end": 254.69,
+      "start": 242.08,
+      "end": 257.546,
       "text": "In search, the same instinct gave us TF-IDF. A word counts more if it's frequent in this document but rare across the whole collection. Different formula, same spirit: reward what's informative, discount what's everywhere."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 256.021,
-      "end": 274.944,
+      "start": 258.961,
+      "end": 277.611,
       "text": "Now, one trap. PMI is biased toward rare words. \"Aardwolf\" is a rare animal that eats termites. If it shows up only a handful of times, always next to \"termites\", its PMI looks enormous, even though we have very little evidence."
     },
     {
@@ -357,15 +357,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "beat",
-      "start": 274.944,
-      "end": 275.312
+      "start": 277.611,
+      "end": 278.018
     },
     {
       "id": "s09_k03",
       "scene": "s09",
       "type": "speech",
-      "start": 275.312,
-      "end": 291.927,
+      "start": 278.018,
+      "end": 294.394,
       "text": "A common fix is to smooth the probabilities of the context words, for example by raising their counts to the power of three quarters before normalizing. Remember that three quarters. We'll meet it again inside word2vec."
     },
     {
@@ -373,15 +373,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "pause",
-      "start": 291.927,
-      "end": 292.945
+      "start": 294.394,
+      "end": 295.244
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 294.245,
-      "end": 304.399,
+      "start": 299.24,
+      "end": 309.248,
       "text": "Time to count some contexts ourselves. We'll use text8, a free sample of English Wikipedia that word-vector tutorials have used for years."
     },
     {
@@ -389,23 +389,23 @@
       "scene": "s10",
       "type": "silence",
       "kind": "beat",
-      "start": 304.399,
-      "end": 304.786
+      "start": 309.248,
+      "end": 309.592
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 304.786,
-      "end": 335.248,
+      "start": 309.592,
+      "end": 339.615,
       "text": "The first panel reads a million words and keeps the five thousand most frequent ones. Then it slides a window of two words on each side across the text, and adds one to a cell every time two words meet. That loop is the entire counting idea from this episode. It takes a little while to run, so it's a good moment to refill your coffee."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 336.564,
-      "end": 361.949,
+      "start": 341.035,
+      "end": 366.054,
       "text": "The second panel turns counts into PPMI. We divide by the total to get probabilities, compare each pair with what chance would predict, take the log, and set the negative values to zero. Notice the little power of three-quarters on the context counts. That's the smoothing that stops rare contexts from getting huge scores."
     },
     {
@@ -413,15 +413,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 361.949,
-      "end": 362.18
+      "start": 366.054,
+      "end": 366.334
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 362.18,
-      "end": 372.795,
+      "start": 366.334,
+      "end": 376.796,
       "text": "Then we normalize every row and ask for the nearest neighbors of \"music\". Before we run it, what do you expect to see?"
     },
     {
@@ -429,40 +429,66 @@
       "scene": "s11",
       "type": "silence",
       "kind": "predict",
-      "start": 372.795,
-      "end": 375.592
+      "start": 376.796,
+      "end": 379.211
     },
     {
       "id": "s11_k05",
       "scene": "s11",
       "type": "speech",
-      "start": 375.592,
-      "end": 395.438,
+      "start": 379.211,
+      "end": 398.771,
       "text": "Words from the same world should rise to the top: genres, instruments, words like \"songs\" or \"album\". Now try the experiment from the practice task. Remove the three-quarter power, run it again, and see whether rare, noisy words start creeping into the list."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 396.931,
-      "end": 409.854,
+      "start": 400.205,
+      "end": 412.942,
       "text": "Let's recap. Meaning lives in context. Counting contexts gives every word a vector. Weighting the counts with PPMI makes those vectors far more informative than raw counts."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
     },
     {
-      "id": "s12_k02",
-      "scene": "s12",
-      "type": "silence",
-      "kind": "para",
-      "start": 409.854,
-      "end": 410.087
+      "type": "section",
+      "before": "s03",
+      "start": 43.102,
+      "end": 45.602,
+      "title": "Harris, 1954",
+      "subtitle": "",
+      "index": 1,
+      "of": 3
     },
     {
-      "id": "s12_k03",
-      "scene": "s12",
-      "type": "speech",
-      "start": 410.087,
-      "end": 427.164,
-      "text": "There's still a catch. These vectors are as long as the vocabulary, and mostly zeros. Next episode, we'll squeeze them into a few hundred dense dimensions with a classic tool from linear algebra: the singular value decomposition."
+      "type": "section",
+      "before": "s08",
+      "start": 229.71,
+      "end": 232.21,
+      "title": "the",
+      "subtitle": "",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 295.544,
+      "end": 298.044,
+      "title": "Hands-on",
+      "subtitle": "",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 413.242,
+      "end": 424.442
     }
   ]
 }

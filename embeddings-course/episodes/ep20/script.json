@@ -394,17 +394,6 @@
           "id": "s12_k01",
           "type": "speech",
           "text": "Let's recap. Contextual embeddings are anisotropic: they crowd into a narrow cone, so cosines are high for everything. Frequency effects are one key cause. Post-processing, like all-but-the-top, BERT-flow and whitening, spreads the vectors out and improves similarity. But the lasting solution was to train the space for similarity directly."
-        },
-        {
-          "id": "s12_k02",
-          "type": "silence",
-          "kind": "para",
-          "sec": 0.25
-        },
-        {
-          "id": "s12_k03",
-          "type": "speech",
-          "text": "Next module: how we learned to train sentence embeddings. First stop, Sentence-BERT."
         }
       ]
     },
@@ -438,6 +427,6 @@
   ],
   "practice": "measure the average cosine between 1,000 random sentence pairs for raw mean-pooled BERT; then apply mean-centering, all-but-the-top and whitening (with and without keeping 256 dimensions) and compare STS-B scores.",
   "short": "\"Why an AI might think every sentence is similar to every other sentence.\"",
-  "word_count": 857,
+  "word_count": 845,
   "word_count_handson": 216
 }

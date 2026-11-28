@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "notes": "2–3 main topics. Each opens with a 2.5 s title card, which is also the pause between topics.",
+  "sections": [
+    {"scene": "s03", "title": "From words to vectors", "subtitle": "Vectors and one-hot encoding"},
+    {"scene": "s06", "title": "Measuring similarity", "subtitle": "Dot product and cosine"},
+    {"scene": "s11", "title": "Hands-on", "subtitle": "Cosine similarity in numpy"}
+  ]
+}

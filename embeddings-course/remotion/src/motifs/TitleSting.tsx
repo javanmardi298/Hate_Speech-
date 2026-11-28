@@ -13,7 +13,7 @@ export const TitleSting: React.FC<{ episode: number; title: string }> = ({ episo
   const outAt = end - Math.round(fps * 0.5);
   const dots = [[-1, 0.2], [-0.4, -0.5], [0.3, 0.4], [0.9, -0.2]];
   return (
-    <AbsoluteFill style={{ background: color.background, alignItems: "center", justifyContent: "center", opacity: 1 - progress(frame, outAt, fps * 0.5) }}>
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: 1 - progress(frame, outAt, fps * 0.5) }}>
       <svg width={900} height={300} style={{ position: "absolute", top: 230 }}>
         {dots.map(([x, y], i) => (
           <circle key={i} cx={450 + x * 360} cy={150 + y * 120} r={lerp(0, 12, progress(frame, i * 5, 15))} fill={i % 2 ? color.secondary : color.primary} />
