@@ -996,7 +996,7 @@ The first panel is the whole model. An embedding table with fifty numbers per wo
 
 ```python
 model = TinyLM(V=len(vocab))
-opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+opt = torch.optim.Adam(model.parameters(), lr=1e-2)
 for x, y in batches:                         # 3 previous words -> next
     loss = nn.functional.cross_entropy(model(x), y)
     opt.zero_grad(); loss.backward(); opt.step()

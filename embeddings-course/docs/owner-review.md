@@ -12,7 +12,7 @@ For each one, either change the narration in the guide (owner), or accept a note
 
 | Ep | Narration says | Real output | Option without touching narration |
 | --- | --- | --- | --- |
-| 5 | after training, the nearest words to "three" are other numbers ("two", "four", "five") | with the on-screen settings (`lr=1e-3`, default `nn.Embedding` init) the vectors barely move: `['ix', 'confused', 'struck', 'vast', 'uk']`, the same after 1 or 10 epochs | change `lr=1e-3` to `lr=1e-2` in the panel (code only; the narration does not mention the learning rate). See "Ep 5 test" below |
+| 5 | the nearest words to "three" are other numbers | **fixed in code** (`lr=1e-2`, see CHANGELOG): `five, four, six, eight, seven` | none needed; please confirm |
 | 6 | the small window "typically" gives other animals for "wolf" | CBOW w=2: `frog, robe, eyed, bearded, pink`; skip-gram w=2: `howlin, halfdan, bionic, eyed, sexy` | the narration hedges; consider "london" or "running" (named in the narration) as the on-screen word, or soften to "sometimes" |
 | 8 | "fashion" relates to neither ice nor steam, so its difference should be small | GloVe-100: `fashion  ice 0.32  steam 0.09  diff +0.22` (the largest of the four) | use `glove-wiki-gigaword-300`, or replace "fashion" by a probe you verify; the text8 ratio cell (extras) gives the count-based view |
 | 9 | the SVD and skip-gram scores "usually land in the same neighborhood" | `SVD 0.453` vs `skip-gram 0.721` on WordSim-353 (same 5,000 words) | none honest: the gap is real at this corpus size. Suggest narration: "skip-gram usually wins here, but the settings can narrow the gap" |

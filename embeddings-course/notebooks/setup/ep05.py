@@ -10,7 +10,7 @@ idx = {w: i for i, w in enumerate(vocab)}
 _ids = torch.tensor([idx.get(w, -1) for w in _words])
 _win = _ids.unfold(0, 4, 1)                  # 3 words in, the 4th out
 _win = _win[(_win >= 0).all(dim=1)]           # only windows of known words
-EPOCHS, BATCH = (1 if QUICK else 5), 512
+EPOCHS, BATCH = (1 if QUICK else 2), 512
 
 
 def _batches():
