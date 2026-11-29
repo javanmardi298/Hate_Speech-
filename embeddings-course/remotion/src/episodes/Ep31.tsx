@@ -51,7 +51,7 @@ const S04 = custom((f, at) => {
         <polyline points={pts.map(([d, m]) => `${X(d)},${Y(m)}`).join(" ")} fill="none" stroke={C.primary} strokeWidth={5} strokeDasharray={2000} strokeDashoffset={2000 * (1 - progress(f, at("there's a breaking point"), 40))} />
         {pts.map(([d, m], i) => <circle key={i} cx={X(d)} cy={Y(m)} r={12} fill={C.secondary} opacity={fade(f, at("there's a breaking point") + 20 + i * 10, 12)} />)}
       </svg>
-      {pts.map(([d, m, l], i) => <div key={l} style={{ position: "absolute", left: X(d) - 80, top: Y(m) - 70, fontSize: size.minText, color: C.text, opacity: fade(f, at("there's a breaking point") + 20 + i * 10, 12) }}>{l}</div>)}
+      {pts.map(([d, m, l], i) => <div key={l} style={{ position: "absolute", left: X(d) + 26, top: Y(m) - 4, fontSize: size.minText, color: C.text, opacity: fade(f, at("there's a breaking point") + 20 + i * 10, 12) }}>{l}</div>)}
       <div style={{ position: "absolute", left: 1100, top: 800, fontSize: size.minText, color: C.muted }}>dimension (log scale)</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 880, textAlign: "center", fontSize: size.label, color: C.secondary, opacity: fade(f, at("The web is far bigger"), 15) }}>the web is far bigger</div>
     </div>
@@ -147,20 +147,20 @@ const S13 = notebookWith(() => {
   const group = (name: string, v: number[], x: number) => {
     const mx = Math.max(...v.map(Math.abs), 1e-6);
     return (
-      <div style={{ position: "absolute", left: x, top: 260, width: 280 }}>
-        <div style={{ height: 300, display: "flex", alignItems: "flex-end", gap: 16 }}>{v.map((s, i) => <div key={i} style={{ width: 80, height: 280 * (Math.abs(s) / mx) * progress(f, a + i * 6, 20), background: i ? C.primary : C.negative, borderRadius: "8px 8px 0 0" }} />)}</div>
+      <div style={{ position: "absolute", left: x, top: 850, width: 280 }}>
+        <div style={{ height: 140, display: "flex", alignItems: "flex-end", gap: 16 }}>{v.map((s, i) => <div key={i} style={{ width: 80, height: 130 * (Math.abs(s) / mx) * progress(f, a + i * 6, 20), background: i ? C.primary : C.negative, borderRadius: "8px 8px 0 0" }} />)}</div>
         <div style={{ marginTop: 12, fontSize: 30, color: C.text }}>{name}</div>
       </div>
     );
   };
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans, opacity: fade(f, a, 15) }}>
-      {bi.length === 2 && group("bi-encoder", bi, 1240)}
-      {ce.length === 2 && group("cross-encoder", ce, 1560)}
-      <div style={{ position: "absolute", left: 1240, top: 660, fontSize: 28, color: C.muted }}>red: “causes” · teal: “does not cause”</div>
+      {bi.length === 2 && group("bi-encoder", bi, 1000)}
+      {ce.length === 2 && group("cross-encoder", ce, 1320)}
+      <div style={{ position: "absolute", left: 1640, top: 900, width: 260, fontSize: 28, color: C.muted }}>red: “causes” · teal: “does not cause”</div>
     </div>
   );
-});
+}, { width: 1840 });
 
 export const ep31: EpisodeDefinition = {
   scenes: { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06, s07: S07, s08: S08, s09: S09, s10: S10, s11: S11, s12: S12, s13: S13 },
