@@ -74,7 +74,7 @@ const S05 = custom((f, at) => {
         ))}
         {path.slice(1).map((p, k) => { const t = progress(f, go + k * 14, 14); return <line key={k} x1={path[k][0]} y1={path[k][1]} x2={lerp(path[k][0], p[0], t)} y2={lerp(path[k][1], p[1], t)} stroke={C.secondary} strokeWidth={6} />; })}
       </svg>
-      {[["highways", 240], ["", 520], ["local streets", 800]].map(([l, y]) => <div key={y as number} style={{ position: "absolute", left: 1780, top: (y as number) - 22, fontSize: size.minText, color: C.muted, opacity: fade(f, at("highways and local streets"), 15) }}>{l}</div>)}
+      {[["highways", 240], ["", 520], ["local streets", 800]].map(([l, y]) => <div key={y as number} style={{ position: "absolute", left: 1440, width: 420, textAlign: "right", top: (y as number) - 62, fontSize: size.minText, color: C.muted, opacity: fade(f, at("highways and local streets"), 15) }}>{l}</div>)}
     </div>
   );
 });

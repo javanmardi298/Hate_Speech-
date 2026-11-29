@@ -1,119 +1,130 @@
 {
   "episode": 25,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1025,
-  "total_sec": 468.172,
-  "speech_sec": 398.938,
+  "total_sec": 520.984,
+  "speech_sec": 451.75,
   "words": 877,
-  "wpm": 131.9,
+  "wpm": 116.5,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 23.445,
+      "end": 27.538,
       "lead_in": 1.105
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 23.445,
-      "end": 40.838,
+      "start": 27.538,
+      "end": 48.848,
       "lead_in": 1.172
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 43.338,
-      "end": 74.742,
+      "start": 51.348,
+      "end": 87.84,
       "lead_in": 1.115
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 74.742,
-      "end": 104.815,
+      "start": 87.84,
+      "end": 121.253,
       "lead_in": 1.192
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 104.815,
-      "end": 159.923,
+      "start": 121.253,
+      "end": 179.542,
       "lead_in": 1.45
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 159.923,
-      "end": 185.792,
+      "start": 179.542,
+      "end": 205.919,
       "lead_in": 1.035
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 188.292,
-      "end": 241.186,
+      "start": 208.419,
+      "end": 268.887,
       "lead_in": 1.281
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 241.186,
-      "end": 266.797,
+      "start": 268.887,
+      "end": 302.908,
       "lead_in": 1.281
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 266.797,
-      "end": 283.458,
+      "start": 302.908,
+      "end": 321.38,
       "lead_in": 1.35
     },
     {
       "id": "s10",
       "kind": "scene",
-      "start": 283.458,
-      "end": 303.106,
+      "start": 321.38,
+      "end": 344.283,
       "lead_in": 1.057
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 305.606,
-      "end": 330.027,
+      "start": 346.783,
+      "end": 371.12,
       "lead_in": 1.004
     },
     {
       "id": "s12",
       "kind": "notebook",
-      "start": 330.027,
-      "end": 386.534,
+      "start": 371.12,
+      "end": 430.223,
       "lead_in": 1.019
     },
     {
       "id": "s13",
       "kind": "notebook",
-      "start": 386.534,
-      "end": 418.017,
+      "start": 430.223,
+      "end": 462.832,
       "lead_in": 1.16
     },
     {
       "id": "s14",
       "kind": "recap",
-      "start": 418.017,
-      "end": 438.172,
+      "start": 462.832,
+      "end": 490.984,
       "lead_in": 1.205
     },
     {
       "id": "s15",
       "kind": "end_screen",
-      "start": 448.172,
-      "end": 468.172,
+      "start": 500.984,
+      "end": 520.984,
       "lead_in": 20.0
     }
   ],
@@ -123,7 +134,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.605,
-      "end": 19.161,
+      "end": 21.825,
       "text": "Imagine a billion documents, each stored as seven hundred and sixty-eight numbers. For every search, you could compare the query with all billion vectors. That's close to a trillion multiplications per query."
     },
     {
@@ -131,31 +142,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 19.161,
-      "end": 19.506
+      "start": 21.825,
+      "end": 22.17
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 19.506,
-      "end": 23.145,
+      "start": 22.17,
+      "end": 27.238,
       "text": "Real systems answer in milliseconds. They cheat... cleverly."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 24.617,
-      "end": 40.538,
+      "start": 28.71,
+      "end": 48.548,
       "text": "Last time, we looked at what to store: one vector, many vectors, or sparse vectors. Today: how to search them fast. Approximate nearest-neighbor search, the graph method called HNSW, product quantization, and the FAISS library."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 44.453,
-      "end": 61.284,
+      "start": 52.463,
+      "end": 72.894,
       "text": "Finding the exact nearest neighbors means comparing against everything. So large systems settle for approximate nearest neighbors, or ANN: methods that find most of the true nearest neighbors while examining only a tiny fraction of the collection."
     },
     {
@@ -163,23 +174,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 61.284,
-      "end": 61.705
+      "start": 72.894,
+      "end": 73.315
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 61.705,
-      "end": 74.442,
+      "start": 73.315,
+      "end": 87.54,
       "text": "The quality measure is recall. Of the true ten nearest neighbors, how many did the method find? Every ANN method is a trade-off between recall, speed and memory."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 75.934,
-      "end": 99.588,
+      "start": 89.032,
+      "end": 115.864,
       "text": "The first classic trick is clustering. Group all the vectors into, say, a few thousand clusters with k-means. At search time, find the clusters closest to the query, and search only inside them. This is called an inverted file index, or IVF, borrowing the idea of an inverted index from keyword search."
     },
     {
@@ -187,23 +198,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 99.588,
-      "end": 99.966
+      "start": 115.864,
+      "end": 116.242
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 99.966,
-      "end": 104.515,
+      "start": 116.242,
+      "end": 120.953,
       "text": "Search more clusters for better recall, fewer for more speed."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 106.265,
-      "end": 118.092,
+      "start": 122.703,
+      "end": 137.615,
       "text": "The second trick, and today the most widely used, is a graph: HNSW, short for Hierarchical Navigable Small World graphs, by Yury Malkov and Dmitry Yashunin."
     },
     {
@@ -211,15 +222,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 118.092,
-      "end": 118.448
+      "start": 137.615,
+      "end": 137.971
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 118.448,
-      "end": 137.553,
+      "start": 137.971,
+      "end": 156.438,
       "text": "Each vector is a node, linked to some of its nearest neighbors. Searching is greedy. Start somewhere, move to whichever neighbor is closer to the query, and repeat until nothing is closer. On its own, that can be slow, or get stuck."
     },
     {
@@ -227,23 +238,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "para",
-      "start": 137.553,
-      "end": 137.788
+      "start": 156.438,
+      "end": 156.673
     },
     {
       "id": "s05_k05",
       "scene": "s05",
       "type": "speech",
-      "start": 137.788,
-      "end": 159.623,
+      "start": 156.673,
+      "end": 179.242,
       "text": "So HNSW builds several layers, like a map with highways and local streets. The top layer has few nodes and long links. Each lower layer has more nodes and shorter links. A search starts at the top, makes big jumps, then drops down layer by layer to refine."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 160.958,
-      "end": 184.612,
+      "start": 180.577,
+      "end": 204.739,
       "text": "Its key settings control how many links each node keeps and how widely the search explores. Turn them up for higher recall, at the cost of memory and time. HNSW is fast and accurate, but it keeps the full vectors, plus the graph, in memory. At billions of vectors, that gets expensive."
     },
     {
@@ -251,15 +262,15 @@
       "scene": "s06",
       "type": "silence",
       "kind": "pause",
-      "start": 184.612,
-      "end": 185.492
+      "start": 204.739,
+      "end": 205.619
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 189.573,
-      "end": 215.957,
+      "start": 209.7,
+      "end": 239.357,
       "text": "That's where compression comes in. Product quantization, from Hervé Jégou, Matthijs Douze and Cordelia Schmid, splits each vector into chunks: say, ninety-six chunks of eight numbers. For each chunk position, it learns a small codebook of two hundred and fifty-six typical chunks. Then each chunk is stored as just the ID of its closest codebook entry. One byte."
     },
     {
@@ -267,23 +278,23 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 215.957,
-      "end": 216.322
+      "start": 239.357,
+      "end": 239.722
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 216.322,
-      "end": 240.886,
+      "start": 239.722,
+      "end": 268.587,
       "text": "A vector of seven hundred and sixty-eight standard floating-point numbers takes three thousand and seventy-two bytes. With this setting, it takes ninety-six: thirty-two times smaller. Distances can be computed directly on the codes using small lookup tables. You lose some accuracy, which is often recovered by re-checking the top results with the full vectors."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 242.467,
-      "end": 258.388,
+      "start": 270.168,
+      "end": 292.362,
       "text": "FAISS, the library from Meta's AI research team, implements all of these and lets you combine them: exact search, clustering, graphs and quantization, on CPUs or GPUs. Its original paper demonstrated billion-scale search on GPUs."
     },
     {
@@ -291,31 +302,31 @@
       "scene": "s08",
       "type": "silence",
       "kind": "beat",
-      "start": 258.388,
-      "end": 258.764
+      "start": 292.362,
+      "end": 292.738
     },
     {
       "id": "s08_k03",
       "scene": "s08",
       "type": "speech",
-      "start": 258.764,
-      "end": 266.497,
+      "start": 292.738,
+      "end": 302.608,
       "text": "Most vector databases build on the same ideas, and add filtering, updates, and distribution across many machines."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 268.147,
-      "end": 283.158,
+      "start": 304.258,
+      "end": 321.08,
       "text": "One practical tip from episode two pays off here. If your embeddings are normalized to length one, searching by largest dot product and searching by cosine are the same thing. That simplifies everything."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 284.515,
-      "end": 301.801,
+      "start": 322.437,
+      "end": 342.978,
       "text": "A common mistake: evaluating retrieval quality with exact search, then deploying approximate search with default settings, and never checking what was lost. Always measure ANN recall on your own data, and tune the settings for your speed budget."
     },
     {
@@ -323,15 +334,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "pause",
-      "start": 301.801,
-      "end": 302.806
+      "start": 342.978,
+      "end": 343.983
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 306.61,
-      "end": 312.069,
+      "start": 347.787,
+      "end": 353.581,
       "text": "Let's measure the trade-off with FAISS, on a million real embedding vectors."
     },
     {
@@ -339,23 +350,23 @@
       "scene": "s11",
       "type": "silence",
       "kind": "beat",
-      "start": 312.069,
-      "end": 312.441
+      "start": 353.581,
+      "end": 353.953
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 312.441,
-      "end": 329.727,
+      "start": 353.953,
+      "end": 370.82,
       "text": "The first panel builds the exact answer: a flat index that compares every query with every vector. It's slow, but it gives us the true top ten for each query, which we need in order to measure recall."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 331.046,
-      "end": 356.975,
+      "start": 372.139,
+      "end": 400.631,
       "text": "The second panel builds an HNSW graph with thirty-two links per node. A small detail: this index measures ordinary distance, not cosine, but because our vectors are normalized, the ranking comes out the same. Then we search three times, letting each search explore more of the graph, and print recall at ten and the time per query."
     },
     {
@@ -363,15 +374,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "para",
-      "start": 356.975,
-      "end": 357.213
+      "start": 400.631,
+      "end": 400.869
     },
     {
       "id": "s12_k03",
       "scene": "s12",
       "type": "speech",
-      "start": 357.213,
-      "end": 366.311,
+      "start": 400.869,
+      "end": 409.752,
       "text": "Predict the shape before you run it. As the exploration grows, what happens to recall, and what happens to time?"
     },
     {
@@ -379,31 +390,31 @@
       "scene": "s12",
       "type": "silence",
       "kind": "predict",
-      "start": 366.311,
-      "end": 368.948
+      "start": 409.752,
+      "end": 412.389
     },
     {
       "id": "s12_k05",
       "scene": "s12",
       "type": "speech",
-      "start": 368.948,
-      "end": 386.234,
+      "start": 412.389,
+      "end": 429.923,
       "text": "Both go up. Recall climbs quickly toward one, then flattens, while the time keeps growing. Somewhere on that curve is the setting that fits your budget, and finding it is the whole job of tuning an ANN index."
     },
     {
       "id": "s13_k01",
       "scene": "s13",
       "type": "speech",
-      "start": 387.694,
-      "end": 417.717,
+      "start": 431.383,
+      "end": 462.532,
       "text": "The last panel builds the compressed alternative: a thousand and twenty-four clusters, with product-quantized codes of ninety-six bytes per vector. It needs a training step to learn the clusters and the codebooks, and it uses a fraction of the memory. Measure its recall the same way, and you'll see what the compression costs. Then raise the number of cells it searches, and watch recall come back."
     },
     {
       "id": "s14_k01",
       "scene": "s14",
       "type": "speech",
-      "start": 419.222,
-      "end": 437.872,
+      "start": 464.037,
+      "end": 490.684,
       "text": "Let's recap. Exact search doesn't scale, so we use approximate nearest neighbors, trading a little recall for huge speed-ups. Clustering limits where we search. HNSW navigates a layered graph. Product quantization compresses vectors dramatically. FAISS and vector databases combine these pieces."
     }
   ],
@@ -416,37 +427,37 @@
     {
       "type": "section",
       "before": "s03",
-      "start": 40.838,
-      "end": 43.338,
-      "title": "recall@10",
-      "subtitle": "",
+      "start": 48.848,
+      "end": 51.348,
+      "title": "Approximate search",
+      "subtitle": "Clusters and graphs",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
       "before": "s07",
-      "start": 185.792,
-      "end": 188.292,
-      "title": "3,072 bytes",
-      "subtitle": "",
+      "start": 205.919,
+      "end": 208.419,
+      "title": "Compression",
+      "subtitle": "Product quantization and FAISS",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
       "before": "s11",
-      "start": 303.106,
-      "end": 305.606,
+      "start": 344.283,
+      "end": 346.783,
       "title": "Hands-on",
-      "subtitle": "",
+      "subtitle": "FAISS on a million vectors",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 438.172,
-      "end": 448.172
+      "start": 490.984,
+      "end": 500.984
     }
   ]
 }

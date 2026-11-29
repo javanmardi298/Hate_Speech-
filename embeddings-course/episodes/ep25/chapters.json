@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Cold open",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "recall@10",
+      "title": "Approximate search",
       "role": "beat1"
     },
     {
-      "scene": "s05",
-      "title": "A layered graph: the top",
-      "role": "beat2"
-    },
-    {
       "scene": "s07",
-      "title": "3,072 bytes",
-      "role": "beat3"
+      "title": "Compression",
+      "role": "beat2"
     },
     {
       "scene": "s10",
@@ -33,7 +28,7 @@
     },
     {
       "scene": "s14",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]
