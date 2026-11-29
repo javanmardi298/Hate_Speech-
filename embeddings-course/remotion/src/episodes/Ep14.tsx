@@ -82,7 +82,7 @@ const S06 = custom((f, at) => {
 
 const S07 = custom((f, at) => {
   const years = ["1850", "1900", "1990"];
-  const words: [string, [number, number][], string][] = [["broadcast", [[0.2, 0.75], [0.5, 0.5], [0.8, 0.2]], C.primary], ["awful", [[0.25, 0.25], [0.45, 0.5], [0.75, 0.8]], C.secondary]];
+  const words: [string, [number, number][], string][] = [["broadcast", [[0.2, 0.75], [0.5, 0.36], [0.6, 0.3]], C.primary], ["awful", [[0.25, 0.25], [0.4, 0.64], [0.7, 0.78]], C.secondary]];
   const anchors: [string, number, number, string][] = [["seed, sow", 0.12, 0.88, "sowing seeds"], ["radio, television", 0.82, 0.1, "radio and television"], ["awe-inspiring", 0.15, 0.12, "awe-inspiring"], ["terrible", 0.8, 0.9, "terrible"]];
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>

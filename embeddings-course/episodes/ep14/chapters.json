@@ -3,22 +3,22 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Or near money and loan?",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "bank",
+      "title": "Many senses",
       "role": "beat1"
     },
     {
       "scene": "s05",
-      "title": "animal",
+      "title": "Breadth and hierarchy",
       "role": "beat2"
     },
     {
       "scene": "s07",
-      "title": "1850",
+      "title": "Meanings change",
       "role": "beat3"
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "scene": "s12",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]

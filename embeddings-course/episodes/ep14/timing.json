@@ -1,105 +1,116 @@
 {
   "episode": 14,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1014,
-  "total_sec": 456.468,
-  "speech_sec": 384.838,
+  "total_sec": 502.703,
+  "speech_sec": 431.073,
   "words": 846,
-  "wpm": 131.9,
+  "wpm": 117.8,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 21.803,
+      "end": 19.934,
       "lead_in": 1.258
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 21.803,
-      "end": 42.68,
+      "start": 19.934,
+      "end": 45.777,
       "lead_in": 1.017
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 45.18,
-      "end": 96.241,
+      "start": 48.277,
+      "end": 105.687,
       "lead_in": 1.215
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 96.241,
-      "end": 121.068,
+      "start": 105.687,
+      "end": 133.08,
       "lead_in": 1.233
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 121.068,
-      "end": 147.512,
+      "start": 135.58,
+      "end": 165.443,
       "lead_in": 1.125
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 147.512,
-      "end": 193.667,
+      "start": 165.443,
+      "end": 216.494,
       "lead_in": 1.35
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 196.167,
-      "end": 243.816,
+      "start": 218.994,
+      "end": 276.307,
       "lead_in": 1.43
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 243.816,
-      "end": 255.031,
+      "start": 276.307,
+      "end": 290.335,
       "lead_in": 1.362
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 255.031,
-      "end": 277.131,
+      "start": 290.335,
+      "end": 317.979,
       "lead_in": 1.124
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 279.631,
-      "end": 335.9,
+      "start": 317.979,
+      "end": 375.891,
       "lead_in": 1.185
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 335.9,
-      "end": 407.288,
+      "start": 375.891,
+      "end": 448.532,
       "lead_in": 1.123
     },
     {
       "id": "s12",
       "kind": "recap",
-      "start": 407.288,
-      "end": 422.868,
+      "start": 448.532,
+      "end": 469.103,
       "lead_in": 1.178
     },
     {
       "id": "s13",
       "kind": "end_screen",
-      "start": 436.468,
-      "end": 456.468,
+      "start": 482.703,
+      "end": 502.703,
       "lead_in": 20.0
     }
   ],
@@ -109,7 +120,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.758,
-      "end": 12.946,
+      "end": 11.3,
       "text": "Where should the word \"bank\" go on the map? Near \"river\" and \"shore\"? Or near \"money\" and \"loan\"?"
     },
     {
@@ -117,31 +128,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 12.946,
-      "end": 13.315
+      "start": 11.3,
+      "end": 11.669
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 13.315,
-      "end": 21.503,
+      "start": 11.669,
+      "end": 19.634,
       "text": "A static embedding gives it exactly one point, so it ends up somewhere in between. Close to neither."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 22.82,
-      "end": 42.38,
+      "start": 20.951,
+      "end": 45.477,
       "text": "So far, every word got exactly one vector. Today, three ways that assumption breaks: words with several meanings, concepts that form hierarchies, and meanings that change over time. Researchers built clever fixes for each, and those fixes set the stage for contextual embeddings."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 46.395,
-      "end": 56.403,
+      "start": 49.492,
+      "end": 61.962,
       "text": "First, polysemy: one word, several meanings. A static vector for \"bank\" averages all its uses, weighted by how often each meaning appears."
     },
     {
@@ -149,15 +160,15 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 56.403,
-      "end": 56.86
+      "start": 61.962,
+      "end": 62.419
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 56.86,
-      "end": 86.428,
+      "start": 62.419,
+      "end": 95.149,
       "text": "One family of fixes learns several vectors per word. In two thousand ten, Joseph Reisinger and Raymond Mooney clustered the contexts in which a word appears and built one vector per cluster. Later models, like the multi-sense skip-gram of Arvind Neelakantan and colleagues, did the clustering during training: for each occurrence, pick the sense whose vector best matches the context, and update only that sense."
     },
     {
@@ -165,23 +176,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 86.428,
-      "end": 86.843
+      "start": 95.149,
+      "end": 95.564
     },
     {
       "id": "s03_k05",
       "scene": "s03",
       "type": "speech",
-      "start": 86.843,
-      "end": 95.941,
+      "start": 95.564,
+      "end": 105.387,
       "text": "Another family links vectors to a dictionary of senses, like WordNet, so that every listed sense gets its own vector."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 97.474,
-      "end": 119.764,
+      "start": 106.92,
+      "end": 131.776,
       "text": "These approaches worked, but they raised hard questions. How many senses does a word have? Dictionaries disagree. And any system using sense vectors first had to decide which sense was meant. In the next module, contextual models solve this more elegantly: they compute a fresh vector for every occurrence."
     },
     {
@@ -189,23 +200,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "pause",
-      "start": 119.764,
-      "end": 120.768
+      "start": 131.776,
+      "end": 132.78
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 122.193,
-      "end": 147.212,
+      "start": 136.705,
+      "end": 165.143,
       "text": "Second: a point can't express breadth. \"Animal\" is a broader concept than \"dog\". In two thousand fifteen, Luke Vilnis and Andrew McCallum represented each word as a Gaussian: a fuzzy cloud with a center and a spread. General words get wide clouds, specific words get narrow ones, and specific clouds can sit inside general ones."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 148.862,
-      "end": 164.328,
+      "start": 166.793,
+      "end": 182.247,
       "text": "Some data is shaped like a tree. Think of a taxonomy: animal, mammal, dog, terrier. The number of nodes grows exponentially as you go down, and in flat space you run out of room."
     },
     {
@@ -213,15 +224,15 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 164.328,
-      "end": 164.738
+      "start": 182.247,
+      "end": 182.657
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 164.738,
-      "end": 192.486,
+      "start": 182.657,
+      "end": 215.313,
       "text": "In two thousand seventeen, Maximilian Nickel and Douwe Kiela embedded hierarchies in hyperbolic space. You can picture it as a disk where distances grow rapidly toward the edge, so there's exponentially more room near the boundary. Trees fit naturally. They reported that a handful of hyperbolic dimensions could represent a large hierarchy, like WordNet's nouns, better than far more flat dimensions."
     },
     {
@@ -229,15 +240,15 @@
       "scene": "s06",
       "type": "silence",
       "kind": "pause",
-      "start": 192.486,
-      "end": 193.367
+      "start": 215.313,
+      "end": 216.194
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 197.597,
-      "end": 221.706,
+      "start": 220.424,
+      "end": 250.001,
       "text": "Third: meanings change. If you train separate embeddings on books from different decades, you can watch words move. In two thousand sixteen, William Hamilton, Jure Leskovec and Dan Jurafsky did exactly that with historical text. \"Broadcast\" moved from the neighborhood of sowing seeds to radio and television. \"Awful\" moved from \"awe-inspiring\" to \"terrible\"."
     },
     {
@@ -245,31 +256,31 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 221.706,
-      "end": 222.136
+      "start": 250.001,
+      "end": 250.431
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 222.136,
-      "end": 243.516,
+      "start": 250.431,
+      "end": 276.007,
       "text": "There's a technical catch. Each decade's space comes out in an arbitrary orientation, so you can't compare coordinates directly. They aligned the spaces with a rotation that best matches the words they share, called orthogonal Procrustes. Remember that rotation. It's the key tool in the next episode."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 245.178,
-      "end": 254.731,
+      "start": 277.669,
+      "end": 290.035,
       "text": "With aligned spaces, they proposed two statistical laws. Frequent words change meaning more slowly. And words with more senses change faster."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 256.155,
-      "end": 275.715,
+      "start": 291.459,
+      "end": 316.563,
       "text": "The common mistake is assuming these richer representations replaced simple vectors everywhere. Mostly, they didn't. They shine on specific problems: hierarchies, deciding which sense is meant, studying language change. For general use, simple vectors plus context won out, as we'll see next module."
     },
     {
@@ -277,15 +288,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "pause",
-      "start": 275.715,
-      "end": 276.831
+      "start": 316.563,
+      "end": 317.679
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 280.816,
-      "end": 286.275,
+      "start": 319.164,
+      "end": 325.256,
       "text": "Let's catch words changing meaning, with two word2vec models and one rotation."
     },
     {
@@ -293,15 +304,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "beat",
-      "start": 286.275,
-      "end": 286.655
+      "start": 325.256,
+      "end": 325.636
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 286.655,
-      "end": 312.584,
+      "start": 325.636,
+      "end": 351.901,
       "text": "In the first panel, we train two models on the same kind of text from two periods: earlier news and later news. Same settings, same seed. But each model starts from random numbers, so their axes point in arbitrary directions. You can't compare a word's vector in one space with its vector in the other. Not yet."
     },
     {
@@ -309,23 +320,23 @@
       "scene": "s10",
       "type": "silence",
       "kind": "para",
-      "start": 312.584,
-      "end": 312.855
+      "start": 351.901,
+      "end": 352.172
     },
     {
       "id": "s10_k05",
       "scene": "s10",
       "type": "speech",
-      "start": 312.855,
-      "end": 335.6,
+      "start": 352.172,
+      "end": 375.591,
       "text": "That's what orthogonal Procrustes is for. We take the words both models know, stack their vectors, and solve for the single rotation that best lines up the old space with the new one. It can rotate, but not stretch, so the distances inside each space stay exactly as they were."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 337.023,
-      "end": 349.76,
+      "start": 377.014,
+      "end": 389.752,
       "text": "The second panel measures, for every shared word, how far its rotated old vector sits from its new vector, and prints the twenty words that moved the most."
     },
     {
@@ -333,15 +344,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 349.76,
-      "end": 350.042
+      "start": 389.752,
+      "end": 390.034
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 350.042,
-      "end": 356.41,
+      "start": 390.034,
+      "end": 394.653,
       "text": "Before you look, what kinds of words do you think will top that list?"
     },
     {
@@ -349,15 +360,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "predict",
-      "start": 356.41,
-      "end": 358.576
+      "start": 394.653,
+      "end": 396.819
     },
     {
       "id": "s11_k05",
       "scene": "s11",
       "type": "speech",
-      "start": 358.576,
-      "end": 378.136,
+      "start": 396.819,
+      "end": 418.914,
       "text": "Typically you'll see two kinds. Real changes, like technology words that picked up new meanings. And noise: rare words whose vectors were never stable in the first place. That's a well-known trap in this research. Frequency and randomness can look like meaning change."
     },
     {
@@ -365,15 +376,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 378.136,
-      "end": 378.369
+      "start": 418.914,
+      "end": 419.147
     },
     {
       "id": "s11_k07",
       "scene": "s11",
       "type": "speech",
-      "start": 378.369,
-      "end": 399.749,
+      "start": 419.147,
+      "end": 441.263,
       "text": "So the notebook adds a control: train two models on the same period with different seeds, align them, and see which words \"move\" anyway. Those words aren't changing meaning; they're just unstable. A word only counts as a real change if it moves much more than that."
     },
     {
@@ -381,23 +392,23 @@
       "scene": "s11",
       "type": "silence",
       "kind": "beat",
-      "start": 399.749,
-      "end": 400.165
+      "start": 441.263,
+      "end": 441.679
     },
     {
       "id": "s11_k09",
       "scene": "s11",
       "type": "speech",
-      "start": 400.165,
-      "end": 406.988,
+      "start": 441.679,
+      "end": 448.232,
       "text": "Pick a word you suspect has changed, perhaps \"cloud\" or \"stream\", and check it yourself."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 408.466,
-      "end": 422.568,
+      "start": 449.71,
+      "end": 468.803,
       "text": "Let's recap. One vector per word blurs multiple meanings, can't express breadth, and ignores time. Multi-sense vectors, Gaussian and hyperbolic embeddings, and aligned historical embeddings each tackle one of these problems."
     }
   ],
@@ -410,37 +421,37 @@
     {
       "type": "section",
       "before": "s03",
-      "start": 42.68,
-      "end": 45.18,
-      "title": "bank",
-      "subtitle": "",
+      "start": 45.777,
+      "end": 48.277,
+      "title": "Many senses",
+      "subtitle": "One word, several vectors",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
-      "before": "s07",
-      "start": 193.667,
-      "end": 196.167,
-      "title": "1850",
-      "subtitle": "",
+      "before": "s05",
+      "start": 133.08,
+      "end": 135.58,
+      "title": "Breadth and hierarchy",
+      "subtitle": "Gaussian and hyperbolic embeddings",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
-      "before": "s10",
-      "start": 277.131,
-      "end": 279.631,
-      "title": "Hands-on",
-      "subtitle": "",
+      "before": "s07",
+      "start": 216.494,
+      "end": 218.994,
+      "title": "Meanings change",
+      "subtitle": "Aligned historical embeddings",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 422.868,
-      "end": 436.468
+      "start": 469.103,
+      "end": 482.703
     }
   ]
 }
