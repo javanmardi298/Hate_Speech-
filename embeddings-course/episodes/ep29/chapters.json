@@ -3,22 +3,22 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Cold open",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
-      "scene": "s03",
-      "title": "memory",
+      "scene": "s04",
+      "title": "Shorter vectors",
       "role": "beat1"
     },
     {
-      "scene": "s05",
-      "title": "dimensions: 256",
+      "scene": "s07",
+      "title": "Fewer bits",
       "role": "beat2"
     },
     {
-      "scene": "s08",
-      "title": "binary alone ≈ 92.5%",
+      "scene": "s09",
+      "title": "Faster models",
       "role": "beat3"
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "scene": "s13",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]

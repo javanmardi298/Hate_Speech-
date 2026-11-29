@@ -44,7 +44,7 @@ const S04 = custom((f, at) => {
 const S05 = custom((f, at) => (
   <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
     <div style={{ position: "absolute", left: 200, top: 260, width: 640, padding: "28px 30px", borderRadius: 16, border: `2px solid ${C.panelBorder}`, background: C.panel, fontFamily: font.mono, fontSize: 38, color: C.text, opacity: fade(f, 0, 15) }}>{"{ model: \"…-3-large\","}<br />{"  "}<span style={{ color: C.secondary }}>dimensions: 256</span>{" }"}</div>
-    {[["3-large · 256 dims", 0.66, C.primary], ["ada-002 · 1,536 dims", 0.61, C.muted]].map(([l, h, c], i) => (
+    {[["3-large · 256 dims", 0.66, C.primary], ["ada-002 · 1,536", 0.61, C.muted]].map(([l, h, c], i) => (
       <React.Fragment key={l as string}>
         <div style={{ position: "absolute", left: 1050 + i * 330, top: 720 - 500 * (h as number) * progress(f, at("still beat the previous generation") + i * 10, 25), width: 200, height: 500 * (h as number) * progress(f, at("still beat the previous generation") + i * 10, 25), background: c as string, borderRadius: "10px 10px 0 0" }} />
         <div style={{ position: "absolute", left: 990 + i * 330, width: 320, textAlign: "center", top: 740, fontSize: size.minText, color: C.text }}>{l}</div>
@@ -68,8 +68,8 @@ const S07 = custom((f, at) => {
         <circle cx={800 + 0.86 * 500} cy={300} r={12} fill={C.secondary} />
       </svg>
       <div style={{ position: "absolute", left: 800, top: 340, fontSize: size.minText, color: C.secondary, opacity: s8 }}>8 bits · 256 levels · 4× smaller</div>
-      <div style={{ position: "absolute", left: 1450, top: 255, width: 160, padding: "16px 0", textAlign: "center", borderRadius: 14, border: `3px solid ${C.tertiary}`, fontFamily: font.mono, fontSize: 60, color: C.tertiary, opacity: s1 }}>+ → 1</div>
-      <div style={{ position: "absolute", left: 1450, top: 370, fontSize: size.minText, color: C.tertiary, opacity: s1 }}>1 bit · 32× smaller</div>
+      <div style={{ position: "absolute", left: 1450, top: 255, width: 280, whiteSpace: "nowrap", padding: "16px 0", textAlign: "center", borderRadius: 14, border: `3px solid ${C.tertiary}`, fontFamily: font.mono, fontSize: 60, color: C.tertiary, opacity: s1 }}>+ → 1</div>
+      <div style={{ position: "absolute", left: 1450, top: 390, fontSize: size.minText, color: C.tertiary, opacity: s1 }}>1 bit · 32× smaller</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 560, textAlign: "center", fontFamily: font.mono, fontSize: 56, color: C.text, opacity: fade(f, at("Binary quantization"), 15) }}>32 bits → 8 bits → 1 bit</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 700, textAlign: "center", fontSize: size.label, color: C.primary, opacity: fade(f, at("counting the bits that differ"), 15) }}>compare = count differing bits (very fast)</div>
     </div>
