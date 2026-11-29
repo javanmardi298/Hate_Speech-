@@ -1,0 +1,399 @@
+1
+00:00:04,711 --> 00:00:09,230
+This is a co-occurrence table for fifty
+thousand words.
+
+2
+00:00:09,230 --> 00:00:13,995
+Two and a half billion cells. Almost all
+of them are zero.
+
+3
+00:00:14,452 --> 00:00:20,481
+Somewhere inside this mostly empty table
+is a compact picture of meaning.
+
+4
+00:00:20,481 --> 00:00:22,215
+Today we pull it out.
+
+5
+00:00:23,822 --> 00:00:24,679
+Last time,
+
+6
+00:00:24,679 --> 00:00:31,788
+we built word vectors by counting contexts
+and weighting them with PPMI. They work,
+
+7
+00:00:31,788 --> 00:00:36,329
+but every vector is as long as the
+vocabulary. Today:
+
+8
+00:00:36,329 --> 00:00:40,269
+how to compress them to a few hundred
+numbers,
+
+9
+00:00:40,269 --> 00:00:45,066
+and why compression makes them better, not
+just smaller.
+
+10
+00:00:46,713 --> 00:00:52,910
+Sparse vectors have a weakness. "Car" and
+"automobile" mean the same thing,
+
+11
+00:00:52,910 --> 00:00:57,867
+but in real text they might keep slightly
+different company.
+
+12
+00:00:57,867 --> 00:01:02,990
+If their non-zero columns hardly overlap,
+their cosine is low.
+
+13
+00:01:03,391 --> 00:01:08,375
+What we want is a representation that
+notices that "drive",
+
+14
+00:01:08,375 --> 00:01:12,176
+"park" and "industry" are themselves
+related.
+
+15
+00:01:12,176 --> 00:01:16,569
+One that finds the hidden themes behind
+the columns.
+
+16
+00:01:20,463 --> 00:01:27,814
+Linear algebra has exactly the tool for
+this. The singular value decomposition,
+
+17
+00:01:27,814 --> 00:01:34,607
+or SVD, says that any matrix can be
+written as a product of three pieces.
+
+18
+00:01:35,047 --> 00:01:40,511
+Think of it as finding the best possible
+set of axes for the data.
+
+19
+00:01:40,511 --> 00:01:46,224
+The first new axis captures the strongest
+pattern in the whole table.
+
+20
+00:01:46,224 --> 00:01:52,020
+The second captures the strongest pattern
+that's left over. And so on.
+
+21
+00:01:52,296 --> 00:01:56,683
+The middle piece tells you how important
+each axis is.
+
+22
+00:01:56,683 --> 00:02:03,264
+Its numbers are called singular values,
+and in language data they shrink quickly.
+
+23
+00:02:04,669 --> 00:02:11,208
+Here's the key move. Keep only the top few
+hundred axes and throw the rest away.
+
+24
+00:02:11,208 --> 00:02:14,723
+A classic result, the Eckart–Young
+theorem,
+
+25
+00:02:14,723 --> 00:02:20,689
+says that this cut-down version is the
+best possible approximation of the
+
+26
+00:02:20,689 --> 00:02:26,329
+original table with that many dimensions,
+in the least-squares sense.
+
+27
+00:02:26,747 --> 00:02:30,186
+Now every word is a dense vector of, say,
+
+28
+00:02:30,186 --> 00:02:34,213
+three hundred numbers instead of fifty
+thousand.
+
+29
+00:02:36,931 --> 00:02:39,170
+And something good happens.
+
+30
+00:02:39,170 --> 00:02:44,145
+Words that share neighbors of neighbors
+get pulled together.
+
+31
+00:02:44,145 --> 00:02:47,295
+"Car" and "automobile" now land close,
+
+32
+00:02:47,295 --> 00:02:52,768
+because the compressed axes capture the
+theme they both belong to.
+
+33
+00:02:52,768 --> 00:02:57,411
+The compression doesn't just save space.
+It generalizes.
+
+34
+00:03:01,616 --> 00:03:06,552
+This idea has a famous name: Latent
+Semantic Analysis,
+
+35
+00:03:06,552 --> 00:03:11,944
+introduced by Deerwester and colleagues in
+nineteen ninety.
+
+36
+00:03:11,944 --> 00:03:17,519
+They applied SVD to a term-document matrix
+to improve search.
+
+37
+00:03:17,519 --> 00:03:24,100
+A query about cars could now find
+documents that only said "automobile".
+
+38
+00:03:24,541 --> 00:03:30,675
+"Latent" means hidden. The method
+discovers hidden dimensions of meaning.
+
+39
+00:03:30,675 --> 00:03:32,776
+In information retrieval,
+
+40
+00:03:32,776 --> 00:03:37,314
+the same technique is called Latent
+Semantic Indexing.
+
+41
+00:03:38,799 --> 00:03:45,356
+In practice, people apply SVD to the PPMI
+table from last episode,
+
+42
+00:03:45,356 --> 00:03:49,727
+not to raw counts, and it works much
+better.
+
+43
+00:03:49,727 --> 00:03:54,495
+Two small choices matter more than you'd
+expect.
+
+44
+00:03:54,896 --> 00:03:58,057
+First, how much to trust each axis.
+
+45
+00:03:58,057 --> 00:04:05,101
+You don't have to multiply each axis by
+its full singular value. Damping them,
+
+46
+00:04:05,101 --> 00:04:10,519
+or even ignoring them, often helps on
+word-similarity tests.
+
+47
+00:04:10,786 --> 00:04:17,679
+Second, how many dimensions to keep. Too
+few, and distinct meanings blur together.
+
+48
+00:04:17,679 --> 00:04:23,732
+Too many, and you keep the noise. A few
+hundred is the usual compromise.
+
+49
+00:04:25,104 --> 00:04:31,680
+Here's the common mistake: reading the
+first axis as the most important topic.
+
+50
+00:04:31,680 --> 00:04:38,171
+Often the first axis mostly tracks how
+frequent a word is, not what it means.
+
+51
+00:04:38,171 --> 00:04:45,000
+That's one more reason to compare whole
+directions with cosine instead of reading
+
+52
+00:04:45,000 --> 00:04:46,939
+off single coordinates.
+
+53
+00:04:51,674 --> 00:04:59,105
+Let's compress the table from the last
+episode. Same five thousand words,
+
+54
+00:04:59,105 --> 00:05:00,836
+same PPMI matrix.
+
+55
+00:05:01,276 --> 00:05:07,877
+scikit-learn has truncated SVD built in.
+One line keeps the first k axes,
+
+56
+00:05:07,877 --> 00:05:13,303
+and gives every word a short, dense
+vector. We'll try fifty,
+
+57
+00:05:13,303 --> 00:05:18,096
+a hundred and three hundred axes,
+normalize the rows,
+
+58
+00:05:18,096 --> 00:05:23,341
+and print the nearest neighbors of "car"
+for each setting.
+
+59
+00:05:23,578 --> 00:05:29,091
+Watch the lists as k grows. With fifty
+axes the space is coarse,
+
+60
+00:05:29,091 --> 00:05:36,327
+so you'll often see broadly related words:
+roads, trains, transport. With more axes,
+
+61
+00:05:36,327 --> 00:05:42,099
+the neighbors usually get more specific.
+There's no single right k.
+
+62
+00:05:42,099 --> 00:05:46,320
+It depends on what you want the space to
+capture.
+
+63
+00:05:47,771 --> 00:05:53,410
+The second panel is a tiny similarity
+test. Four pairs of words:
+
+64
+00:05:53,410 --> 00:06:00,282
+"car" and "vehicle", "big" and "large",
+"city" and "town", and a control pair,
+
+65
+00:06:00,282 --> 00:06:03,189
+"car" and "music". For each pair,
+
+66
+00:06:03,189 --> 00:06:10,678
+we compare the cosine in the raw PPMI rows
+with the cosine in the compressed vectors.
+
+67
+00:06:11,032 --> 00:06:14,683
+Here's the question to think about before
+you look.
+
+68
+00:06:14,683 --> 00:06:18,906
+Which version will give "big" and "large"
+the higher score?
+
+69
+00:06:21,122 --> 00:06:25,007
+Often it's the compressed one. In the raw
+table,
+
+70
+00:06:25,007 --> 00:06:31,563
+two words only look similar if they share
+exact context words. After compression,
+
+71
+00:06:31,563 --> 00:06:36,015
+they can be similar because their contexts
+are similar,
+
+72
+00:06:36,015 --> 00:06:42,652
+even when they're not identical. That's
+generalization, the point of this episode,
+
+73
+00:06:42,652 --> 00:06:48,318
+showing up in a few numbers. The control
+pair should stay low in both.
+
+74
+00:06:48,603 --> 00:06:53,589
+Four pairs is far too few for a real
+conclusion, of course.
+
+75
+00:06:53,589 --> 00:06:59,757
+Episode twelve shows how proper
+word-similarity benchmarks work. For now,
+
+76
+00:06:59,757 --> 00:07:05,250
+play with k, add your own pairs, and see
+where compression helps,
+
+77
+00:07:05,250 --> 00:07:08,968
+and where it blurs different words
+together.
+
+78
+00:07:10,293 --> 00:07:16,739
+Notice what we've done in four episodes.
+Count the contexts. Reweight them.
+
+79
+00:07:16,739 --> 00:07:22,584
+Compress them. That pipeline gives
+surprisingly strong word vectors.
+
+80
+00:07:22,870 --> 00:07:27,864
+But it has limits. SVD on a huge table is
+expensive.
+
+81
+00:07:27,864 --> 00:07:32,187
+Adding new text means recomputing
+everything.
+
+82
+00:07:32,187 --> 00:07:36,893
+And every context window is treated the
+same way.

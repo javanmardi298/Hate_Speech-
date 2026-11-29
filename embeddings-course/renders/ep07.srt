@@ -1,0 +1,408 @@
+1
+00:00:04,928 --> 00:00:10,599
+Imagine a test where every question has a
+hundred thousand answer options.
+
+2
+00:00:11,035 --> 00:00:16,601
+Now imagine the same test, but every
+question is just yes or no.
+
+3
+00:00:16,601 --> 00:00:23,124
+That switch is a big part of why word2vec
+could train on billions of words.
+
+4
+00:00:24,721 --> 00:00:28,130
+Last time, we saw skip-gram's softmax.
+
+5
+00:00:28,130 --> 00:00:35,038
+Every training pair forces a comparison
+against the entire vocabulary. Today:
+
+6
+00:00:35,038 --> 00:00:40,690
+the tricks that made word2vec fast and
+good. Negative sampling,
+
+7
+00:00:40,690 --> 00:00:44,817
+subsampling of frequent words, and a few
+more.
+
+8
+00:00:49,061 --> 00:00:52,206
+Negative sampling changes the question.
+
+9
+00:00:52,206 --> 00:00:57,446
+Instead of asking "which of all words is
+the neighbor?", it asks,
+
+10
+00:00:57,446 --> 00:01:02,768
+one pair at a time, "is this a real
+neighbor pair, or a fake one?"
+
+11
+00:01:03,197 --> 00:01:08,245
+For every real pair from the text, like
+"fox" and "quick",
+
+12
+00:01:08,245 --> 00:01:15,207
+we make a few fake pairs by pairing "fox"
+with random words from the vocabulary.
+
+13
+00:01:15,207 --> 00:01:19,211
+"Fox" and "democracy". "Fox" and
+"carburetor".
+
+14
+00:01:19,211 --> 00:01:21,909
+These are the negative samples.
+
+15
+00:01:23,614 --> 00:01:28,924
+The model scores each pair with the same
+dot product as before,
+
+16
+00:01:28,924 --> 00:01:32,127
+and squashes the score with a sigmoid:
+
+17
+00:01:32,127 --> 00:01:39,123
+a smooth S-shaped function that turns any
+number into a value between zero and one.
+
+18
+00:01:39,490 --> 00:01:45,828
+Training then pushes the real pair toward
+one and each fake pair toward zero.
+
+19
+00:01:45,828 --> 00:01:52,577
+That's it. Instead of a hundred thousand
+comparisons per example, we do a handful.
+
+20
+00:01:54,365 --> 00:01:55,985
+How many negatives?
+
+21
+00:01:55,985 --> 00:02:01,269
+The original paper suggests five to twenty
+for small datasets,
+
+22
+00:02:01,269 --> 00:02:04,764
+and as few as two to five for large ones.
+
+23
+00:02:08,881 --> 00:02:15,087
+Which random words become negatives? If we
+sampled by plain frequency,
+
+24
+00:02:15,087 --> 00:02:21,913
+almost every negative would be "the", "of"
+or "and". If we sampled uniformly,
+
+25
+00:02:21,913 --> 00:02:25,636
+we'd waste effort on extremely rare words.
+
+26
+00:02:26,043 --> 00:02:29,227
+word2vec chooses something in between.
+
+27
+00:02:29,227 --> 00:02:35,929
+It samples each word in proportion to its
+frequency raised to the power of three
+
+28
+00:02:35,929 --> 00:02:41,794
+quarters. Remember the three quarters from
+the PMI episode? Same idea:
+
+29
+00:02:41,794 --> 00:02:43,889
+flatten the distribution,
+
+30
+00:02:43,889 --> 00:02:49,502
+so frequent words don't dominate and rarer
+words get a fair chance.
+
+31
+00:02:49,502 --> 00:02:54,278
+It was found by experiment, and it works
+remarkably well.
+
+32
+00:02:56,704 --> 00:03:02,538
+The second trick deals with frequent words
+in the training text itself.
+
+33
+00:03:02,538 --> 00:03:05,578
+"The" appears near almost everything,
+
+34
+00:03:05,578 --> 00:03:09,768
+so the pair "fox" and "the" teaches us
+very little.
+
+35
+00:03:10,216 --> 00:03:14,816
+So word2vec randomly skips frequent words
+while it trains.
+
+36
+00:03:14,816 --> 00:03:19,893
+The more frequent the word, the more
+likely it is to be dropped.
+
+37
+00:03:19,893 --> 00:03:21,876
+With the paper's setting,
+
+38
+00:03:21,876 --> 00:03:28,380
+a word that makes up one percent of all
+text is skipped about ninety-seven percent
+
+39
+00:03:28,380 --> 00:03:29,332
+of the time,
+
+40
+00:03:29,332 --> 00:03:35,122
+while words rarer than about one in a
+hundred thousand are never skipped.
+
+41
+00:03:35,337 --> 00:03:40,907
+This makes training faster. And it
+improves the vectors of rarer words,
+
+42
+00:03:40,907 --> 00:03:47,419
+because their windows now reach a little
+further, toward more meaningful neighbors.
+
+43
+00:03:48,937 --> 00:03:55,612
+There's also an alternative to negative
+sampling, called hierarchical softmax.
+
+44
+00:03:55,612 --> 00:04:01,090
+It arranges the whole vocabulary as the
+leaves of a binary tree.
+
+45
+00:04:01,090 --> 00:04:07,166
+Predicting a word then means making a
+chain of left-or-right decisions:
+
+46
+00:04:07,166 --> 00:04:11,702
+about seventeen of them for a hundred
+thousand words,
+
+47
+00:04:11,702 --> 00:04:15,296
+instead of a hundred thousand comparisons.
+
+48
+00:04:16,690 --> 00:04:21,657
+And one more practical idea from the same
+paper: phrases.
+
+49
+00:04:21,657 --> 00:04:26,537
+"New York" is not "new" plus "York". So
+before training,
+
+50
+00:04:26,537 --> 00:04:32,986
+word2vec finds word pairs that appear
+together far more often than chance,
+
+51
+00:04:32,986 --> 00:04:35,949
+and glues them into single tokens.
+
+52
+00:04:38,828 --> 00:04:45,837
+Negative sampling is a simplified cousin
+of an older statistical method called
+
+53
+00:04:45,837 --> 00:04:48,443
+noise-contrastive estimation.
+
+54
+00:04:48,443 --> 00:04:54,643
+Keep the phrase "contrast real against
+noise" in mind. It comes back,
+
+55
+00:04:54,643 --> 00:05:01,292
+in a more powerful form, when we train
+sentence embeddings in module five.
+
+56
+00:05:02,653 --> 00:05:05,248
+Here's a common misconception:
+
+57
+00:05:05,248 --> 00:05:11,996
+that negative sampling gives you a proper
+probability distribution over words,
+
+58
+00:05:11,996 --> 00:05:18,484
+like the full softmax does. It doesn't. It
+optimizes a different objective,
+
+59
+00:05:18,484 --> 00:05:22,463
+one that happens to produce excellent
+vectors.
+
+60
+00:05:22,463 --> 00:05:27,827
+If you need real next-word probabilities,
+it's the wrong tool.
+
+61
+00:05:33,069 --> 00:05:38,604
+Let's write the training trick ourselves,
+in PyTorch, so nothing is hidden.
+
+62
+00:05:39,051 --> 00:05:43,947
+The first panel is the whole loss
+function. For each real pair,
+
+63
+00:05:43,947 --> 00:05:46,511
+a center word and a context word,
+
+64
+00:05:46,511 --> 00:05:52,495
+we take the dot product of their two
+vectors and push it through the sigmoid.
+
+65
+00:05:52,495 --> 00:05:56,691
+That's the "yes" question. Then we draw k
+noise words,
+
+66
+00:05:56,691 --> 00:06:02,209
+and ask the "no" question for each of
+them, with a minus sign in front.
+
+67
+00:06:02,209 --> 00:06:07,959
+Add up the log-probabilities, flip the
+sign, and that's negative sampling:
+
+68
+00:06:07,959 --> 00:06:12,544
+a few lines instead of a softmax over the
+whole vocabulary.
+
+69
+00:06:14,315 --> 00:06:18,272
+The second panel builds the noise
+distribution:
+
+70
+00:06:18,272 --> 00:06:24,081
+raise every word count to the power of
+three-quarters, and normalize.
+
+71
+00:06:24,081 --> 00:06:29,132
+Then subsampling. With a threshold of ten
+to the minus five,
+
+72
+00:06:29,132 --> 00:06:34,435
+a word's chance of being kept shrinks as
+it gets more frequent.
+
+73
+00:06:34,435 --> 00:06:40,160
+"The" gets thrown away most of the time.
+Rare words are always kept.
+
+74
+00:06:40,421 --> 00:06:46,443
+Quick prediction. If we train with two
+negatives, then five, then fifteen,
+
+75
+00:06:46,443 --> 00:06:51,651
+which trains fastest per step, and which
+gives the best vectors?
+
+76
+00:06:53,997 --> 00:06:57,341
+Fewer negatives means less work per step.
+
+77
+00:06:57,341 --> 00:07:01,093
+More negatives tend to help on small
+datasets,
+
+78
+00:07:01,093 --> 00:07:05,987
+and the original paper suggested two to
+five for large ones.
+
+79
+00:07:05,987 --> 00:07:11,941
+The practice notebook times all three
+settings and compares their nearest
+
+80
+00:07:11,941 --> 00:07:16,264
+neighbors, so you can see the trade-off
+for yourself,
+
+81
+00:07:16,264 --> 00:07:18,793
+rather than taking it on trust.
+
+82
+00:07:20,207 --> 00:07:21,274
+Let's recap.
+
+83
+00:07:21,274 --> 00:07:27,677
+Negative sampling replaces one giant
+multiple-choice question with a few
+
+84
+00:07:27,677 --> 00:07:29,455
+yes-or-no questions.
+
+85
+00:07:29,455 --> 00:07:36,125
+Negatives are drawn with frequencies
+raised to the power of three quarters.
+
+86
+00:07:36,125 --> 00:07:42,972
+Frequent words are randomly skipped. And
+common phrases become single tokens.

@@ -1,0 +1,417 @@
+1
+00:00:04,673 --> 00:00:06,672
+In two thousand thirteen,
+
+2
+00:00:06,672 --> 00:00:12,430
+a paper claimed you could learn
+high-quality word vectors from one point
+
+3
+00:00:12,430 --> 00:00:16,268
+six billion words of text... in less than
+a day.
+
+4
+00:00:16,635 --> 00:00:20,849
+The trick wasn't a bigger network. It was
+a smaller one.
+
+5
+00:00:22,155 --> 00:00:23,005
+Last time,
+
+6
+00:00:23,005 --> 00:00:29,128
+we saw that neural language models learn
+word vectors as a by-product of
+
+7
+00:00:29,128 --> 00:00:33,039
+prediction, but they're slow. Today:
+word2vec.
+
+8
+00:00:33,039 --> 00:00:38,481
+How Tomas Mikolov and colleagues at Google
+simplified the model,
+
+9
+00:00:38,481 --> 00:00:41,627
+and the two training tasks behind it.
+
+10
+00:00:43,392 --> 00:00:48,705
+The insight was radical simplification.
+Drop the hidden layer.
+
+11
+00:00:48,705 --> 00:00:52,561
+Drop the goal of being a full language
+model.
+
+12
+00:00:52,561 --> 00:00:58,902
+Keep only what matters for learning good
+vectors: a table of word vectors,
+
+13
+00:00:58,902 --> 00:01:04,043
+and a task that forces similar words to
+get similar vectors.
+
+14
+00:01:04,422 --> 00:01:10,014
+word2vec offers two such tasks. They're
+mirror images of each other.
+
+15
+00:01:13,814 --> 00:01:18,333
+The first is called continuous bag of
+words, or CBOW.
+
+16
+00:01:18,333 --> 00:01:25,239
+Hide the word in the middle of a window,
+and predict it from the words around it.
+
+17
+00:01:25,239 --> 00:01:31,293
+The context vectors are simply averaged,
+so their order doesn't matter.
+
+18
+00:01:31,293 --> 00:01:33,936
+That's the "bag of words" part.
+
+19
+00:01:34,301 --> 00:01:39,316
+CBOW is fast, and slightly better for
+frequent words.
+
+20
+00:01:40,875 --> 00:01:45,444
+The second is called skip-gram, and it
+flips the task.
+
+21
+00:01:45,444 --> 00:01:50,521
+Take the word in the middle and predict
+each word around it.
+
+22
+00:01:50,521 --> 00:01:55,259
+Every window becomes a handful of simple
+training pairs:
+
+23
+00:01:55,259 --> 00:02:02,197
+a center word and a context word. "Fox"
+and "quick". "Fox" and "brown". And so on.
+
+24
+00:02:02,629 --> 00:02:08,092
+Skip-gram is slower, but it works well
+with smaller amounts of data,
+
+25
+00:02:08,092 --> 00:02:10,984
+and it represents rare words better.
+
+26
+00:02:14,938 --> 00:02:21,348
+Here's the mechanical heart of skip-gram.
+Every word actually gets two vectors.
+
+27
+00:02:21,348 --> 00:02:25,486
+One for when it's the center word; we'll
+call it v.
+
+28
+00:02:25,486 --> 00:02:29,543
+One for when it's a context word; we'll
+call it u.
+
+29
+00:02:29,901 --> 00:02:34,515
+To score how likely "quick" is to appear
+near "fox",
+
+30
+00:02:34,515 --> 00:02:41,170
+we take the dot product of fox's center
+vector with quick's context vector.
+
+31
+00:02:41,170 --> 00:02:44,986
+A big dot product means "likely
+neighbors".
+
+32
+00:02:44,986 --> 00:02:52,440
+Then a softmax turns the scores for every
+word in the vocabulary into probabilities.
+
+33
+00:02:53,775 --> 00:02:59,867
+Read this formula as a competition. The
+real context word should win,
+
+34
+00:02:59,867 --> 00:03:06,841
+so its score sits on top. Every word in
+the vocabulary sits in the denominator,
+
+35
+00:03:06,841 --> 00:03:13,198
+competing for probability. Training pushes
+the real neighbor's score up,
+
+36
+00:03:13,198 --> 00:03:15,405
+and everyone else's down.
+
+37
+00:03:16,517 --> 00:03:22,213
+Why does this produce meaningful vectors?
+Think about "fox" and "wolf".
+
+38
+00:03:22,213 --> 00:03:26,705
+They appear near similar words: "forest",
+"hunt", "den".
+
+39
+00:03:26,705 --> 00:03:29,272
+To predict those same neighbors,
+
+40
+00:03:29,272 --> 00:03:33,844
+their center vectors have to point in
+similar directions.
+
+41
+00:03:33,844 --> 00:03:36,251
+So they end up close together.
+
+42
+00:03:37,705 --> 00:03:43,545
+It's the distributional hypothesis,
+written as an optimization problem.
+
+43
+00:03:44,981 --> 00:03:48,814
+A few settings matter. The window size
+first.
+
+44
+00:03:48,814 --> 00:03:55,884
+Small windows tend to capture words that
+play the same role, like "wolf" and "fox".
+
+45
+00:03:55,884 --> 00:04:01,335
+Larger windows capture broader topics,
+like "wolf" and "forest".
+
+46
+00:04:01,793 --> 00:04:07,414
+Then the number of dimensions: usually a
+hundred to three hundred.
+
+47
+00:04:07,414 --> 00:04:13,801
+And words that appear only a handful of
+times are usually dropped entirely.
+
+48
+00:04:13,801 --> 00:04:15,079
+After training,
+
+49
+00:04:15,079 --> 00:04:21,040
+most people keep only the center vectors
+as the final word embeddings.
+
+50
+00:04:22,709 --> 00:04:26,010
+Now, here's the catch I skipped over.
+
+51
+00:04:26,010 --> 00:04:30,382
+That denominator sums over the entire
+vocabulary,
+
+52
+00:04:30,382 --> 00:04:37,698
+for every single training pair. Billions
+of pairs, times a hundred thousand words:
+
+53
+00:04:37,698 --> 00:04:38,858
+far too slow.
+
+54
+00:04:39,290 --> 00:04:45,497
+So the formula you just saw is not what
+word2vec computes in practice.
+
+55
+00:04:45,497 --> 00:04:52,591
+It's replaced by cheaper approximations.
+The most famous one, negative sampling,
+
+56
+00:04:52,591 --> 00:04:59,330
+turns the problem into a simple yes-or-no
+question. That's the next episode.
+
+57
+00:05:04,220 --> 00:05:07,914
+Here's the part that still surprises
+people.
+
+58
+00:05:07,914 --> 00:05:14,210
+word2vec on a whole slice of Wikipedia
+takes a few lines and a few minutes.
+
+59
+00:05:14,644 --> 00:05:20,883
+gensim reads text8 as a stream, so nothing
+has to fit in memory at once.
+
+60
+00:05:20,883 --> 00:05:26,169
+We train four models. The "sg" setting
+switches between CBOW,
+
+61
+00:05:26,169 --> 00:05:30,675
+predicting a word from its neighbors, and
+skip-gram,
+
+62
+00:05:30,675 --> 00:05:34,054
+predicting the neighbors from the word.
+
+63
+00:05:34,054 --> 00:05:38,907
+And the window is either two words on each
+side, or ten.
+
+64
+00:05:39,194 --> 00:05:43,522
+Everything else stays fixed: a hundred
+dimensions,
+
+65
+00:05:43,522 --> 00:05:48,629
+words seen fewer than five times dropped,
+and a fixed seed,
+
+66
+00:05:48,629 --> 00:05:52,264
+so a rerun gives you very similar results.
+
+67
+00:05:52,264 --> 00:05:57,458
+Then each model prints the five nearest
+neighbors of "wolf".
+
+68
+00:05:57,745 --> 00:06:03,711
+Here's the prediction to make. Which
+window size will give you other animals,
+
+69
+00:06:03,711 --> 00:06:09,367
+and which will give you words from wolf
+stories: forests, hunting, packs?
+
+70
+00:06:11,561 --> 00:06:17,943
+The small window tends to find words that
+could replace "wolf" in a sentence,
+
+71
+00:06:17,943 --> 00:06:21,093
+so you'll typically see other animals.
+
+72
+00:06:21,093 --> 00:06:27,392
+The big window looks at the whole
+neighborhood, so you'll often see topical,
+
+73
+00:06:27,392 --> 00:06:31,453
+related words instead. Same algorithm,
+same data,
+
+74
+00:06:31,453 --> 00:06:35,183
+and one setting changes what "similar"
+means.
+
+75
+00:06:35,183 --> 00:06:39,410
+Keep that in mind for every embedding you
+ever use.
+
+76
+00:06:39,669 --> 00:06:44,590
+Then try "london" and "running". "Running"
+is a nice one:
+
+77
+00:06:44,590 --> 00:06:49,339
+a small window tends to group it with
+other verb forms,
+
+78
+00:06:49,339 --> 00:06:52,361
+while a big window pulls in sports.
+
+79
+00:06:52,809 --> 00:06:57,938
+The last line saves the skip-gram model
+with the window of ten.
+
+80
+00:06:57,938 --> 00:07:02,008
+We'll load it again when we compare it
+with GloVe,
+
+81
+00:07:02,008 --> 00:07:05,509
+and when we evaluate word vectors
+properly.
+
+82
+00:07:07,208 --> 00:07:08,200
+Let's recap.
+
+83
+00:07:08,200 --> 00:07:14,810
+word2vec drops the hidden layer and keeps
+a lookup table plus a prediction task.
+
+84
+00:07:14,810 --> 00:07:18,860
+CBOW predicts the middle word from its
+neighbors.
+
+85
+00:07:18,860 --> 00:07:23,322
+Skip-gram predicts the neighbors from the
+middle word.
+
+86
+00:07:23,322 --> 00:07:29,685
+And the dot product between a center
+vector and a context vector is the score
+
+87
+00:07:29,685 --> 00:07:31,420
+that training shapes.

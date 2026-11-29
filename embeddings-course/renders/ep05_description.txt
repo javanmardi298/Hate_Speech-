@@ -1,0 +1,25 @@
+By the end of this episode you can explain how a neural language model learns word vectors as a side effect of predicting the next word, why similar words end up close, and why the softmax over the vocabulary was the bottleneck.
+
+Chapters
+00:00 Introduction
+00:43 Predicting the next word
+01:28 Bengio's neural language model
+04:47 A common mistake
+05:17 Hands-on in Python
+06:57 Recap
+
+Sources (textbooks and papers)
+- Bengio, Y., Ducharme, R., Vincent, P. & Jauvin, C. (2003). A Neural Probabilistic Language Model. JMLR 3. https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf
+- Collobert, R. & Weston, J. (2008). A Unified Architecture for Natural Language Processing: Deep Neural Networks with Multitask Learning. ICML. https://doi.org/10.1145/1390156.1390177
+- Collobert, R. et al. (2011). Natural Language Processing (Almost) from Scratch. JMLR 12. https://arxiv.org/abs/1103.0398
+- Turian, J., Ratinov, L. & Bengio, Y. (2010). Word Representations: A Simple and General Method for Semi-Supervised Learning. ACL. https://aclanthology.org/P10-1040/
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 6 "Neural Networks". https://web.stanford.edu/~jurafsky/slp3/
+- Goodfellow, Bengio & Courville (2016), Deep Learning, Sec. 12.4. https://www.deeplearningbook.org/
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module2.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

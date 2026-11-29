@@ -1,0 +1,24 @@
+By the end of this episode you can explain the co-occurrence ratio intuition, the GloVe objective and its weighting function, and how GloVe relates to word2vec.
+
+Chapters
+00:00 Introduction
+00:56 Ratios of co-occurrence
+02:21 The GloVe model
+04:41 A common mistake
+05:05 Hands-on in Python
+07:12 Recap
+
+Sources (textbooks and papers)
+- Pennington, J., Socher, R. & Manning, C. (2014). GloVe: Global Vectors for Word Representation. EMNLP. https://aclanthology.org/D14-1162/
+- GloVe project page (pre-trained vectors and code). https://nlp.stanford.edu/projects/glove/
+- Levy, Goldberg & Dagan (2015). Improving Distributional Similarity with Lessons Learned from Word Embeddings. TACL. https://aclanthology.org/Q15-1016/
+- Zhang et al., Dive into Deep Learning, Sec. 15.5 "Word Embedding with Global Vectors (GloVe)". https://d2l.ai/chapter_natural-language-processing-pretraining/glove.html
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 5. https://web.stanford.edu/~jurafsky/slp3/
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module2.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

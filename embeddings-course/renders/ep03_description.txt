@@ -1,0 +1,24 @@
+By the end of this episode you can state the distributional hypothesis, build a word–context co-occurrence matrix, and explain why PPMI weighting beats raw counts.
+
+Chapters
+00:00 Introduction
+00:43 The distributional hypothesis
+02:38 Pointwise mutual information
+05:12 Hands-on in Python
+06:57 Recap
+
+Sources (textbooks and papers)
+- Harris, Z. (1954). Distributional Structure. Word 10(2–3). https://doi.org/10.1080/00437956.1954.11659520
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 5 "Embeddings" and Appendix J "PPMI". https://web.stanford.edu/~jurafsky/slp3/
+- Church, K. & Hanks, P. (1990). Word Association Norms, Mutual Information, and Lexicography. Computational Linguistics 16(1). https://aclanthology.org/J90-1003/
+- Turney, P. & Pantel, P. (2010). From Frequency to Meaning: Vector Space Models of Semantics. JAIR 37. https://arxiv.org/abs/1003.1141
+- Levy, O., Goldberg, Y. & Dagan, I. (2015). Improving Distributional Similarity with Lessons Learned from Word Embeddings (context distribution smoothing). TACL. https://aclanthology.org/Q15-1016/
+- Manning, Raghavan & Schütze (2008), Introduction to Information Retrieval, Ch. 6 (tf-idf). https://nlp.stanford.edu/IR-book/
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module1.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning
