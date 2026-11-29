@@ -1,0 +1,418 @@
+1
+00:00:04,979 --> 00:00:10,779
+Every few weeks, a new model claims first
+place on an embedding leaderboard.
+
+2
+00:00:11,170 --> 00:00:14,504
+Here's a fact that can save you real
+money:
+
+3
+00:00:14,504 --> 00:00:20,628
+the model at the top of the board is often
+not the best model for your problem.
+
+4
+00:00:20,628 --> 00:00:24,039
+Today, you'll learn how to read the
+board...
+
+5
+00:00:24,039 --> 00:00:26,985
+and how to build the one that matters.
+
+6
+00:00:28,584 --> 00:00:33,772
+Welcome to the final module. We've built
+embeddings, trained them,
+
+7
+00:00:33,772 --> 00:00:37,624
+and made them cheap. Now: how do we
+measure them?
+
+8
+00:00:37,624 --> 00:00:41,555
+We'll look at MTEB and its multilingual
+successor,
+
+9
+00:00:41,555 --> 00:00:45,721
+the specialist benchmarks around them, and
+the traps.
+
+10
+00:00:47,349 --> 00:00:53,363
+For years, sentence embeddings were judged
+mostly on one kind of test:
+
+11
+00:00:53,363 --> 00:00:59,462
+semantic textual similarity. People rate
+how similar two sentences are,
+
+12
+00:00:59,462 --> 00:01:01,009
+from zero to five,
+
+13
+00:01:01,009 --> 00:01:07,194
+and we check whether the cosine scores
+rank the pairs in the same order.
+
+14
+00:01:07,557 --> 00:01:09,120
+Useful, but narrow.
+
+15
+00:01:09,120 --> 00:01:15,699
+A model that's great at rating sentence
+pairs isn't necessarily great at search,
+
+16
+00:01:15,699 --> 00:01:17,097
+or at clustering.
+
+17
+00:01:21,371 --> 00:01:23,724
+In two thousand twenty-two,
+
+18
+00:01:23,724 --> 00:01:30,436
+Niklas Muennighoff and colleagues at
+Hugging Face and Cohere introduced MTEB,
+
+19
+00:01:30,436 --> 00:01:37,147
+the Massive Text Embedding Benchmark:
+eight task types, fifty-eight datasets,
+
+20
+00:01:37,147 --> 00:01:39,849
+a hundred and twelve languages.
+
+21
+00:01:40,302 --> 00:01:46,150
+The trick is that every task becomes a
+test of the embeddings alone.
+
+22
+00:01:46,150 --> 00:01:52,687
+For classification, a simple classifier is
+trained on top of frozen vectors.
+
+23
+00:01:52,687 --> 00:01:59,052
+For clustering, the vectors are grouped
+and compared with the true labels.
+
+24
+00:01:59,052 --> 00:02:04,556
+For retrieval, documents are ranked by
+similarity to each query.
+
+25
+00:02:04,807 --> 00:02:09,872
+Their headline finding, after testing
+thirty-three models:
+
+26
+00:02:09,872 --> 00:02:14,063
+no single method dominated across all the
+tasks.
+
+27
+00:02:15,795 --> 00:02:21,943
+A quick word on the retrieval metric
+you'll see everywhere: nDCG at ten.
+
+28
+00:02:21,943 --> 00:02:27,323
+Look at the top ten results. Each relevant
+result earns points,
+
+29
+00:02:27,323 --> 00:02:29,800
+more if it's highly relevant,
+
+30
+00:02:29,800 --> 00:02:34,838
+but the points shrink the further down the
+list it appears.
+
+31
+00:02:34,838 --> 00:02:41,499
+Then divide by the best possible score, so
+a perfect ranking gets exactly one.
+
+32
+00:02:41,929 --> 00:02:46,622
+Recall at k is simpler: of all the
+relevant documents,
+
+33
+00:02:46,622 --> 00:02:49,838
+what fraction made it into the top k?
+
+34
+00:02:51,362 --> 00:02:54,606
+In two thousand twenty-five came MMTEB,
+
+35
+00:02:54,606 --> 00:02:58,765
+the Massive Multilingual Text Embedding
+Benchmark,
+
+36
+00:02:58,765 --> 00:03:05,502
+built by a large open community. More than
+five hundred quality-controlled tasks,
+
+37
+00:03:05,502 --> 00:03:09,245
+in more than two hundred and fifty
+languages,
+
+38
+00:03:09,245 --> 00:03:13,736
+including newer challenges like
+instruction following,
+
+39
+00:03:13,736 --> 00:03:19,642
+long-document retrieval and code
+retrieval. It also introduced smaller,
+
+40
+00:03:19,642 --> 00:03:25,880
+carefully selected benchmarks, so a full
+evaluation doesn't cost a fortune.
+
+41
+00:03:27,251 --> 00:03:33,709
+Around them sits a shelf of specialists.
+BEIR, from episode twenty-three,
+
+42
+00:03:33,709 --> 00:03:39,547
+for zero-shot retrieval. MIRACL, for
+search in eighteen languages.
+
+43
+00:03:39,547 --> 00:03:43,439
+LongEmbed for long documents, CoIR for
+code,
+
+44
+00:03:43,439 --> 00:03:50,427
+BRIGHT for queries that take reasoning,
+and FollowIR for detailed instructions.
+
+45
+00:03:50,427 --> 00:03:54,850
+And MIEB brings the same idea to image
+embeddings,
+
+46
+00:03:54,850 --> 00:03:57,681
+with a hundred and thirty tasks.
+
+47
+00:04:02,900 --> 00:04:04,193
+Now, the traps.
+
+48
+00:04:04,535 --> 00:04:10,717
+One: averages hide things. An overall
+score mixes very different tasks.
+
+49
+00:04:10,717 --> 00:04:15,941
+A model can rank first overall and be
+ordinary at retrieval,
+
+50
+00:04:15,941 --> 00:04:22,819
+which might be the only thing you care
+about. Look at the column for your task.
+
+51
+00:04:24,537 --> 00:04:27,331
+Two: has the model seen the test?
+
+52
+00:04:27,331 --> 00:04:33,172
+Many models are trained on the training
+splits of benchmark datasets,
+
+53
+00:04:33,172 --> 00:04:38,167
+or on very similar data, and that can
+inflate their scores.
+
+54
+00:04:38,167 --> 00:04:43,332
+The MTEB leaderboard now shows how
+"zero-shot" each model is.
+
+55
+00:04:43,332 --> 00:04:49,343
+And in late two thousand twenty-five, the
+MTEB project introduced RTEB,
+
+56
+00:04:49,343 --> 00:04:54,592
+a retrieval benchmark that keeps part of
+its datasets private,
+
+57
+00:04:54,592 --> 00:04:56,962
+so nobody can train on them.
+
+58
+00:04:57,197 --> 00:05:02,467
+Three: your data isn't the benchmark. Your
+domain, your languages,
+
+59
+00:05:02,467 --> 00:05:08,855
+your query style and your document lengths
+can reshuffle the ranking completely.
+
+60
+00:05:10,533 --> 00:05:16,231
+So the most valuable benchmark is a small
+one you build yourself.
+
+61
+00:05:16,231 --> 00:05:22,368
+A hundred real queries, each with the
+documents that should come back,
+
+62
+00:05:22,368 --> 00:05:26,137
+and a BM25 baseline. It takes an
+afternoon,
+
+63
+00:05:26,137 --> 00:05:30,871
+and it answers the question no public
+leaderboard can.
+
+64
+00:05:32,353 --> 00:05:33,807
+A common mistake:
+
+65
+00:05:33,807 --> 00:05:39,879
+comparing numbers from different benchmark
+versions or task selections.
+
+66
+00:05:39,879 --> 00:05:46,380
+Scores on the original English MTEB and on
+its newer version aren't directly
+
+67
+00:05:46,380 --> 00:05:53,564
+comparable, and neither are averages over
+different subsets. Compare like with like.
+
+68
+00:05:57,714 --> 00:06:01,476
+Running MTEB yourself takes a handful of
+lines.
+
+69
+00:06:01,868 --> 00:06:07,174
+We pick three tasks of different types:
+retrieval on SciFact,
+
+70
+00:06:07,174 --> 00:06:11,784
+sorting banking questions into
+seventy-seven intents,
+
+71
+00:06:11,784 --> 00:06:17,960
+and the STS benchmark. Then two models:
+the small MiniLM model, and E5.
+
+72
+00:06:17,960 --> 00:06:22,048
+Loading them through MTEB's own helper
+matters,
+
+73
+00:06:22,048 --> 00:06:27,876
+because it applies each model's expected
+prefixes and instructions,
+
+74
+00:06:27,876 --> 00:06:34,574
+so neither is handicapped by formatting,
+the mistake from episode twenty-six.
+
+75
+00:06:34,834 --> 00:06:40,207
+Predict before you run it: will the same
+model win all three tasks?
+
+76
+00:06:42,630 --> 00:06:49,162
+Often it won't. One model can lead on
+retrieval and trail on classification.
+
+77
+00:06:49,162 --> 00:06:54,146
+That's the "no single winner" finding from
+the MTEB paper,
+
+78
+00:06:54,146 --> 00:06:57,756
+at a scale you can check in a few minutes.
+
+79
+00:06:58,025 --> 00:07:04,233
+Then comes the most important part of the
+notebook: your own test set.
+
+80
+00:07:04,233 --> 00:07:10,618
+Fifty queries from your own documents,
+with the relevant answers marked,
+
+81
+00:07:10,618 --> 00:07:15,141
+scored with the same metrics, plus a BM25
+baseline.
+
+82
+00:07:15,141 --> 00:07:21,526
+Compare that ranking with the public one.
+If they disagree, trust yours.
+
+83
+00:07:22,950 --> 00:07:29,323
+Let's recap. MTEB turned eight task types
+into one embedding benchmark,
+
+84
+00:07:29,323 --> 00:07:34,259
+and MMTEB scaled it to hundreds of tasks
+and languages.
+
+85
+00:07:34,259 --> 00:07:40,901
+Specialist benchmarks cover languages,
+length, code, reasoning and images.
+
+86
+00:07:40,901 --> 00:07:45,658
+And leaderboards have traps: averages,
+contamination,
+
+87
+00:07:45,658 --> 00:07:48,261
+and the gap to your own data.

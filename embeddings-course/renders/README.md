@@ -33,7 +33,7 @@ Voice: Kokoro `am_michael`, speed 0.8. Chapters and topic titles of every episod
 | 27 · LLMs as Embedding Models | 9:25 | yes |  |
 | 28 · Multilingual, Long-Context and Multimodal Embeddings | 8:27 | yes |  |
 | 29 · Efficient Embeddings: Matryoshka and Quantization | 8:42 | yes | panel 1 needs Gemma terms accepted on Hugging Face |
-| 30 · Benchmarks: MTEB, MMTEB and BEIR, and How to Read a Leaderboard | 8:24 | pending | Hands-on output pending; re-render follows |
+| 30 · Benchmarks: MTEB, MMTEB and BEIR, and How to Read a Leaderboard | 8:24 | yes | |
 | 31 · The Limits of Embeddings and What the Surveys Say | 9:59 | yes |  |
 | 32 · Capstone: Choosing, Fine-tuning and Shipping an Embedding Model | 8:47 | yes |  |
 
