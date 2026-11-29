@@ -1,105 +1,116 @@
 {
   "episode": 20,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1020,
-  "total_sec": 453.655,
-  "speech_sec": 384.383,
+  "total_sec": 517.545,
+  "speech_sec": 448.273,
   "words": 845,
-  "wpm": 131.9,
+  "wpm": 113.1,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 19.808,
+      "end": 23.568,
       "lead_in": 1.056
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 19.808,
-      "end": 41.781,
+      "start": 23.568,
+      "end": 47.04,
       "lead_in": 1.203
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 44.281,
-      "end": 88.865,
+      "start": 49.54,
+      "end": 100.619,
       "lead_in": 1.09
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 88.865,
-      "end": 109.621,
+      "start": 100.619,
+      "end": 124.244,
       "lead_in": 1.301
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 109.621,
-      "end": 156.135,
+      "start": 124.244,
+      "end": 177.725,
       "lead_in": 1.261
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 156.135,
-      "end": 186.181,
+      "start": 180.225,
+      "end": 217.654,
       "lead_in": 1.154
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 188.681,
-      "end": 224.929,
+      "start": 217.654,
+      "end": 260.911,
       "lead_in": 1.224
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 224.929,
-      "end": 263.268,
+      "start": 260.911,
+      "end": 304.439,
       "lead_in": 1.293
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 263.268,
-      "end": 291.203,
+      "start": 304.439,
+      "end": 333.978,
       "lead_in": 1.077
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 293.703,
-      "end": 340.62,
+      "start": 336.478,
+      "end": 390.967,
       "lead_in": 1.262
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 340.62,
-      "end": 398.46,
+      "start": 390.967,
+      "end": 455.611,
       "lead_in": 1.088
     },
     {
       "id": "s12",
       "kind": "recap",
-      "start": 398.46,
-      "end": 422.455,
+      "start": 455.611,
+      "end": 486.345,
       "lead_in": 1.405
     },
     {
       "id": "s13",
       "kind": "end_screen",
-      "start": 433.655,
-      "end": 453.655,
+      "start": 497.545,
+      "end": 517.545,
       "lead_in": 20.0
     }
   ],
@@ -109,7 +120,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.556,
-      "end": 14.564,
+      "end": 17.998,
       "text": "Take two completely unrelated sentences, run them through a pre-trained BERT, and compare their vectors. The cosine similarity is often surprisingly high."
     },
     {
@@ -117,31 +128,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 14.564,
-      "end": 14.959
+      "start": 17.998,
+      "end": 18.393
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 14.959,
-      "end": 19.508,
+      "start": 18.393,
+      "end": 23.268,
       "text": "Almost every vector points in roughly the same direction. Why?"
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 21.011,
-      "end": 41.481,
+      "start": 24.771,
+      "end": 46.74,
       "text": "Last time, we learned that raw BERT vectors are poor for sentence similarity. Today we find out why: the geometry of contextual embedding space is lopsided. It's called anisotropy. And we'll look at the fixes that came before a better kind of training took over."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 45.371,
-      "end": 58.563,
+      "start": 50.63,
+      "end": 66.78,
       "text": "\"Isotropic\" means the same in every direction. An isotropic set of vectors is spread evenly around the space. \"Anisotropic\" means the opposite: the vectors crowd into a narrow cone."
     },
     {
@@ -149,23 +160,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 58.563,
-      "end": 58.997
+      "start": 66.78,
+      "end": 67.214
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 58.997,
-      "end": 88.565,
+      "start": 67.214,
+      "end": 100.319,
       "text": "In two thousand nineteen, Kawin Ethayarajh measured this in contextual models: ELMo, BERT and GPT-2. Representations of randomly chosen words were, on average, far more similar to each other than they should be, and the effect grew stronger in the upper layers. He also found that upper layers are more context-specific: the same word's vectors vary more from sentence to sentence as you go up."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 90.166,
-      "end": 108.362,
+      "start": 101.92,
+      "end": 122.985,
       "text": "Why is that a problem? Cosine similarity measures angles. If all vectors are crammed into a narrow cone, all angles are small, and all cosines are high. The differences that carry meaning become tiny compared with the direction everything shares."
     },
     {
@@ -173,15 +184,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "pause",
-      "start": 108.362,
-      "end": 109.321
+      "start": 122.985,
+      "end": 123.944
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 110.882,
-      "end": 133.172,
+      "start": 125.505,
+      "end": 150.665,
       "text": "Several causes have been proposed. One is word frequency. When a model is trained with a softmax over the vocabulary, how a token's vector gets pushed depends strongly on how frequent it is, and rare tokens drift in a shared direction. Jun Gao and colleagues called this \"representation degeneration\"."
     },
     {
@@ -189,23 +200,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 133.172,
-      "end": 133.545
+      "start": 150.665,
+      "end": 151.038
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 133.545,
-      "end": 155.835,
+      "start": 151.038,
+      "end": 177.425,
       "text": "Even static word vectors show a version of this. Jiaqi Mu and Pramod Viswanath found that a few dominant directions are shared by all words and mostly encode frequency. Their fix was refreshingly simple: subtract the mean vector, then remove the top few principal directions. They called it \"all-but-the-top\"."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 157.289,
-      "end": 175.939,
+      "start": 181.379,
+      "end": 207.216,
       "text": "For BERT, two post-processing fixes stood out. In two thousand twenty, Bohan Li and colleagues proposed BERT-flow. It learns an invertible transformation, called a normalizing flow, that maps BERT's sentence vectors onto a nicely spread-out Gaussian distribution, without any labeled data."
     },
     {
@@ -213,23 +224,23 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 175.939,
-      "end": 176.328
+      "start": 207.216,
+      "end": 207.605
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 176.328,
-      "end": 185.881,
+      "start": 207.605,
+      "end": 217.354,
       "text": "Then in two thousand twenty-one, Jianlin Su and colleagues showed that a much simpler method works as well or better: whitening."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 189.905,
-      "end": 208.555,
+      "start": 218.878,
+      "end": 241.145,
       "text": "Whitening is a classic statistics trick. Subtract the mean of all the sentence vectors. Rotate to their main directions of variation. Then rescale every direction to have the same spread. The stretched, off-center cloud becomes a round ball centered at zero."
     },
     {
@@ -237,15 +248,15 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 208.555,
-      "end": 208.9
+      "start": 241.145,
+      "end": 241.49
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 208.9,
-      "end": 216.178,
+      "start": 241.49,
+      "end": 248.68,
       "text": "As a bonus, you can keep only the strongest directions, which also makes the vectors shorter."
     },
     {
@@ -253,15 +264,15 @@
       "scene": "s07",
       "type": "silence",
       "kind": "para",
-      "start": 216.178,
-      "end": 216.446
+      "start": 248.68,
+      "end": 248.948
     },
     {
       "id": "s07_k05",
       "scene": "s07",
       "type": "speech",
-      "start": 216.446,
-      "end": 223.724,
+      "start": 248.948,
+      "end": 259.706,
       "text": "After whitening, cosine similarities between raw BERT sentence vectors became much more meaningful on similarity benchmarks."
     },
     {
@@ -269,15 +280,15 @@
       "scene": "s07",
       "type": "silence",
       "kind": "pause",
-      "start": 223.724,
-      "end": 224.629
+      "start": 259.706,
+      "end": 260.611
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 226.222,
-      "end": 251.241,
+      "start": 262.204,
+      "end": 290.497,
       "text": "These fixes helped, and they're still useful tricks. But they treat the symptom. The space was never trained for comparing sentences. The real leap came from training the space directly for similarity. And as we'll see in episode twenty-two, the best training objective fixes anisotropy as a side effect: it explicitly spreads the vectors apart."
     },
     {
@@ -285,23 +296,23 @@
       "scene": "s08",
       "type": "silence",
       "kind": "beat",
-      "start": 251.241,
-      "end": 251.596
+      "start": 290.497,
+      "end": 290.852
     },
     {
       "id": "s08_k03",
       "scene": "s08",
       "type": "speech",
-      "start": 251.596,
-      "end": 262.968,
+      "start": 290.852,
+      "end": 304.139,
       "text": "The problem hasn't gone away, by the way. Recent surveys note that large decoder language models show the same anisotropy in their native vector spaces."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 264.345,
-      "end": 289.819,
+      "start": 305.516,
+      "end": 332.594,
       "text": "A common mistake is to judge an embedding model by its absolute cosine values. A cosine of zero point eight might mean \"nearly identical\" in one model, and \"unrelated\" in another. What matters is the ranking: does the similar pair score higher than the unrelated one? If you need thresholds, calibrate them separately for each model."
     },
     {
@@ -309,15 +320,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "pause",
-      "start": 289.819,
-      "end": 290.903
+      "start": 332.594,
+      "end": 333.678
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 294.965,
-      "end": 298.604,
+      "start": 337.74,
+      "end": 340.675,
       "text": "Let's measure the cone, and then flatten it."
     },
     {
@@ -325,15 +336,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "beat",
-      "start": 298.604,
-      "end": 299.019
+      "start": 340.675,
+      "end": 341.09
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 299.019,
-      "end": 315.395,
+      "start": 341.09,
+      "end": 359.803,
       "text": "The first panel takes two thousand random sentences, embeds them with the raw, mean-pooled BERT from episode nineteen, and computes the cosine for a thousand random pairs. These sentences have nothing to do with each other."
     },
     {
@@ -341,15 +352,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "para",
-      "start": 315.395,
-      "end": 315.608
+      "start": 359.803,
+      "end": 360.016
     },
     {
       "id": "s10_k05",
       "scene": "s10",
       "type": "speech",
-      "start": 315.608,
-      "end": 326.98,
+      "start": 360.016,
+      "end": 372.833,
       "text": "So what should the average cosine be? For truly unrelated directions in seven hundred and sixty-eight dimensions, close to zero. Now guess what BERT gives."
     },
     {
@@ -357,23 +368,23 @@
       "scene": "s10",
       "type": "silence",
       "kind": "predict",
-      "start": 326.98,
-      "end": 329.403
+      "start": 372.833,
+      "end": 375.256
     },
     {
       "id": "s10_k07",
       "scene": "s10",
       "type": "speech",
-      "start": 329.403,
-      "end": 340.32,
+      "start": 375.256,
+      "end": 390.667,
       "text": "Something far higher. Unrelated sentences look substantially similar, because almost every vector points into the same narrow cone. That's anisotropy, measured in four lines."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 341.708,
-      "end": 363.088,
+      "start": 392.055,
+      "end": 417.847,
       "text": "The second panel applies whitening. Subtract the mean, which removes the shared direction everything points along. Then compute the covariance, rotate onto its principal axes, and rescale each axis so it has the same spread. Keep the first two hundred and fifty-six axes, normalize, and measure again."
     },
     {
@@ -381,15 +392,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 363.088,
-      "end": 363.309
+      "start": 417.847,
+      "end": 418.068
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 363.309,
-      "end": 376.956,
+      "start": 418.068,
+      "end": 432.474,
       "text": "The average cosine for random pairs should now sit near zero. The space has been spread out, and in the notebook you'll see the STS-B correlation improve too, often clearly."
     },
     {
@@ -397,23 +408,23 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 376.956,
-      "end": 377.235
+      "start": 432.474,
+      "end": 432.753
     },
     {
       "id": "s11_k05",
       "scene": "s11",
       "type": "speech",
-      "start": 377.235,
-      "end": 398.16,
+      "start": 432.753,
+      "end": 455.311,
       "text": "Two cautions. Whitening is fit on a sample of your data, so if the sample is small or unrepresentative, the fix can hurt. And it treats the symptom. As we'll see in episode twenty-two, contrastive training spreads the vectors apart by design. Try both, and compare."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 399.865,
-      "end": 422.155,
+      "start": 457.016,
+      "end": 486.045,
       "text": "Let's recap. Contextual embeddings are anisotropic: they crowd into a narrow cone, so cosines are high for everything. Frequency effects are one key cause. Post-processing, like all-but-the-top, BERT-flow and whitening, spreads the vectors out and improves similarity. But the lasting solution was to train the space for similarity directly."
     }
   ],
@@ -426,37 +437,37 @@
     {
       "type": "section",
       "before": "s03",
-      "start": 41.781,
-      "end": 44.281,
-      "title": "isotropic",
-      "subtitle": "",
+      "start": 47.04,
+      "end": 49.54,
+      "title": "Anisotropy",
+      "subtitle": "Vectors in a narrow cone",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
-      "before": "s07",
-      "start": 186.181,
-      "end": 188.681,
-      "title": "Whitening in three steps on",
-      "subtitle": "",
+      "before": "s06",
+      "start": 177.725,
+      "end": 180.225,
+      "title": "Spreading the space",
+      "subtitle": "BERT-flow and whitening",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
       "before": "s10",
-      "start": 291.203,
-      "end": 293.703,
+      "start": 333.978,
+      "end": 336.478,
       "title": "Hands-on",
-      "subtitle": "",
+      "subtitle": "Measure the cone, then flatten it",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 422.455,
-      "end": 433.655
+      "start": 486.345,
+      "end": 497.545
     }
   ]
 }

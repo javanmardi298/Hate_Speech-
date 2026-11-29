@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Why?",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "isotropic",
+      "title": "Anisotropy",
       "role": "beat1"
     },
     {
-      "scene": "s05",
-      "title": "Gao et al., 2019",
+      "scene": "s06",
+      "title": "Spreading the space",
       "role": "beat2"
-    },
-    {
-      "scene": "s07",
-      "title": "Whitening in three steps on",
-      "role": "beat3"
     },
     {
       "scene": "s09",
@@ -33,7 +28,7 @@
     },
     {
       "scene": "s12",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]

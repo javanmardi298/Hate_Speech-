@@ -53,7 +53,7 @@ const S04 = custom((f, at) => (
     <svg width={size.width} height={size.height} style={{ position: "absolute" }}>
       {cone(30, 0.45, "s4", 600, 800, 520).map(([x, y], i) => <line key={i} x1={600} y1={800} x2={x} y2={y} stroke={C.primary} strokeOpacity={0.5} strokeWidth={2} />)}
     </svg>
-    <Dial value={0.88} at={10} cx={1400} cy={600} r={160} label="cos" />
+    <Dial value={0.51} at={10} cx={1400} cy={600} r={160} label="cos" />
     <div style={{ position: "absolute", left: 1100, top: 760, width: 600, textAlign: "center", fontFamily: font.sans, fontSize: size.label, color: C.secondary, opacity: fade(f, at("all cosines are high"), 15) }}>every pair looks similar</div>
   </div>
 ));
