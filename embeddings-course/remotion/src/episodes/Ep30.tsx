@@ -30,7 +30,7 @@ const S03 = custom((f, at) => {
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
       <svg width={size.width} height={size.height} style={{ position: "absolute" }}>
         <line x1={400} x2={1300} y1={780} y2={780} stroke={C.muted} strokeWidth={3} /><line x1={400} x2={400} y1={780} y2={200} stroke={C.muted} strokeWidth={3} />
-        {pts.map(([x, y], i) => <circle key={i} cx={420 + x * 170} cy={760 - y * 500} r={9} fill={C.primary} opacity={progress(f, i, 10)} />)}
+        {pts.map(([x, y], i) => <circle key={i} cx={420 + x * 170} cy={740 - Math.min(1, Math.max(0, y)) * 480} r={9} fill={C.primary} opacity={progress(f, i, 10)} />)}
       </svg>
       <div style={{ position: "absolute", left: 1100, top: 800, fontSize: size.minText, color: C.muted }}>human rating (0–5)</div>
       <div style={{ position: "absolute", left: 250, top: 160, fontSize: size.minText, color: C.muted }}>cosine</div>
@@ -105,6 +105,6 @@ export const ep30: EpisodeDefinition = {
   scenes: { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06, s07: S07, s08: S08, s09: S09, s10: S10, s11: S11 },
   keyScene: "s04",
   recapLabels: ["MTEB: eight task types", "Specialist benchmarks fill gaps", "Your own test set wins"],
-  citations: { s03: "Cer et al., 2017", s04: "Muennighoff et al., 2023 (MTEB)", s05: "Järvelin & Kekäläinen, 2002", s06: "Enevoldsen et al., 2025 (MMTEB)", s07: ["Thakur et al., 2021", "Zhang et al., 2023", "Zhu et al., 2024", "Li et al., 2025", "Su et al., 2025", "Weller et al., 2024", "Xiao et al., 2025"], s09: "MTEB maintainers, 2025 (RTEB)" },
+  citations: { s03: "Cer et al., 2017", s04: "Muennighoff et al., 2023 (MTEB)", s05: "Järvelin & Kekäläinen, 2002", s06: "Enevoldsen et al., 2025 (MMTEB)", s07: ["Thakur 2021 · Zhang 2023 · Zhu 2024 · Weller 2024", "Li · Su · Xiao et al., 2025"], s09: "MTEB maintainers, 2025 (RTEB)" },
   thumbnailWords: "Read the Leaderboard",
 };

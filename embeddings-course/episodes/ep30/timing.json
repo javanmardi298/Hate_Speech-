@@ -1,112 +1,123 @@
 {
   "episode": 30,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1030,
-  "total_sec": 452.357,
-  "speech_sec": 378.47,
+  "total_sec": 503.561,
+  "speech_sec": 429.674,
   "words": 830,
-  "wpm": 131.6,
+  "wpm": 115.9,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 30.689,
+      "end": 27.285,
       "lead_in": 1.479
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 30.689,
-      "end": 48.664,
+      "start": 27.285,
+      "end": 46.021,
       "lead_in": 1.299
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 51.164,
-      "end": 79.994,
+      "start": 46.021,
+      "end": 77.397,
       "lead_in": 1.328
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 79.994,
-      "end": 124.322,
+      "start": 79.897,
+      "end": 134.363,
       "lead_in": 1.474
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 124.322,
-      "end": 159.236,
+      "start": 134.363,
+      "end": 170.138,
       "lead_in": 1.432
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 159.236,
-      "end": 187.599,
+      "start": 170.138,
+      "end": 206.18,
       "lead_in": 1.224
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 187.599,
-      "end": 214.424,
+      "start": 206.18,
+      "end": 239.326,
       "lead_in": 1.071
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 216.924,
-      "end": 237.291,
+      "start": 241.826,
+      "end": 263.119,
       "lead_in": 1.074
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 237.291,
-      "end": 279.275,
+      "start": 263.119,
+      "end": 309.155,
       "lead_in": 1.418
     },
     {
       "id": "s10",
       "kind": "scene",
-      "start": 279.275,
-      "end": 299.603,
+      "start": 309.155,
+      "end": 331.171,
       "lead_in": 1.378
     },
     {
       "id": "s11",
       "kind": "scene",
-      "start": 299.603,
-      "end": 317.916,
+      "start": 331.171,
+      "end": 353.864,
       "lead_in": 1.182
     },
     {
       "id": "s12",
       "kind": "notebook",
-      "start": 320.416,
-      "end": 395.918,
+      "start": 356.364,
+      "end": 441.826,
       "lead_in": 1.35
     },
     {
       "id": "s13",
       "kind": "recap",
-      "start": 395.918,
-      "end": 417.357,
+      "start": 441.826,
+      "end": 468.561,
       "lead_in": 1.124
     },
     {
       "id": "s14",
       "kind": "end_screen",
-      "start": 432.357,
-      "end": 452.357,
+      "start": 483.561,
+      "end": 503.561,
       "lead_in": 20.0
     }
   ],
@@ -116,7 +127,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.979,
-      "end": 10.893,
+      "end": 10.779,
       "text": "Every few weeks, a new model claims first place on an embedding leaderboard."
     },
     {
@@ -124,31 +135,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 10.893,
-      "end": 11.284
+      "start": 10.779,
+      "end": 11.17
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 11.284,
-      "end": 30.389,
+      "start": 11.17,
+      "end": 26.985,
       "text": "Here's a fact that can save you real money: the model at the top of the board is often not the best model for your problem. Today, you'll learn how to read the board... and how to build the one that matters."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 31.988,
-      "end": 48.364,
+      "start": 28.584,
+      "end": 45.721,
       "text": "Welcome to the final module. We've built embeddings, trained them, and made them cheap. Now: how do we measure them? We'll look at MTEB and its multilingual successor, the specialist benchmarks around them, and the traps."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 52.492,
-      "end": 70.688,
+      "start": 47.349,
+      "end": 67.194,
       "text": "For years, sentence embeddings were judged mostly on one kind of test: semantic textual similarity. People rate how similar two sentences are, from zero to five, and we check whether the cosine scores rank the pairs in the same order."
     },
     {
@@ -156,23 +167,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 70.688,
-      "end": 71.051
+      "start": 67.194,
+      "end": 67.557
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 71.051,
-      "end": 79.694,
+      "start": 67.557,
+      "end": 77.097,
       "text": "Useful, but narrow. A model that's great at rating sentence pairs isn't necessarily great at search, or at clustering."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 81.468,
-      "end": 95.115,
+      "start": 81.371,
+      "end": 99.849,
       "text": "In two thousand twenty-two, Niklas Muennighoff and colleagues at Hugging Face and Cohere introduced MTEB, the Massive Text Embedding Benchmark: eight task types, fifty-eight datasets, a hundred and twelve languages."
     },
     {
@@ -180,15 +191,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 95.115,
-      "end": 95.568
+      "start": 99.849,
+      "end": 100.302
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 95.568,
-      "end": 116.948,
+      "start": 100.302,
+      "end": 124.556,
       "text": "The trick is that every task becomes a test of the embeddings alone. For classification, a simple classifier is trained on top of frozen vectors. For clustering, the vectors are grouped and compared with the true labels. For retrieval, documents are ranked by similarity to each query."
     },
     {
@@ -196,23 +207,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "para",
-      "start": 116.948,
-      "end": 117.199
+      "start": 124.556,
+      "end": 124.807
     },
     {
       "id": "s04_k05",
       "scene": "s04",
       "type": "speech",
-      "start": 117.199,
-      "end": 124.022,
+      "start": 124.807,
+      "end": 134.063,
       "text": "Their headline finding, after testing thirty-three models: no single method dominated across all the tasks."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 125.754,
-      "end": 150.318,
+      "start": 135.795,
+      "end": 161.499,
       "text": "A quick word on the retrieval metric you'll see everywhere: nDCG at ten. Look at the top ten results. Each relevant result earns points, more if it's highly relevant, but the points shrink the further down the list it appears. Then divide by the best possible score, so a perfect ranking gets exactly one."
     },
     {
@@ -220,31 +231,31 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 150.318,
-      "end": 150.748
+      "start": 161.499,
+      "end": 161.929
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 150.748,
-      "end": 158.936,
+      "start": 161.929,
+      "end": 169.838,
       "text": "Recall at k is simpler: of all the relevant documents, what fraction made it into the top k?"
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 160.46,
-      "end": 187.299,
+      "start": 171.362,
+      "end": 205.88,
       "text": "In two thousand twenty-five came MMTEB, the Massive Multilingual Text Embedding Benchmark, built by a large open community. More than five hundred quality-controlled tasks, in more than two hundred and fifty languages, including newer challenges like instruction following, long-document retrieval and code retrieval. It also introduced smaller, carefully selected benchmarks, so a full evaluation doesn't cost a fortune."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 188.67,
-      "end": 212.779,
+      "start": 207.251,
+      "end": 237.681,
       "text": "Around them sits a shelf of specialists. BEIR, from episode twenty-three, for zero-shot retrieval. MIRACL, for search in eighteen languages. LongEmbed for long documents, CoIR for code, BRIGHT for queries that take reasoning, and FollowIR for detailed instructions. And MIEB brings the same idea to image embeddings, with a hundred and thirty tasks."
     },
     {
@@ -252,23 +263,23 @@
       "scene": "s07",
       "type": "silence",
       "kind": "para",
-      "start": 212.779,
-      "end": 213.006
+      "start": 237.681,
+      "end": 237.908
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "silence",
       "kind": "pause",
-      "start": 213.006,
-      "end": 214.124
+      "start": 237.908,
+      "end": 239.026
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 217.998,
-      "end": 219.363,
+      "start": 242.9,
+      "end": 244.193,
       "text": "Now, the traps."
     },
     {
@@ -276,23 +287,23 @@
       "scene": "s08",
       "type": "silence",
       "kind": "beat",
-      "start": 219.363,
-      "end": 219.705
+      "start": 244.193,
+      "end": 244.535
     },
     {
       "id": "s08_k03",
       "scene": "s08",
       "type": "speech",
-      "start": 219.705,
-      "end": 236.991,
+      "start": 244.535,
+      "end": 262.819,
       "text": "One: averages hide things. An overall score mixes very different tasks. A model can rank first overall and be ordinary at retrieval, which might be the only thing you care about. Look at the column for your task."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 238.709,
-      "end": 268.732,
+      "start": 264.537,
+      "end": 296.962,
       "text": "Two: has the model seen the test? Many models are trained on the training splits of benchmark datasets, or on very similar data, and that can inflate their scores. The MTEB leaderboard now shows how \"zero-shot\" each model is. And in late two thousand twenty-five, the MTEB project introduced RTEB, a retrieval benchmark that keeps part of its datasets private, so nobody can train on them."
     },
     {
@@ -300,39 +311,39 @@
       "scene": "s09",
       "type": "silence",
       "kind": "para",
-      "start": 268.732,
-      "end": 268.967
+      "start": 296.962,
+      "end": 297.197
     },
     {
       "id": "s09_k03",
       "scene": "s09",
       "type": "speech",
-      "start": 268.967,
-      "end": 278.975,
+      "start": 297.197,
+      "end": 308.855,
       "text": "Three: your data isn't the benchmark. Your domain, your languages, your query style and your document lengths can reshuffle the ranking completely."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 280.653,
-      "end": 299.303,
+      "start": 310.533,
+      "end": 330.871,
       "text": "So the most valuable benchmark is a small one you build yourself. A hundred real queries, each with the documents that should come back, and a BM25 baseline. It takes an afternoon, and it answers the question no public leaderboard can."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 300.785,
-      "end": 317.616,
+      "start": 332.353,
+      "end": 353.564,
       "text": "A common mistake: comparing numbers from different benchmark versions or task selections. Scores on the original English MTEB and on its newer version aren't directly comparable, and neither are averages over different subsets. Compare like with like."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 321.766,
-      "end": 325.405,
+      "start": 357.714,
+      "end": 361.476,
       "text": "Running MTEB yourself takes a handful of lines."
     },
     {
@@ -340,15 +351,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "beat",
-      "start": 325.405,
-      "end": 325.797
+      "start": 361.476,
+      "end": 361.868
     },
     {
       "id": "s12_k03",
       "scene": "s12",
       "type": "speech",
-      "start": 325.797,
-      "end": 351.271,
+      "start": 361.868,
+      "end": 394.574,
       "text": "We pick three tasks of different types: retrieval on SciFact, sorting banking questions into seventy-seven intents, and the STS benchmark. Then two models: the small MiniLM model, and E5. Loading them through MTEB's own helper matters, because it applies each model's expected prefixes and instructions, so neither is handicapped by formatting, the mistake from episode twenty-six."
     },
     {
@@ -356,15 +367,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "para",
-      "start": 351.271,
-      "end": 351.531
+      "start": 394.574,
+      "end": 394.834
     },
     {
       "id": "s12_k05",
       "scene": "s12",
       "type": "speech",
-      "start": 351.531,
-      "end": 357.445,
+      "start": 394.834,
+      "end": 400.207,
       "text": "Predict before you run it: will the same model win all three tasks?"
     },
     {
@@ -372,15 +383,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "predict",
-      "start": 357.445,
-      "end": 359.868
+      "start": 400.207,
+      "end": 402.63
     },
     {
       "id": "s12_k07",
       "scene": "s12",
       "type": "speech",
-      "start": 359.868,
-      "end": 374.879,
+      "start": 402.63,
+      "end": 417.756,
       "text": "Often it won't. One model can lead on retrieval and trail on classification. That's the \"no single winner\" finding from the MTEB paper, at a scale you can check in a few minutes."
     },
     {
@@ -388,23 +399,23 @@
       "scene": "s12",
       "type": "silence",
       "kind": "para",
-      "start": 374.879,
-      "end": 375.148
+      "start": 417.756,
+      "end": 418.025
     },
     {
       "id": "s12_k09",
       "scene": "s12",
       "type": "speech",
-      "start": 375.148,
-      "end": 395.618,
+      "start": 418.025,
+      "end": 441.526,
       "text": "Then comes the most important part of the notebook: your own test set. Fifty queries from your own documents, with the relevant answers marked, scored with the same metrics, plus a BM25 baseline. Compare that ranking with the public one. If they disagree, trust yours."
     },
     {
       "id": "s13_k01",
       "scene": "s13",
       "type": "speech",
-      "start": 397.042,
-      "end": 417.057,
+      "start": 442.95,
+      "end": 468.261,
       "text": "Let's recap. MTEB turned eight task types into one embedding benchmark, and MMTEB scaled it to hundreds of tasks and languages. Specialist benchmarks cover languages, length, code, reasoning and images. And leaderboards have traps: averages, contamination, and the gap to your own data."
     }
   ],
@@ -416,38 +427,38 @@
     },
     {
       "type": "section",
-      "before": "s03",
-      "start": 48.664,
-      "end": 51.164,
-      "title": "Spearman ρ",
-      "subtitle": "",
+      "before": "s04",
+      "start": 77.397,
+      "end": 79.897,
+      "title": "MTEB and MMTEB",
+      "subtitle": "One benchmark, many tasks",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
       "before": "s08",
-      "start": 214.424,
-      "end": 216.924,
-      "title": "Averages hide",
-      "subtitle": "",
+      "start": 239.326,
+      "end": 241.826,
+      "title": "Leaderboard traps",
+      "subtitle": "Averages, contamination, your data",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
       "before": "s12",
-      "start": 317.916,
-      "end": 320.416,
+      "start": 353.864,
+      "end": 356.364,
       "title": "Hands-on",
-      "subtitle": "",
+      "subtitle": "Run MTEB yourself",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 417.357,
-      "end": 432.357
+      "start": 468.561,
+      "end": 483.561
     }
   ]
 }
