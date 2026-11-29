@@ -1,119 +1,130 @@
 {
   "episode": 31,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1031,
-  "total_sec": 525.515,
-  "speech_sec": 449.431,
+  "total_sec": 598.77,
+  "speech_sec": 522.686,
   "words": 988,
-  "wpm": 131.9,
+  "wpm": 113.4,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 25.571,
+      "end": 23.999,
       "lead_in": 1.35
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 25.571,
-      "end": 43.731,
+      "start": 23.999,
+      "end": 44.408,
       "lead_in": 1.484
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 46.231,
-      "end": 79.266,
+      "start": 46.908,
+      "end": 84.56,
       "lead_in": 1.424
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 79.266,
-      "end": 117.872,
+      "start": 84.56,
+      "end": 124.637,
       "lead_in": 1.023
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 117.872,
-      "end": 176.614,
+      "start": 124.637,
+      "end": 190.549,
       "lead_in": 1.187
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 176.614,
-      "end": 183.146,
+      "start": 193.049,
+      "end": 199.363,
       "lead_in": 1.228
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 183.146,
-      "end": 203.584,
+      "start": 199.363,
+      "end": 225.298,
       "lead_in": 1.488
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 203.584,
-      "end": 244.31,
+      "start": 225.298,
+      "end": 275.133,
       "lead_in": 1.027
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 246.81,
-      "end": 292.161,
+      "start": 275.133,
+      "end": 332.81,
       "lead_in": 1.474
     },
     {
       "id": "s10",
       "kind": "scene",
-      "start": 292.161,
-      "end": 351.489,
+      "start": 335.31,
+      "end": 409.034,
       "lead_in": 1.288
     },
     {
       "id": "s11",
       "kind": "scene",
-      "start": 351.489,
-      "end": 374.185,
+      "start": 409.034,
+      "end": 439.955,
       "lead_in": 1.016
     },
     {
       "id": "s12",
       "kind": "scene",
-      "start": 374.185,
-      "end": 390.852,
+      "start": 439.955,
+      "end": 459.614,
       "lead_in": 1.356
     },
     {
       "id": "s13",
       "kind": "notebook",
-      "start": 393.352,
-      "end": 465.478,
+      "start": 459.614,
+      "end": 534.748,
       "lead_in": 1.377
     },
     {
       "id": "s14",
       "kind": "recap",
-      "start": 465.478,
-      "end": 490.515,
+      "start": 534.748,
+      "end": 563.77,
       "lead_in": 1.083
     },
     {
       "id": "s15",
       "kind": "end_screen",
-      "start": 505.515,
-      "end": 525.515,
+      "start": 578.77,
+      "end": 598.77,
       "lead_in": 20.0
     }
   ],
@@ -123,7 +134,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.85,
-      "end": 15.312,
+      "end": 13.891,
       "text": "Here's a search task a child could do. A list of people, and what each of them likes. The question: \"Who likes apples?\""
     },
     {
@@ -131,31 +142,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 15.312,
-      "end": 15.718
+      "start": 13.891,
+      "end": 14.297
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 15.718,
-      "end": 25.271,
+      "start": 14.297,
+      "end": 23.699,
       "text": "Some of the best embedding models in the world get it wrong. Not because they're badly trained... but because of geometry."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 27.055,
-      "end": 43.431,
+      "start": 25.483,
+      "end": 44.108,
       "text": "Last time: benchmarks and their traps. Today, the limits. What a single vector can't represent even in principle, where embeddings stumble in practice, a privacy surprise, and where the latest surveys say the field is heading."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 47.655,
-      "end": 64.941,
+      "start": 48.332,
+      "end": 69.194,
       "text": "In two thousand twenty-five, Orion Weller and colleagues at Google DeepMind and Johns Hopkins asked a clean question. If every query must return its own particular set of top documents, how many different sets can single-vector embeddings produce?"
     },
     {
@@ -163,23 +174,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 64.941,
-      "end": 65.319
+      "start": 69.194,
+      "end": 69.572
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 65.319,
-      "end": 78.966,
+      "start": 69.572,
+      "end": 84.26,
       "text": "Using results from learning theory, they showed that the answer is limited by the number of dimensions. A vector of fixed size can only express so many different top-k combinations."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 80.289,
-      "end": 113.951,
+      "start": 85.583,
+      "end": 121.831,
       "text": "Is that just theory? They tested the best possible case: no language model at all, just vectors optimized directly on the test itself. Even then, there's a breaking point. To make every pair of documents retrievable as some query's top two, a five-hundred-and-twelve-dimensional space runs out of room at about half a million documents. A thousand and twenty-four dimensions: about four million. Four thousand and ninety-six: roughly two hundred and fifty million, by extrapolation."
     },
     {
@@ -187,23 +198,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 113.951,
-      "end": 114.388
+      "start": 121.831,
+      "end": 122.268
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 114.388,
-      "end": 117.572,
+      "start": 122.268,
+      "end": 124.337,
       "text": "The web is far bigger than that."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 119.059,
-      "end": 145.443,
+      "start": 125.824,
+      "end": 155.131,
       "text": "Then they built a realistic version, called LIMIT: fifty thousand short documents about people and what they like, and a thousand queries like \"Who likes apples?\", each with two correct answers, arranged so that many different pairs are needed. State-of-the-art embedders struggled to reach even twenty percent recall at a hundred, and training on similar data barely helped."
     },
     {
@@ -211,15 +222,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 145.443,
-      "end": 145.882
+      "start": 155.131,
+      "end": 155.57
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 145.882,
-      "end": 163.168,
+      "start": 155.57,
+      "end": 175.257,
       "text": "Meanwhile, BM25 came close to perfect, because its sparse space has a dimension for every word, which makes it enormous. A multi-vector model did much better than single vectors, though it was still far from solving the task."
     },
     {
@@ -227,15 +238,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "para",
-      "start": 163.168,
-      "end": 163.401
+      "start": 175.257,
+      "end": 175.49
     },
     {
       "id": "s05_k05",
       "scene": "s05",
       "type": "speech",
-      "start": 163.401,
-      "end": 175.228,
+      "start": 175.49,
+      "end": 189.163,
       "text": "So the lesson isn't \"embeddings are broken.\" It's that one vector has a finite capacity, and queries that combine arbitrary conditions push right into that limit."
     },
     {
@@ -243,31 +254,31 @@
       "scene": "s05",
       "type": "silence",
       "kind": "pause",
-      "start": 175.228,
-      "end": 176.314
+      "start": 189.163,
+      "end": 190.249
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 177.842,
-      "end": 182.846,
+      "start": 194.277,
+      "end": 199.063,
       "text": "In everyday systems, three weak spots show up again and again."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 184.634,
-      "end": 203.284,
+      "start": 200.851,
+      "end": 224.998,
       "text": "Negation. A benchmark called NevIR, also from Weller and colleagues, asked retrievers to rank two documents that differ only by a negation. Most models did no better than random. Cross-encoders did best, then late-interaction models, with single-vector and sparse models last."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 204.611,
-      "end": 229.175,
+      "start": 226.325,
+      "end": 256.617,
       "text": "Reasoning. On BRIGHT, a benchmark where finding the right document takes real reasoning, the model then leading MTEB dropped from about fifty-nine nDCG at ten on standard retrieval to about eighteen. Adding LLM-written reasoning to the query helped by up to twelve points, and retrievers trained on synthetic, reasoning-heavy queries, like ReasonIR, pushed further."
     },
     {
@@ -275,15 +286,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "para",
-      "start": 229.175,
-      "end": 229.457
+      "start": 256.617,
+      "end": 256.899
     },
     {
       "id": "s08_k03",
       "scene": "s08",
       "type": "speech",
-      "start": 229.457,
-      "end": 243.104,
+      "start": 256.899,
+      "end": 273.927,
       "text": "Exact matches. Product codes, error IDs, rare names and numbers. Here, keyword search is still hard to beat, which is exactly why hybrid search, from episode twenty-three, is standard practice."
     },
     {
@@ -291,15 +302,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "pause",
-      "start": 243.104,
-      "end": 244.01
+      "start": 273.927,
+      "end": 274.833
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 248.284,
-      "end": 274.213,
+      "start": 276.607,
+      "end": 310.203,
       "text": "Now, the privacy surprise. Many teams store embeddings in a vector database, believing that vectors are anonymous. In two thousand twenty-three, John Morris and colleagues introduced vec2text, which repeatedly guesses some text, embeds the guess, and corrects it until the embeddings match. It recovered ninety-two percent of thirty-two-token inputs exactly, and recovered full names from clinical notes."
     },
     {
@@ -307,23 +318,23 @@
       "scene": "s09",
       "type": "silence",
       "kind": "beat",
-      "start": 274.213,
-      "end": 274.575
+      "start": 310.203,
+      "end": 310.565
     },
     {
       "id": "s09_k03",
       "scene": "s09",
       "type": "speech",
-      "start": 274.575,
-      "end": 291.861,
+      "start": 310.565,
+      "end": 332.51,
       "text": "Their conclusion: protect embeddings as carefully as the text itself. And the bias we measured in episode thirteen doesn't vanish at the sentence level. Researchers have found similar associations in sentence encoders, though they're harder to measure reliably."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 293.449,
-      "end": 298.453,
+      "start": 336.598,
+      "end": 341.232,
       "text": "So where is the field heading? Several recent surveys map it."
     },
     {
@@ -331,39 +342,39 @@
       "scene": "s10",
       "type": "silence",
       "kind": "beat",
-      "start": 298.453,
-      "end": 298.877
+      "start": 341.232,
+      "end": 341.656
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 298.877,
-      "end": 351.189,
+      "start": 341.656,
+      "end": 408.734,
       "text": "Hongliu Cao reviewed the methods behind the top MTEB models, and described a fourth era, universal text embeddings, after the count-based, static and contextual eras. Zhijie Nie and colleagues sorted the field into three themes: LLMs that improve embedding training, LLMs used as embedders, and LLMs that help interpret embeddings. Chongyang Tao and colleagues compared the two main routes to LLM embeddings, prompting and fine-tuning, and named the trade-off between efficiency and accuracy as an open challenge. Meishan Zhang and colleagues traced the role of pretrained language models, and listed goals such as ranking integration, safety, bias mitigation and structured information. And a twenty twenty-six survey led by Yiyang Wei focuses entirely on reasoning-intensive retrieval."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 352.505,
-      "end": 373.885,
+      "start": 410.05,
+      "end": 439.655,
       "text": "Read together, they point the same way. Retrievers that reason and follow instructions. Systems that go beyond one vector, with multi-vector models, sparse vectors, hybrid search and rerankers. Smaller, cheaper models. Wider coverage of languages and modalities. Trust: bias, privacy and interpretability. And evaluation that resists overfitting."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 375.541,
-      "end": 390.552,
+      "start": 441.311,
+      "end": 459.314,
       "text": "A common mistake: expecting a bigger or newer embedder to fix every retrieval failure. Some failures are structural. Route them to keyword search, a multi-vector model or a reranker, and measure the difference."
     },
     {
       "id": "s13_k01",
       "scene": "s13",
       "type": "speech",
-      "start": 394.729,
-      "end": 398.368,
+      "start": 460.991,
+      "end": 464.502,
       "text": "Let's run a tiny version of NevIR ourselves."
     },
     {
@@ -371,15 +382,15 @@
       "scene": "s13",
       "type": "silence",
       "kind": "beat",
-      "start": 398.368,
-      "end": 398.822
+      "start": 464.502,
+      "end": 464.956
     },
     {
       "id": "s13_k03",
       "scene": "s13",
       "type": "speech",
-      "start": 398.822,
-      "end": 414.743,
+      "start": 464.956,
+      "end": 482.039,
       "text": "One query: \"Which medicine does not cause drowsiness?\" And two documents that differ by a single word. One says the medicine causes drowsiness; the other says it does not. The second is the right answer."
     },
     {
@@ -387,15 +398,15 @@
       "scene": "s13",
       "type": "silence",
       "kind": "para",
-      "start": 414.743,
-      "end": 415.007
+      "start": 482.039,
+      "end": 482.303
     },
     {
       "id": "s13_k05",
       "scene": "s13",
       "type": "speech",
-      "start": 415.007,
-      "end": 426.834,
+      "start": 482.303,
+      "end": 496.076,
       "text": "We score both documents twice: with a small bi-encoder, which compares two separate vectors, and with a cross-encoder, which reads the query and each document together."
     },
     {
@@ -403,15 +414,15 @@
       "scene": "s13",
       "type": "silence",
       "kind": "para",
-      "start": 426.834,
-      "end": 427.092
+      "start": 496.076,
+      "end": 496.334
     },
     {
       "id": "s13_k07",
       "scene": "s13",
       "type": "speech",
-      "start": 427.092,
-      "end": 431.186,
+      "start": 496.334,
+      "end": 500.355,
       "text": "Predict: which model will rank the right document first?"
     },
     {
@@ -419,23 +430,23 @@
       "scene": "s13",
       "type": "silence",
       "kind": "predict",
-      "start": 431.186,
-      "end": 433.336
+      "start": 500.355,
+      "end": 502.505
     },
     {
       "id": "s13_k09",
       "scene": "s13",
       "type": "speech",
-      "start": 433.336,
-      "end": 465.178,
+      "start": 502.505,
+      "end": 534.448,
       "text": "The bi-encoder's two scores will be very close, and it may well pick the wrong one. The cross-encoder has a better chance, because it sees the word \"not\" in both texts at once. Results vary by model, so the notebook runs twenty pairs like this, plus the small version of LIMIT, with BM25 alongside. Count the wins for each system, and you'll have measured two of this episode's limits yourself."
     },
     {
       "id": "s14_k01",
       "scene": "s14",
       "type": "speech",
-      "start": 466.561,
-      "end": 490.215,
+      "start": 535.831,
+      "end": 563.47,
       "text": "Let's recap. A single vector has a capacity limit set by its dimension, and LIMIT exposes it with very simple queries. Negation, reasoning and exact matches are common weak spots. Embeddings can leak the text they came from, so protect them. And the surveys point toward reasoning, hybrid systems, efficiency and trust."
     }
   ],
@@ -448,37 +459,37 @@
     {
       "type": "section",
       "before": "s03",
-      "start": 43.731,
-      "end": 46.231,
-      "title": "dimensions",
-      "subtitle": "",
+      "start": 44.408,
+      "end": 46.908,
+      "title": "A geometric limit",
+      "subtitle": "What one vector cannot hold",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
-      "before": "s09",
-      "start": 244.31,
-      "end": 246.81,
-      "title": "A vector on the Meaning",
-      "subtitle": "",
+      "before": "s06",
+      "start": 190.549,
+      "end": 193.049,
+      "title": "Weak spots and privacy",
+      "subtitle": "Negation, reasoning, exact matches",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
-      "before": "s13",
-      "start": 390.852,
-      "end": 393.352,
-      "title": "Hands-on",
-      "subtitle": "",
+      "before": "s10",
+      "start": 332.81,
+      "end": 335.31,
+      "title": "What the surveys say",
+      "subtitle": "Where the field is heading",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 490.515,
-      "end": 505.515
+      "start": 563.77,
+      "end": 578.77
     }
   ]
 }
