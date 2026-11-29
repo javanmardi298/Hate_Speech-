@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Cold open",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "Left: a cross-encoder — two",
+      "title": "Two ways to compare",
       "role": "beat1"
     },
     {
       "scene": "s04",
-      "title": "u, v, |u − v|",
+      "title": "Sentence-BERT",
       "role": "beat2"
-    },
-    {
-      "scene": "s06",
-      "title": "semantic similarity benchmarks",
-      "role": "beat3"
     },
     {
       "scene": "s08",
@@ -33,7 +28,7 @@
     },
     {
       "scene": "s11",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]

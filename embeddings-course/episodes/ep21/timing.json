@@ -1,98 +1,109 @@
 {
   "episode": 21,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1021,
-  "total_sec": 447.799,
-  "speech_sec": 383.016,
+  "total_sec": 512.402,
+  "speech_sec": 447.619,
   "words": 842,
-  "wpm": 131.9,
+  "wpm": 112.9,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 27.716,
+      "end": 32.132,
       "lead_in": 1.266
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 27.716,
-      "end": 46.425,
+      "start": 32.132,
+      "end": 55.051,
       "lead_in": 1.123
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 48.925,
-      "end": 101.232,
+      "start": 57.551,
+      "end": 113.17,
       "lead_in": 1.126
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 101.232,
-      "end": 136.343,
+      "start": 115.67,
+      "end": 157.915,
       "lead_in": 1.215
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 136.343,
-      "end": 169.084,
+      "start": 157.915,
+      "end": 193.457,
       "lead_in": 1.054
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 171.584,
-      "end": 208.548,
+      "start": 193.457,
+      "end": 239.143,
       "lead_in": 1.212
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 208.548,
-      "end": 232.137,
+      "start": 239.143,
+      "end": 264.388,
       "lead_in": 1.454
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 232.137,
-      "end": 254.051,
+      "start": 264.388,
+      "end": 290.408,
       "lead_in": 1.01
     },
     {
       "id": "s09",
       "kind": "notebook",
-      "start": 256.551,
-      "end": 304.321,
+      "start": 292.908,
+      "end": 347.964,
       "lead_in": 1.114
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 304.321,
-      "end": 403.11,
+      "start": 347.964,
+      "end": 460.338,
       "lead_in": 1.173
     },
     {
       "id": "s11",
       "kind": "recap",
-      "start": 403.11,
-      "end": 417.799,
+      "start": 460.338,
+      "end": 482.402,
       "lead_in": 1.197
     },
     {
       "id": "s12",
       "kind": "end_screen",
-      "start": 427.799,
-      "end": 447.799,
+      "start": 492.402,
+      "end": 512.402,
       "lead_in": 20.0
     }
   ],
@@ -102,7 +113,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.766,
-      "end": 23.871,
+      "end": 27.308,
       "text": "Suppose you have ten thousand sentences, and you want the two that are most similar. Feed every possible pair into BERT together, and that's about fifty million comparisons: around sixty-five hours on a GPU of the time, according to the Sentence-BERT paper."
     },
     {
@@ -110,31 +121,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 23.871,
-      "end": 24.232
+      "start": 27.308,
+      "end": 27.669
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 24.232,
-      "end": 27.416,
+      "start": 27.669,
+      "end": 31.832,
       "text": "With Sentence-BERT, it takes about five seconds."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 28.839,
-      "end": 46.125,
+      "start": 33.255,
+      "end": 54.751,
       "text": "Over the last two episodes, we learned that raw BERT vectors are poor for comparing sentences. Today: the fix that turned BERT into a practical sentence embedder. Sentence-BERT, by Nils Reimers and Iryna Gurevych, in two thousand nineteen."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 50.051,
-      "end": 77.344,
+      "start": 58.677,
+      "end": 86.2,
       "text": "First, two ways to compare sentences with a Transformer. A cross-encoder feeds both sentences into the model together, so every word of one can attend to every word of the other. It's very accurate. But it produces a score, not a vector. To compare a new sentence against a million others, you have to run the model a million times."
     },
     {
@@ -142,23 +153,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 77.344,
-      "end": 77.733
+      "start": 86.2,
+      "end": 86.589
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 77.733,
-      "end": 100.932,
+      "start": 86.589,
+      "end": 112.87,
       "text": "A bi-encoder encodes each sentence separately into a vector. Comparing is then just cosine similarity. You can encode a million sentences once, store the vectors, and compare a new query against all of them in milliseconds. The cost is some accuracy: the two sentences never see each other inside the model."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 102.447,
-      "end": 123.827,
+      "start": 116.885,
+      "end": 142.174,
       "text": "Sentence-BERT is a bi-encoder trained the way InferSent was, back in episode sixteen. Two sentences pass through the same BERT. It's called a Siamese network, because the two copies share every weight. Each output is pooled into one vector; by default, the average of the token vectors."
     },
     {
@@ -166,23 +177,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 123.827,
-      "end": 124.216
+      "start": 142.174,
+      "end": 142.563
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 124.216,
-      "end": 136.043,
+      "start": 142.563,
+      "end": 157.615,
       "text": "For natural language inference data, the two vectors u and v, plus their element-wise difference, go into a small classifier that predicts entailment, contradiction or neutral."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 137.397,
-      "end": 155.138,
+      "start": 158.969,
+      "end": 178.096,
       "text": "For similarity data, the model directly adjusts the cosine between u and v to match human similarity scores. And there's a triplet version: pull an anchor sentence toward a positive example and push it away from a negative one."
     },
     {
@@ -190,15 +201,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 155.138,
-      "end": 155.575
+      "start": 178.096,
+      "end": 178.533
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 155.575,
-      "end": 167.857,
+      "start": 178.533,
+      "end": 192.23,
       "text": "After training, the classifier is thrown away. What's left is a BERT whose pooled outputs live in a space where cosine similarity actually means similarity in meaning."
     },
     {
@@ -206,15 +217,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "pause",
-      "start": 167.857,
-      "end": 168.784
+      "start": 192.23,
+      "end": 193.157
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 172.796,
-      "end": 192.356,
+      "start": 194.669,
+      "end": 221.666,
       "text": "The effect was dramatic. On standard semantic-similarity benchmarks, SBERT clearly beat raw BERT vectors, averaged GloVe, InferSent and the Universal Sentence Encoder. The authors also compared pooling strategies, and in their experiments, averaging the token vectors worked better than using the CLS token."
     },
     {
@@ -222,31 +233,31 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 192.356,
-      "end": 192.782
+      "start": 221.666,
+      "end": 222.092
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 192.782,
-      "end": 208.248,
+      "start": 222.092,
+      "end": 238.843,
       "text": "They released the sentence-transformers library, which made training and using sentence embedders easy. It grew into the standard toolkit, and many of the models we'll meet later in this series are distributed through it."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 210.002,
-      "end": 231.837,
+      "start": 240.597,
+      "end": 264.088,
       "text": "A year later, the same authors extended this to many languages with a neat trick. A multilingual student model learns to reproduce the English teacher's vector, both for an English sentence and for its translations. Now a German sentence and its English translation land in the same place."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 233.147,
-      "end": 252.707,
+      "start": 265.398,
+      "end": 289.064,
       "text": "A common mistake is to think you must choose: bi-encoder or cross-encoder. In practice, you combine them. The bi-encoder quickly pulls the top hundred candidates out of millions, and the cross-encoder carefully re-ranks those hundred. We'll build exactly that pipeline in module six."
     },
     {
@@ -254,15 +265,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "pause",
-      "start": 252.707,
-      "end": 253.751
+      "start": 289.064,
+      "end": 290.108
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 257.665,
-      "end": 265.853,
+      "start": 294.022,
+      "end": 305.353,
       "text": "Let's train a Sentence-BERT model ourselves. With the sentence-transformers library, the whole recipe fits on two small panels."
     },
     {
@@ -270,23 +281,23 @@
       "scene": "s09",
       "type": "silence",
       "kind": "beat",
-      "start": 265.853,
-      "end": 266.265
+      "start": 305.353,
+      "end": 305.765
     },
     {
       "id": "s09_k03",
       "scene": "s09",
       "type": "speech",
-      "start": 266.265,
-      "end": 304.021,
+      "start": 305.765,
+      "end": 347.664,
       "text": "In the first panel we start from plain BERT. The library adds a mean-pooling layer on top automatically, so we already have a bi-encoder: one sentence in, one vector out. Then we load natural language inference data, sentence pairs labeled entailment, neutral or contradiction, and use the classification objective from this episode. Under the hood, the two sentence vectors and the absolute difference between them are joined and fed to a small classifier. The trainer handles the batching, the optimizer and the saving."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 305.494,
-      "end": 320.05,
+      "start": 349.137,
+      "end": 369.527,
       "text": "The second panel continues training on STS-B with the regression objective: the cosine between two sentence vectors should match the human similarity score. That's the original Sentence-BERT order: first NLI, then STS-B."
     },
     {
@@ -294,15 +305,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "para",
-      "start": 320.05,
-      "end": 320.27
+      "start": 369.527,
+      "end": 369.747
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 320.27,
-      "end": 340.74,
+      "start": 369.747,
+      "end": 394.306,
       "text": "Then the payoff. We encode a few thousand FAQ questions once, store the vectors, and answer a new question with one similarity call. That's the bi-encoder advantage in practice: documents are encoded ahead of time, so each new query costs one encoding plus fast comparisons."
     },
     {
@@ -310,15 +321,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "para",
-      "start": 340.74,
-      "end": 340.979
+      "start": 394.306,
+      "end": 394.545
     },
     {
       "id": "s10_k05",
       "scene": "s10",
       "type": "speech",
-      "start": 340.979,
-      "end": 356.445,
+      "start": 394.545,
+      "end": 412.62,
       "text": "Before you run the evaluation in the notebook, predict the order of three models on the STS-B test set: raw mean-pooled BERT, the model after NLI only, and the model after NLI plus STS-B."
     },
     {
@@ -326,15 +337,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "predict",
-      "start": 356.445,
-      "end": 358.862
+      "start": 412.62,
+      "end": 415.037
     },
     {
       "id": "s10_k07",
       "scene": "s10",
       "type": "speech",
-      "start": 358.862,
-      "end": 385.701,
+      "start": 415.037,
+      "end": 441.192,
       "text": "Raw BERT comes last, by a wide margin. NLI training alone gives a big jump. And adding STS-B on top usually gives the best score, because it's trained on the same kind of data as the test. That's also a warning: a model tuned on one benchmark can look better on that benchmark than it really is anywhere else."
     },
     {
@@ -342,23 +353,23 @@
       "scene": "s10",
       "type": "silence",
       "kind": "para",
-      "start": 385.701,
-      "end": 385.979
+      "start": 441.192,
+      "end": 441.47
     },
     {
       "id": "s10_k09",
       "scene": "s10",
       "type": "speech",
-      "start": 385.979,
-      "end": 402.81,
+      "start": 441.47,
+      "end": 460.038,
       "text": "On a free cloud GPU, the NLI step takes a while, so the notebook includes a smaller sample for a quick run. A model you can actually use, trained in an afternoon: that's what Sentence-BERT made possible."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 404.307,
-      "end": 417.499,
+      "start": 461.535,
+      "end": 482.102,
       "text": "Let's recap. Cross-encoders are accurate but slow; bi-encoders produce reusable vectors. Sentence-BERT fine-tuned BERT as a Siamese bi-encoder on sentence pairs, with mean pooling, and made cosine similarity meaningful."
     }
   ],
@@ -371,37 +382,37 @@
     {
       "type": "section",
       "before": "s03",
-      "start": 46.425,
-      "end": 48.925,
-      "title": "Left: a cross-encoder — two",
-      "subtitle": "",
+      "start": 55.051,
+      "end": 57.551,
+      "title": "Two ways to compare",
+      "subtitle": "Cross-encoders and bi-encoders",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
-      "before": "s06",
-      "start": 169.084,
-      "end": 171.584,
-      "title": "semantic similarity benchmarks",
-      "subtitle": "",
+      "before": "s04",
+      "start": 113.17,
+      "end": 115.67,
+      "title": "Sentence-BERT",
+      "subtitle": "A Siamese bi-encoder",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
       "before": "s09",
-      "start": 254.051,
-      "end": 256.551,
+      "start": 290.408,
+      "end": 292.908,
       "title": "Hands-on",
-      "subtitle": "",
+      "subtitle": "Train SBERT in two panels",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 417.799,
-      "end": 427.799
+      "start": 482.402,
+      "end": 492.402
     }
   ]
 }
