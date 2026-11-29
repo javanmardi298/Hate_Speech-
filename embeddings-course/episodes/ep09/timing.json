@@ -1,112 +1,123 @@
 {
   "episode": 9,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1009,
-  "total_sec": 441.21,
-  "speech_sec": 373.007,
+  "total_sec": 488.092,
+  "speech_sec": 419.889,
   "words": 819,
-  "wpm": 131.7,
+  "wpm": 117.0,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 24.393,
+      "end": 26.245,
       "lead_in": 1.09
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 24.393,
-      "end": 43.018,
+      "start": 26.245,
+      "end": 44.531,
       "lead_in": 1.039
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 45.518,
-      "end": 62.995,
+      "start": 44.531,
+      "end": 66.294,
       "lead_in": 1.261
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 62.995,
-      "end": 91.971,
+      "start": 68.794,
+      "end": 100.98,
       "lead_in": 1.438
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 91.971,
-      "end": 127.978,
+      "start": 100.98,
+      "end": 139.845,
       "lead_in": 1.408
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 127.978,
-      "end": 154.3,
+      "start": 139.845,
+      "end": 170.227,
       "lead_in": 1.107
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 154.3,
-      "end": 199.326,
+      "start": 172.727,
+      "end": 222.411,
       "lead_in": 1.102
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 201.826,
-      "end": 219.372,
+      "start": 222.411,
+      "end": 240.672,
       "lead_in": 1.337
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 219.372,
-      "end": 246.519,
+      "start": 240.672,
+      "end": 270.391,
       "lead_in": 1.373
     },
     {
       "id": "s10",
       "kind": "scene",
-      "start": 246.519,
-      "end": 274.567,
+      "start": 270.391,
+      "end": 304.312,
       "lead_in": 1.285
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 277.067,
-      "end": 325.831,
+      "start": 306.812,
+      "end": 363.89,
       "lead_in": 1.255
     },
     {
       "id": "s12",
       "kind": "notebook",
-      "start": 325.831,
-      "end": 394.05,
+      "start": 363.89,
+      "end": 435.393,
       "lead_in": 1.298
     },
     {
       "id": "s13",
       "kind": "recap",
-      "start": 394.05,
-      "end": 412.41,
+      "start": 435.393,
+      "end": 459.292,
       "lead_in": 1.229
     },
     {
       "id": "s14",
       "kind": "end_screen",
-      "start": 421.21,
-      "end": 441.21,
+      "start": 468.092,
+      "end": 488.092,
       "lead_in": 20.0
     }
   ],
@@ -116,7 +127,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.59,
-      "end": 16.872,
+      "end": 19.253,
       "text": "In two thousand fourteen, a paper announced its verdict in the title: \"Don't count, predict!\" Prediction-based vectors like word2vec seemed to beat counting methods across the board."
     },
     {
@@ -124,31 +135,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 16.872,
-      "end": 17.27
+      "start": 19.253,
+      "end": 19.651
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 17.27,
-      "end": 24.093,
+      "start": 19.651,
+      "end": 25.945,
       "text": "The same year, two researchers proved the two sides were much closer than anyone thought."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 25.432,
-      "end": 42.718,
+      "start": 27.284,
+      "end": 44.231,
       "text": "Last time, GloVe tried to unite the counting world and the predicting world. Today we look at the result that connected them mathematically, and the lesson that came with it. Often, the tricks matter more than the model."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 46.779,
-      "end": 58.151,
+      "start": 45.792,
+      "end": 62.337,
       "text": "Marco Baroni, Georgiana Dinu and Germán Kruszewski compared many count-based and prediction-based vectors across a range of tests. The predictive ones won almost every comparison."
     },
     {
@@ -156,23 +167,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 58.151,
-      "end": 58.601
+      "start": 62.337,
+      "end": 62.787
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 58.601,
-      "end": 62.695,
+      "start": 62.787,
+      "end": 65.994,
       "text": "It looked like the old counting approach was finished."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 64.433,
-      "end": 72.621,
+      "start": 70.232,
+      "end": 80.073,
       "text": "Then Omer Levy and Yoav Goldberg asked a sharp question. What is skip-gram with negative sampling actually optimizing?"
     },
     {
@@ -180,23 +191,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 72.621,
-      "end": 73.021
+      "start": 80.073,
+      "end": 80.473
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 73.021,
-      "end": 91.671,
+      "start": 80.473,
+      "end": 100.68,
       "text": "They showed that, under idealized conditions, its best solution is reached when the dot product of a word vector and a context vector equals the PMI of the two words, minus a constant: the logarithm of the number of negative samples."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 93.379,
-      "end": 109.755,
+      "start": 102.388,
+      "end": 119.462,
       "text": "In other words, word2vec is implicitly factorizing a matrix. Not a table of raw counts, but a shifted PMI table: the same kind of table we built back in episode three, just shifted down a little."
     },
     {
@@ -204,23 +215,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "pause",
-      "start": 109.755,
-      "end": 110.847
+      "start": 119.462,
+      "end": 120.554
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 110.847,
-      "end": 127.678,
+      "start": 120.554,
+      "end": 139.545,
       "text": "That's a remarkable connection. The \"prediction\" model and the \"counting\" model are two roads to similar destinations. word2vec streams through the text one window at a time. Counting methods build the table first and then compress it."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 129.085,
-      "end": 145.006,
+      "start": 140.952,
+      "end": 160.997,
       "text": "So they tried the direct road. Build the shifted, positive PMI table, and factorize it exactly with SVD. On word-similarity tests, it did at least as well as word2vec. On analogy questions, word2vec stayed ahead."
     },
     {
@@ -228,23 +239,23 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 145.006,
-      "end": 145.357
+      "start": 160.997,
+      "end": 161.348
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 145.357,
-      "end": 154.0,
+      "start": 161.348,
+      "end": 169.927,
       "text": "So the two are not identical in practice. But the gap was far smaller than \"don't count, predict\" suggested."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 155.402,
-      "end": 183.15,
+      "start": 173.829,
+      "end": 203.364,
       "text": "The deeper lesson came a year later, in a follow-up paper with Ido Dagan. word2vec arrived with a set of design choices that nobody thought of as part of \"the model\". Randomly skipping frequent words. A window whose size varies at random. Smoothing the context distribution with that three-quarter power. Adding the context vectors to the word vectors at the end."
     },
     {
@@ -252,23 +263,23 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 183.15,
-      "end": 183.56
+      "start": 203.364,
+      "end": 203.774
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 183.56,
-      "end": 199.026,
+      "start": 203.774,
+      "end": 222.111,
       "text": "What happens if you give the counting methods the same tricks? Many of the advantages shrink, or disappear. With careful tuning, PPMI and SVD become competitive with word2vec and GloVe on many tasks."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 203.163,
-      "end": 218.174,
+      "start": 223.748,
+      "end": 239.474,
       "text": "Their conclusion, roughly: these small choices often matter as much as the choice of algorithm. And a comparison is only fair when every method gets the same tricks and the same tuning budget."
     },
     {
@@ -276,23 +287,23 @@
       "scene": "s08",
       "type": "silence",
       "kind": "pause",
-      "start": 218.174,
-      "end": 219.072
+      "start": 239.474,
+      "end": 240.372
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 220.745,
-      "end": 246.219,
+      "start": 242.045,
+      "end": 270.091,
       "text": "Why should you care, if nobody trains word2vec anymore? Because this pattern repeats in every era of embeddings. When a new model tops a leaderboard, part of the gain often comes from training data, training tricks and evaluation details, not from the headline idea. We'll see it again with sentence embedders, and again with modern benchmarks."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 247.804,
-      "end": 273.278,
+      "start": 271.676,
+      "end": 303.023,
       "text": "Now, the common mistake: saying \"word2vec is just SVD\". That's not quite right. The equivalence holds under idealized conditions: enough dimensions, and the objective optimized perfectly. Real word2vec uses few dimensions and noisy, step-by-step training, and it weights each cell of the table differently. So in practice the two can behave differently, especially for rare words."
     },
     {
@@ -300,15 +311,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "pause",
-      "start": 273.278,
-      "end": 274.267
+      "start": 303.023,
+      "end": 304.012
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 278.322,
-      "end": 288.784,
+      "start": 308.067,
+      "end": 320.005,
       "text": "Let's test the Levy–Goldberg idea directly: build the shifted PMI matrix ourselves, factorize it, and put it head to head with skip-gram."
     },
     {
@@ -316,23 +327,23 @@
       "scene": "s11",
       "type": "silence",
       "kind": "beat",
-      "start": 288.784,
-      "end": 289.14
+      "start": 320.005,
+      "end": 320.361
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 289.14,
-      "end": 325.531,
+      "start": 320.361,
+      "end": 363.59,
       "text": "The first panel starts from the probabilities we computed in episode three. We take the log ratio, that's PMI, and subtract the log of five, because our skip-gram model used five negative samples. Anything below zero becomes zero. That's the shifted positive PMI matrix from the paper. Then a randomized SVD keeps three hundred dimensions, and we weight the axes by the square root of their singular values, one of the tuned choices from Levy, Goldberg and Dagan's follow-up study."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 327.129,
-      "end": 352.603,
+      "start": 365.188,
+      "end": 395.052,
       "text": "Now the fair part. The second panel puts both models on exactly the same five thousand words, so neither gets an advantage from a bigger vocabulary. Then both are scored on WordSim-353: human similarity ratings for pairs of words, compared with each model's cosine scores using Spearman correlation. Pairs with missing words are skipped for both."
     },
     {
@@ -340,15 +351,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "para",
-      "start": 352.603,
-      "end": 352.888
+      "start": 395.052,
+      "end": 395.337
     },
     {
       "id": "s12_k03",
       "scene": "s12",
       "type": "speech",
-      "start": 352.888,
-      "end": 356.072,
+      "start": 395.337,
+      "end": 397.766,
       "text": "So, which one wins? Take a guess."
     },
     {
@@ -356,15 +367,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "predict",
-      "start": 356.072,
-      "end": 358.301
+      "start": 397.766,
+      "end": 399.995
     },
     {
       "id": "s12_k05",
       "scene": "s12",
       "type": "speech",
-      "start": 358.301,
-      "end": 381.955,
+      "start": 399.995,
+      "end": 423.348,
       "text": "Honestly, it depends. On a corpus this small, the two scores usually land in the same neighborhood, and small changes, like the window size, the shift or that square root, can flip the winner. Which is exactly the point of this episode: when two methods are close, the settings decide the race."
     },
     {
@@ -372,23 +383,23 @@
       "scene": "s12",
       "type": "silence",
       "kind": "beat",
-      "start": 381.955,
-      "end": 382.378
+      "start": 423.348,
+      "end": 423.771
     },
     {
       "id": "s12_k07",
       "scene": "s12",
       "type": "speech",
-      "start": 382.378,
-      "end": 393.75,
+      "start": 423.771,
+      "end": 435.093,
       "text": "Try removing the square-root weighting, and run it again. Then change the shift. You're doing, in miniature, what that paper did for the whole field."
     },
     {
       "id": "s13_k01",
       "scene": "s13",
       "type": "speech",
-      "start": 395.279,
-      "end": 412.11,
+      "start": 436.622,
+      "end": 458.992,
       "text": "Let's recap. Prediction-based methods seemed to beat counting. Levy and Goldberg showed that skip-gram with negative sampling implicitly factorizes a shifted PMI matrix. And a careful study showed that hyperparameters often matter as much as the algorithm."
     }
   ],
@@ -400,38 +411,38 @@
     },
     {
       "type": "section",
-      "before": "s03",
-      "start": 43.018,
-      "end": 45.518,
-      "title": "predict",
-      "subtitle": "",
+      "before": "s04",
+      "start": 66.294,
+      "end": 68.794,
+      "title": "word2vec as matrix factorization",
+      "subtitle": "Skip-gram meets shifted PMI",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
-      "before": "s08",
-      "start": 199.326,
-      "end": 201.826,
-      "title": "same tricks, same tuning",
-      "subtitle": "",
+      "before": "s07",
+      "start": 170.227,
+      "end": 172.727,
+      "title": "The tricks matter",
+      "subtitle": "Same tricks, same tuning",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
       "before": "s11",
-      "start": 274.567,
-      "end": 277.067,
+      "start": 304.312,
+      "end": 306.812,
       "title": "Hands-on",
-      "subtitle": "",
+      "subtitle": "SVD of shifted PPMI vs skip-gram",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 412.41,
-      "end": 421.21
+      "start": 459.292,
+      "end": 468.092
     }
   ]
 }
