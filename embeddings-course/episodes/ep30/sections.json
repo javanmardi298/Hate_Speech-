@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "Spearman ρ",
-      "subtitle": ""
-    },
-    {
-      "scene": "s08",
-      "title": "Averages hide",
-      "subtitle": ""
-    },
-    {
-      "scene": "s12",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s04", "title": "MTEB and MMTEB", "subtitle": "One benchmark, many tasks"},
+  {"scene": "s08", "title": "Leaderboard traps", "subtitle": "Averages, contamination, your data"},
+  {"scene": "s12", "title": "Hands-on", "subtitle": "Run MTEB yourself"}
+]}

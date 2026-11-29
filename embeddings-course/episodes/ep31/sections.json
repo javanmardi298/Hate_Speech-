@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "dimensions",
-      "subtitle": ""
-    },
-    {
-      "scene": "s09",
-      "title": "A vector on the Meaning",
-      "subtitle": ""
-    },
-    {
-      "scene": "s13",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "A geometric limit", "subtitle": "What one vector cannot hold"},
+  {"scene": "s06", "title": "Weak spots and privacy", "subtitle": "Negation, reasoning, exact matches"},
+  {"scene": "s10", "title": "What the surveys say", "subtitle": "Where the field is heading"}
+]}
