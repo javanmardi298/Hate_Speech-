@@ -12,8 +12,8 @@ const S01 = custom((f, at) => {
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
       <MeaningMap at={-1000} grid points={[{ label: "", x: -1, y: 1, color: "transparent" }, { label: "", x: 1, y: -1, color: "transparent" }]} />
-      {[["English article", 900, 420, C.primary], ["German article", 1120, 560, C.tertiary]].map(([t, x, y, c]) => <div key={t as string} style={{ position: "absolute", left: x as number, top: y as number, padding: "14px 22px", borderRadius: 14, border: `3px solid ${c}`, background: C.panel, fontSize: size.minText, color: C.text, opacity: fade(f, 5, 15) }}>{t}</div>)}
-      <div style={{ position: "absolute", left: lerp(200, 700, land), top: lerp(160, 470, land), padding: "14px 22px", borderRadius: 14, border: `3px solid ${C.secondary}`, background: C.panel, fontSize: 44, color: C.text, direction: "rtl" }}>این شرکت کی تأسیس شد؟</div>
+      {[["English article", 880, 320, C.primary], ["German article", 1120, 580, C.tertiary]].map(([t, x, y, c]) => <div key={t as string} style={{ position: "absolute", left: x as number, top: y as number, padding: "14px 22px", borderRadius: 14, border: `3px solid ${c}`, background: C.panel, fontSize: size.minText, color: C.text, opacity: fade(f, 5, 15) }}>{t}</div>)}
+      <div style={{ position: "absolute", left: lerp(200, 960, land), top: lerp(160, 445, land), padding: "14px 22px", borderRadius: 14, border: `3px solid ${C.secondary}`, background: C.panel, fontSize: 44, color: C.text, direction: "rtl" }}>این شرکت کی تأسیس شد؟</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 860, textAlign: "center", fontSize: size.label, color: C.secondary, opacity: fade(f, at("not even an alphabet"), 15) }}>no shared words, not even an alphabet</div>
     </div>
   );
@@ -25,7 +25,7 @@ const S03 = custom((f, at) => {
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
       <div style={{ position: "absolute", left: 760, top: 380, width: 400, height: 200, borderRadius: 20, border: `4px solid ${C.primary}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: size.label + 2, color: C.text, opacity: fade(f, 0, 15) }}>one encoder</div>
-      {sents.map(([s, c], i) => <div key={s} style={{ position: "absolute", left: lerp(120, 1350, land), top: lerp(200 + i * 150, 420 + i * 30, land), fontSize: size.label, color: c, opacity: fade(f, i * 5, 12) }}>{s}</div>)}
+      {sents.map(([s, c], i) => <div key={s} style={{ position: "absolute", left: lerp(120, 1240, land), top: lerp(200 + i * 150, 330 + i * 80, land), fontSize: size.label, color: c, direction: i === 2 ? "rtl" : "ltr", opacity: fade(f, i * 5, 12) }}>{s}</div>)}
       <div style={{ position: "absolute", left: 160, top: 860, fontSize: size.label, color: C.text, opacity: fade(f, at("LASER"), 15) }}>LASER · 93 languages</div>
       <div style={{ position: "absolute", left: 960, top: 860, fontSize: size.label, color: C.text, opacity: fade(f, at("LaBSE"), 15) }}>LaBSE · 109 languages</div>
     </div>
@@ -34,9 +34,9 @@ const S03 = custom((f, at) => {
 
 const S04 = custom((f, at) => (
   <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
-    <div style={{ position: "absolute", left: 300, top: 300, width: 600, padding: "40px 30px", borderRadius: 20, border: `4px solid ${C.primary}`, background: C.panel, fontFamily: font.mono, fontSize: 40, color: C.text, opacity: fade(f, at("Multilingual E5"), 15) }}>multilingual-e5-large-instruct</div>
+    <div style={{ position: "absolute", left: 300, top: 300, width: 760, padding: "40px 30px", borderRadius: 20, border: `4px solid ${C.primary}`, background: C.panel, fontFamily: font.mono, fontSize: 36, color: C.text, opacity: fade(f, at("Multilingual E5"), 15) }}>multilingual-e5-large-instruct</div>
     <div style={{ position: "absolute", left: 300, top: 480, fontSize: size.label, color: C.secondary, opacity: fade(f, at("best publicly available model"), 15) }}>🏆 best public model across languages (MMTEB, 2025)</div>
-    {[1, 2].map((i) => <div key={i} style={{ position: "absolute", left: 1150 + i * 40, top: 230 + i * 40, width: 460, height: 300, borderRadius: 20, border: `3px solid ${C.panelBorder}`, background: C.panel, opacity: 0.6 * fade(f, at("best publicly available model"), 15), display: "flex", alignItems: "center", justifyContent: "center", fontSize: size.minText, color: C.muted }}>larger LLM-based model</div>)}
+    {[1, 2].map((i) => <div key={i} style={{ position: "absolute", left: 1400 + i * 40, top: 230 + i * 40, width: 380, height: 300, borderRadius: 20, border: `3px solid ${C.panelBorder}`, background: C.panel, opacity: 0.6 * fade(f, at("best publicly available model"), 15), display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 30, boxSizing: "border-box", fontSize: size.minText, color: C.muted }}>{i === 2 ? "larger LLM-based model" : ""}</div>)}
   </div>
 ));
 
