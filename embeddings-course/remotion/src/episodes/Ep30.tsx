@@ -1,9 +1,13 @@
 // Episode 30 · Benchmarks: MTEB, MMTEB and BEIR, and How to Read a Leaderboard
+// s12 shows a tidy excerpt of the panel's real printed MTEB results (data/handson.json, output_full):
+// main score per task and model, and the per-task winner.
 // Leaderboard bars in s01 are schematic (Model A–F); counts (58 datasets, 112 languages, 500+ tasks) are the papers'.
 import React from "react";
-import { random } from "remotion";
+import { random, useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "./Episode";
 import { C, custom, fade, labels, lerp, progress, statement } from "../templates";
+import { useCues, useEpisode } from "../lib/episode";
+import { Notebook } from "../motifs";
 import { font, size } from "../style";
 
 const S01 = custom((f, at) => {
@@ -101,8 +105,47 @@ const S10 = labels([
 
 const S11 = statement([{ text: "v1 ≠ v2", at: 0, size: size.heading }, { text: "Compare scores on the same benchmark.", at: "Compare like with like", color: "primary", size: size.label + 8 }]);
 
+const TASKS = ["SciFact", "Banking77Classification", "STSBenchmark"];
+const S12: React.FC = () => {
+  const ep = useEpisode();
+  const c = useCues();
+  const f = useCurrentFrame();
+  const scene = ep.script.scenes.find((s) => s.id === "s12")!;
+  const full = ep.handson?.panels.find((p) => p.scene === "s12")?.output_full ?? "";
+  const models = full.split("\n").filter((l) => l.trim()).map((l) => {
+    const name = l.split(" ")[0].split("/").pop() ?? "";
+    const sc = Object.fromEntries(TASKS.map((t) => [t, Number((l.match(new RegExp(`task_name=${t}, main_score=([0-9.]+)`)) ?? [])[1] ?? NaN)]));
+    return { name, sc };
+  }).filter((m) => TASKS.every((t) => !Number.isNaN(m.sc[t])));
+  const excerpt = models.map((m) => `${m.name.padEnd(18)} ` + TASKS.map((t) => `${t.replace("Classification", "")} ${m.sc[t].toFixed(2)}`).join("   "));
+  const predict = c.silences.find((s) => s.kind === "predict")!;
+  const show = predict.to + 10;
+  return (
+    <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
+      <Notebook lines={scene.code!.lines} output={models.length ? excerpt : []} typeFrom={c.firstSpeech} typeTo={predict.from - 6}
+        predict predictFrom={predict.from} predictTo={predict.to} outputAt={show} width={1840} left={40} top={90} title={`Episode 30 · panel ${scene.panel} (main scores)`} />
+      {models.length === 2 && TASKS.map((t, i) => {
+        const best = Math.max(...models.map((m) => m.sc[t]));
+        return (
+          <div key={t} style={{ position: "absolute", left: 260 + i * 500, top: 820, width: 420, opacity: fade(f, show + 15 + i * 10, 15) }}>
+            <div style={{ fontSize: 30, color: C.muted, textAlign: "center", marginBottom: 12 }}>{t.replace("Classification", "")}</div>
+            <div style={{ display: "flex", gap: 16, justifyContent: "center" }}>
+              {models.map((m) => (
+                <div key={m.name} style={{ width: 190, padding: "12px 0", textAlign: "center", borderRadius: 12, background: C.panel, border: `3px solid ${m.sc[t] === best ? C.secondary : C.panelBorder}` }}>
+                  <div style={{ fontSize: 24, color: C.muted }}>{m.name.replace("all-", "").replace("-L6-v2", "").replace("-base-v2", "")}</div>
+                  <div style={{ fontFamily: font.mono, fontSize: 36, color: m.sc[t] === best ? C.secondary : C.text }}>{m.sc[t].toFixed(2)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 export const ep30: EpisodeDefinition = {
-  scenes: { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06, s07: S07, s08: S08, s09: S09, s10: S10, s11: S11 },
+  scenes: { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06, s07: S07, s08: S08, s09: S09, s10: S10, s11: S11, s12: S12 },
   keyScene: "s04",
   recapLabels: ["MTEB: eight task types", "Specialist benchmarks fill gaps", "Your own test set wins"],
   citations: { s03: "Cer et al., 2017", s04: "Muennighoff et al., 2023 (MTEB)", s05: "Järvelin & Kekäläinen, 2002", s06: "Enevoldsen et al., 2025 (MMTEB)", s07: ["Thakur 2021 · Zhang 2023 · Zhu 2024 · Weller 2024", "Li · Su · Xiao et al., 2025"], s09: "MTEB maintainers, 2025 (RTEB)" },
