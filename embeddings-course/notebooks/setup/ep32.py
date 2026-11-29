@@ -42,3 +42,16 @@ reranker = CrossEncoder("BAAI/bge-reranker-base")
 # %% extras
 for c in search("How do I export my notes as PDF?", k=3):
     print(chunks[c][:70])
+
+# The capstone project table: your own test set, the baselines, and the final numbers to publish.
+# Replace TEST with 50–100 of your own questions and the index of the chunk that answers each.
+import numpy as np
+TEST = [(q, next(i for i, c in enumerate(chunks) if c.startswith(t))) for q, t in
+        [("export a note as pdf", "Export notes as PDF"), ("get my money back", "Request a refund"), ("forgot my password", "Reset your password"),
+         ("notes missing on my phone", "Fix sync problems"), ("go back to an older version", "Version history")]]
+dense_only = lambda q: list(index.search(model.encode(config["query_prefix"] + q, normalize_embeddings=True)[None, :], 10)[1][0])
+systems = {"BM25": lambda q: bm25_search(q, 10), "dense": dense_only, "hybrid + reranker": lambda q: search(q, k=10)}
+for name, fn in systems.items():
+    ranks = [(list(fn(q)).index(g) + 1) if g in list(fn(q)) else 99 for q, g in TEST]
+    print(f"{name:18} recall@3 {np.mean([r <= 3 for r in ranks]):.2f}  MRR {np.mean([1 / r for r in ranks]):.2f}")
+
