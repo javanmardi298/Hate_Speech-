@@ -1,0 +1,420 @@
+1
+00:00:04,590 --> 00:00:10,242
+In two thousand fourteen, a paper
+announced its verdict in the title:
+
+2
+00:00:10,242 --> 00:00:11,307
+"Don't count,
+
+3
+00:00:11,307 --> 00:00:17,860
+predict!" Prediction-based vectors like
+word2vec seemed to beat counting methods
+
+4
+00:00:17,860 --> 00:00:19,253
+across the board.
+
+5
+00:00:19,651 --> 00:00:20,652
+The same year,
+
+6
+00:00:20,652 --> 00:00:25,945
+two researchers proved the two sides were
+much closer than anyone thought.
+
+7
+00:00:27,284 --> 00:00:33,192
+Last time, GloVe tried to unite the
+counting world and the predicting world.
+
+8
+00:00:33,192 --> 00:00:38,090
+Today we look at the result that connected
+them mathematically,
+
+9
+00:00:38,090 --> 00:00:44,231
+and the lesson that came with it. Often,
+the tricks matter more than the model.
+
+10
+00:00:45,792 --> 00:00:47,014
+Marco Baroni,
+
+11
+00:00:47,014 --> 00:00:53,218
+Georgiana Dinu and Germán Kruszewski
+compared many count-based and
+
+12
+00:00:53,218 --> 00:00:57,825
+prediction-based vectors across a range of
+tests.
+
+13
+00:00:57,825 --> 00:01:02,337
+The predictive ones won almost every
+comparison.
+
+14
+00:01:02,787 --> 00:01:05,994
+It looked like the old counting approach
+was finished.
+
+15
+00:01:10,232 --> 00:01:14,942
+Then Omer Levy and Yoav Goldberg asked a
+sharp question.
+
+16
+00:01:14,942 --> 00:01:20,073
+What is skip-gram with negative sampling
+actually optimizing?
+
+17
+00:01:20,473 --> 00:01:24,427
+They showed that, under idealized
+conditions,
+
+18
+00:01:24,427 --> 00:01:31,455
+its best solution is reached when the dot
+product of a word vector and a context
+
+19
+00:01:31,455 --> 00:01:36,463
+vector equals the PMI of the two words,
+minus a constant:
+
+20
+00:01:36,463 --> 00:01:40,680
+the logarithm of the number of negative
+samples.
+
+21
+00:01:42,388 --> 00:01:47,696
+In other words, word2vec is implicitly
+factorizing a matrix.
+
+22
+00:01:47,696 --> 00:01:52,208
+Not a table of raw counts, but a shifted
+PMI table:
+
+23
+00:01:52,208 --> 00:01:59,462
+the same kind of table we built back in
+episode three, just shifted down a little.
+
+24
+00:02:00,554 --> 00:02:03,092
+That's a remarkable connection.
+
+25
+00:02:03,092 --> 00:02:08,985
+The "prediction" model and the "counting"
+model are two roads to similar
+
+26
+00:02:08,985 --> 00:02:14,634
+destinations. word2vec streams through the
+text one window at a time.
+
+27
+00:02:14,634 --> 00:02:19,545
+Counting methods build the table first and
+then compress it.
+
+28
+00:02:20,952 --> 00:02:27,538
+So they tried the direct road. Build the
+shifted, positive PMI table,
+
+29
+00:02:27,538 --> 00:02:33,265
+and factorize it exactly with SVD. On
+word-similarity tests,
+
+30
+00:02:33,265 --> 00:02:40,997
+it did at least as well as word2vec. On
+analogy questions, word2vec stayed ahead.
+
+31
+00:02:41,348 --> 00:02:44,635
+So the two are not identical in practice.
+
+32
+00:02:44,635 --> 00:02:49,927
+But the gap was far smaller than "don't
+count, predict" suggested.
+
+33
+00:02:53,829 --> 00:02:59,852
+The deeper lesson came a year later, in a
+follow-up paper with Ido Dagan.
+
+34
+00:02:59,852 --> 00:03:06,369
+word2vec arrived with a set of design
+choices that nobody thought of as part of
+
+35
+00:03:06,369 --> 00:03:10,164
+"the model". Randomly skipping frequent
+words.
+
+36
+00:03:10,164 --> 00:03:13,217
+A window whose size varies at random.
+
+37
+00:03:13,217 --> 00:03:18,579
+Smoothing the context distribution with
+that three-quarter power.
+
+38
+00:03:18,579 --> 00:03:23,364
+Adding the context vectors to the word
+vectors at the end.
+
+39
+00:03:23,774 --> 00:03:29,545
+What happens if you give the counting
+methods the same tricks?
+
+40
+00:03:29,545 --> 00:03:35,595
+Many of the advantages shrink, or
+disappear. With careful tuning,
+
+41
+00:03:35,595 --> 00:03:42,111
+PPMI and SVD become competitive with
+word2vec and GloVe on many tasks.
+
+42
+00:03:43,748 --> 00:03:45,911
+Their conclusion, roughly:
+
+43
+00:03:45,911 --> 00:03:51,569
+these small choices often matter as much
+as the choice of algorithm.
+
+44
+00:03:51,569 --> 00:03:58,309
+And a comparison is only fair when every
+method gets the same tricks and the same
+
+45
+00:03:58,309 --> 00:03:59,474
+tuning budget.
+
+46
+00:04:02,045 --> 00:04:06,609
+Why should you care, if nobody trains
+word2vec anymore?
+
+47
+00:04:06,609 --> 00:04:11,255
+Because this pattern repeats in every era
+of embeddings.
+
+48
+00:04:11,255 --> 00:04:14,243
+When a new model tops a leaderboard,
+
+49
+00:04:14,243 --> 00:04:18,225
+part of the gain often comes from training
+data,
+
+50
+00:04:18,225 --> 00:04:23,785
+training tricks and evaluation details,
+not from the headline idea.
+
+51
+00:04:23,785 --> 00:04:27,353
+We'll see it again with sentence
+embedders,
+
+52
+00:04:27,353 --> 00:04:30,091
+and again with modern benchmarks.
+
+53
+00:04:31,676 --> 00:04:38,280
+Now, the common mistake: saying "word2vec
+is just SVD". That's not quite right.
+
+54
+00:04:38,280 --> 00:04:43,964
+The equivalence holds under idealized
+conditions: enough dimensions,
+
+55
+00:04:43,964 --> 00:04:47,141
+and the objective optimized perfectly.
+
+56
+00:04:47,141 --> 00:04:52,741
+Real word2vec uses few dimensions and
+noisy, step-by-step training,
+
+57
+00:04:52,741 --> 00:04:56,921
+and it weights each cell of the table
+differently.
+
+58
+00:04:56,921 --> 00:05:03,023
+So in practice the two can behave
+differently, especially for rare words.
+
+59
+00:05:08,067 --> 00:05:11,869
+Let's test the Levy–Goldberg idea
+directly:
+
+60
+00:05:11,869 --> 00:05:16,556
+build the shifted PMI matrix ourselves,
+factorize it,
+
+61
+00:05:16,556 --> 00:05:20,005
+and put it head to head with skip-gram.
+
+62
+00:05:20,361 --> 00:05:26,563
+The first panel starts from the
+probabilities we computed in episode
+
+63
+00:05:26,563 --> 00:05:33,038
+three. We take the log ratio, that's PMI,
+and subtract the log of five,
+
+64
+00:05:33,038 --> 00:05:38,054
+because our skip-gram model used five
+negative samples.
+
+65
+00:05:38,054 --> 00:05:41,063
+Anything below zero becomes zero.
+
+66
+00:05:41,063 --> 00:05:45,988
+That's the shifted positive PMI matrix
+from the paper.
+
+67
+00:05:45,988 --> 00:05:50,822
+Then a randomized SVD keeps three hundred
+dimensions,
+
+68
+00:05:50,822 --> 00:05:56,932
+and we weight the axes by the square root
+of their singular values,
+
+69
+00:05:56,932 --> 00:06:03,590
+one of the tuned choices from Levy,
+Goldberg and Dagan's follow-up study.
+
+70
+00:06:05,188 --> 00:06:06,764
+Now the fair part.
+
+71
+00:06:06,764 --> 00:06:13,245
+The second panel puts both models on
+exactly the same five thousand words,
+
+72
+00:06:13,245 --> 00:06:17,974
+so neither gets an advantage from a bigger
+vocabulary.
+
+73
+00:06:17,974 --> 00:06:25,068
+Then both are scored on WordSim-353: human
+similarity ratings for pairs of words,
+
+74
+00:06:25,068 --> 00:06:31,023
+compared with each model's cosine scores
+using Spearman correlation.
+
+75
+00:06:31,023 --> 00:06:35,052
+Pairs with missing words are skipped for
+both.
+
+76
+00:06:35,337 --> 00:06:37,766
+So, which one wins? Take a guess.
+
+77
+00:06:39,995 --> 00:06:43,619
+Honestly, it depends. On a corpus this
+small,
+
+78
+00:06:43,619 --> 00:06:49,417
+the two scores usually land in the same
+neighborhood, and small changes,
+
+79
+00:06:49,417 --> 00:06:55,295
+like the window size, the shift or that
+square root, can flip the winner.
+
+80
+00:06:55,295 --> 00:07:01,013
+Which is exactly the point of this
+episode: when two methods are close,
+
+81
+00:07:01,013 --> 00:07:03,348
+the settings decide the race.
+
+82
+00:07:03,771 --> 00:07:09,891
+Try removing the square-root weighting,
+and run it again. Then change the shift.
+
+83
+00:07:09,891 --> 00:07:15,093
+You're doing, in miniature, what that
+paper did for the whole field.
+
+84
+00:07:16,622 --> 00:07:22,126
+Let's recap. Prediction-based methods
+seemed to beat counting.
+
+85
+00:07:22,126 --> 00:07:28,606
+Levy and Goldberg showed that skip-gram
+with negative sampling implicitly
+
+86
+00:07:28,606 --> 00:07:31,447
+factorizes a shifted PMI matrix.
+
+87
+00:07:31,447 --> 00:07:37,749
+And a careful study showed that
+hyperparameters often matter as much as
+
+88
+00:07:37,749 --> 00:07:38,992
+the algorithm.

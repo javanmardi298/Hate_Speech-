@@ -1,0 +1,419 @@
+1
+00:00:04,683 --> 00:00:11,283
+This might be the most famous equation in
+natural language processing. King,
+
+2
+00:00:11,283 --> 00:00:14,670
+minus man, plus woman, equals... queen.
+
+3
+00:00:15,014 --> 00:00:20,433
+It's real. It's also widely misunderstood.
+Today we'll see why it works,
+
+4
+00:00:20,433 --> 00:00:23,444
+and why you should never fully trust it.
+
+5
+00:00:24,833 --> 00:00:28,992
+We've spent several episodes building word
+vectors.
+
+6
+00:00:28,992 --> 00:00:34,375
+Now let's explore the space they live in.
+What do directions mean?
+
+7
+00:00:34,375 --> 00:00:38,779
+What do analogies really test? And where
+do they fail?
+
+8
+00:00:42,800 --> 00:00:46,067
+In two thousand thirteen, Tomas Mikolov,
+
+9
+00:00:46,067 --> 00:00:50,968
+Wen-tau Yih and Geoffrey Zweig noticed
+something surprising.
+
+10
+00:00:50,968 --> 00:00:52,765
+In their word vectors,
+
+11
+00:00:52,765 --> 00:00:59,544
+the arrow from "man" to "woman" looked a
+lot like the arrow from "king" to "queen".
+
+12
+00:00:59,978 --> 00:01:05,748
+So they tried arithmetic. Start at "king".
+Subtract "man". Add "woman".
+
+13
+00:01:05,748 --> 00:01:11,518
+Then look for the word closest to the
+point where you land. Very often,
+
+14
+00:01:11,518 --> 00:01:12,575
+it's "queen".
+
+15
+00:01:14,096 --> 00:01:17,912
+The same trick works for many
+relationships.
+
+16
+00:01:17,912 --> 00:01:22,942
+Countries and their capitals. Verbs and
+their past tenses.
+
+17
+00:01:22,942 --> 00:01:25,891
+Adjectives and their comparatives.
+
+18
+00:01:25,891 --> 00:01:32,222
+It suggested that word vectors encode
+relations as consistent directions.
+
+19
+00:01:33,224 --> 00:01:39,283
+Why would that happen? Remember that word
+vectors approximate PMI statistics.
+
+20
+00:01:39,283 --> 00:01:44,005
+If "queen" relates to its context words
+the way "king" does,
+
+21
+00:01:44,005 --> 00:01:48,176
+except for gender-related words like "she"
+and "her",
+
+22
+00:01:48,176 --> 00:01:54,235
+then the difference between the two
+vectors should point roughly the same way
+
+23
+00:01:54,235 --> 00:01:57,698
+as the difference between "woman" and
+"man".
+
+24
+00:01:59,087 --> 00:02:05,965
+This became a standard test. The Google
+analogy dataset has nineteen thousand,
+
+25
+00:02:05,965 --> 00:02:11,608
+five hundred and forty-four questions,
+split into semantic ones,
+
+26
+00:02:11,608 --> 00:02:18,132
+like capitals and currencies, and
+syntactic ones, like plurals and tenses.
+
+27
+00:02:18,132 --> 00:02:24,481
+A model scores a point only if the single
+closest word is exactly right.
+
+28
+00:02:24,877 --> 00:02:26,242
+For a few years,
+
+29
+00:02:26,242 --> 00:02:32,641
+analogy accuracy was the headline number
+for every new set of word vectors.
+
+30
+00:02:36,589 --> 00:02:40,718
+Now, the caveats. First: in the standard
+test,
+
+31
+00:02:40,718 --> 00:02:47,361
+the three input words are not allowed as
+answers. That rule matters a lot.
+
+32
+00:02:47,361 --> 00:02:48,348
+Without it,
+
+33
+00:02:48,348 --> 00:02:55,619
+the closest word to "king minus man plus
+woman" is very often just "king" itself.
+
+34
+00:02:56,055 --> 00:03:01,171
+The offset is small compared with the
+distances between words.
+
+35
+00:03:01,171 --> 00:03:07,194
+The arithmetic mostly works because
+"queen" is already one of the nearest
+
+36
+00:03:07,194 --> 00:03:13,053
+neighbors of "king", and the small nudge
+toward "woman" breaks the tie.
+
+37
+00:03:14,543 --> 00:03:20,891
+Second: in two thousand sixteen, Tal
+Linzen showed that simple shortcuts,
+
+38
+00:03:20,891 --> 00:03:24,718
+like skipping the subtraction step
+entirely,
+
+39
+00:03:24,718 --> 00:03:30,805
+get a surprising number of analogy
+questions right in some categories.
+
+40
+00:03:30,805 --> 00:03:36,806
+So a good analogy score doesn't
+necessarily mean the space has a neat
+
+41
+00:03:36,806 --> 00:03:38,719
+geometry of relations.
+
+42
+00:03:38,978 --> 00:03:44,586
+Third: even the way you combine the
+similarities changes the score.
+
+43
+00:03:44,586 --> 00:03:50,361
+Levy and Goldberg showed that a
+multiplicative way of combining them,
+
+44
+00:03:50,361 --> 00:03:54,546
+called three-cos-mul, often beats simple
+addition,
+
+45
+00:03:54,546 --> 00:03:59,986
+because it stops one large similarity from
+dominating the others.
+
+46
+00:04:02,276 --> 00:04:08,267
+And beyond the scoring, analogies are a
+narrow test. Many relations,
+
+47
+00:04:08,267 --> 00:04:14,170
+like "part of" or "opposite of", are not
+consistent offsets at all.
+
+48
+00:04:14,170 --> 00:04:21,307
+And analogy accuracy says little about how
+useful the vectors are for real tasks.
+
+49
+00:04:22,822 --> 00:04:25,623
+Finally, the uncomfortable part.
+
+50
+00:04:25,623 --> 00:04:32,100
+Analogies can surface social biases
+learned from text. That's a big topic,
+
+51
+00:04:32,100 --> 00:04:34,551
+and it gets its own episode.
+
+52
+00:04:36,136 --> 00:04:42,709
+That said, directions do carry meaning.
+Take many pairs, like "he" and "she",
+
+53
+00:04:42,709 --> 00:04:48,940
+"king" and "queen", "actor" and "actress",
+and average their differences.
+
+54
+00:04:48,940 --> 00:04:53,891
+You get a direction that reliably
+separates the two sides.
+
+55
+00:04:53,891 --> 00:04:59,012
+We'll use exactly that idea to measure
+bias in two episodes.
+
+56
+00:05:00,551 --> 00:05:02,731
+Here's the common mistake:
+
+57
+00:05:02,731 --> 00:05:09,020
+treating analogy results as proof that a
+model "understands" relationships.
+
+58
+00:05:09,020 --> 00:05:13,380
+They show that some regularities exist in
+the space.
+
+59
+00:05:13,380 --> 00:05:19,669
+They don't show that the space is
+organized like a dictionary of relations.
+
+60
+00:05:24,745 --> 00:05:31,259
+Let's run the famous equation ourselves,
+with the GloVe vectors from episode eight.
+
+61
+00:05:31,698 --> 00:05:38,846
+The first print line is how most tutorials
+do it: "king" plus "woman" minus "man",
+
+62
+00:05:38,846 --> 00:05:44,338
+and gensim returns the closest words.
+"Queen" comes out on top.
+
+63
+00:05:44,338 --> 00:05:49,308
+The second line uses 3CosMul, the
+multiplicative version,
+
+64
+00:05:49,308 --> 00:05:54,015
+which often does a little better on the
+standard test.
+
+65
+00:05:54,268 --> 00:05:59,925
+Now the honest version. The last two lines
+build the vector by hand,
+
+66
+00:05:59,925 --> 00:06:06,081
+and search the whole vocabulary, with
+nothing excluded. Before you run it,
+
+67
+00:06:06,081 --> 00:06:08,493
+guess which word comes first.
+
+68
+00:06:11,131 --> 00:06:13,156
+It's very likely "king".
+
+69
+00:06:13,156 --> 00:06:18,472
+The answer vector is still closest to the
+word we started from,
+
+70
+00:06:18,472 --> 00:06:21,003
+and "queen" only comes second.
+
+71
+00:06:21,003 --> 00:06:27,922
+The popular one-liner quietly removes the
+input words from the list of candidates,
+
+72
+00:06:27,922 --> 00:06:31,381
+and that rule is doing a lot of the work.
+
+73
+00:06:31,381 --> 00:06:37,962
+It's the first reason from this episode
+why analogy scores flatter embeddings,
+
+74
+00:06:37,962 --> 00:06:40,578
+now visible in a single output.
+
+75
+00:06:40,830 --> 00:06:44,114
+The practice task makes it systematic:
+
+76
+00:06:44,114 --> 00:06:49,991
+two hundred questions from the Google
+analogy set, scored four ways,
+
+77
+00:06:49,991 --> 00:06:56,473
+with and without excluding the inputs, and
+with addition or multiplication.
+
+78
+00:06:56,473 --> 00:07:01,226
+Expect the accuracy without exclusions to
+drop sharply.
+
+79
+00:07:01,451 --> 00:07:06,213
+And try a few analogies of your own. Some
+work beautifully,
+
+80
+00:07:06,213 --> 00:07:12,913
+like countries and their capitals. Others
+fail in instructive ways. When one fails,
+
+81
+00:07:12,913 --> 00:07:17,110
+look at the top five candidates, not just
+the first.
+
+82
+00:07:17,110 --> 00:07:22,841
+You'll often learn more from the wrong
+answers than from the right one.
+
+83
+00:07:24,499 --> 00:07:25,589
+Let's recap.
+
+84
+00:07:25,589 --> 00:07:32,217
+Word vectors often encode relationships as
+roughly consistent directions,
+
+85
+00:07:32,217 --> 00:07:37,303
+which is why vector arithmetic can solve
+some analogies.
+
+86
+00:07:37,303 --> 00:07:41,571
+But the standard test excludes the input
+words,
+
+87
+00:07:41,571 --> 00:07:45,021
+simple shortcuts do surprisingly well,
+
+88
+00:07:45,021 --> 00:07:49,289
+and analogy scores say little about
+usefulness.

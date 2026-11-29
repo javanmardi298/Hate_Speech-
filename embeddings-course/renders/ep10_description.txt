@@ -1,0 +1,27 @@
+By the end of this episode you can explain how fastText builds vectors from character n-grams, how BPE learns a subword vocabulary, how WordPiece and SentencePiece differ, and why subword tokens are the units of every modern embedding model.
+
+Chapters
+00:00 Introduction
+00:57 fastText
+02:29 Subword tokenizers
+05:07 A common mistake
+05:34 Hands-on in Python
+07:22 Recap
+
+Sources (textbooks and papers)
+- Bojanowski, P., Grave, E., Joulin, A. & Mikolov, T. (2017). Enriching Word Vectors with Subword Information. TACL 5. https://arxiv.org/abs/1607.04606
+- Joulin, A., Grave, E., Bojanowski, P. & Mikolov, T. (2017). Bag of Tricks for Efficient Text Classification. EACL. https://arxiv.org/abs/1607.01759
+- Sennrich, R., Haddow, B. & Birch, A. (2016). Neural Machine Translation of Rare Words with Subword Units. ACL. https://aclanthology.org/P16-1162/
+- Wu, Y. et al. (2016). Google's Neural Machine Translation System (WordPiece). https://arxiv.org/abs/1609.08144
+- Kudo, T. (2018). Subword Regularization (unigram language model). ACL. https://arxiv.org/abs/1804.10959
+- Kudo, T. & Richardson, J. (2018). SentencePiece. EMNLP: System Demonstrations. https://arxiv.org/abs/1808.06226
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 2 "Words and Tokens". https://web.stanford.edu/~jurafsky/slp3/
+- Zhang et al., Dive into Deep Learning, Sec. 15.6 "Subword Embedding". https://d2l.ai/chapter_natural-language-processing-pretraining/subword-embedding.html
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module2.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

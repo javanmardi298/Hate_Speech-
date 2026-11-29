@@ -1,0 +1,23 @@
+By the end of this episode you can state the Levy–Goldberg result (SGNS implicitly factorizes a shifted PMI matrix), explain why hyperparameters made early comparisons unfair, and apply that lesson to modern leaderboards.
+
+Chapters
+00:00 Introduction
+01:06 word2vec as matrix factorization
+02:50 The tricks matter
+04:30 A common mistake
+05:04 Hands-on in Python
+07:15 Recap
+
+Sources (textbooks and papers)
+- Baroni, M., Dinu, G. & Kruszewski, G. (2014). Don't count, predict! A systematic comparison of context-counting vs. context-predicting semantic vectors. ACL. https://aclanthology.org/P14-1023/
+- Levy, O. & Goldberg, Y. (2014). Neural Word Embedding as Implicit Matrix Factorization. NeurIPS 27. https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html
+- Levy, O., Goldberg, Y. & Dagan, I. (2015). Improving Distributional Similarity with Lessons Learned from Word Embeddings. TACL 3. https://aclanthology.org/Q15-1016/
+- Eisenstein (2019), Introduction to NLP, Ch. 14. https://github.com/jacobeisenstein/gt-nlp-class/blob/master/notes/eisenstein-nlp-notes.pdf
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module2.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

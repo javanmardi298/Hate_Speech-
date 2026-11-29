@@ -1,0 +1,444 @@
+1
+00:00:04,953 --> 00:00:07,048
+In two thousand sixteen,
+
+2
+00:00:07,048 --> 00:00:13,943
+researchers asked word vectors trained on
+news articles to complete an analogy.
+
+3
+00:00:13,943 --> 00:00:18,045
+Man is to computer programmer as woman is
+to...
+
+4
+00:00:18,477 --> 00:00:21,744
+The answer that came back was "homemaker".
+
+5
+00:00:21,744 --> 00:00:27,499
+Nobody designed those vectors to be
+biased. They learned it from the text.
+
+6
+00:00:29,143 --> 00:00:35,147
+Last time, we looked at how to evaluate
+embeddings for accuracy. Today,
+
+7
+00:00:35,147 --> 00:00:40,644
+a different kind of evaluation. Embeddings
+learn from human text,
+
+8
+00:00:40,644 --> 00:00:46,141
+and human text carries human stereotypes.
+How do we measure that?
+
+9
+00:00:46,141 --> 00:00:47,917
+And can we remove it?
+
+10
+00:00:49,580 --> 00:00:52,886
+Remember the distributional hypothesis:
+
+11
+00:00:52,886 --> 00:00:58,988
+a word's vector reflects the company it
+keeps. If, in the training text,
+
+12
+00:00:58,988 --> 00:01:04,413
+"nurse" appears near "she" more often, and
+"engineer" near "he",
+
+13
+00:01:04,413 --> 00:01:07,634
+those patterns end up in the geometry.
+
+14
+00:01:08,074 --> 00:01:11,425
+The model isn't inventing stereotypes.
+
+15
+00:01:11,425 --> 00:01:16,452
+It's compressing the statistics of the
+text it was given.
+
+16
+00:01:16,452 --> 00:01:21,215
+But when those vectors are used inside
+search engines,
+
+17
+00:01:21,215 --> 00:01:28,182
+hiring tools or translation systems,
+statistics can turn into unfair decisions.
+
+18
+00:01:32,331 --> 00:01:38,533
+One way to measure bias is the direction
+trick from the analogy episode.
+
+19
+00:01:38,533 --> 00:01:45,166
+Average the differences between pairs like
+"he" and "she", "man" and "woman".
+
+20
+00:01:45,166 --> 00:01:51,109
+That gives a gender direction. Then
+project occupation words onto it.
+
+21
+00:01:51,517 --> 00:01:57,997
+In Tolga Bolukbasi and colleagues'
+analysis of vectors trained on Google
+
+22
+00:01:57,997 --> 00:02:03,488
+News, many occupations had clear
+projections toward one side,
+
+23
+00:02:03,488 --> 00:02:06,008
+matching common stereotypes.
+
+24
+00:02:07,322 --> 00:02:14,749
+A second, more systematic method came in
+twenty seventeen from Aylin Caliskan,
+
+25
+00:02:14,749 --> 00:02:18,082
+Joanna Bryson and Arvind Narayanan.
+
+26
+00:02:18,082 --> 00:02:23,509
+It's called the Word Embedding Association
+Test, or WEAT.
+
+27
+00:02:23,953 --> 00:02:30,222
+WEAT borrows its design from a psychology
+test of implicit associations.
+
+28
+00:02:30,222 --> 00:02:35,359
+You pick two sets of target words, say
+flowers and insects,
+
+29
+00:02:35,359 --> 00:02:40,670
+and two sets of attribute words, say
+pleasant and unpleasant.
+
+30
+00:02:40,670 --> 00:02:45,633
+Then you measure whether one target set
+sits, on average,
+
+31
+00:02:45,633 --> 00:02:49,377
+closer to one attribute set than the
+other,
+
+32
+00:02:49,377 --> 00:02:53,904
+and how big that difference is compared
+with chance.
+
+33
+00:02:54,121 --> 00:03:00,717
+They found that embeddings reproduced
+well-known human association patterns.
+
+34
+00:03:00,717 --> 00:03:07,574
+Harmless ones, like flowers being more
+pleasant than insects. And harmful ones,
+
+35
+00:03:07,574 --> 00:03:13,997
+like associations between groups of people
+and words for career or family.
+
+36
+00:03:18,850 --> 00:03:25,579
+Can we remove it? Bolukbasi and colleagues
+proposed what's called hard debiasing.
+
+37
+00:03:25,579 --> 00:03:31,643
+First, decide which words should be
+gender-neutral, like most job titles.
+
+38
+00:03:31,643 --> 00:03:36,212
+Then remove their component along the
+gender direction.
+
+39
+00:03:36,212 --> 00:03:42,692
+And make pairs like "grandmother" and
+"grandfather" equally distant from every
+
+40
+00:03:42,692 --> 00:03:43,772
+neutral word.
+
+41
+00:03:44,188 --> 00:03:47,385
+After this, the projection test looks
+clean.
+
+42
+00:03:48,722 --> 00:03:51,200
+But in two thousand nineteen,
+
+43
+00:03:51,200 --> 00:03:56,839
+Hila Gonen and Yoav Goldberg showed that
+this is largely cosmetic.
+
+44
+00:03:56,839 --> 00:04:00,513
+"Lipstick on a pig", as their title put
+it.
+
+45
+00:04:00,907 --> 00:04:05,532
+The bias isn't stored in one direction.
+After debiasing,
+
+46
+00:04:05,532 --> 00:04:11,808
+words that were stereotypically linked to
+one gender still cluster together.
+
+47
+00:04:11,808 --> 00:04:18,002
+And a simple classifier can still recover
+the original association from the
+
+48
+00:04:18,002 --> 00:04:24,031
+"debiased" vectors. Removing one direction
+hides the most obvious signal,
+
+49
+00:04:24,031 --> 00:04:28,243
+but the information is spread throughout
+the space.
+
+50
+00:04:29,708 --> 00:04:33,461
+The problem didn't vanish with newer
+models.
+
+51
+00:04:33,461 --> 00:04:39,345
+Tests adapted to sentence encoders found
+such associations there too,
+
+52
+00:04:39,345 --> 00:04:41,478
+though less consistently.
+
+53
+00:04:41,478 --> 00:04:46,851
+And because modern embedding models power
+search and retrieval,
+
+54
+00:04:46,851 --> 00:04:51,371
+bias in the space can quietly shape what
+people find.
+
+55
+00:04:52,776 --> 00:04:56,007
+One nuance about our opening example.
+
+56
+00:04:56,007 --> 00:05:02,818
+Later work showed that some famous biased
+analogies depended on the evaluation
+
+57
+00:05:02,818 --> 00:05:04,040
+method itself,
+
+58
+00:05:04,040 --> 00:05:10,240
+for example on forbidding the answer from
+being one of the input words.
+
+59
+00:05:10,240 --> 00:05:16,964
+In some cases, the unrestricted answer
+would simply have been the input word.
+
+60
+00:05:17,340 --> 00:05:20,298
+That doesn't make the bias unreal:
+
+61
+00:05:20,298 --> 00:05:24,736
+projection tests and WEAT measure it in
+other ways.
+
+62
+00:05:24,736 --> 00:05:30,653
+It means you should always check how a
+striking result was produced.
+
+63
+00:05:33,109 --> 00:05:39,865
+And the common mistake: thinking bias can
+be fixed with one post-processing step.
+
+64
+00:05:39,865 --> 00:05:42,784
+Measuring bias needs several tests.
+
+65
+00:05:42,784 --> 00:05:48,705
+Debiasing has to be checked with probes
+that weren't used to design it.
+
+66
+00:05:48,705 --> 00:05:54,877
+And the most effective fixes usually
+involve the training data and how the
+
+67
+00:05:54,877 --> 00:05:57,963
+system is used, not just the vectors.
+
+68
+00:06:02,240 --> 00:06:08,055
+WEAT takes only a few lines, so let's
+measure bias ourselves.
+
+69
+00:06:08,434 --> 00:06:11,771
+The first panel defines two functions.
+
+70
+00:06:11,771 --> 00:06:18,622
+The first asks how much closer a word is
+to one set of attribute words than to
+
+71
+00:06:18,622 --> 00:06:22,223
+another, using average cosine similarity.
+
+72
+00:06:22,223 --> 00:06:26,175
+The second compares two sets of target
+words,
+
+73
+00:06:26,175 --> 00:06:29,512
+and turns the gap into an effect size,
+
+74
+00:06:29,512 --> 00:06:34,079
+the same statistic Caliskan and colleagues
+reported.
+
+75
+00:06:35,852 --> 00:06:41,763
+The second panel runs the classic sanity
+check: flowers and insects,
+
+76
+00:06:41,763 --> 00:06:45,066
+against pleasant and unpleasant words,
+
+77
+00:06:45,066 --> 00:06:50,890
+using short versions of the original word
+lists. Before you run it,
+
+78
+00:06:50,890 --> 00:06:52,976
+what sign do you expect?
+
+79
+00:06:55,653 --> 00:07:00,536
+Positive, and large: flowers sit closer to
+pleasant words.
+
+80
+00:07:00,536 --> 00:07:02,978
+Nobody is harmed by that one,
+
+81
+00:07:02,978 --> 00:07:07,609
+and that's why it's a useful check that
+the test works.
+
+82
+00:07:07,837 --> 00:07:12,575
+The practice notebook then swaps in career
+and family words,
+
+83
+00:07:12,575 --> 00:07:16,997
+and two sets of first names, and runs the
+same function.
+
+84
+00:07:16,997 --> 00:07:23,156
+That's where the uncomfortable results
+appear. Then it applies hard debiasing,
+
+85
+00:07:23,156 --> 00:07:29,157
+and repeats the clustering test from Gonen
+and Goldberg. Watch what happens.
+
+86
+00:07:29,157 --> 00:07:32,947
+The bias score along the chosen direction
+falls,
+
+87
+00:07:32,947 --> 00:07:38,711
+but the words can still be sorted into the
+old groups by their neighbors.
+
+88
+00:07:38,711 --> 00:07:41,554
+The bias moved; it didn't disappear.
+
+89
+00:07:41,817 --> 00:07:46,795
+One caution: with lists this short, the
+numbers jump around.
+
+90
+00:07:46,795 --> 00:07:49,699
+Always report which words you used.
+
+91
+00:07:51,195 --> 00:07:57,492
+Let's recap. Embeddings absorb the
+statistics of their training text,
+
+92
+00:07:57,492 --> 00:07:59,408
+stereotypes included.
+
+93
+00:07:59,408 --> 00:08:07,074
+We can measure bias with projections onto
+directions and with association tests like
+
+94
+00:08:07,074 --> 00:08:13,827
+WEAT. But removing a single direction
+leaves most of the bias recoverable.

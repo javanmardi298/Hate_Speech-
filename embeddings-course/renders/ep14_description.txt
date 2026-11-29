@@ -1,0 +1,28 @@
+By the end of this episode you can explain multi-sense embeddings, why Gaussian and hyperbolic embeddings exist, and how aligned historical embeddings reveal semantic change.
+
+Chapters
+00:00 Introduction
+00:46 Many senses
+02:13 Breadth and hierarchy
+03:36 Meanings change
+04:50 A common mistake
+05:18 Hands-on in Python
+07:29 Recap
+
+Sources (textbooks and papers)
+- Camacho-Collados, J. & Pilehvar, M. T. (2018). From Word to Sense Embeddings: A Survey on Vector Representations of Meaning. JAIR 63. https://arxiv.org/abs/1805.04032
+- Reisinger, J. & Mooney, R. (2010). Multi-Prototype Vector-Space Models of Word Meaning. NAACL. https://aclanthology.org/N10-1013/
+- Huang, E., Socher, R., Manning, C. & Ng, A. (2012). Improving Word Representations via Global Context and Multiple Word Prototypes. ACL. https://aclanthology.org/P12-1092/
+- Neelakantan, A., Shankar, J., Passos, A. & McCallum, A. (2014). Efficient Non-parametric Estimation of Multiple Embeddings per Word in Vector Space. EMNLP. https://aclanthology.org/D14-1113/
+- Vilnis, L. & McCallum, A. (2015). Word Representations via Gaussian Embedding. ICLR. https://arxiv.org/abs/1412.6623
+- Nickel, M. & Kiela, D. (2017). Poincaré Embeddings for Learning Hierarchical Representations. NeurIPS. https://arxiv.org/abs/1705.08039
+- Hamilton, W., Leskovec, J. & Jurafsky, D. (2016). Diachronic Word Embeddings Reveal Statistical Laws of Semantic Change. ACL. https://aclanthology.org/P16-1141/
+- Jurafsky & Martin, SLP3 (Aug 2026), Appendix I "Word Senses and WordNet". https://web.stanford.edu/~jurafsky/slp3/
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module3.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

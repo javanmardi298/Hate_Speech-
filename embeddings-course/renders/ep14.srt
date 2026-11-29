@@ -1,0 +1,421 @@
+1
+00:00:04,758 --> 00:00:09,460
+Where should the word "bank" go on the
+map? Near "river" and "shore"?
+
+2
+00:00:09,460 --> 00:00:11,300
+Or near "money" and "loan"?
+
+3
+00:00:11,669 --> 00:00:18,266
+A static embedding gives it exactly one
+point, so it ends up somewhere in between.
+
+4
+00:00:18,266 --> 00:00:19,634
+Close to neither.
+
+5
+00:00:20,951 --> 00:00:28,415
+So far, every word got exactly one vector.
+Today, three ways that assumption breaks:
+
+6
+00:00:28,415 --> 00:00:33,747
+words with several meanings, concepts that
+form hierarchies,
+
+7
+00:00:33,747 --> 00:00:40,501
+and meanings that change over time.
+Researchers built clever fixes for each,
+
+8
+00:00:40,501 --> 00:00:45,477
+and those fixes set the stage for
+contextual embeddings.
+
+9
+00:00:49,492 --> 00:00:53,526
+First, polysemy: one word, several
+meanings.
+
+10
+00:00:53,526 --> 00:00:58,019
+A static vector for "bank" averages all
+its uses,
+
+11
+00:00:58,019 --> 00:01:01,962
+weighted by how often each meaning
+appears.
+
+12
+00:01:02,419 --> 00:01:08,289
+One family of fixes learns several vectors
+per word. In two thousand ten,
+
+13
+00:01:08,289 --> 00:01:14,240
+Joseph Reisinger and Raymond Mooney
+clustered the contexts in which a word
+
+14
+00:01:14,240 --> 00:01:18,663
+appears and built one vector per cluster.
+Later models,
+
+15
+00:01:18,663 --> 00:01:24,132
+like the multi-sense skip-gram of Arvind
+Neelakantan and colleagues,
+
+16
+00:01:24,132 --> 00:01:28,635
+did the clustering during training: for
+each occurrence,
+
+17
+00:01:28,635 --> 00:01:35,149
+pick the sense whose vector best matches
+the context, and update only that sense.
+
+18
+00:01:35,564 --> 00:01:41,407
+Another family links vectors to a
+dictionary of senses, like WordNet,
+
+19
+00:01:41,407 --> 00:01:45,387
+so that every listed sense gets its own
+vector.
+
+20
+00:01:46,920 --> 00:01:51,529
+These approaches worked, but they raised
+hard questions.
+
+21
+00:01:51,529 --> 00:01:56,138
+How many senses does a word have?
+Dictionaries disagree.
+
+22
+00:01:56,138 --> 00:02:02,476
+And any system using sense vectors first
+had to decide which sense was meant.
+
+23
+00:02:02,476 --> 00:02:07,743
+In the next module, contextual models
+solve this more elegantly:
+
+24
+00:02:07,743 --> 00:02:11,776
+they compute a fresh vector for every
+occurrence.
+
+25
+00:02:16,705 --> 00:02:23,748
+Second: a point can't express breadth.
+"Animal" is a broader concept than "dog".
+
+26
+00:02:23,748 --> 00:02:25,862
+In two thousand fifteen,
+
+27
+00:02:25,862 --> 00:02:31,848
+Luke Vilnis and Andrew McCallum
+represented each word as a Gaussian:
+
+28
+00:02:31,848 --> 00:02:38,188
+a fuzzy cloud with a center and a spread.
+General words get wide clouds,
+
+29
+00:02:38,188 --> 00:02:40,917
+specific words get narrow ones,
+
+30
+00:02:40,917 --> 00:02:45,143
+and specific clouds can sit inside general
+ones.
+
+31
+00:02:46,793 --> 00:02:54,081
+Some data is shaped like a tree. Think of
+a taxonomy: animal, mammal, dog, terrier.
+
+32
+00:02:54,081 --> 00:02:58,910
+The number of nodes grows exponentially as
+you go down,
+
+33
+00:02:58,910 --> 00:03:02,247
+and in flat space you run out of room.
+
+34
+00:03:02,657 --> 00:03:04,801
+In two thousand seventeen,
+
+35
+00:03:04,801 --> 00:03:10,986
+Maximilian Nickel and Douwe Kiela embedded
+hierarchies in hyperbolic space.
+
+36
+00:03:10,986 --> 00:03:17,088
+You can picture it as a disk where
+distances grow rapidly toward the edge,
+
+37
+00:03:17,088 --> 00:03:23,191
+so there's exponentially more room near
+the boundary. Trees fit naturally.
+
+38
+00:03:23,191 --> 00:03:29,540
+They reported that a handful of hyperbolic
+dimensions could represent a large
+
+39
+00:03:29,540 --> 00:03:35,313
+hierarchy, like WordNet's nouns, better
+than far more flat dimensions.
+
+40
+00:03:40,424 --> 00:03:42,346
+Third: meanings change.
+
+41
+00:03:42,346 --> 00:03:47,776
+If you train separate embeddings on books
+from different decades,
+
+42
+00:03:47,776 --> 00:03:53,458
+you can watch words move. In two thousand
+sixteen, William Hamilton,
+
+43
+00:03:53,458 --> 00:03:59,223
+Jure Leskovec and Dan Jurafsky did exactly
+that with historical text.
+
+44
+00:03:59,223 --> 00:04:05,907
+"Broadcast" moved from the neighborhood of
+sowing seeds to radio and television.
+
+45
+00:04:05,907 --> 00:04:10,001
+"Awful" moved from "awe-inspiring" to
+"terrible".
+
+46
+00:04:10,431 --> 00:04:12,678
+There's a technical catch.
+
+47
+00:04:12,678 --> 00:04:17,689
+Each decade's space comes out in an
+arbitrary orientation,
+
+48
+00:04:17,689 --> 00:04:21,318
+so you can't compare coordinates directly.
+
+49
+00:04:21,318 --> 00:04:28,144
+They aligned the spaces with a rotation
+that best matches the words they share,
+
+50
+00:04:28,144 --> 00:04:32,724
+called orthogonal Procrustes. Remember
+that rotation.
+
+51
+00:04:32,724 --> 00:04:36,007
+It's the key tool in the next episode.
+
+52
+00:04:37,669 --> 00:04:42,615
+With aligned spaces, they proposed two
+statistical laws.
+
+53
+00:04:42,615 --> 00:04:50,035
+Frequent words change meaning more slowly.
+And words with more senses change faster.
+
+54
+00:04:51,459 --> 00:04:57,820
+The common mistake is assuming these
+richer representations replaced simple
+
+55
+00:04:57,820 --> 00:05:04,011
+vectors everywhere. Mostly, they didn't.
+They shine on specific problems:
+
+56
+00:05:04,011 --> 00:05:09,863
+hierarchies, deciding which sense is
+meant, studying language change.
+
+57
+00:05:09,863 --> 00:05:16,563
+For general use, simple vectors plus
+context won out, as we'll see next module.
+
+58
+00:05:19,164 --> 00:05:25,256
+Let's catch words changing meaning, with
+two word2vec models and one rotation.
+
+59
+00:05:25,636 --> 00:05:32,674
+In the first panel, we train two models on
+the same kind of text from two periods:
+
+60
+00:05:32,674 --> 00:05:37,309
+earlier news and later news. Same
+settings, same seed.
+
+61
+00:05:37,309 --> 00:05:40,914
+But each model starts from random numbers,
+
+62
+00:05:40,914 --> 00:05:44,691
+so their axes point in arbitrary
+directions.
+
+63
+00:05:44,691 --> 00:05:51,214
+You can't compare a word's vector in one
+space with its vector in the other.
+
+64
+00:05:51,214 --> 00:05:52,014
+Not yet.
+
+65
+00:05:52,172 --> 00:05:58,777
+That's what orthogonal Procrustes is for.
+We take the words both models know,
+
+66
+00:05:58,777 --> 00:06:00,493
+stack their vectors,
+
+67
+00:06:00,493 --> 00:06:07,270
+and solve for the single rotation that
+best lines up the old space with the new
+
+68
+00:06:07,270 --> 00:06:10,358
+one. It can rotate, but not stretch,
+
+69
+00:06:10,358 --> 00:06:15,591
+so the distances inside each space stay
+exactly as they were.
+
+70
+00:06:17,014 --> 00:06:21,093
+The second panel measures, for every
+shared word,
+
+71
+00:06:21,093 --> 00:06:25,756
+how far its rotated old vector sits from
+its new vector,
+
+72
+00:06:25,756 --> 00:06:29,752
+and prints the twenty words that moved the
+most.
+
+73
+00:06:30,034 --> 00:06:34,653
+Before you look, what kinds of words do
+you think will top that list?
+
+74
+00:06:36,819 --> 00:06:40,585
+Typically you'll see two kinds. Real
+changes,
+
+75
+00:06:40,585 --> 00:06:45,690
+like technology words that picked up new
+meanings. And noise:
+
+76
+00:06:45,690 --> 00:06:50,879
+rare words whose vectors were never stable
+in the first place.
+
+77
+00:06:50,879 --> 00:06:54,395
+That's a well-known trap in this research.
+
+78
+00:06:54,395 --> 00:06:58,914
+Frequency and randomness can look like
+meaning change.
+
+79
+00:06:59,147 --> 00:07:01,774
+So the notebook adds a control:
+
+80
+00:07:01,774 --> 00:07:07,621
+train two models on the same period with
+different seeds, align them,
+
+81
+00:07:07,621 --> 00:07:13,637
+and see which words "move" anyway. Those
+words aren't changing meaning;
+
+82
+00:07:13,637 --> 00:07:15,501
+they're just unstable.
+
+83
+00:07:15,501 --> 00:07:21,263
+A word only counts as a real change if it
+moves much more than that.
+
+84
+00:07:21,679 --> 00:07:26,575
+Pick a word you suspect has changed,
+perhaps "cloud" or "stream",
+
+85
+00:07:26,575 --> 00:07:28,232
+and check it yourself.
+
+86
+00:07:29,710 --> 00:07:36,590
+Let's recap. One vector per word blurs
+multiple meanings, can't express breadth,
+
+87
+00:07:36,590 --> 00:07:42,955
+and ignores time. Multi-sense vectors,
+Gaussian and hyperbolic embeddings,
+
+88
+00:07:42,955 --> 00:07:48,803
+and aligned historical embeddings each
+tackle one of these problems.

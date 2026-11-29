@@ -1,0 +1,423 @@
+1
+00:00:04,669 --> 00:00:06,784
+Is "coffee" similar to "cup"?
+
+2
+00:00:07,141 --> 00:00:12,067
+They're closely related: you rarely see
+one without the other.
+
+3
+00:00:12,067 --> 00:00:16,357
+But they're not similar. A cup isn't a
+kind of coffee.
+
+4
+00:00:16,357 --> 00:00:22,157
+That small distinction turns out to matter
+a lot when we test embeddings.
+
+5
+00:00:23,561 --> 00:00:28,629
+Last time, we saw that analogies are a
+narrow test. Today,
+
+6
+00:00:28,629 --> 00:00:33,785
+the main ways to evaluate word embeddings.
+Intrinsic tests,
+
+7
+00:00:33,785 --> 00:00:37,980
+which probe the space directly. Extrinsic
+tests,
+
+8
+00:00:37,980 --> 00:00:42,436
+which measure how much embeddings help a
+real task.
+
+9
+00:00:42,436 --> 00:00:47,155
+And the visualization traps that fool
+almost everyone.
+
+10
+00:00:50,970 --> 00:00:54,943
+The classic intrinsic test is word
+similarity.
+
+11
+00:00:54,943 --> 00:01:00,815
+Researchers ask people to rate pairs of
+words, say from zero to ten.
+
+12
+00:01:00,815 --> 00:01:07,206
+Then we compute the cosine between the
+model's vectors for the same pairs,
+
+13
+00:01:07,206 --> 00:01:10,833
+and check how well the two rankings agree,
+
+14
+00:01:10,833 --> 00:01:14,892
+using a rank correlation called Spearman's
+rho.
+
+15
+00:01:15,263 --> 00:01:21,479
+WordSim-353 was an early standard. But it
+mixed two different things:
+
+16
+00:01:21,479 --> 00:01:27,154
+similarity and relatedness. "Coffee" and
+"cup" got high scores,
+
+17
+00:01:27,154 --> 00:01:30,037
+even though they aren't similar.
+
+18
+00:01:31,762 --> 00:01:35,217
+SimLex-999, from Felix Hill and
+colleagues,
+
+19
+00:01:35,217 --> 00:01:39,314
+fixed that by asking specifically about
+similarity.
+
+20
+00:01:39,314 --> 00:01:42,126
+And it exposed something important.
+
+21
+00:01:42,126 --> 00:01:48,231
+Embeddings trained on context windows
+capture relatedness better than strict
+
+22
+00:01:48,231 --> 00:01:53,935
+similarity. Words that appear near each
+other, like "coffee" and "cup",
+
+23
+00:01:53,935 --> 00:01:59,238
+end up close. Even opposites, like "hot"
+and "cold", end up close,
+
+24
+00:01:59,238 --> 00:02:03,335
+because they appear in the same kinds of
+sentences.
+
+25
+00:02:05,744 --> 00:02:11,106
+Intrinsic tests have other problems too.
+The datasets are small,
+
+26
+00:02:11,106 --> 00:02:15,630
+so a difference of a point or two is often
+just noise.
+
+27
+00:02:15,630 --> 00:02:20,071
+People disagree with each other when they
+rate words.
+
+28
+00:02:20,071 --> 00:02:26,019
+And the tests reward different things from
+what real applications need.
+
+29
+00:02:26,377 --> 00:02:28,505
+In two thousand fifteen,
+
+30
+00:02:28,505 --> 00:02:35,423
+Tobias Schnabel and colleagues compared
+many evaluation methods and found that
+
+31
+00:02:35,423 --> 00:02:40,566
+intrinsic scores and real-task performance
+often disagree.
+
+32
+00:02:40,566 --> 00:02:46,508
+A model that wins on word similarity can
+lose on a downstream task.
+
+33
+00:02:48,016 --> 00:02:52,421
+Extrinsic evaluation asks the question
+that matters.
+
+34
+00:02:52,421 --> 00:02:55,725
+Plug the embeddings into a real system,
+
+35
+00:02:55,725 --> 00:03:00,215
+like a sentiment classifier or a
+named-entity tagger,
+
+36
+00:03:00,215 --> 00:03:05,552
+and measure the result. It's more
+expensive, and it's specific:
+
+37
+00:03:05,552 --> 00:03:11,567
+the best embedding for sentiment may not
+be the best for finding names.
+
+38
+00:03:11,567 --> 00:03:14,871
+But it tells you about real usefulness.
+
+39
+00:03:15,259 --> 00:03:17,711
+For modern sentence embeddings,
+
+40
+00:03:17,711 --> 00:03:23,565
+the field moved to large benchmark suites
+that combine many tasks at once.
+
+41
+00:03:23,565 --> 00:03:26,334
+We'll get to those in module eight.
+
+42
+00:03:30,594 --> 00:03:36,678
+Now, the traps. To show embeddings,
+everyone, this series included,
+
+43
+00:03:36,678 --> 00:03:43,762
+squeezes hundreds of dimensions down to
+two. The three common methods are PCA,
+
+44
+00:03:43,762 --> 00:03:45,124
+t-SNE and UMAP.
+
+45
+00:03:45,521 --> 00:03:49,490
+PCA keeps the directions of greatest
+variation.
+
+46
+00:03:49,490 --> 00:03:55,738
+It's honest about the big picture, but it
+often crams everything together.
+
+47
+00:03:55,738 --> 00:03:58,947
+t-SNE and UMAP preserve neighborhoods:
+
+48
+00:03:58,947 --> 00:04:04,519
+points that are close in the full space
+stay close in the picture.
+
+49
+00:04:04,519 --> 00:04:07,897
+But they distort almost everything else.
+
+50
+00:04:09,643 --> 00:04:13,944
+In a t-SNE plot, the size of a cluster
+means little,
+
+51
+00:04:13,944 --> 00:04:20,396
+and the distance between clusters can mean
+nothing at all. Change one setting,
+
+52
+00:04:20,396 --> 00:04:25,111
+called perplexity, and the picture can
+change completely.
+
+53
+00:04:25,111 --> 00:04:31,232
+The Distill article "How to Use t-SNE
+Effectively" shows this beautifully.
+
+54
+00:04:31,687 --> 00:04:35,242
+So use these pictures to form hypotheses.
+
+55
+00:04:35,242 --> 00:04:40,791
+Then check them in the full space with
+real cosine similarities.
+
+56
+00:04:40,791 --> 00:04:47,553
+That's also why every map in this series
+is labeled with the projection method
+
+57
+00:04:47,553 --> 00:04:48,353
+used.
+
+58
+00:04:49,529 --> 00:04:52,372
+And that's the most common mistake:
+
+59
+00:04:52,372 --> 00:04:58,303
+deciding that two words are similar
+because they look close on a 2D plot.
+
+60
+00:04:58,303 --> 00:05:00,659
+Always check the real cosine.
+
+61
+00:05:05,500 --> 00:05:08,595
+Let's run a real intrinsic evaluation,
+
+62
+00:05:08,595 --> 00:05:12,992
+and then make the same space look four
+different ways.
+
+63
+00:05:13,406 --> 00:05:19,926
+The first panel scores three models: the
+GloVe vectors, our word2vec model,
+
+64
+00:05:19,926 --> 00:05:26,011
+and the SVD vectors from episode nine.
+Each is tested on two datasets.
+
+65
+00:05:26,011 --> 00:05:29,923
+WordSim-353 mixes similarity and
+relatedness.
+
+66
+00:05:29,923 --> 00:05:33,400
+SimLex-999 rewards true similarity only,
+
+67
+00:05:33,400 --> 00:05:38,094
+so "coffee" and "cup" should not score
+high. For each,
+
+68
+00:05:38,094 --> 00:05:43,049
+we print the Spearman correlation with the
+human ratings,
+
+69
+00:05:43,049 --> 00:05:49,656
+plus the share of pairs the model couldn't
+score because a word was missing.
+
+70
+00:05:49,935 --> 00:05:55,677
+Prediction time. Will the models score
+higher on WordSim, or on SimLex?
+
+71
+00:05:58,222 --> 00:06:01,190
+Usually WordSim, by a wide margin.
+
+72
+00:06:01,190 --> 00:06:06,950
+Models trained on co-occurrence are
+naturally good at relatedness,
+
+73
+00:06:06,950 --> 00:06:10,703
+and SimLex is built to punish exactly
+that.
+
+74
+00:06:10,703 --> 00:06:17,598
+And if a model has a high missing rate, be
+careful: it was graded on a smaller,
+
+75
+00:06:17,598 --> 00:06:23,359
+possibly easier test. That's why we always
+print that last number.
+
+76
+00:06:24,722 --> 00:06:32,179
+The second panel takes five hundred common
+words and projects them to two dimensions,
+
+77
+00:06:32,179 --> 00:06:38,583
+four ways: PCA, t-SNE with a small and
+with a large perplexity, and UMAP.
+
+78
+00:06:38,583 --> 00:06:42,267
+The same five hundred vectors, every time.
+
+79
+00:06:42,684 --> 00:06:47,093
+And yet the four pictures look strikingly
+different.
+
+80
+00:06:47,093 --> 00:06:52,350
+PCA keeps the biggest directions, and
+often looks like a blob.
+
+81
+00:06:52,350 --> 00:06:58,964
+t-SNE with a low perplexity shatters the
+space into many small, tight islands;
+
+82
+00:06:58,964 --> 00:07:04,306
+with a high perplexity, the islands merge.
+UMAP keeps clusters,
+
+83
+00:07:04,306 --> 00:07:08,715
+but the distances between clusters mean
+very little.
+
+84
+00:07:08,968 --> 00:07:14,540
+So when someone shows you a beautiful
+embedding plot, ask three questions.
+
+85
+00:07:14,540 --> 00:07:20,563
+Which method? Which settings? And does the
+pattern survive when you change them?
+
+86
+00:07:21,976 --> 00:07:29,666
+Let's recap. Intrinsic tests like word
+similarity are quick, but small and noisy,
+
+87
+00:07:29,666 --> 00:07:34,412
+and they reward relatedness as much as
+similarity.
+
+88
+00:07:34,412 --> 00:07:38,210
+Extrinsic tests measure real usefulness.
+
+89
+00:07:38,210 --> 00:07:43,811
+And 2D pictures of embeddings are
+hypotheses, not evidence.
