@@ -115,7 +115,7 @@ const S07 = custom((f, at) => {
 });
 
 const S08 = custom((f, at) => {
-  const arrows: [[number, number], [number, number], string][] = [[[300, 300], [520, 450], "part of"], [[900, 600], [760, 380], "part of"], [[1300, 300], [1520, 260], "opposite of"], [[1250, 650], [1180, 820], "opposite of"], [[500, 700], [380, 860], "opposite of"]];
+  const arrows: [[number, number], [number, number], string][] = [[[300, 300], [520, 450], "part of"], [[900, 860], [760, 720], "part of"], [[1300, 300], [1520, 260], "opposite of"], [[1250, 650], [1180, 820], "opposite of"], [[500, 700], [380, 860], "opposite of"]];
   return (
     <div style={{ position: "absolute", inset: 0 }}>
       {arrows.map(([a, b, l], i) => <React.Fragment key={i}><Arrow from={a} to={b} growAt={i * 8} color={i < 2 ? C.secondary : C.tertiary} width={4} /><div style={{ position: "absolute", left: b[0] + 10, top: b[1] - 20, fontFamily: font.sans, fontSize: size.minText, color: C.muted, opacity: fade(f, i * 8 + 20, 12) }}>{l}</div></React.Fragment>)}
