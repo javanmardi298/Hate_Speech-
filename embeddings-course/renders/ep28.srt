@@ -1,0 +1,420 @@
+1
+00:00:04,731 --> 00:00:06,716
+Ask a question in Persian,
+
+2
+00:00:06,716 --> 00:00:12,443
+and get the best answer from an article
+written in English... or in German.
+
+3
+00:00:12,830 --> 00:00:18,760
+For that to work, the question and the
+answers have to land in the same place,
+
+4
+00:00:18,760 --> 00:00:23,170
+even though they share no words, and not
+even an alphabet.
+
+5
+00:00:24,785 --> 00:00:29,991
+So far: mostly English, mostly short
+texts, and only text.
+
+6
+00:00:29,991 --> 00:00:35,915
+Today we widen the frame. Multilingual
+embeddings, long documents,
+
+7
+00:00:35,915 --> 00:00:40,762
+and embeddings that put images and words
+in one space.
+
+8
+00:00:44,688 --> 00:00:51,003
+Multilingual sentence embeddings put
+sentences from many languages into one
+
+9
+00:00:51,003 --> 00:00:57,150
+space, so that a sentence and its
+translation get nearly the same vector.
+
+10
+00:00:57,598 --> 00:01:02,032
+LASER, from Mikel Artetxe and Holger
+Schwenk at Facebook,
+
+11
+00:01:02,032 --> 00:01:07,400
+trained a single encoder across
+ninety-three languages by learning to
+
+12
+00:01:07,400 --> 00:01:13,858
+translate, and used the encoder's output
+as a language-independent sentence vector.
+
+13
+00:01:13,858 --> 00:01:17,981
+LaBSE, from Fangxiaoyu Feng and colleagues
+at Google,
+
+14
+00:01:17,981 --> 00:01:24,127
+trained a BERT-style dual encoder on
+translation pairs with in-batch negatives,
+
+15
+00:01:24,127 --> 00:01:29,650
+the idea from episode twenty-two, across
+more than a hundred languages.
+
+16
+00:01:29,650 --> 00:01:35,563
+Both became standard tools for finding
+translated sentence pairs on the web.
+
+17
+00:01:37,096 --> 00:01:43,491
+Today's general-purpose embedders are
+mostly multilingual from the start.
+
+18
+00:01:43,491 --> 00:01:49,536
+Multilingual E5 extended the E5 recipe to
+around a hundred languages.
+
+19
+00:01:49,536 --> 00:01:55,143
+And in the broad multilingual evaluation
+of the MMTEB benchmark,
+
+20
+00:01:55,143 --> 00:02:02,239
+its instruction-tuned large version came
+out as the best publicly available model
+
+21
+00:02:02,239 --> 00:02:05,919
+across languages at the time of the study,
+
+22
+00:02:05,919 --> 00:02:10,825
+ahead of much larger LLM-based models on
+that wide view.
+
+23
+00:02:16,064 --> 00:02:17,414
+Second: length.
+
+24
+00:02:17,414 --> 00:02:23,985
+Classic BERT-based embedders read at most
+five hundred and twelve tokens,
+
+25
+00:02:23,985 --> 00:02:31,006
+roughly a page. Anything longer was simply
+cut off. Newer models stretch this.
+
+26
+00:02:31,006 --> 00:02:38,387
+Jina's second-generation embeddings and
+BGE-M3 handle about eight thousand tokens,
+
+27
+00:02:38,387 --> 00:02:42,798
+and some recent models go to thirty-two
+thousand.
+
+28
+00:02:43,141 --> 00:02:49,732
+But one vector for a fifty-page document
+is a blurry summary. So in practice,
+
+29
+00:02:49,732 --> 00:02:55,980
+long documents are split into chunks, and
+each chunk gets its own vector.
+
+30
+00:02:57,336 --> 00:03:00,041
+Chunking creates its own problem.
+
+31
+00:03:00,041 --> 00:03:05,942
+A chunk that says "It was founded in
+nineteen ninety-eight" has lost the
+
+32
+00:03:05,942 --> 00:03:09,467
+company name mentioned three pages
+earlier.
+
+33
+00:03:09,900 --> 00:03:15,555
+Two recent fixes. Late chunking, proposed
+by researchers at Jina AI,
+
+34
+00:03:15,555 --> 00:03:20,462
+runs the whole document through a
+long-context model first,
+
+35
+00:03:20,462 --> 00:03:25,202
+and only then pools the token vectors into
+chunk vectors,
+
+36
+00:03:25,202 --> 00:03:31,605
+so every chunk carries context from the
+whole document. Contextual retrieval,
+
+37
+00:03:31,605 --> 00:03:34,682
+described by Anthropic, adds a short,
+
+38
+00:03:34,682 --> 00:03:40,670
+model-written description of where the
+chunk sits in the document before
+
+39
+00:03:40,670 --> 00:03:41,751
+embedding it.
+
+40
+00:03:45,875 --> 00:03:49,493
+Third: images. In two thousand twenty-one,
+
+41
+00:03:49,493 --> 00:03:56,555
+OpenAI's CLIP trained an image encoder and
+a text encoder together on four hundred
+
+42
+00:03:56,555 --> 00:04:00,087
+million image–caption pairs from the web,
+
+43
+00:04:00,087 --> 00:04:04,135
+with exactly the contrastive objective we
+know:
+
+44
+00:04:04,135 --> 00:04:10,681
+each image should match its own caption
+more than every other caption in the
+
+45
+00:04:10,681 --> 00:04:11,481
+batch.
+
+46
+00:04:11,650 --> 00:04:16,417
+The result is one shared space for
+pictures and words.
+
+47
+00:04:16,417 --> 00:04:19,242
+You can search images with text.
+
+48
+00:04:19,242 --> 00:04:26,657
+You can classify an image by comparing it
+with descriptions like "a photo of a dog",
+
+49
+00:04:26,657 --> 00:04:33,013
+even for categories the model was never
+explicitly trained to recognize.
+
+50
+00:04:34,750 --> 00:04:39,686
+The newest models embed whole document
+pages as images,
+
+51
+00:04:39,686 --> 00:04:44,532
+charts and tables included, in the same
+space as text.
+
+52
+00:04:44,532 --> 00:04:48,481
+Jina's fourth-generation model, for
+example,
+
+53
+00:04:48,481 --> 00:04:54,494
+offers both single-vector and
+late-interaction outputs for text and
+
+54
+00:04:54,494 --> 00:04:55,294
+images.
+
+55
+00:04:57,838 --> 00:04:59,321
+A common mistake:
+
+56
+00:04:59,321 --> 00:05:05,081
+assuming a "multilingual" model is equally
+good in every language.
+
+57
+00:05:05,081 --> 00:05:10,317
+Quality usually drops for languages with
+less training data,
+
+58
+00:05:10,317 --> 00:05:14,942
+and for scripts or dialects that are rare
+on the web.
+
+59
+00:05:14,942 --> 00:05:19,916
+Benchmarks like MMTEB exist precisely to
+show those gaps.
+
+60
+00:05:19,916 --> 00:05:23,232
+Check your own languages specifically.
+
+61
+00:05:24,571 --> 00:05:30,993
+Two small experiments: one across
+languages, and one across modalities.
+
+62
+00:05:31,346 --> 00:05:37,531
+The first panel takes fifty English
+sentences with their German and Persian
+
+63
+00:05:37,531 --> 00:05:43,552
+translations, in the same order. LaBSE
+embeds all of them into one space.
+
+64
+00:05:43,552 --> 00:05:45,696
+For each English sentence,
+
+65
+00:05:45,696 --> 00:05:52,294
+we find the nearest German sentence and
+check whether it's the true translation,
+
+66
+00:05:52,294 --> 00:05:55,263
+and then we do the same for Persian.
+
+67
+00:05:55,499 --> 00:05:59,508
+Before you look: will Persian score as
+well as German?
+
+68
+00:06:02,303 --> 00:06:08,441
+On simple sentences like these, both are
+often high, but check carefully.
+
+69
+00:06:08,441 --> 00:06:14,747
+If one language scores lower, look at
+which sentences fail. Long sentences,
+
+70
+00:06:14,747 --> 00:06:21,473
+idioms, names and numbers are the usual
+suspects. And with only fifty sentences,
+
+71
+00:06:21,473 --> 00:06:26,350
+a single mistake moves the score by two
+percentage points,
+
+72
+00:06:26,350 --> 00:06:29,461
+so don't over-read small differences.
+
+73
+00:06:30,789 --> 00:06:35,274
+The second panel uses CLIP, through the
+same library.
+
+74
+00:06:35,274 --> 00:06:41,705
+We embed a folder of your own photos once,
+then search them with a sentence:
+
+75
+00:06:41,705 --> 00:06:46,866
+"a dog playing in the snow". No labels, no
+tags, no captions.
+
+76
+00:06:46,866 --> 00:06:50,589
+Your photos were never paired with any
+text;
+
+77
+00:06:50,589 --> 00:06:54,228
+the model's shared space does the
+matching.
+
+78
+00:06:54,454 --> 00:07:01,321
+Try odd queries: colors, moods, "a blurry
+photo". Some work surprisingly well.
+
+79
+00:07:01,321 --> 00:07:08,100
+Others fail in revealing ways. CLIP can be
+confused by counting, by negation,
+
+80
+00:07:08,100 --> 00:07:11,269
+and by text written inside an image.
+
+81
+00:07:11,269 --> 00:07:17,696
+Every one of those failures connects to
+the limits we'll study in episode
+
+82
+00:07:17,696 --> 00:07:18,664
+thirty-one.
+
+83
+00:07:20,269 --> 00:07:26,756
+Let's recap. Multilingual embedders map
+translations to nearby vectors,
+
+84
+00:07:26,756 --> 00:07:30,411
+from LASER and LaBSE to multilingual E5.
+
+85
+00:07:30,411 --> 00:07:37,447
+Long-context models read thousands of
+tokens, but chunking is still standard,
+
+86
+00:07:37,447 --> 00:07:42,107
+improved by late chunking and contextual
+retrieval.
+
+87
+00:07:42,107 --> 00:07:48,046
+And contrastive training on image–text
+pairs, starting with CLIP,
+
+88
+00:07:48,046 --> 00:07:51,975
+built shared spaces for pictures and
+words.

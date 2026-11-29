@@ -1,0 +1,27 @@
+By the end of this episode you can run the full workflow for a real embedding system: define the requirements, build a test set, compare baselines, choose and fine-tune a model, and ship it with versioning, monitoring and privacy safeguards.
+
+Chapters
+00:00 Introduction
+00:37 Plan and measure
+02:11 Choose, tune and ship
+04:53 Hands-on in Python
+
+Sources (textbooks and papers)
+- Wang, K., Thakur, N., Reimers, N. & Gurevych, I. (2022). GPL: Generative Pseudo Labeling for Unsupervised Domain Adaptation of Dense Retrieval. NAACL. https://arxiv.org/abs/2112.07577
+- Bonifacio, L., Abonizio, H., Fadaee, M. & Nogueira, R. (2022). InPars: Data Augmentation for Information Retrieval using Large Language Models. https://arxiv.org/abs/2202.05144
+- Dai, Z. et al. (2023). Promptagator: Few-shot Dense Retrieval From 8 Examples. ICLR. https://arxiv.org/abs/2209.11755
+- Aarsen, T. (2024). Training and Finetuning Embedding Models with Sentence Transformers v3. Hugging Face blog. https://huggingface.co/blog/train-sentence-transformers
+- Sentence Transformers documentation: https://sbert.net/docs/training/overview.html and https://sbert.net/docs/training/loss_overview.html
+- Cormack, G., Clarke, C. & Büttcher, S. (2009). Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. SIGIR. https://doi.org/10.1145/1571941.1572114
+- Nogueira, R. & Cho, K. (2019). Passage Re-ranking with BERT. https://arxiv.org/abs/1901.04085
+- Lewis, P. et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS. https://arxiv.org/abs/2005.11401
+- Morris, J. X. et al. (2023). Text Embeddings Reveal (Almost) As Much As Text. EMNLP. https://arxiv.org/abs/2310.06816
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 11 "Information Retrieval and RAG". https://web.stanford.edu/~jurafsky/slp3/
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module8.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

@@ -1,0 +1,521 @@
+1
+00:00:04,850 --> 00:00:09,141
+Here's a search task a child could do. A
+list of people,
+
+2
+00:00:09,141 --> 00:00:13,891
+and what each of them likes. The question:
+"Who likes apples?"
+
+3
+00:00:14,297 --> 00:00:18,959
+Some of the best embedding models in the
+world get it wrong.
+
+4
+00:00:18,959 --> 00:00:23,699
+Not because they're badly trained... but
+because of geometry.
+
+5
+00:00:25,483 --> 00:00:30,244
+Last time: benchmarks and their traps.
+Today, the limits.
+
+6
+00:00:30,244 --> 00:00:34,837
+What a single vector can't represent even
+in principle,
+
+7
+00:00:34,837 --> 00:00:39,598
+where embeddings stumble in practice, a
+privacy surprise,
+
+8
+00:00:39,598 --> 00:00:44,108
+and where the latest surveys say the field
+is heading.
+
+9
+00:00:48,332 --> 00:00:50,726
+In two thousand twenty-five,
+
+10
+00:00:50,726 --> 00:00:57,395
+Orion Weller and colleagues at Google
+DeepMind and Johns Hopkins asked a clean
+
+11
+00:00:57,395 --> 00:01:03,978
+question. If every query must return its
+own particular set of top documents,
+
+12
+00:01:03,978 --> 00:01:09,194
+how many different sets can single-vector
+embeddings produce?
+
+13
+00:01:09,572 --> 00:01:12,444
+Using results from learning theory,
+
+14
+00:01:12,444 --> 00:01:17,942
+they showed that the answer is limited by
+the number of dimensions.
+
+15
+00:01:17,942 --> 00:01:24,260
+A vector of fixed size can only express so
+many different top-k combinations.
+
+16
+00:01:25,583 --> 00:01:31,841
+Is that just theory? They tested the best
+possible case: no language model at all,
+
+17
+00:01:31,841 --> 00:01:36,572
+just vectors optimized directly on the
+test itself. Even then,
+
+18
+00:01:36,572 --> 00:01:38,480
+there's a breaking point.
+
+19
+00:01:38,480 --> 00:01:43,669
+To make every pair of documents
+retrievable as some query's top two,
+
+20
+00:01:43,669 --> 00:01:49,469
+a five-hundred-and-twelve-dimensional
+space runs out of room at about half a
+
+21
+00:01:49,469 --> 00:01:53,818
+million documents. A thousand and
+twenty-four dimensions:
+
+22
+00:01:53,818 --> 00:01:57,558
+about four million. Four thousand and
+ninety-six:
+
+23
+00:01:57,558 --> 00:02:01,831
+roughly two hundred and fifty million, by
+extrapolation.
+
+24
+00:02:02,268 --> 00:02:04,337
+The web is far bigger than that.
+
+25
+00:02:05,824 --> 00:02:09,784
+Then they built a realistic version,
+called LIMIT:
+
+26
+00:02:09,784 --> 00:02:14,775
+fifty thousand short documents about
+people and what they like,
+
+27
+00:02:14,775 --> 00:02:21,032
+and a thousand queries like "Who likes
+apples?", each with two correct answers,
+
+28
+00:02:21,032 --> 00:02:24,913
+arranged so that many different pairs are
+needed.
+
+29
+00:02:24,913 --> 00:02:31,012
+State-of-the-art embedders struggled to
+reach even twenty percent recall at a
+
+30
+00:02:31,012 --> 00:02:35,131
+hundred, and training on similar data
+barely helped.
+
+31
+00:02:35,570 --> 00:02:38,940
+Meanwhile, BM25 came close to perfect,
+
+32
+00:02:38,940 --> 00:02:46,123
+because its sparse space has a dimension
+for every word, which makes it enormous.
+
+33
+00:02:46,123 --> 00:02:51,178
+A multi-vector model did much better than
+single vectors,
+
+34
+00:02:51,178 --> 00:02:55,257
+though it was still far from solving the
+task.
+
+35
+00:02:55,490 --> 00:03:02,156
+So the lesson isn't "embeddings are
+broken." It's that one vector has a finite
+
+36
+00:03:02,156 --> 00:03:02,925
+capacity,
+
+37
+00:03:02,925 --> 00:03:09,163
+and queries that combine arbitrary
+conditions push right into that limit.
+
+38
+00:03:14,277 --> 00:03:19,063
+In everyday systems, three weak spots show
+up again and again.
+
+39
+00:03:20,851 --> 00:03:26,866
+Negation. A benchmark called NevIR, also
+from Weller and colleagues,
+
+40
+00:03:26,866 --> 00:03:33,057
+asked retrievers to rank two documents
+that differ only by a negation.
+
+41
+00:03:33,057 --> 00:03:38,630
+Most models did no better than random.
+Cross-encoders did best,
+
+42
+00:03:38,630 --> 00:03:44,998
+then late-interaction models, with
+single-vector and sparse models last.
+
+43
+00:03:46,325 --> 00:03:48,097
+Reasoning. On BRIGHT,
+
+44
+00:03:48,097 --> 00:03:53,666
+a benchmark where finding the right
+document takes real reasoning,
+
+45
+00:03:53,666 --> 00:04:00,501
+the model then leading MTEB dropped from
+about fifty-nine nDCG at ten on standard
+
+46
+00:04:00,501 --> 00:04:02,863
+retrieval to about eighteen.
+
+47
+00:04:02,863 --> 00:04:08,939
+Adding LLM-written reasoning to the query
+helped by up to twelve points,
+
+48
+00:04:08,939 --> 00:04:15,351
+and retrievers trained on synthetic,
+reasoning-heavy queries, like ReasonIR,
+
+49
+00:04:15,351 --> 00:04:16,617
+pushed further.
+
+50
+00:04:16,899 --> 00:04:23,140
+Exact matches. Product codes, error IDs,
+rare names and numbers. Here,
+
+51
+00:04:23,140 --> 00:04:29,648
+keyword search is still hard to beat,
+which is exactly why hybrid search,
+
+52
+00:04:29,648 --> 00:04:33,927
+from episode twenty-three, is standard
+practice.
+
+53
+00:04:36,607 --> 00:04:43,022
+Now, the privacy surprise. Many teams
+store embeddings in a vector database,
+
+54
+00:04:43,022 --> 00:04:48,678
+believing that vectors are anonymous. In
+two thousand twenty-three,
+
+55
+00:04:48,678 --> 00:04:52,645
+John Morris and colleagues introduced
+vec2text,
+
+56
+00:04:52,645 --> 00:04:57,119
+which repeatedly guesses some text, embeds
+the guess,
+
+57
+00:04:57,119 --> 00:05:00,749
+and corrects it until the embeddings
+match.
+
+58
+00:05:00,749 --> 00:05:06,404
+It recovered ninety-two percent of
+thirty-two-token inputs exactly,
+
+59
+00:05:06,404 --> 00:05:10,203
+and recovered full names from clinical
+notes.
+
+60
+00:05:10,565 --> 00:05:16,434
+Their conclusion: protect embeddings as
+carefully as the text itself.
+
+61
+00:05:16,434 --> 00:05:22,813
+And the bias we measured in episode
+thirteen doesn't vanish at the sentence
+
+62
+00:05:22,813 --> 00:05:28,938
+level. Researchers have found similar
+associations in sentence encoders,
+
+63
+00:05:28,938 --> 00:05:32,510
+though they're harder to measure reliably.
+
+64
+00:05:36,598 --> 00:05:41,232
+So where is the field heading? Several
+recent surveys map it.
+
+65
+00:05:41,656 --> 00:05:46,856
+Hongliu Cao reviewed the methods behind
+the top MTEB models,
+
+66
+00:05:46,856 --> 00:05:53,529
+and described a fourth era, universal text
+embeddings, after the count-based,
+
+67
+00:05:53,529 --> 00:05:55,869
+static and contextual eras.
+
+68
+00:05:55,869 --> 00:06:01,155
+Zhijie Nie and colleagues sorted the field
+into three themes:
+
+69
+00:06:01,155 --> 00:06:06,442
+LLMs that improve embedding training, LLMs
+used as embedders,
+
+70
+00:06:06,442 --> 00:06:09,908
+and LLMs that help interpret embeddings.
+
+71
+00:06:09,908 --> 00:06:16,495
+Chongyang Tao and colleagues compared the
+two main routes to LLM embeddings,
+
+72
+00:06:16,495 --> 00:06:18,748
+prompting and fine-tuning,
+
+73
+00:06:18,748 --> 00:06:25,421
+and named the trade-off between efficiency
+and accuracy as an open challenge.
+
+74
+00:06:25,421 --> 00:06:31,921
+Meishan Zhang and colleagues traced the
+role of pretrained language models,
+
+75
+00:06:31,921 --> 00:06:36,514
+and listed goals such as ranking
+integration, safety,
+
+76
+00:06:36,514 --> 00:06:40,241
+bias mitigation and structured
+information.
+
+77
+00:06:40,241 --> 00:06:46,134
+And a twenty twenty-six survey led by
+Yiyang Wei focuses entirely on
+
+78
+00:06:46,134 --> 00:06:48,734
+reasoning-intensive retrieval.
+
+79
+00:06:50,050 --> 00:06:53,436
+Read together, they point the same way.
+
+80
+00:06:53,436 --> 00:06:57,516
+Retrievers that reason and follow
+instructions.
+
+81
+00:06:57,516 --> 00:07:04,115
+Systems that go beyond one vector, with
+multi-vector models, sparse vectors,
+
+82
+00:07:04,115 --> 00:07:08,716
+hybrid search and rerankers. Smaller,
+cheaper models.
+
+83
+00:07:08,716 --> 00:07:13,578
+Wider coverage of languages and
+modalities. Trust: bias,
+
+84
+00:07:13,578 --> 00:07:19,655
+privacy and interpretability. And
+evaluation that resists overfitting.
+
+85
+00:07:21,311 --> 00:07:22,790
+A common mistake:
+
+86
+00:07:22,790 --> 00:07:28,704
+expecting a bigger or newer embedder to
+fix every retrieval failure.
+
+87
+00:07:28,704 --> 00:07:33,835
+Some failures are structural. Route them
+to keyword search,
+
+88
+00:07:33,835 --> 00:07:39,314
+a multi-vector model or a reranker, and
+measure the difference.
+
+89
+00:07:40,991 --> 00:07:44,502
+Let's run a tiny version of NevIR
+ourselves.
+
+90
+00:07:44,956 --> 00:07:45,810
+One query:
+
+91
+00:07:45,810 --> 00:07:52,045
+"Which medicine does not cause
+drowsiness?" And two documents that differ
+
+92
+00:07:52,045 --> 00:07:57,000
+by a single word. One says the medicine
+causes drowsiness;
+
+93
+00:07:57,000 --> 00:08:02,039
+the other says it does not. The second is
+the right answer.
+
+94
+00:08:02,303 --> 00:08:06,866
+We score both documents twice: with a
+small bi-encoder,
+
+95
+00:08:06,866 --> 00:08:12,010
+which compares two separate vectors, and
+with a cross-encoder,
+
+96
+00:08:12,010 --> 00:08:16,076
+which reads the query and each document
+together.
+
+97
+00:08:16,334 --> 00:08:20,355
+Predict: which model will rank the right
+document first?
+
+98
+00:08:22,505 --> 00:08:29,321
+The bi-encoder's two scores will be very
+close, and it may well pick the wrong one.
+
+99
+00:08:29,321 --> 00:08:32,441
+The cross-encoder has a better chance,
+
+100
+00:08:32,441 --> 00:08:38,682
+because it sees the word "not" in both
+texts at once. Results vary by model,
+
+101
+00:08:38,682 --> 00:08:45,005
+so the notebook runs twenty pairs like
+this, plus the small version of LIMIT,
+
+102
+00:08:45,005 --> 00:08:49,275
+with BM25 alongside. Count the wins for
+each system,
+
+103
+00:08:49,275 --> 00:08:54,448
+and you'll have measured two of this
+episode's limits yourself.
+
+104
+00:08:55,831 --> 00:09:02,061
+Let's recap. A single vector has a
+capacity limit set by its dimension,
+
+105
+00:09:02,061 --> 00:09:06,974
+and LIMIT exposes it with very simple
+queries. Negation,
+
+106
+00:09:06,974 --> 00:09:11,361
+reasoning and exact matches are common
+weak spots.
+
+107
+00:09:11,361 --> 00:09:16,714
+Embeddings can leak the text they came
+from, so protect them.
+
+108
+00:09:16,714 --> 00:09:23,470
+And the surveys point toward reasoning,
+hybrid systems, efficiency and trust.

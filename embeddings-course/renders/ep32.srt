@@ -1,0 +1,445 @@
+1
+00:00:04,693 --> 00:00:06,693
+Thirty-one episodes ago,
+
+2
+00:00:06,693 --> 00:00:12,692
+we asked how a computer could know that
+"cat" is closer to "dog" than to
+
+3
+00:00:12,692 --> 00:00:13,775
+"carburetor."
+
+4
+00:00:14,181 --> 00:00:17,194
+We've come a long way since then. Today,
+
+5
+00:00:17,194 --> 00:00:20,508
+we'll use all of it to build something
+real.
+
+6
+00:00:22,199 --> 00:00:28,835
+Here's the project: a search box for a
+help center with ten thousand articles,
+
+7
+00:00:28,835 --> 00:00:32,663
+in English and German. People type
+questions,
+
+8
+00:00:32,663 --> 00:00:36,747
+and we must return the right article. Six
+steps.
+
+9
+00:00:40,716 --> 00:00:46,362
+Step one: define the job before you touch
+a model. Which languages?
+
+10
+00:00:46,362 --> 00:00:51,081
+Short questions or long ones? How long are
+the articles?
+
+11
+00:00:51,081 --> 00:00:57,822
+How fast must results appear, and at what
+cost? Can the data leave your servers,
+
+12
+00:00:57,822 --> 00:01:01,445
+or must the model run on your own
+machines?
+
+13
+00:01:01,445 --> 00:01:04,310
+And which licenses allow your use?
+
+14
+00:01:04,705 --> 00:01:09,067
+These answers will rule out half the
+leaderboard before you start.
+
+15
+00:01:10,726 --> 00:01:13,737
+Step two: build your test set first.
+
+16
+00:01:13,737 --> 00:01:18,838
+A hundred real questions from search logs
+or support tickets,
+
+17
+00:01:18,838 --> 00:01:24,609
+each paired with the articles that answer
+it. If you don't have logs,
+
+18
+00:01:24,609 --> 00:01:29,710
+write questions yourself, or let a
+language model draft them,
+
+19
+00:01:29,710 --> 00:01:32,052
+and check every one by hand.
+
+20
+00:01:32,399 --> 00:01:37,291
+This is the benchmark from episode thirty
+that really matters.
+
+21
+00:01:38,771 --> 00:01:45,086
+Step three: baselines. Start with BM25.
+Then a small open embedder,
+
+22
+00:01:45,086 --> 00:01:48,574
+and a larger one. Then hybrid search,
+
+23
+00:01:48,574 --> 00:01:54,324
+fusing keyword and dense results with
+reciprocal rank fusion.
+
+24
+00:01:54,324 --> 00:01:59,225
+Then a cross-encoder reranker on the top
+candidates.
+
+25
+00:01:59,588 --> 00:02:00,616
+Quite often,
+
+26
+00:02:00,616 --> 00:02:07,900
+a modest embedder inside a hybrid pipeline
+with a reranker beats the biggest model on
+
+27
+00:02:07,900 --> 00:02:10,556
+its own. Measure; don't assume.
+
+28
+00:02:14,546 --> 00:02:15,391
+Step four:
+
+29
+00:02:15,391 --> 00:02:22,150
+choose the model with your test set in one
+hand and the model card in the other.
+
+30
+00:02:22,150 --> 00:02:27,135
+Check the license, the languages, the
+maximum input length,
+
+31
+00:02:27,135 --> 00:02:30,345
+the required prefixes or instructions,
+
+32
+00:02:30,345 --> 00:02:37,188
+and whether it supports truncation and
+quantization. Remember episode twenty-six:
+
+33
+00:02:37,188 --> 00:02:40,399
+a missing prefix can quietly cost you.
+
+34
+00:02:42,772 --> 00:02:49,263
+Step five: fine-tune, but only if the gap
+is worth it. Without labeled data,
+
+35
+00:02:49,263 --> 00:02:53,704
+borrow the idea behind GPL, InPars and
+Promptagator:
+
+36
+00:02:53,704 --> 00:02:59,085
+let a language model generate questions
+for your own documents.
+
+37
+00:02:59,085 --> 00:03:04,039
+Promptagator showed that with no more than
+eight examples,
+
+38
+00:03:04,039 --> 00:03:11,128
+prompting could create training data good
+enough for simple dual-encoder retrievers
+
+39
+00:03:11,128 --> 00:03:15,740
+to beat heavily engineered models trained
+on MS MARCO.
+
+40
+00:03:16,196 --> 00:03:21,644
+Then train with the contrastive recipe
+from episode twenty-two:
+
+41
+00:03:21,644 --> 00:03:25,536
+in-batch negatives plus mined hard
+negatives,
+
+42
+00:03:25,536 --> 00:03:31,676
+with the false ones filtered out. Wrap the
+loss in Matryoshka training,
+
+43
+00:03:31,676 --> 00:03:35,395
+and you get vectors you can truncate
+later.
+
+44
+00:03:35,395 --> 00:03:41,189
+The Sentence Transformers library has all
+of these building blocks.
+
+45
+00:03:41,532 --> 00:03:47,029
+And keep checking your held-out test set,
+including general questions,
+
+46
+00:03:47,029 --> 00:03:50,877
+so you don't fix one problem by creating
+another.
+
+47
+00:03:52,613 --> 00:03:59,185
+Step six: ship it. Documents are chunked,
+embedded in batches, normalized,
+
+48
+00:03:59,185 --> 00:04:05,580
+optionally quantized, and indexed, for
+example with HNSW. At query time:
+
+49
+00:04:05,580 --> 00:04:12,063
+add the right prefix, embed, fetch the top
+hundred approximate neighbors,
+
+50
+00:04:12,063 --> 00:04:17,925
+fuse them with keyword results, rerank the
+top twenty, and return.
+
+51
+00:04:19,511 --> 00:04:25,498
+Then run it responsibly. Store the model
+name, version, prefixes, pooling,
+
+52
+00:04:25,498 --> 00:04:29,868
+normalization and chunking settings next
+to the index.
+
+53
+00:04:29,868 --> 00:04:36,098
+Monitor approximate-search recall, latency
+and your test-set score over time.
+
+54
+00:04:36,098 --> 00:04:39,820
+Protect the vector store like the text
+itself,
+
+55
+00:04:39,820 --> 00:04:45,241
+and when a person's data must be deleted,
+delete their vectors too.
+
+56
+00:04:45,241 --> 00:04:49,367
+And repeat a bias check with group-swapped
+queries,
+
+57
+00:04:49,367 --> 00:04:52,361
+like the tests from episode thirteen.
+
+58
+00:04:56,568 --> 00:05:00,802
+Here's the skeleton of the whole system,
+in three panels.
+
+59
+00:05:01,172 --> 00:05:07,109
+The first panel is a configuration, and it
+comes before anything else.
+
+60
+00:05:07,109 --> 00:05:12,791
+It records the model name, the exact model
+revision, both prefixes,
+
+61
+00:05:12,791 --> 00:05:18,728
+whether the vectors are normalized, and
+how the documents are chunked.
+
+62
+00:05:18,728 --> 00:05:23,138
+Then the model is loaded from exactly that
+revision.
+
+63
+00:05:24,564 --> 00:05:32,005
+The second panel embeds every chunk with
+the passage prefix, builds an HNSW index,
+
+64
+00:05:32,005 --> 00:05:39,082
+and saves the index together with its
+configuration file. Six months from now,
+
+65
+00:05:39,082 --> 00:05:45,888
+when someone asks how this index was made,
+the answer sits right beside it.
+
+66
+00:05:47,367 --> 00:05:53,521
+The third panel is the search function:
+the query side of this episode,
+
+67
+00:05:53,521 --> 00:05:58,114
+compressed. Embed the question with the
+query prefix.
+
+68
+00:05:58,114 --> 00:06:05,308
+Fetch a hundred neighbors from the dense
+index, and a hundred from BM25. Fuse them.
+
+69
+00:06:05,308 --> 00:06:10,855
+Rerank the top twenty with a
+cross-encoder. Return the best ten.
+
+70
+00:06:11,100 --> 00:06:13,463
+Quick check before we move on.
+
+71
+00:06:13,463 --> 00:06:17,480
+If you switch to a newer embedding model
+next year,
+
+72
+00:06:17,480 --> 00:06:20,473
+which of these files must you rebuild?
+
+73
+00:06:23,186 --> 00:06:28,642
+The vector index and its configuration,
+every single vector.
+
+74
+00:06:28,642 --> 00:06:34,007
+The BM25 index can stay as it is. Keep
+that answer in mind,
+
+75
+00:06:34,007 --> 00:06:39,099
+because it's exactly the mistake we're
+about to look at.
+
+76
+00:06:39,329 --> 00:06:46,419
+The capstone notebook wraps all of this
+into a small project: your own test set,
+
+77
+00:06:46,419 --> 00:06:52,889
+the baselines, an optional fine-tuning
+run, and a final table to publish.
+
+78
+00:06:52,889 --> 00:06:57,498
+It's the kind of project you can put in a
+portfolio.
+
+79
+00:06:59,072 --> 00:07:04,399
+The common mistake: upgrading the model
+only for new documents.
+
+80
+00:07:04,399 --> 00:07:10,825
+Vectors from different models, or even
+different versions of the same model,
+
+81
+00:07:10,825 --> 00:07:17,082
+live in different spaces. Mixing them in
+one index silently breaks search.
+
+82
+00:07:17,082 --> 00:07:20,295
+Change the model, re-embed everything.
+
+83
+00:07:22,551 --> 00:07:26,454
+Let's look back. We started by counting
+neighbors,
+
+84
+00:07:26,454 --> 00:07:32,777
+compressed the counts into dense vectors,
+and then learned vectors by prediction.
+
+85
+00:07:32,777 --> 00:07:36,290
+Context made them change with every
+sentence.
+
+86
+00:07:36,290 --> 00:07:42,379
+Contrastive learning taught them what to
+pull together and what to push apart.
+
+87
+00:07:42,379 --> 00:07:48,468
+Search taught us speed and scale, and
+large language models brought new power,
+
+88
+00:07:48,468 --> 00:07:49,561
+at a new cost.
+
+89
+00:07:50,002 --> 00:07:56,513
+Through all of it, one idea held: meaning,
+learned from context and contrast,
+
+90
+00:07:56,513 --> 00:07:58,119
+stored as geometry.
+
+91
+00:07:58,375 --> 00:08:03,503
+Thank you for learning with me. If you'd
+like a follow-up series,
+
+92
+00:08:03,503 --> 00:08:09,657
+maybe retrieval-augmented generation from
+end to end, tell me in the comments.
+
+93
+00:08:10,096 --> 00:08:11,863
+Now go build something.

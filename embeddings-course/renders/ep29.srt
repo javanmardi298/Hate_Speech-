@@ -1,0 +1,448 @@
+1
+00:00:04,802 --> 00:00:07,110
+A hundred million documents.
+
+2
+00:00:07,110 --> 00:00:11,560
+Each one stored as a thousand and
+twenty-four numbers,
+
+3
+00:00:11,560 --> 00:00:17,576
+at four bytes per number. That's about
+four hundred gigabytes of vectors,
+
+4
+00:00:17,576 --> 00:00:21,697
+and for fast search you want most of it in
+memory.
+
+5
+00:00:22,121 --> 00:00:24,188
+By the end of this episode,
+
+6
+00:00:24,188 --> 00:00:29,775
+you'll know how to fit the same collection
+into about thirteen gigabytes,
+
+7
+00:00:29,775 --> 00:00:34,138
+or even three... and what each step costs
+you in quality.
+
+8
+00:00:35,700 --> 00:00:40,849
+Last time, we went multilingual, long and
+multimodal. Today,
+
+9
+00:00:40,849 --> 00:00:48,057
+we make embeddings cheap: shorter vectors,
+fewer bits per number, and faster models.
+
+10
+00:00:49,730 --> 00:00:54,395
+An embedding system costs you in three
+places. Memory,
+
+11
+00:00:54,395 --> 00:00:58,802
+because every vector has to be stored.
+Search time,
+
+12
+00:00:58,802 --> 00:01:04,676
+because every comparison touches every
+dimension. And encoding time,
+
+13
+00:01:04,676 --> 00:01:10,465
+because every document and every query
+must pass through the model.
+
+14
+00:01:10,872 --> 00:01:12,577
+Let's shrink all three.
+
+15
+00:01:16,806 --> 00:01:20,621
+First: shorter vectors. In an ordinary
+model,
+
+16
+00:01:20,621 --> 00:01:26,726
+information is spread across all the
+dimensions. Cut the vector in half,
+
+17
+00:01:26,726 --> 00:01:28,761
+and you damage it badly.
+
+18
+00:01:29,197 --> 00:01:32,057
+Matryoshka Representation Learning,
+
+19
+00:01:32,057 --> 00:01:39,004
+from Aditya Kusupati and colleagues in two
+thousand twenty-two, changes the training.
+
+20
+00:01:39,004 --> 00:01:41,783
+Named after Russian nesting dolls,
+
+21
+00:01:41,783 --> 00:01:47,994
+it asks the model to make the first
+sixty-four numbers a usable embedding on
+
+22
+00:01:47,994 --> 00:01:53,715
+their own, the first hundred and
+twenty-eight a better one, and so on,
+
+23
+00:01:53,715 --> 00:01:56,575
+up to the full vector. In practice,
+
+24
+00:01:56,575 --> 00:02:02,214
+you compute the same training loss on
+several prefixes of the vector,
+
+25
+00:02:02,214 --> 00:02:04,666
+and add those losses together.
+
+26
+00:02:05,112 --> 00:02:09,232
+The most important information gets packed
+into the front.
+
+27
+00:02:09,464 --> 00:02:15,149
+The paper reported embeddings up to
+fourteen times smaller for image
+
+28
+00:02:15,149 --> 00:02:18,159
+classification at the same accuracy,
+
+29
+00:02:18,159 --> 00:02:24,179
+and up to fourteen times real-world
+speed-ups for large-scale retrieval.
+
+30
+00:02:25,668 --> 00:02:30,842
+The idea caught on fast. In January two
+thousand twenty-four,
+
+31
+00:02:30,842 --> 00:02:36,950
+OpenAI said its third-generation embedding
+models were trained this way.
+
+32
+00:02:36,950 --> 00:02:43,311
+Their larger model, shortened to just two
+hundred and fifty-six dimensions,
+
+33
+00:02:43,311 --> 00:02:50,437
+still beat the previous generation's full
+fifteen-hundred-dimensional vectors on the
+
+34
+00:02:50,437 --> 00:02:55,526
+MTEB benchmark. Many open models now
+support truncation too.
+
+35
+00:02:57,246 --> 00:03:02,307
+It also enables a funnel: search
+everything with short vectors,
+
+36
+00:03:02,307 --> 00:03:06,966
+then re-score only the best candidates
+with the full ones.
+
+37
+00:03:12,036 --> 00:03:15,984
+Second: fewer bits per number. That's
+quantization.
+
+38
+00:03:16,357 --> 00:03:23,266
+Scalar quantization to eight-bit integers
+maps each dimension's typical range,
+
+39
+00:03:23,266 --> 00:03:30,264
+measured on a sample of your embeddings,
+onto two hundred and fifty-six levels.
+
+40
+00:03:30,264 --> 00:03:31,947
+Four times smaller.
+
+41
+00:03:32,209 --> 00:03:38,629
+Binary quantization goes all the way: keep
+only the sign of each number.
+
+42
+00:03:38,629 --> 00:03:44,870
+Positive becomes one, negative becomes
+zero. Thirty-two times smaller.
+
+43
+00:03:45,268 --> 00:03:51,140
+And comparing two binary vectors means
+counting the bits that differ,
+
+44
+00:03:51,140 --> 00:03:54,034
+which computers do extremely fast.
+
+45
+00:03:55,587 --> 00:04:00,747
+Does it still work? In a study by Hugging
+Face and mixedbread,
+
+46
+00:04:00,747 --> 00:04:06,905
+binary vectors alone kept about ninety-two
+and a half percent of retrieval
+
+47
+00:04:06,905 --> 00:04:09,985
+performance. Adding a rescoring step,
+
+48
+00:04:09,985 --> 00:04:14,978
+where the full-precision query re-scores
+the top candidates,
+
+49
+00:04:14,978 --> 00:04:18,390
+brought that to about ninety-six percent,
+
+50
+00:04:18,390 --> 00:04:22,635
+with retrieval up to about forty-five
+times faster.
+
+51
+00:04:22,635 --> 00:04:26,796
+Eight-bit vectors kept about ninety-seven
+percent.
+
+52
+00:04:27,252 --> 00:04:28,871
+Stack these tricks,
+
+53
+00:04:28,871 --> 00:04:35,430
+together with Matryoshka truncation and
+the product quantization from episode
+
+54
+00:04:35,430 --> 00:04:40,030
+twenty-five, and you get the drops from
+the opening...
+
+55
+00:04:40,030 --> 00:04:43,778
+trading a little more quality at every
+step.
+
+56
+00:04:49,077 --> 00:04:53,574
+Third: faster models. We've already met
+distillation,
+
+57
+00:04:53,574 --> 00:04:59,683
+where small models like EmbeddingGemma
+learn from much larger embedders.
+
+58
+00:05:00,106 --> 00:05:04,091
+But here's a twist that brings us full
+circle.
+
+59
+00:05:04,091 --> 00:05:09,463
+What's the fastest possible embedding
+model? A lookup table...
+
+60
+00:05:09,463 --> 00:05:13,448
+just like word2vec. Model2Vec, from
+MinishLab,
+
+61
+00:05:13,448 --> 00:05:18,992
+distills a sentence transformer into one
+fixed vector per token.
+
+62
+00:05:18,992 --> 00:05:22,284
+And in early two thousand twenty-five,
+
+63
+00:05:22,284 --> 00:05:27,656
+the Sentence Transformers team trained
+static models directly,
+
+64
+00:05:27,656 --> 00:05:30,515
+with modern contrastive learning.
+
+65
+00:05:30,515 --> 00:05:37,446
+They reported models a hundred to four
+hundred times faster on a CPU than common
+
+66
+00:05:37,446 --> 00:05:39,871
+small transformer embedders,
+
+67
+00:05:39,871 --> 00:05:45,156
+while reaching at least eighty-five
+percent of their quality.
+
+68
+00:05:45,443 --> 00:05:50,151
+No attention, no context. Just averaged
+token vectors,
+
+69
+00:05:50,151 --> 00:05:55,469
+trained with everything the field has
+learned since word2vec.
+
+70
+00:05:57,221 --> 00:06:02,753
+A common mistake: truncating a model that
+wasn't trained for it,
+
+71
+00:06:02,753 --> 00:06:06,815
+or forgetting to re-normalize after
+truncating.
+
+72
+00:06:06,815 --> 00:06:13,989
+A chopped vector no longer has length one,
+so dot product and cosine stop agreeing.
+
+73
+00:06:13,989 --> 00:06:17,619
+Check the model card, and normalize again.
+
+74
+00:06:18,922 --> 00:06:22,587
+Let's shrink some vectors, and watch the
+bytes fall.
+
+75
+00:06:22,944 --> 00:06:26,957
+The first panel loads EmbeddingGemma three
+times,
+
+76
+00:06:26,957 --> 00:06:32,771
+each time truncated to fewer dimensions:
+seven hundred and sixty-eight,
+
+77
+00:06:32,771 --> 00:06:37,520
+two hundred and fifty-six, and a hundred
+and twenty-eight.
+
+78
+00:06:37,520 --> 00:06:44,071
+Normalization runs after truncation, which
+avoids this episode's common mistake.
+
+79
+00:06:44,071 --> 00:06:50,540
+Then we print the size of each vector in
+bytes. Last comes binary quantization:
+
+80
+00:06:50,540 --> 00:06:55,290
+every number becomes one bit, packed eight
+bits to a byte.
+
+81
+00:06:55,569 --> 00:07:00,415
+Predict the final size of a
+hundred-and-twenty-eight-dimensional
+
+82
+00:07:00,415 --> 00:07:01,475
+binary vector.
+
+83
+00:07:04,099 --> 00:07:05,329
+Sixteen bytes,
+
+84
+00:07:05,329 --> 00:07:12,622
+down from three thousand and seventy-two
+for the full vector in standard precision.
+
+85
+00:07:12,622 --> 00:07:19,299
+The notebook measures nDCG at ten at every
+step, with and without rescoring,
+
+86
+00:07:19,299 --> 00:07:23,341
+so you can see exactly what each saving
+costs.
+
+87
+00:07:24,940 --> 00:07:30,233
+The second panel races a static model
+against the transformer,
+
+88
+00:07:30,233 --> 00:07:36,550
+on the same passages and the same CPU. The
+difference in time is dramatic.
+
+89
+00:07:36,550 --> 00:07:42,612
+Whether the quality is good enough is a
+question for your own test set,
+
+90
+00:07:42,612 --> 00:07:46,795
+which is exactly the subject of the next
+episode.
+
+91
+00:07:48,273 --> 00:07:55,265
+Let's recap. Matryoshka training makes the
+front of a vector useful on its own,
+
+92
+00:07:55,265 --> 00:08:01,195
+so you can cut it short. Quantization
+stores fewer bits per number,
+
+93
+00:08:01,195 --> 00:08:04,292
+with rescoring to win back quality.
+
+94
+00:08:04,292 --> 00:08:09,337
+And distilled or static models make
+encoding itself fast.
