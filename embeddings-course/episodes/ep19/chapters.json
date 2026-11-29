@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Sauce?",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "[MASK]",
+      "title": "How BERT was trained",
       "role": "beat1"
     },
     {
       "scene": "s05",
-      "title": "[CLS] the chef tasted the",
+      "title": "Layers, pooling and probes",
       "role": "beat2"
-    },
-    {
-      "scene": "s08",
-      "title": "A dependency tree drawn over",
-      "role": "beat3"
     },
     {
       "scene": "s10",
@@ -33,7 +28,7 @@
     },
     {
       "scene": "s13",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]

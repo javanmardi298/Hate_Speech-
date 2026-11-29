@@ -1,112 +1,123 @@
 {
   "episode": 19,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1019,
-  "total_sec": 466.855,
-  "speech_sec": 393.935,
+  "total_sec": 517.807,
+  "speech_sec": 444.887,
   "words": 866,
-  "wpm": 131.9,
+  "wpm": 116.8,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 25.653,
+      "end": 24.321,
       "lead_in": 1.017
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 25.653,
-      "end": 44.173,
+      "start": 24.321,
+      "end": 43.978,
       "lead_in": 1.389
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 46.673,
-      "end": 92.156,
+      "start": 46.478,
+      "end": 100.23,
       "lead_in": 1.223
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 92.156,
-      "end": 111.489,
+      "start": 100.23,
+      "end": 123.712,
       "lead_in": 1.114
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 111.489,
-      "end": 148.802,
+      "start": 126.212,
+      "end": 167.013,
       "lead_in": 1.147
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 148.802,
-      "end": 184.274,
+      "start": 167.013,
+      "end": 203.539,
       "lead_in": 1.143
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 184.274,
-      "end": 223.345,
+      "start": 203.539,
+      "end": 247.366,
       "lead_in": 1.052
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 225.845,
-      "end": 250.983,
+      "start": 247.366,
+      "end": 278.666,
       "lead_in": 1.204
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 250.983,
-      "end": 288.588,
+      "start": 278.666,
+      "end": 324.055,
       "lead_in": 1.405
     },
     {
       "id": "s10",
       "kind": "scene",
-      "start": 288.588,
-      "end": 311.505,
+      "start": 324.055,
+      "end": 347.793,
       "lead_in": 1.237
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 314.005,
-      "end": 347.965,
+      "start": 350.293,
+      "end": 386.165,
       "lead_in": 1.418
     },
     {
       "id": "s12",
       "kind": "notebook",
-      "start": 347.965,
-      "end": 411.236,
+      "start": 386.165,
+      "end": 458.507,
       "lead_in": 1.301
     },
     {
       "id": "s13",
       "kind": "recap",
-      "start": 411.236,
-      "end": 433.255,
+      "start": 458.507,
+      "end": 484.207,
       "lead_in": 1.249
     },
     {
       "id": "s14",
       "kind": "end_screen",
-      "start": 446.855,
-      "end": 466.855,
+      "start": 497.807,
+      "end": 517.807,
       "lead_in": 20.0
     }
   ],
@@ -116,7 +127,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.517,
-      "end": 14.525,
+      "end": 13.182,
       "text": "Hide one word and ask a model to guess it from both sides. \"The chef tasted the... blank... and added more salt.\""
     },
     {
@@ -124,31 +135,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 14.525,
-      "end": 14.891
+      "start": 13.182,
+      "end": 13.548
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 14.891,
-      "end": 25.353,
+      "start": 13.548,
+      "end": 24.021,
       "text": "Soup? Sauce? To answer, the model has to understand the whole sentence. Train on billions of puzzles like this, and you get BERT."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 27.042,
-      "end": 43.873,
+      "start": 25.71,
+      "end": 43.678,
       "text": "Last time, the Transformer. Today, BERT: the encoder that shaped NLP from two thousand eighteen on. How it was trained, what its embeddings look like, which ones to use, and what researchers found when they looked inside."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 47.896,
-      "end": 57.449,
+      "start": 47.701,
+      "end": 60.53,
       "text": "BERT, from Jacob Devlin and colleagues at Google, stands for Bidirectional Encoder Representations from Transformers. It was pre-trained with two tasks."
     },
     {
@@ -156,15 +167,15 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 57.449,
-      "end": 57.907
+      "start": 60.53,
+      "end": 60.988
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 57.907,
-      "end": 78.377,
+      "start": 60.988,
+      "end": 83.821,
       "text": "The main one is masked language modeling. Pick about fifteen percent of the tokens. Most are replaced with a special mask token, some with a random token, and some are left unchanged. The model must recover the originals, using context from both sides at once."
     },
     {
@@ -172,23 +183,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "para",
-      "start": 78.377,
-      "end": 78.664
+      "start": 83.821,
+      "end": 84.108
     },
     {
       "id": "s03_k05",
       "scene": "s03",
       "type": "speech",
-      "start": 78.664,
-      "end": 91.856,
+      "start": 84.108,
+      "end": 99.93,
       "text": "The second task was next-sentence prediction: given two segments of text, decide whether the second really followed the first. Later work, like RoBERTa, found this second task wasn't needed."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 93.27,
-      "end": 110.101,
+      "start": 101.344,
+      "end": 122.324,
       "text": "BERT came in two sizes. Base, with twelve layers and vectors of seven hundred and sixty-eight numbers. And large, with twenty-four layers and vectors of one thousand and twenty-four. Its vocabulary held about thirty thousand WordPiece tokens."
     },
     {
@@ -196,15 +207,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "pause",
-      "start": 110.101,
-      "end": 111.189
+      "start": 122.324,
+      "end": 123.412
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 112.636,
-      "end": 124.463,
+      "start": 127.359,
+      "end": 139.575,
       "text": "For each input, BERT gives you a vector for every token, at every layer: the input embedding layer plus twelve Transformer layers in the base model."
     },
     {
@@ -212,23 +223,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 124.463,
-      "end": 124.848
+      "start": 139.575,
+      "end": 139.96
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 124.848,
-      "end": 148.502,
+      "start": 139.96,
+      "end": 166.713,
       "text": "At the front of every input sits a special token called CLS, short for classification. In pre-training, its top vector was used for next-sentence prediction. When BERT is fine-tuned for a classification task, that vector is the standard input to the classifier. So it's tempting to treat it as \"the sentence embedding\"."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 149.945,
-      "end": 171.325,
+      "start": 168.156,
+      "end": 189.4,
       "text": "To get one vector for a word or a sentence, you make two choices. Which layer? And how to pool the tokens: take the CLS vector, average all the token vectors, or take a maximum. For a word split into several pieces, you usually average its pieces."
     },
     {
@@ -236,23 +247,23 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 171.325,
-      "end": 171.692
+      "start": 189.4,
+      "end": 189.767
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 171.692,
-      "end": 183.974,
+      "start": 189.767,
+      "end": 203.239,
       "text": "For word-level features, the original paper found that combining the last four layers worked best on a named-entity task, almost as well as fine-tuning the whole model."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 185.326,
-      "end": 201.247,
+      "start": 204.591,
+      "end": 223.226,
       "text": "What do these vectors know? Researchers answer with probes: small, simple classifiers trained on frozen vectors to predict some property. If a simple probe succeeds, the information is easy to read out of the vectors."
     },
     {
@@ -260,23 +271,23 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 201.247,
-      "end": 201.665
+      "start": 223.226,
+      "end": 223.644
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 201.665,
-      "end": 223.045,
+      "start": 223.644,
+      "end": 247.066,
       "text": "Ian Tenney and colleagues found that BERT's layers roughly follow the classic NLP pipeline: parts of speech in lower layers, syntax in the middle, and higher-level relations, like which phrases refer to the same thing, further up. The information overlaps a lot, but the trend is clear."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 227.049,
-      "end": 238.421,
+      "start": 248.57,
+      "end": 263.909,
       "text": "John Hewitt and Christopher Manning found a structural probe: a linear transformation under which distances between word vectors approximate distances in the sentence's syntax tree."
     },
     {
@@ -284,15 +295,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "beat",
-      "start": 238.421,
-      "end": 238.783
+      "start": 263.909,
+      "end": 264.271
     },
     {
       "id": "s08_k03",
       "scene": "s08",
       "type": "speech",
-      "start": 238.783,
-      "end": 249.7,
+      "start": 264.271,
+      "end": 277.383,
       "text": "Anna Rogers, Olga Kovaleva and Anna Rumshisky gathered hundreds of findings like these in a survey with a memorable title: \"A Primer in BERTology\"."
     },
     {
@@ -300,15 +311,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "pause",
-      "start": 249.7,
-      "end": 250.683
+      "start": 277.383,
+      "end": 278.366
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 252.388,
-      "end": 274.678,
+      "start": 280.071,
+      "end": 307.248,
       "text": "Now the surprise that matters most for this series. Take raw BERT vectors, either the CLS vector or the average of all tokens, and compare sentences with cosine similarity. The results are poor. In the Sentence-BERT paper, both did worse on standard similarity benchmarks than simply averaging GloVe vectors."
     },
     {
@@ -316,31 +327,31 @@
       "scene": "s09",
       "type": "silence",
       "kind": "beat",
-      "start": 274.678,
-      "end": 275.096
+      "start": 307.248,
+      "end": 307.666
     },
     {
       "id": "s09_k03",
       "scene": "s09",
       "type": "speech",
-      "start": 275.096,
-      "end": 288.288,
+      "start": 307.666,
+      "end": 323.755,
       "text": "BERT knows a lot about language. But its vector space isn't organized for comparing sentences with cosine. Next episode, we'll see why. The geometry of contextual space is strange."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 289.825,
-      "end": 311.205,
+      "start": 325.292,
+      "end": 347.493,
       "text": "So here's the common mistake: using the CLS vector of a pre-trained BERT, as it is, as a sentence embedding for search or similarity. Without further training, it's one of the weakest options. It becomes useful after the model is trained for the task you care about."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 315.423,
-      "end": 321.337,
+      "start": 351.711,
+      "end": 357.721,
       "text": "Let's put raw BERT to the test it famously struggles with: sentence similarity."
     },
     {
@@ -348,23 +359,23 @@
       "scene": "s11",
       "type": "silence",
       "kind": "beat",
-      "start": 321.337,
-      "end": 321.736
+      "start": 357.721,
+      "end": 358.12
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 321.736,
-      "end": 347.665,
+      "start": 358.12,
+      "end": 385.865,
       "text": "The first panel turns a batch of sentences into one vector each, in two ways. The \"cls\" option takes the vector of the special first token. The \"mean\" option averages all the token vectors, using the attention mask so that padding doesn't count. That mask line is easy to forget, and forgetting it quietly hurts your results."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 349.266,
-      "end": 365.642,
+      "start": 387.466,
+      "end": 406.641,
       "text": "The second panel runs both options on the STS-B test set: about fourteen hundred sentence pairs with human similarity scores. For each pair we compute the cosine, and then the Spearman correlation with the human scores."
     },
     {
@@ -372,15 +383,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "para",
-      "start": 365.642,
-      "end": 365.869
+      "start": 406.641,
+      "end": 406.868
     },
     {
       "id": "s12_k03",
       "scene": "s12",
       "type": "speech",
-      "start": 365.869,
-      "end": 376.331,
+      "start": 406.868,
+      "end": 417.78,
       "text": "Here's the prediction. Which will score higher, the CLS token or the mean? And how will either compare with simply averaging GloVe vectors?"
     },
     {
@@ -388,15 +399,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "predict",
-      "start": 376.331,
-      "end": 378.852
+      "start": 417.78,
+      "end": 420.301
     },
     {
       "id": "s12_k05",
       "scene": "s12",
       "type": "speech",
-      "start": 378.852,
-      "end": 397.957,
+      "start": 420.301,
+      "end": 443.265,
       "text": "Mean pooling usually beats CLS by a clear margin. And in the Sentence-BERT paper, both did worse than plain averaged GloVe vectors. A model that understands sentences well enough to fill in blanks doesn't automatically produce vectors that compare well with cosine."
     },
     {
@@ -404,23 +415,23 @@
       "scene": "s12",
       "type": "silence",
       "kind": "para",
-      "start": 397.957,
-      "end": 398.199
+      "start": 443.265,
+      "end": 443.507
     },
     {
       "id": "s12_k07",
       "scene": "s12",
       "type": "speech",
-      "start": 398.199,
-      "end": 410.936,
+      "start": 443.507,
+      "end": 458.207,
       "text": "The notebook also runs the probing experiment: a simple classifier that reads part-of-speech tags off different layers. Try it, and see which layers know the most about grammar."
     },
     {
       "id": "s13_k01",
       "scene": "s13",
       "type": "speech",
-      "start": 412.485,
-      "end": 432.955,
+      "start": 459.756,
+      "end": 483.907,
       "text": "Let's recap. BERT was pre-trained with masked language modeling on huge amounts of text. It produces a contextual vector for every token at every layer. Probes show its layers capture a rough pipeline of linguistic information. But raw BERT vectors are poor for sentence similarity."
     }
   ],
@@ -433,37 +444,37 @@
     {
       "type": "section",
       "before": "s03",
-      "start": 44.173,
-      "end": 46.673,
-      "title": "[MASK]",
-      "subtitle": "",
+      "start": 43.978,
+      "end": 46.478,
+      "title": "How BERT was trained",
+      "subtitle": "Masked language modeling",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
-      "before": "s08",
-      "start": 223.345,
-      "end": 225.845,
-      "title": "A dependency tree drawn over",
-      "subtitle": "",
+      "before": "s05",
+      "start": 123.712,
+      "end": 126.212,
+      "title": "Layers, pooling and probes",
+      "subtitle": "What the vectors know",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
       "before": "s11",
-      "start": 311.505,
-      "end": 314.005,
+      "start": 347.793,
+      "end": 350.293,
       "title": "Hands-on",
-      "subtitle": "",
+      "subtitle": "CLS vs mean on STS-B",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 433.255,
-      "end": 446.855
+      "start": 484.207,
+      "end": 497.807
     }
   ]
 }
