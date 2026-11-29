@@ -9,7 +9,7 @@ const EN = [["cat", -0.6, 0.5], ["dog", -0.4, 0.65], ["horse", -0.7, 0.25], ["on
 const DE = ["Katze", "Hund", "Pferd", "eins", "zwei", "drei"];
 const rot = (x: number, y: number, a: number): [number, number] => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
 
-const Maps: React.FC<{ f: number; angle: number; lines?: number; at?: number; deShape?: (i: number) => [number, number]; right?: string }> = ({ f, angle, lines = 0, at = 0, deShape, right = "German" }) => {
+const Maps: React.FC<{ f: number; angle: number; lines?: number; at?: number; deShape?: (i: number) => [number, number]; right?: string; names?: string[] }> = ({ f, angle, lines = 0, at = 0, deShape, right = "German", names = DE }) => {
   const L = (x: number, y: number): [number, number] => [520 + x * 330, 500 - y * 330];
   const R = (x: number, y: number): [number, number] => [1400 + x * 330, 500 - y * 330];
   return (
@@ -18,7 +18,7 @@ const Maps: React.FC<{ f: number; angle: number; lines?: number; at?: number; de
         {EN.map(([, x, y], i) => { const [ax, ay] = L(...rot(x, y, angle)); const [bx, by] = R(...(deShape ? deShape(i) : rot(x, y, 0.9))); return <line key={i} x1={ax} y1={ay} x2={bx} y2={by} stroke={C.muted} strokeOpacity={0.5 * lines} strokeWidth={2} />; })}
       </svg>
       {EN.map(([w, x, y], i) => { const [px, py] = L(...rot(x, y, angle)); return <div key={w} style={{ position: "absolute", left: px - 8, top: py - 8, opacity: fade(f, at + i * 3, 12) }}><div style={{ width: 16, height: 16, borderRadius: 8, background: C.primary }} /><div style={{ position: "absolute", left: 20, top: -14, fontSize: size.minText, color: C.text }}>{w}</div></div>; })}
-      {DE.map((w, i) => { const [x, y] = deShape ? deShape(i) : rot(EN[i][1], EN[i][2], 0.9); const [px, py] = R(x, y); return <div key={w} style={{ position: "absolute", left: px - 8, top: py - 8, opacity: fade(f, at + 10 + i * 3, 12) }}><div style={{ width: 16, height: 16, borderRadius: 8, background: C.tertiary }} /><div style={{ position: "absolute", left: 20, top: -14, fontSize: size.minText, color: C.text }}>{w}</div></div>; })}
+      {names.map((w, i) => { const [x, y] = deShape ? deShape(i) : rot(EN[i][1], EN[i][2], 0.9); const [px, py] = R(x, y); return <div key={w} style={{ position: "absolute", left: px - 8, top: py - 8, opacity: fade(f, at + 10 + i * 3, 12) }}><div style={{ width: 16, height: 16, borderRadius: 8, background: C.tertiary }} /><div style={{ position: "absolute", left: 20, top: -14, fontSize: size.minText, color: C.text }}>{w}</div></div>; })}
       <div style={{ position: "absolute", left: 420, top: 880, fontSize: size.label, color: C.primary }}>English</div>
       <div style={{ position: "absolute", left: 1300, top: 880, fontSize: size.label, color: C.tertiary }}>{right}</div>
     </div>
@@ -29,7 +29,7 @@ const S01 = custom((f, at) => <><Maps f={f} angle={0} /><div style={{ position: 
 
 const S03 = custom((f, at) => {
   const a = interpolate(f, [at("learned a linear map"), at("learned a linear map") + 60], [0, 0.9], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: inOut });
-  return <><Maps f={f} angle={a} lines={progress(f, at("seed dictionary"), 20)} /><div style={{ position: "absolute", left: 860, top: 140, fontSize: 70, color: C.text, opacity: fade(f, at("learned a linear map"), 15) }}><Tex tex="W" /></div><div style={{ position: "absolute", left: 0, right: 0, top: 960, textAlign: "center", fontFamily: font.sans, fontSize: size.label, color: C.muted, opacity: fade(f, at("take the nearest German word"), 15) }}>translate: map, then nearest German word</div></>;
+  return <><Maps f={f} angle={a} lines={progress(f, at("seed dictionary"), 20)} /><div style={{ position: "absolute", left: 860, top: 140, fontSize: 70, color: C.text, opacity: fade(f, at("learned a linear map"), 15) }}><Tex tex="W" /></div><div style={{ position: "absolute", left: 0, right: 0, top: 800, textAlign: "center", fontFamily: font.sans, fontSize: size.label, color: C.muted, opacity: fade(f, at("take the nearest German word"), 15) }}>translate: map, then nearest German word</div></>;
 });
 
 const S04 = custom((f, at) => {
@@ -41,9 +41,9 @@ const S04 = custom((f, at) => {
         {pts.map((k) => { const [x1, y1] = rot(-2.4, k, a), [x2, y2] = rot(2.4, k, a); return <line key={`h${k}`} x1={760 + x1 * 110} y1={460 - y1 * 110} x2={760 + x2 * 110} y2={460 - y2 * 110} stroke={C.primary} strokeOpacity={0.5} strokeWidth={2} />; })}
         {pts.map((k) => { const [x1, y1] = rot(k, -2.4, a), [x2, y2] = rot(k, 2.4, a); return <line key={`v${k}`} x1={760 + x1 * 110} y1={460 - y1 * 110} x2={760 + x2 * 110} y2={460 - y2 * 110} stroke={C.primary} strokeOpacity={0.5} strokeWidth={2} />; })}
       </svg>
-      <div style={{ position: "absolute", left: 1220, top: 300, fontSize: size.label + 2, color: C.text, opacity: fade(f, at("keeps every distance"), 15) }}>rotation: distances and angles kept</div>
-      <div style={{ position: "absolute", left: 1220, top: 420, fontSize: 64, color: C.secondary, opacity: fade(f, at("orthogonal Procrustes"), 15) }}><Tex tex="W = U V^{\top}" /></div>
-      <div style={{ position: "absolute", left: 1220, top: 520, fontSize: size.label, color: C.muted, opacity: fade(f, at("compute one SVD"), 15) }}>from one SVD</div>
+      <div style={{ position: "absolute", left: 1140, top: 300, fontSize: size.label, color: C.text, opacity: fade(f, at("keeps every distance"), 15) }}>rotation: distances and angles kept</div>
+      <div style={{ position: "absolute", left: 1140, top: 420, fontSize: 64, color: C.secondary, opacity: fade(f, at("orthogonal Procrustes"), 15) }}><Tex tex="W = U V^{\top}" /></div>
+      <div style={{ position: "absolute", left: 1140, top: 520, fontSize: size.label, color: C.muted, opacity: fade(f, at("compute one SVD"), 15) }}>from one SVD</div>
     </div>
   );
 });
@@ -58,7 +58,7 @@ const S05 = custom((f, at) => {
         <div style={{ fontSize: 70 }}>{f >= at("can no longer tell") ? "🤷" : "🧐"}</div>
         <div style={{ fontSize: size.minText, color: C.muted }}>discriminator</div>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 960, textAlign: "center", fontFamily: font.sans, fontSize: size.label, color: C.secondary, opacity: fade(f, at("MUSE"), 15) }}>MUSE: no dictionary at the start</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 800, textAlign: "center", fontFamily: font.sans, fontSize: size.label, color: C.secondary, opacity: fade(f, at("MUSE"), 15) }}>MUSE: no dictionary at the start</div>
     </>
   );
 });
@@ -75,8 +75,8 @@ const S06 = custom((f, at) => {
         {tgt.map(([x, y], i) => <circle key={`t${i}`} cx={x} cy={y} r={9} fill={C.tertiary} />)}
       </svg>
       <div style={{ position: "absolute", left: 1540, top: 470, fontSize: size.label, color: C.negative, opacity: fade(f, at("hubness"), 15) * (1 - spread) }}>hub</div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 880, textAlign: "center", fontSize: size.label, color: C.primary, opacity: fade(f, at("cross-domain similarity local scaling"), 15) }}>CSLS: penalize words close to everything</div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 950, textAlign: "center", fontSize: size.minText, color: C.muted, opacity: fade(f, at("VecMap"), 15) }}>VecMap: self-learning, more robust</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 810, textAlign: "center", fontSize: size.label, color: C.primary, opacity: fade(f, at("cross-domain similarity local scaling"), 15) }}>CSLS: penalize words close to everything</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 880, textAlign: "center", fontSize: size.minText, color: C.muted, opacity: fade(f, at("VecMap"), 15) }}>VecMap: self-learning, more robust</div>
     </div>
   );
 });
@@ -85,7 +85,7 @@ const S07 = custom((f, at) => {
   const ja = (i: number): [number, number] => [[0.7, 0.6], [-0.2, -0.8], [0.1, 0.9], [-0.8, 0.1], [0.6, -0.6], [-0.5, 0.5]][i] as [number, number];
   return (
     <>
-      <Maps f={f} angle={progress(f, 10, 50) * 1.4} deShape={ja} lines={0.7} right="Japanese" />
+      <Maps f={f} angle={progress(f, 10, 50) * 1.4} deShape={ja} lines={0.7} right="Japanese" names={["neko", "inu", "uma", "ichi", "ni", "san"]} />
       <div style={{ position: "absolute", left: 900, top: 420, fontFamily: font.sans, fontSize: 120, color: C.negative, opacity: fade(f, at("often fails"), 15) }}>✗</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 960, textAlign: "center", fontFamily: font.sans, fontSize: size.label, color: C.primary, opacity: fade(f, at("even a small seed dictionary"), 15) }}>a few hundred seed pairs help a lot</div>
     </>
