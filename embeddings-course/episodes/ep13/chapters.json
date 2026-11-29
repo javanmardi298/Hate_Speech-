@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Cold open",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
-      "scene": "s03",
-      "title": "… the nurse said she",
+      "scene": "s04",
+      "title": "Measuring bias",
       "role": "beat1"
     },
     {
-      "scene": "s05",
-      "title": "flowers",
+      "scene": "s06",
+      "title": "The limits of debiasing",
       "role": "beat2"
-    },
-    {
-      "scene": "s07",
-      "title": "Gonen & Goldberg, 2019",
-      "role": "beat3"
     },
     {
       "scene": "s10",
@@ -33,7 +28,7 @@
     },
     {
       "scene": "s13",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]
