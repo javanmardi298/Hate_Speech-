@@ -1,105 +1,116 @@
 {
   "episode": 26,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1026,
-  "total_sec": 457.951,
-  "speech_sec": 389.841,
+  "total_sec": 535.786,
+  "speech_sec": 467.676,
   "words": 857,
-  "wpm": 131.9,
+  "wpm": 109.9,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 24.77,
+      "end": 24.669,
       "lead_in": 1.013
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 24.77,
-      "end": 41.275,
+      "start": 24.669,
+      "end": 47.679,
       "lead_in": 1.194
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 43.775,
-      "end": 86.048,
+      "start": 50.179,
+      "end": 102.069,
       "lead_in": 1.132
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 86.048,
-      "end": 136.838,
+      "start": 102.069,
+      "end": 165.633,
       "lead_in": 1.16
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 136.838,
-      "end": 181.817,
+      "start": 165.633,
+      "end": 219.832,
       "lead_in": 1.05
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 184.317,
-      "end": 230.337,
+      "start": 222.332,
+      "end": 277.44,
       "lead_in": 1.147
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 230.337,
-      "end": 245.639,
+      "start": 277.44,
+      "end": 295.007,
       "lead_in": 1.355
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 245.639,
-      "end": 265.68,
+      "start": 295.007,
+      "end": 318.686,
       "lead_in": 1.36
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 265.68,
-      "end": 283.812,
+      "start": 318.686,
+      "end": 339.981,
       "lead_in": 1.001
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 286.312,
-      "end": 341.733,
+      "start": 342.481,
+      "end": 403.73,
       "lead_in": 1.005
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 341.733,
-      "end": 401.261,
+      "start": 403.73,
+      "end": 470.273,
       "lead_in": 1.44
     },
     {
       "id": "s12",
       "kind": "recap",
-      "start": 401.261,
-      "end": 426.751,
+      "start": 470.273,
+      "end": 504.586,
       "lead_in": 1.081
     },
     {
       "id": "s13",
       "kind": "end_screen",
-      "start": 437.951,
-      "end": 457.951,
+      "start": 515.786,
+      "end": 535.786,
       "lead_in": 20.0
     }
   ],
@@ -109,7 +120,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.513,
-      "end": 15.885,
+      "end": 17.536,
       "text": "Until about two thousand twenty-two, you'd often train a separate embedding model for each job: one for search, one for duplicate detection, one for clustering."
     },
     {
@@ -117,31 +128,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 15.885,
-      "end": 16.282
+      "start": 17.536,
+      "end": 17.933
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 16.282,
-      "end": 24.47,
+      "start": 17.933,
+      "end": 24.369,
       "text": "Then a new generation of models arrived that did all of them well, out of the box. How?"
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 25.964,
-      "end": 40.975,
+      "start": 25.863,
+      "end": 47.379,
       "text": "Last module, we learned contrastive training and retrieval. Today: the recipe behind modern general-purpose text embedders, through three influential families, E5, GTE and BGE. And a small idea with a big effect: instructions."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 44.907,
-      "end": 49.001,
+      "start": 51.311,
+      "end": 55.234,
       "text": "Almost all of them follow the same two-stage recipe."
     },
     {
@@ -149,15 +160,15 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 49.001,
-      "end": 49.41
+      "start": 55.234,
+      "end": 55.643
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 49.41,
-      "end": 74.429,
+      "start": 55.643,
+      "end": 84.676,
       "text": "Stage one: weakly supervised contrastive pre-training, on a huge collection of naturally occurring text pairs. A title and its article. A question and an answer from a forum. A post and its comment. Nobody labeled these for similarity, but they are related. Hundreds of millions of pairs, trained with in-batch negatives and very large batches."
     },
     {
@@ -165,15 +176,15 @@
       "scene": "s03",
       "type": "silence",
       "kind": "para",
-      "start": 74.429,
-      "end": 74.673
+      "start": 84.676,
+      "end": 84.92
     },
     {
       "id": "s03_k05",
       "scene": "s03",
       "type": "speech",
-      "start": 74.673,
-      "end": 84.681,
+      "start": 84.92,
+      "end": 100.702,
       "text": "Stage two: fine-tuning on smaller, high-quality labeled datasets, like search queries with relevant passages, and natural-language-inference pairs, with carefully mined hard negatives."
     },
     {
@@ -181,15 +192,15 @@
       "scene": "s03",
       "type": "silence",
       "kind": "pause",
-      "start": 84.681,
-      "end": 85.748
+      "start": 100.702,
+      "end": 101.769
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 87.208,
-      "end": 104.949,
+      "start": 103.229,
+      "end": 126.788,
       "text": "E5, from Liang Wang and colleagues at Microsoft in two thousand twenty-two, built a large curated collection of text pairs, called CCPairs, from sources like Reddit, Stack Exchange, Wikipedia and scientific papers, and cleaned it with a consistency-based filter."
     },
     {
@@ -197,15 +208,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 104.949,
-      "end": 105.354
+      "start": 126.788,
+      "end": 127.193
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 105.354,
-      "end": 121.73,
+      "start": 127.193,
+      "end": 148.754,
       "text": "A notable result: E5 was reported as the first model to beat BM25 on the BEIR retrieval benchmark without using any labeled data. That's the generalization problem from episode twenty-three, overcome by data scale and quality."
     },
     {
@@ -213,23 +224,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "para",
-      "start": 121.73,
-      "end": 121.982
+      "start": 148.754,
+      "end": 149.006
     },
     {
       "id": "s04_k05",
       "scene": "s04",
       "type": "speech",
-      "start": 121.982,
-      "end": 136.538,
+      "start": 149.006,
+      "end": 165.333,
       "text": "E5 also introduced a detail you must not forget when you use it: inputs carry prefixes. Search queries start with \"query:\", and documents start with \"passage:\". Leave them out, and quality drops."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 137.888,
-      "end": 162.452,
+      "start": 166.683,
+      "end": 195.153,
       "text": "GTE, from Zehan Li and colleagues at Alibaba in two thousand twenty-three, followed the same multi-stage contrastive recipe with an especially diverse mix of data. They reported that a model of about a hundred million parameters, trained this way, could beat a commercial embedding service and models ten times larger on a standard benchmark."
     },
     {
@@ -237,23 +248,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 162.452,
-      "end": 162.867
+      "start": 195.153,
+      "end": 195.568
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 162.867,
-      "end": 181.517,
+      "start": 195.568,
+      "end": 219.532,
       "text": "BGE, from Shitao Xiao and colleagues at the Beijing Academy of Artificial Intelligence, came as a whole package called C-Pack: training data, a benchmark for Chinese embeddings, and a family of models in several sizes. BGE models became popular open-source choices."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 185.464,
-      "end": 206.844,
+      "start": 223.479,
+      "end": 250.896,
       "text": "Now, instructions. In two thousand twenty-two, Hongjin Su and colleagues introduced INSTRUCTOR: one embedding model that receives a short instruction along with the text, describing the task and the domain. \"Represent the medical question for retrieving supporting documents.\" The same sentence gets different vectors for different purposes."
     },
     {
@@ -261,31 +272,31 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 206.844,
-      "end": 207.292
+      "start": 250.896,
+      "end": 251.344
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 207.292,
-      "end": 230.037,
+      "start": 251.344,
+      "end": 277.14,
       "text": "Why does that help? Because similarity depends on the task. For search, a question should land near its answer. For duplicate detection, near other phrasings of the same question. For topic classification, near other questions on the same subject. An instruction tells the model which notion of similarity you want."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 231.692,
-      "end": 245.339,
+      "start": 278.795,
+      "end": 294.707,
       "text": "Instructions are now standard. Many current models expect a task instruction on the query side, while documents are embedded without one, so the same document index can serve many tasks."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 246.999,
-      "end": 264.285,
+      "start": 296.367,
+      "end": 317.291,
       "text": "This connects to a useful distinction. Symmetric tasks compare the same kind of text, like finding duplicate questions. Asymmetric tasks compare a short query with a long passage. Prefixes and instructions are how a single model handles both."
     },
     {
@@ -293,23 +304,23 @@
       "scene": "s08",
       "type": "silence",
       "kind": "pause",
-      "start": 264.285,
-      "end": 265.38
+      "start": 317.291,
+      "end": 318.386
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 266.681,
-      "end": 283.512,
+      "start": 319.687,
+      "end": 339.681,
       "text": "The most common mistake with modern embedders is ignoring their input format. A missing \"query:\" prefix, the wrong instruction, the wrong pooling, or skipped normalization can silently cost a lot of quality. Always read the model card."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 287.317,
-      "end": 290.956,
+      "start": 343.486,
+      "end": 348.885,
       "text": "Two experiments on input format: prefixes, and instructions."
     },
     {
@@ -317,15 +328,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "beat",
-      "start": 290.956,
-      "end": 291.376
+      "start": 348.885,
+      "end": 349.305
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 291.376,
-      "end": 312.756,
+      "start": 349.305,
+      "end": 373.683,
       "text": "The first panel uses E5. Notice the two little words at the front of each input: \"query\", colon, before the question, and \"passage\", colon, before each document. The notebook runs a full BEIR evaluation twice, with and without those prefixes, and prints nDCG at ten for each."
     },
     {
@@ -333,15 +344,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "para",
-      "start": 312.756,
-      "end": 313.034
+      "start": 373.683,
+      "end": 373.961
     },
     {
       "id": "s10_k05",
       "scene": "s10",
       "type": "speech",
-      "start": 313.034,
-      "end": 318.948,
+      "start": 373.961,
+      "end": 380.01,
       "text": "Predict the difference. A few words of formatting can't matter much... can they?"
     },
     {
@@ -349,23 +360,23 @@
       "scene": "s10",
       "type": "silence",
       "kind": "predict",
-      "start": 318.948,
-      "end": 321.418
+      "start": 380.01,
+      "end": 382.48
     },
     {
       "id": "s10_k07",
       "scene": "s10",
       "type": "speech",
-      "start": 321.418,
-      "end": 341.433,
+      "start": 382.48,
+      "end": 403.43,
       "text": "They do. Without the prefixes, scores drop noticeably. The model was trained to treat \"query\" and \"passage\" as signals for which side of the search a text is on, and taking them away confuses it. Same weights, same data, worse results, just from formatting."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 343.173,
-      "end": 365.918,
+      "start": 405.17,
+      "end": 431.475,
       "text": "The second panel uses an instruction-tuned model. We embed the same question twice, with two different task instructions: one for web search, and one for finding duplicate questions. Our two candidates are a passage that answers the question, and a question that simply rephrases it. Neither candidate gets an instruction."
     },
     {
@@ -373,15 +384,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 365.918,
-      "end": 366.143
+      "start": 431.475,
+      "end": 431.7
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 366.143,
-      "end": 381.154,
+      "start": 431.7,
+      "end": 449.954,
       "text": "With the search instruction, the answer passage should do relatively better. With the duplicate-question instruction, the paraphrase should move up. One model, two notions of similarity, chosen by a sentence of plain English."
     },
     {
@@ -389,23 +400,23 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 381.154,
-      "end": 381.401
+      "start": 449.954,
+      "end": 450.201
     },
     {
       "id": "s11_k05",
       "scene": "s11",
       "type": "speech",
-      "start": 381.401,
-      "end": 400.961,
+      "start": 450.201,
+      "end": 469.973,
       "text": "Write your own task instructions in the notebook, and watch the scores shift. It's also a habit worth keeping: whenever you use a new embedding model, check its model card for the exact prefix or instruction format, and test what happens without it."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 402.342,
-      "end": 426.451,
+      "start": 471.354,
+      "end": 504.286,
       "text": "Let's recap. Modern general-purpose embedders train in two stages: contrastive pre-training on hundreds of millions of loosely related pairs, then fine-tuning on labeled data with hard negatives. E5, GTE and BGE showed the recipe works, and E5 beat BM25 on BEIR without labeled data. Instructions let one model serve many notions of similarity."
     }
   ],
@@ -418,37 +429,37 @@
     {
       "type": "section",
       "before": "s03",
-      "start": 41.275,
-      "end": 43.775,
-      "title": "title ↔ article",
-      "subtitle": "",
+      "start": 47.679,
+      "end": 50.179,
+      "title": "The two-stage recipe",
+      "subtitle": "E5, GTE and BGE",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
       "before": "s06",
-      "start": 181.817,
-      "end": 184.317,
-      "title": "How do vaccines work?",
-      "subtitle": "",
+      "start": 219.832,
+      "end": 222.332,
+      "title": "Instructions",
+      "subtitle": "One model, many notions of similarity",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
       "before": "s10",
-      "start": 283.812,
-      "end": 286.312,
+      "start": 339.981,
+      "end": 342.481,
       "title": "Hands-on",
-      "subtitle": "",
+      "subtitle": "Prefixes and instructions",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 426.751,
-      "end": 437.951
+      "start": 504.586,
+      "end": 515.786
     }
   ]
 }

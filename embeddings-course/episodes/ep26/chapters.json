@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "How?",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "title ↔ article",
+      "title": "The two-stage recipe",
       "role": "beat1"
     },
     {
-      "scene": "s05",
-      "title": "C-Pack",
-      "role": "beat2"
-    },
-    {
       "scene": "s06",
-      "title": "How do vaccines work?",
-      "role": "beat3"
+      "title": "Instructions",
+      "role": "beat2"
     },
     {
       "scene": "s09",
@@ -33,7 +28,7 @@
     },
     {
       "scene": "s12",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]
