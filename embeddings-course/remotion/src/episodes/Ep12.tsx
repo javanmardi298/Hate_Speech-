@@ -94,7 +94,7 @@ const S05 = custom((f, at) => {
 
 const S06 = network([
   { label: "embeddings", nodes: 4, at: 0 },
-  { label: "sentiment · names · parsing", nodes: 3, at: "sentiment classifier", color: C.secondary, names: [] },
+  { label: "three tasks", nodes: 3, at: "sentiment classifier", color: C.secondary, names: [] },
   { label: "task scores", nodes: 3, at: "measure the result", color: C.tertiary },
 ], { notes: [{ text: "Best for sentiment ≠ best for names", at: "may not be the best", color: "primary" }, { text: "Benchmark suites: module 8", at: "large benchmark suites", color: "muted" }] });
 
