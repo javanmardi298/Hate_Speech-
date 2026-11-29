@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "Left: a cross-encoder — two",
-      "subtitle": ""
-    },
-    {
-      "scene": "s06",
-      "title": "semantic similarity benchmarks",
-      "subtitle": ""
-    },
-    {
-      "scene": "s09",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Two ways to compare", "subtitle": "Cross-encoders and bi-encoders"},
+  {"scene": "s04", "title": "Sentence-BERT", "subtitle": "A Siamese bi-encoder"},
+  {"scene": "s09", "title": "Hands-on", "subtitle": "Train SBERT in two panels"}
+]}

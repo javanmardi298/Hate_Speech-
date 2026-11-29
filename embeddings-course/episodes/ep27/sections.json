@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "average all tokens",
-      "subtitle": ""
-    },
-    {
-      "scene": "s08",
-      "title": "Gemini Embedding · 2025",
-      "subtitle": ""
-    },
-    {
-      "scene": "s11",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "The causal-attention problem", "subtitle": "And how to fix it"},
+  {"scene": "s08", "title": "Today's LLM embedders", "subtitle": "Gemini, Qwen3, EmbeddingGemma"},
+  {"scene": "s11", "title": "Hands-on", "subtitle": "Qwen3 Embedding on a laptop"}
+]}

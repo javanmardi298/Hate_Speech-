@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "isotropic",
-      "subtitle": ""
-    },
-    {
-      "scene": "s07",
-      "title": "Whitening in three steps on",
-      "subtitle": ""
-    },
-    {
-      "scene": "s10",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Anisotropy", "subtitle": "Vectors in a narrow cone"},
+  {"scene": "s06", "title": "Spreading the space", "subtitle": "BERT-flow and whitening"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "Measure the cone, then flatten it"}
+]}

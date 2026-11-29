@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "LASER · 93 languages",
-      "subtitle": ""
-    },
-    {
-      "scene": "s07",
-      "title": "CLIP: an image encoder and",
-      "subtitle": ""
-    },
-    {
-      "scene": "s10",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Many languages", "subtitle": "One space for translations"},
+  {"scene": "s05", "title": "Long documents", "subtitle": "Context windows and chunking"},
+  {"scene": "s07", "title": "Images and words", "subtitle": "CLIP and multimodal embedders"}
+]}

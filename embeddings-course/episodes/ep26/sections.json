@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "title ↔ article",
-      "subtitle": ""
-    },
-    {
-      "scene": "s06",
-      "title": "How do vaccines work?",
-      "subtitle": ""
-    },
-    {
-      "scene": "s10",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "The two-stage recipe", "subtitle": "E5, GTE and BGE"},
+  {"scene": "s06", "title": "Instructions", "subtitle": "One model, many notions of similarity"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "Prefixes and instructions"}
+]}

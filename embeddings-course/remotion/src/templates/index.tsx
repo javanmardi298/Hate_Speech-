@@ -450,3 +450,25 @@ export const custom = (render: (f: number, at: (q: Cue) => number) => React.Reac
 };
 
 export { interpolate, inOut, progress, fade, lerp };
+
+// ------------------------------------------------------------------ Notebook panel with something beside it
+import { useEpisode as _useEpisode, useScene as _useScene } from "../lib/episode";
+import { Notebook as _Notebook } from "../motifs";
+/** The default Notebook (code + real output from handson.json), narrower, with a side picture. */
+export const notebookWith = (Side: React.FC, opts: { width?: number } = {}): React.FC => () => {
+  const ep = _useEpisode();
+  const scene = _useScene();
+  const c = useCues();
+  const out = ep.handson?.panels.find((p) => p.scene === scene.id);
+  const firstPause = c.silences.find((s) => s.kind === "pause" || s.kind === "predict");
+  const predict = c.silences.find((s) => s.kind === "predict");
+  const typeTo = Math.max(c.firstSpeech + 30, (firstPause?.from ?? c.duration - 15) - 6);
+  return (
+    <AbsoluteFill>
+      <_Notebook lines={scene.code?.lines ?? []} output={out?.status === "ok" ? out.output ?? [] : []} typeFrom={c.firstSpeech} typeTo={typeTo}
+        highlightTo={predict?.from} predict={Boolean(predict)} predictFrom={predict?.from} predictTo={predict?.to}
+        width={opts.width ?? 1150} left={40} top={100} title={`Episode ${ep.script.episode} · panel ${scene.panel}`} />
+      <Side />
+    </AbsoluteFill>
+  );
+};

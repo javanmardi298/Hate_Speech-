@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "term frequency (with diminishing returns)",
-      "subtitle": ""
-    },
-    {
-      "scene": "s07",
-      "title": "BM25 + dense (hybrid)",
-      "subtitle": ""
-    },
-    {
-      "scene": "s09",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Keyword vs dense retrieval", "subtitle": "BM25 and DPR"},
+  {"scene": "s07", "title": "The retrieval pipeline", "subtitle": "Hybrid search and re-ranking"},
+  {"scene": "s09", "title": "Hands-on", "subtitle": "Four systems on SciFact"}
+]}

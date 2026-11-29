@@ -5,6 +5,7 @@ import { continueRender, delayRender, staticFile } from "remotion";
 const FONTS = [
   { family: "Inter", file: "Inter-latin.woff2", weight: "100 900" },
   { family: "Inter", file: "Inter-latin-ext.woff2", weight: "100 900" },
+  { family: "Vazirmatn", file: "Vazirmatn-arabic.woff2", weight: "100 900" },
   { family: "JetBrains Mono", file: "JetBrainsMono-latin.woff2", weight: "100 800" },
   { family: "JetBrains Mono", file: "JetBrainsMono-latin-ext.woff2", weight: "100 800" },
 ];
@@ -33,7 +34,7 @@ export const color = {
 } as const;
 
 export const font = {
-  sans: "Inter, sans-serif",
+  sans: "Inter, Vazirmatn, sans-serif",
   mono: "'JetBrains Mono', monospace",
 } as const;
 

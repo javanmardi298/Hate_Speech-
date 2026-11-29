@@ -3152,7 +3152,7 @@ A common mistake is to think "sparse" means outdated keyword search. Learned spa
 ```python
 import torch
 from transformers import AutoTokenizer, AutoModelForMaskedLM
-name = "naver/splade-cocondenser-ensembledistil"
+name = "prithivida/Splade_PP_en_v1"
 tok = AutoTokenizer.from_pretrained(name)
 mlm = AutoModelForMaskedLM.from_pretrained(name)
 enc = tok(document, return_tensors="pt", truncation=True)

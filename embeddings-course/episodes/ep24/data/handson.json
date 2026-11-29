@@ -1,6 +1,6 @@
 {
   "episode": 24,
-  "date": "2026-11-28T10:20:00",
+  "date": "2026-11-29T04:27:07",
   "quick_run": false,
   "python": "3.13.18",
   "device": "cpu",
@@ -29,7 +29,7 @@
       "code": [
         "import torch",
         "from transformers import AutoTokenizer, AutoModelForMaskedLM",
-        "name = \"naver/splade-cocondenser-ensembledistil\"",
+        "name = \"prithivida/Splade_PP_en_v1\"",
         "tok = AutoTokenizer.from_pretrained(name)",
         "mlm = AutoModelForMaskedLM.from_pretrained(name)",
         "enc = tok(document, return_tensors=\"pt\", truncation=True)",
@@ -39,12 +39,12 @@
         "print([tok.convert_ids_to_tokens(int(i)) for i in top.indices])"
       ],
       "status": "ok",
-      "seconds": 9.34,
+      "seconds": 15.18,
       "output": [
-        "['hub', 'shuttle', '##ble', 'telescope', 'discovery', 'galaxies', 'spac…"
+        "['hub', '##ble', 'shuttle', 'telescope', 'discovery', 'space', 'galaxie…"
       ],
       "output_trimmed": true,
-      "output_full": "['hub', 'shuttle', '##ble', 'telescope', 'discovery', 'galaxies', 'space', 'away', 'still', 'date', 'galaxy', 'launched', 'distance', 'telescopes', 'launch']\n",
+      "output_full": "['hub', '##ble', 'shuttle', 'telescope', 'discovery', 'space', 'galaxies', 'telescopes', 'galaxy', 'date', 'launched', 'launch', 'still', 'photo', 'light']\n",
       "error": null
     },
     {
@@ -61,7 +61,7 @@
         "print(\"matches:\", sim.argmax(dim=1).tolist())"
       ],
       "status": "ok",
-      "seconds": 10.61,
+      "seconds": 43.74,
       "output": [
         "MaxSim: 9.41687297821045",
         "matches: [1, 1, 8, 8, 3, 8, 8, 11, 6, 6]"
