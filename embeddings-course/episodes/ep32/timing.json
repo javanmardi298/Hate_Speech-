@@ -1,119 +1,130 @@
 {
   "episode": 32,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1032,
-  "total_sec": 484.914,
-  "speech_sec": 408.491,
+  "total_sec": 527.163,
+  "speech_sec": 450.74,
   "words": 898,
-  "wpm": 131.9,
+  "wpm": 119.5,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 21.775,
+      "end": 20.808,
       "lead_in": 1.193
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 21.775,
-      "end": 37.113,
+      "start": 20.808,
+      "end": 37.047,
       "lead_in": 1.391
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 39.613,
-      "end": 70.135,
+      "start": 39.547,
+      "end": 69.367,
       "lead_in": 1.169
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 70.135,
-      "end": 97.615,
+      "start": 69.367,
+      "end": 97.591,
       "lead_in": 1.359
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 97.615,
-      "end": 125.387,
+      "start": 97.591,
+      "end": 130.856,
       "lead_in": 1.18
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 125.387,
-      "end": 150.511,
+      "start": 133.356,
+      "end": 161.588,
       "lead_in": 1.19
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 150.511,
-      "end": 209.655,
+      "start": 161.588,
+      "end": 231.177,
       "lead_in": 1.184
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 212.155,
-      "end": 233.906,
+      "start": 231.177,
+      "end": 258.225,
       "lead_in": 1.436
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 233.906,
-      "end": 264.15,
+      "start": 258.225,
+      "end": 292.661,
       "lead_in": 1.286
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 266.65,
-      "end": 292.836,
+      "start": 295.161,
+      "end": 323.438,
       "lead_in": 1.407
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 292.836,
-      "end": 312.912,
+      "start": 323.438,
+      "end": 346.188,
       "lead_in": 1.126
     },
     {
       "id": "s12",
       "kind": "notebook",
-      "start": 312.912,
-      "end": 381.263,
+      "start": 346.188,
+      "end": 417.798,
       "lead_in": 1.179
     },
     {
       "id": "s13",
       "kind": "scene",
-      "start": 381.263,
-      "end": 401.466,
+      "start": 417.798,
+      "end": 441.483,
       "lead_in": 1.274
     },
     {
       "id": "s14",
       "kind": "scene",
-      "start": 401.466,
-      "end": 449.914,
+      "start": 441.483,
+      "end": 492.163,
       "lead_in": 1.068
     },
     {
       "id": "s15",
       "kind": "end_screen",
-      "start": 464.914,
-      "end": 484.914,
+      "start": 507.163,
+      "end": 527.163,
       "lead_in": 20.0
     }
   ],
@@ -123,7 +134,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.693,
-      "end": 13.336,
+      "end": 13.775,
       "text": "Thirty-one episodes ago, we asked how a computer could know that \"cat\" is closer to \"dog\" than to \"carburetor.\""
     },
     {
@@ -131,31 +142,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 13.336,
-      "end": 13.742
+      "start": 13.775,
+      "end": 14.181
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 13.742,
-      "end": 21.475,
+      "start": 14.181,
+      "end": 20.508,
       "text": "We've come a long way since then. Today, we'll use all of it to build something real."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 23.166,
-      "end": 36.813,
+      "start": 22.199,
+      "end": 36.747,
       "text": "Here's the project: a search box for a help center with ten thousand articles, in English and German. People type questions, and we must return the right article. Six steps."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 40.782,
-      "end": 64.436,
+      "start": 40.716,
+      "end": 64.31,
       "text": "Step one: define the job before you touch a model. Which languages? Short questions or long ones? How long are the articles? How fast must results appear, and at what cost? Can the data leave your servers, or must the model run on your own machines? And which licenses allow your use?"
     },
     {
@@ -163,23 +174,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 64.436,
-      "end": 64.831
+      "start": 64.31,
+      "end": 64.705
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 64.831,
-      "end": 69.835,
+      "start": 64.705,
+      "end": 69.067,
       "text": "These answers will rule out half the leaderboard before you start."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 71.494,
-      "end": 92.419,
+      "start": 70.726,
+      "end": 92.052,
       "text": "Step two: build your test set first. A hundred real questions from search logs or support tickets, each paired with the articles that answer it. If you don't have logs, write questions yourself, or let a language model draft them, and check every one by hand."
     },
     {
@@ -187,23 +198,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 92.419,
-      "end": 92.766
+      "start": 92.052,
+      "end": 92.399
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 92.766,
-      "end": 97.315,
+      "start": 92.399,
+      "end": 97.291,
       "text": "This is the benchmark from episode thirty that really matters."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 98.795,
-      "end": 114.716,
+      "start": 98.771,
+      "end": 119.225,
       "text": "Step three: baselines. Start with BM25. Then a small open embedder, and a larger one. Then hybrid search, fusing keyword and dense results with reciprocal rank fusion. Then a cross-encoder reranker on the top candidates."
     },
     {
@@ -211,23 +222,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 114.716,
-      "end": 115.079
+      "start": 119.225,
+      "end": 119.588
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 115.079,
-      "end": 125.087,
+      "start": 119.588,
+      "end": 130.556,
       "text": "Quite often, a modest embedder inside a hybrid pipeline with a reranker beats the biggest model on its own. Measure; don't assume."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 126.577,
-      "end": 149.322,
+      "start": 134.546,
+      "end": 160.399,
       "text": "Step four: choose the model with your test set in one hand and the model card in the other. Check the license, the languages, the maximum input length, the required prefixes or instructions, and whether it supports truncation and quantization. Remember episode twenty-six: a missing prefix can quietly cost you."
     },
     {
@@ -235,15 +246,15 @@
       "scene": "s06",
       "type": "silence",
       "kind": "pause",
-      "start": 149.322,
-      "end": 150.211
+      "start": 160.399,
+      "end": 161.288
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 151.695,
-      "end": 179.443,
+      "start": 162.772,
+      "end": 195.74,
       "text": "Step five: fine-tune, but only if the gap is worth it. Without labeled data, borrow the idea behind GPL, InPars and Promptagator: let a language model generate questions for your own documents. Promptagator showed that with no more than eight examples, prompting could create training data good enough for simple dual-encoder retrievers to beat heavily engineered models trained on MS MARCO."
     },
     {
@@ -251,15 +262,15 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 179.443,
-      "end": 179.899
+      "start": 195.74,
+      "end": 196.196
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 179.899,
-      "end": 200.369,
+      "start": 196.196,
+      "end": 221.189,
       "text": "Then train with the contrastive recipe from episode twenty-two: in-batch negatives plus mined hard negatives, with the false ones filtered out. Wrap the loss in Matryoshka training, and you get vectors you can truncate later. The Sentence Transformers library has all of these building blocks."
     },
     {
@@ -267,39 +278,39 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 200.369,
-      "end": 200.712
+      "start": 221.189,
+      "end": 221.532
     },
     {
       "id": "s07_k05",
       "scene": "s07",
       "type": "speech",
-      "start": 200.712,
-      "end": 209.355,
+      "start": 221.532,
+      "end": 230.877,
       "text": "And keep checking your held-out test set, including general questions, so you don't fix one problem by creating another."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 213.591,
-      "end": 233.606,
+      "start": 232.613,
+      "end": 257.925,
       "text": "Step six: ship it. Documents are chunked, embedded in batches, normalized, optionally quantized, and indexed, for example with HNSW. At query time: add the right prefix, embed, fetch the top hundred approximate neighbors, fuse them with keyword results, rerank the top twenty, and return."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 235.192,
-      "end": 263.85,
+      "start": 259.511,
+      "end": 292.361,
       "text": "Then run it responsibly. Store the model name, version, prefixes, pooling, normalization and chunking settings next to the index. Monitor approximate-search recall, latency and your test-set score over time. Protect the vector store like the text itself, and when a person's data must be deleted, delete their vectors too. And repeat a bias check with group-swapped queries, like the tests from episode thirteen."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 268.057,
-      "end": 272.606,
+      "start": 296.568,
+      "end": 300.802,
       "text": "Here's the skeleton of the whole system, in three panels."
     },
     {
@@ -307,31 +318,31 @@
       "scene": "s10",
       "type": "silence",
       "kind": "beat",
-      "start": 272.606,
-      "end": 272.976
+      "start": 300.802,
+      "end": 301.172
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 272.976,
-      "end": 292.536,
+      "start": 301.172,
+      "end": 323.138,
       "text": "The first panel is a configuration, and it comes before anything else. It records the model name, the exact model revision, both prefixes, whether the vectors are normalized, and how the documents are chunked. Then the model is loaded from exactly that revision."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 293.962,
-      "end": 312.612,
+      "start": 324.564,
+      "end": 345.888,
       "text": "The second panel embeds every chunk with the passage prefix, builds an HNSW index, and saves the index together with its configuration file. Six months from now, when someone asks how this index was made, the answer sits right beside it."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 314.091,
-      "end": 335.471,
+      "start": 347.367,
+      "end": 370.855,
       "text": "The third panel is the search function: the query side of this episode, compressed. Embed the question with the query prefix. Fetch a hundred neighbors from the dense index, and a hundred from BM25. Fuse them. Rerank the top twenty with a cross-encoder. Return the best ten."
     },
     {
@@ -339,15 +350,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "para",
-      "start": 335.471,
-      "end": 335.716
+      "start": 370.855,
+      "end": 371.1
     },
     {
       "id": "s12_k03",
       "scene": "s12",
       "type": "speech",
-      "start": 335.716,
-      "end": 346.178,
+      "start": 371.1,
+      "end": 380.473,
       "text": "Quick check before we move on. If you switch to a newer embedding model next year, which of these files must you rebuild?"
     },
     {
@@ -355,15 +366,15 @@
       "scene": "s12",
       "type": "silence",
       "kind": "predict",
-      "start": 346.178,
-      "end": 348.891
+      "start": 380.473,
+      "end": 383.186
     },
     {
       "id": "s12_k05",
       "scene": "s12",
       "type": "speech",
-      "start": 348.891,
-      "end": 363.447,
+      "start": 383.186,
+      "end": 399.099,
       "text": "The vector index and its configuration, every single vector. The BM25 index can stay as it is. Keep that answer in mind, because it's exactly the mistake we're about to look at."
     },
     {
@@ -371,23 +382,23 @@
       "scene": "s12",
       "type": "silence",
       "kind": "para",
-      "start": 363.447,
-      "end": 363.677
+      "start": 399.099,
+      "end": 399.329
     },
     {
       "id": "s12_k07",
       "scene": "s12",
       "type": "speech",
-      "start": 363.677,
-      "end": 380.963,
+      "start": 399.329,
+      "end": 417.498,
       "text": "The capstone notebook wraps all of this into a small project: your own test set, the baselines, an optional fine-tuning run, and a final table to publish. It's the kind of project you can put in a portfolio."
     },
     {
       "id": "s13_k01",
       "scene": "s13",
       "type": "speech",
-      "start": 382.537,
-      "end": 400.278,
+      "start": 419.072,
+      "end": 440.295,
       "text": "The common mistake: upgrading the model only for new documents. Vectors from different models, or even different versions of the same model, live in different spaces. Mixing them in one index silently breaks search. Change the model, re-embed everything."
     },
     {
@@ -395,15 +406,15 @@
       "scene": "s13",
       "type": "silence",
       "kind": "pause",
-      "start": 400.278,
-      "end": 401.166
+      "start": 440.295,
+      "end": 441.183
     },
     {
       "id": "s14_k01",
       "scene": "s14",
       "type": "speech",
-      "start": 402.534,
-      "end": 428.463,
+      "start": 442.551,
+      "end": 469.561,
       "text": "Let's look back. We started by counting neighbors, compressed the counts into dense vectors, and then learned vectors by prediction. Context made them change with every sentence. Contrastive learning taught them what to pull together and what to push apart. Search taught us speed and scale, and large language models brought new power, at a new cost."
     },
     {
@@ -411,15 +422,15 @@
       "scene": "s14",
       "type": "silence",
       "kind": "beat",
-      "start": 428.463,
-      "end": 428.904
+      "start": 469.561,
+      "end": 470.002
     },
     {
       "id": "s14_k03",
       "scene": "s14",
       "type": "speech",
-      "start": 428.904,
-      "end": 436.182,
+      "start": 470.002,
+      "end": 478.119,
       "text": "Through all of it, one idea held: meaning, learned from context and contrast, stored as geometry."
     },
     {
@@ -427,15 +438,15 @@
       "scene": "s14",
       "type": "silence",
       "kind": "para",
-      "start": 436.182,
-      "end": 436.438
+      "start": 478.119,
+      "end": 478.375
     },
     {
       "id": "s14_k05",
       "scene": "s14",
       "type": "speech",
-      "start": 436.438,
-      "end": 447.355,
+      "start": 478.375,
+      "end": 489.657,
       "text": "Thank you for learning with me. If you'd like a follow-up series, maybe retrieval-augmented generation from end to end, tell me in the comments."
     },
     {
@@ -443,15 +454,15 @@
       "scene": "s14",
       "type": "silence",
       "kind": "beat",
-      "start": 447.355,
-      "end": 447.794
+      "start": 489.657,
+      "end": 490.096
     },
     {
       "id": "s14_k07",
       "scene": "s14",
       "type": "speech",
-      "start": 447.794,
-      "end": 449.614,
+      "start": 490.096,
+      "end": 491.863,
       "text": "Now go build something."
     }
   ],
@@ -464,37 +475,37 @@
     {
       "type": "section",
       "before": "s03",
-      "start": 37.113,
-      "end": 39.613,
-      "title": "1 · Define the job",
-      "subtitle": "",
+      "start": 37.047,
+      "end": 39.547,
+      "title": "Plan and measure",
+      "subtitle": "Define the job, build the test, baselines",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
-      "before": "s08",
-      "start": 209.655,
-      "end": 212.155,
-      "title": "6 · Ship",
-      "subtitle": "",
+      "before": "s06",
+      "start": 130.856,
+      "end": 133.356,
+      "title": "Choose, tune and ship",
+      "subtitle": "From model card to production",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
       "before": "s10",
-      "start": 264.15,
-      "end": 266.65,
+      "start": 292.661,
+      "end": 295.161,
       "title": "Hands-on",
-      "subtitle": "",
+      "subtitle": "The whole system in three panels",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 449.914,
-      "end": 464.914
+      "start": 492.163,
+      "end": 507.163
     }
   ]
 }
