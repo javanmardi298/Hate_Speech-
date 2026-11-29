@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "cat – Katze",
-      "subtitle": ""
-    },
-    {
-      "scene": "s07",
-      "title": "Søgaard et al., 2018",
-      "subtitle": ""
-    },
-    {
-      "scene": "s10",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Mapping between languages", "subtitle": "A seed dictionary and a rotation"},
+  {"scene": "s05", "title": "Without a dictionary", "subtitle": "MUSE, CSLS and the limits"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "English onto German with Procrustes"}
+]}

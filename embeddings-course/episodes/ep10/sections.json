@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "where",
-      "subtitle": ""
-    },
-    {
-      "scene": "s07",
-      "title": "WordPiece · merges chosen by",
-      "subtitle": ""
-    },
-    {
-      "scene": "s10",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "fastText", "subtitle": "Word vectors from character pieces"},
+  {"scene": "s05", "title": "Subword tokenizers", "subtitle": "BPE, WordPiece and SentencePiece"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "Tokenizers and typos"}
+]}

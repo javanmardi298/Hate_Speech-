@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "P(k | ice)",
-      "subtitle": ""
-    },
-    {
-      "scene": "s07",
-      "title": "Final vector = word +",
-      "subtitle": ""
-    },
-    {
-      "scene": "s10",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Ratios of co-occurrence", "subtitle": "Ice, steam and four probe words"},
+  {"scene": "s05", "title": "The GloVe model", "subtitle": "A weighted fit to log counts"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "GloVe next to our word2vec"}
+]}

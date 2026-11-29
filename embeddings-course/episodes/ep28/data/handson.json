@@ -1,6 +1,6 @@
 {
   "episode": 28,
-  "date": "2026-11-29T03:30:54",
+  "date": "2026-11-29T04:18:06",
   "quick_run": false,
   "python": "3.13.18",
   "device": "cpu",
@@ -38,7 +38,7 @@
         "    print(name, np.mean(found == np.arange(len(en))))"
       ],
       "status": "ok",
-      "seconds": 70.52,
+      "seconds": 70.56,
       "output": [
         "German 1.0",
         "Persian 1.0"
@@ -60,12 +60,12 @@
         "print([photo_paths[i] for i in best])"
       ],
       "status": "ok",
-      "seconds": 14.27,
+      "seconds": 9.76,
       "output": [
-        "['/home/user/Hate_Speech-/embeddings-course/notebooks/assets/photos/dog…"
+        "['photos/dog_playing_snow.jpg', 'photos/cat_sleeping_sofa.jpg', 'photos…"
       ],
       "output_trimmed": true,
-      "output_full": "['/home/user/Hate_Speech-/embeddings-course/notebooks/assets/photos/dog_playing_snow.jpg', '/home/user/Hate_Speech-/embeddings-course/notebooks/assets/photos/cat_sleeping_sofa.jpg', '/home/user/Hate_Speech-/embeddings-course/notebooks/assets/photos/bicycle_city_street.jpg']\n",
+      "output_full": "['photos/dog_playing_snow.jpg', 'photos/cat_sleeping_sofa.jpg', 'photos/bicycle_city_street.jpg']\n",
       "error": null
     }
   ],

@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "a cat is sitting on",
-      "subtitle": ""
-    },
-    {
-      "scene": "s07",
-      "title": "u, v, |u − v|",
-      "subtitle": ""
-    },
-    {
-      "scene": "s11",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Averaging word vectors", "subtitle": "And the SIF fix"},
+  {"scene": "s05", "title": "Trained sentence encoders", "subtitle": "doc2vec, Skip-Thought, InferSent"},
+  {"scene": "s11", "title": "Hands-on", "subtitle": "SIF and the dog-bites-man test"}
+]}

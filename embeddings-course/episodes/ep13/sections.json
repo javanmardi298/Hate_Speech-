@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "… the nurse said she",
-      "subtitle": ""
-    },
-    {
-      "scene": "s07",
-      "title": "Gonen & Goldberg, 2019",
-      "subtitle": ""
-    },
-    {
-      "scene": "s11",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s04", "title": "Measuring bias", "subtitle": "Directions and association tests"},
+  {"scene": "s06", "title": "The limits of debiasing", "subtitle": "Lipstick on a pig"},
+  {"scene": "s11", "title": "Hands-on", "subtitle": "WEAT in a few lines"}
+]}

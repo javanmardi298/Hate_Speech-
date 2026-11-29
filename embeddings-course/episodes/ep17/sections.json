@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "f(sentence, position)",
-      "subtitle": ""
-    },
-    {
-      "scene": "s07",
-      "title": "questions",
-      "subtitle": ""
-    },
-    {
-      "scene": "s10",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Contextual embeddings", "subtitle": "A function, not a table"},
+  {"scene": "s04", "title": "How ELMo works", "subtitle": "Two-way language models and a layer mix"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "One word, two meanings"}
+]}
