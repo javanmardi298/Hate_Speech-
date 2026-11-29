@@ -3,22 +3,22 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Cold open",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "q",
+      "title": "The contrastive loss",
       "role": "beat1"
     },
     {
-      "scene": "s05",
-      "title": "A batch of four question–answer",
+      "scene": "s07",
+      "title": "SimCSE",
       "role": "beat2"
     },
     {
-      "scene": "s08",
-      "title": "hard negative",
+      "scene": "s09",
+      "title": "Hard negatives",
       "role": "beat3"
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "scene": "s13",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]
