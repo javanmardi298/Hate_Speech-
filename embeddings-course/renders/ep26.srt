@@ -1,0 +1,441 @@
+1
+00:00:04,513 --> 00:00:07,480
+Until about two thousand twenty-two,
+
+2
+00:00:07,480 --> 00:00:13,580
+you'd often train a separate embedding
+model for each job: one for search,
+
+3
+00:00:13,580 --> 00:00:17,536
+one for duplicate detection, one for
+clustering.
+
+4
+00:00:17,933 --> 00:00:24,070
+Then a new generation of models arrived
+that did all of them well, out of the box.
+
+5
+00:00:24,070 --> 00:00:24,870
+How?
+
+6
+00:00:25,863 --> 00:00:32,231
+Last module, we learned contrastive
+training and retrieval. Today:
+
+7
+00:00:32,231 --> 00:00:37,634
+the recipe behind modern general-purpose
+text embedders,
+
+8
+00:00:37,634 --> 00:00:42,651
+through three influential families, E5,
+GTE and BGE.
+
+9
+00:00:42,651 --> 00:00:47,379
+And a small idea with a big effect:
+instructions.
+
+10
+00:00:51,311 --> 00:00:55,234
+Almost all of them follow the same
+two-stage recipe.
+
+11
+00:00:55,643 --> 00:01:00,268
+Stage one: weakly supervised contrastive
+pre-training,
+
+12
+00:01:00,268 --> 00:01:04,978
+on a huge collection of naturally
+occurring text pairs.
+
+13
+00:01:04,978 --> 00:01:10,374
+A title and its article. A question and an
+answer from a forum.
+
+14
+00:01:10,374 --> 00:01:15,512
+A post and its comment. Nobody labeled
+these for similarity,
+
+15
+00:01:15,512 --> 00:01:19,966
+but they are related. Hundreds of millions
+of pairs,
+
+16
+00:01:19,966 --> 00:01:24,676
+trained with in-batch negatives and very
+large batches.
+
+17
+00:01:24,920 --> 00:01:30,556
+Stage two: fine-tuning on smaller,
+high-quality labeled datasets,
+
+18
+00:01:30,556 --> 00:01:34,285
+like search queries with relevant
+passages,
+
+19
+00:01:34,285 --> 00:01:40,702
+and natural-language-inference pairs, with
+carefully mined hard negatives.
+
+20
+00:01:43,229 --> 00:01:50,051
+E5, from Liang Wang and colleagues at
+Microsoft in two thousand twenty-two,
+
+21
+00:01:50,051 --> 00:01:55,782
+built a large curated collection of text
+pairs, called CCPairs,
+
+22
+00:01:55,782 --> 00:02:02,513
+from sources like Reddit, Stack Exchange,
+Wikipedia and scientific papers,
+
+23
+00:02:02,513 --> 00:02:06,788
+and cleaned it with a consistency-based
+filter.
+
+24
+00:02:07,193 --> 00:02:08,844
+A notable result:
+
+25
+00:02:08,844 --> 00:02:16,517
+E5 was reported as the first model to beat
+BM25 on the BEIR retrieval benchmark
+
+26
+00:02:16,517 --> 00:02:19,527
+without using any labeled data.
+
+27
+00:02:19,527 --> 00:02:25,355
+That's the generalization problem from
+episode twenty-three,
+
+28
+00:02:25,355 --> 00:02:28,754
+overcome by data scale and quality.
+
+29
+00:02:29,006 --> 00:02:34,420
+E5 also introduced a detail you must not
+forget when you use it:
+
+30
+00:02:34,420 --> 00:02:39,327
+inputs carry prefixes. Search queries
+start with "query:",
+
+31
+00:02:39,327 --> 00:02:45,333
+and documents start with "passage:". Leave
+them out, and quality drops.
+
+32
+00:02:46,683 --> 00:02:52,935
+GTE, from Zehan Li and colleagues at
+Alibaba in two thousand twenty-three,
+
+33
+00:02:52,935 --> 00:02:59,862
+followed the same multi-stage contrastive
+recipe with an especially diverse mix of
+
+34
+00:02:59,862 --> 00:03:05,860
+data. They reported that a model of about
+a hundred million parameters,
+
+35
+00:03:05,860 --> 00:03:07,296
+trained this way,
+
+36
+00:03:07,296 --> 00:03:14,308
+could beat a commercial embedding service
+and models ten times larger on a standard
+
+37
+00:03:14,308 --> 00:03:15,153
+benchmark.
+
+38
+00:03:15,568 --> 00:03:15,935
+BGE,
+
+39
+00:03:15,935 --> 00:03:22,179
+from Shitao Xiao and colleagues at the
+Beijing Academy of Artificial
+
+40
+00:03:22,179 --> 00:03:28,330
+Intelligence, came as a whole package
+called C-Pack: training data,
+
+41
+00:03:28,330 --> 00:03:35,308
+a benchmark for Chinese embeddings, and a
+family of models in several sizes.
+
+42
+00:03:35,308 --> 00:03:39,532
+BGE models became popular open-source
+choices.
+
+43
+00:03:43,479 --> 00:03:47,233
+Now, instructions. In two thousand
+twenty-two,
+
+44
+00:03:47,233 --> 00:03:51,149
+Hongjin Su and colleagues introduced
+INSTRUCTOR:
+
+45
+00:03:51,149 --> 00:03:57,188
+one embedding model that receives a short
+instruction along with the text,
+
+46
+00:03:57,188 --> 00:04:00,043
+describing the task and the domain.
+
+47
+00:04:00,043 --> 00:04:06,408
+"Represent the medical question for
+retrieving supporting documents." The same
+
+48
+00:04:06,408 --> 00:04:10,896
+sentence gets different vectors for
+different purposes.
+
+49
+00:04:11,344 --> 00:04:17,233
+Why does that help? Because similarity
+depends on the task. For search,
+
+50
+00:04:17,233 --> 00:04:22,542
+a question should land near its answer.
+For duplicate detection,
+
+51
+00:04:22,542 --> 00:04:28,182
+near other phrasings of the same question.
+For topic classification,
+
+52
+00:04:28,182 --> 00:04:31,583
+near other questions on the same subject.
+
+53
+00:04:31,583 --> 00:04:37,140
+An instruction tells the model which
+notion of similarity you want.
+
+54
+00:04:38,795 --> 00:04:41,404
+Instructions are now standard.
+
+55
+00:04:41,404 --> 00:04:46,968
+Many current models expect a task
+instruction on the query side,
+
+56
+00:04:46,968 --> 00:04:50,533
+while documents are embedded without one,
+
+57
+00:04:50,533 --> 00:04:54,707
+so the same document index can serve many
+tasks.
+
+58
+00:04:56,367 --> 00:04:59,694
+This connects to a useful distinction.
+
+59
+00:04:59,694 --> 00:05:06,698
+Symmetric tasks compare the same kind of
+text, like finding duplicate questions.
+
+60
+00:05:06,698 --> 00:05:11,863
+Asymmetric tasks compare a short query
+with a long passage.
+
+61
+00:05:11,863 --> 00:05:17,291
+Prefixes and instructions are how a single
+model handles both.
+
+62
+00:05:19,687 --> 00:05:26,323
+The most common mistake with modern
+embedders is ignoring their input format.
+
+63
+00:05:26,323 --> 00:05:32,183
+A missing "query:" prefix, the wrong
+instruction, the wrong pooling,
+
+64
+00:05:32,183 --> 00:05:37,354
+or skipped normalization can silently cost
+a lot of quality.
+
+65
+00:05:37,354 --> 00:05:39,681
+Always read the model card.
+
+66
+00:05:43,486 --> 00:05:48,885
+Two experiments on input format: prefixes,
+and instructions.
+
+67
+00:05:49,305 --> 00:05:56,475
+The first panel uses E5. Notice the two
+little words at the front of each input:
+
+68
+00:05:56,475 --> 00:06:03,645
+"query", colon, before the question, and
+"passage", colon, before each document.
+
+69
+00:06:03,645 --> 00:06:10,815
+The notebook runs a full BEIR evaluation
+twice, with and without those prefixes,
+
+70
+00:06:10,815 --> 00:06:13,683
+and prints nDCG at ten for each.
+
+71
+00:06:13,961 --> 00:06:20,010
+Predict the difference. A few words of
+formatting can't matter much... can they?
+
+72
+00:06:22,480 --> 00:06:26,934
+They do. Without the prefixes, scores drop
+noticeably.
+
+73
+00:06:26,934 --> 00:06:33,945
+The model was trained to treat "query" and
+"passage" as signals for which side of the
+
+74
+00:06:33,945 --> 00:06:40,461
+search a text is on, and taking them away
+confuses it. Same weights, same data,
+
+75
+00:06:40,461 --> 00:06:43,430
+worse results, just from formatting.
+
+76
+00:06:45,170 --> 00:06:52,036
+The second panel uses an instruction-tuned
+model. We embed the same question twice,
+
+77
+00:06:52,036 --> 00:06:56,751
+with two different task instructions: one
+for web search,
+
+78
+00:06:56,751 --> 00:07:00,060
+and one for finding duplicate questions.
+
+79
+00:07:00,060 --> 00:07:04,940
+Our two candidates are a passage that
+answers the question,
+
+80
+00:07:04,940 --> 00:07:11,475
+and a question that simply rephrases it.
+Neither candidate gets an instruction.
+
+81
+00:07:11,700 --> 00:07:17,921
+With the search instruction, the answer
+passage should do relatively better.
+
+82
+00:07:17,921 --> 00:07:24,633
+With the duplicate-question instruction,
+the paraphrase should move up. One model,
+
+83
+00:07:24,633 --> 00:07:29,954
+two notions of similarity, chosen by a
+sentence of plain English.
+
+84
+00:07:30,201 --> 00:07:36,390
+Write your own task instructions in the
+notebook, and watch the scores shift.
+
+85
+00:07:36,390 --> 00:07:42,177
+It's also a habit worth keeping: whenever
+you use a new embedding model,
+
+86
+00:07:42,177 --> 00:07:47,321
+check its model card for the exact prefix
+or instruction format,
+
+87
+00:07:47,321 --> 00:07:49,973
+and test what happens without it.
+
+88
+00:07:51,354 --> 00:07:57,747
+Let's recap. Modern general-purpose
+embedders train in two stages:
+
+89
+00:07:57,747 --> 00:08:04,914
+contrastive pre-training on hundreds of
+millions of loosely related pairs,
+
+90
+00:08:04,914 --> 00:08:10,435
+then fine-tuning on labeled data with hard
+negatives. E5,
+
+91
+00:08:10,435 --> 00:08:18,474
+GTE and BGE showed the recipe works, and
+E5 beat BM25 on BEIR without labeled data.
+
+92
+00:08:18,474 --> 00:08:24,286
+Instructions let one model serve many
+notions of similarity.

@@ -1,0 +1,425 @@
+1
+00:00:04,605 --> 00:00:11,460
+Imagine a billion documents, each stored
+as seven hundred and sixty-eight numbers.
+
+2
+00:00:11,460 --> 00:00:17,395
+For every search, you could compare the
+query with all billion vectors.
+
+3
+00:00:17,395 --> 00:00:21,825
+That's close to a trillion multiplications
+per query.
+
+4
+00:00:22,170 --> 00:00:27,238
+Real systems answer in milliseconds. They
+cheat... cleverly.
+
+5
+00:00:28,710 --> 00:00:36,028
+Last time, we looked at what to store: one
+vector, many vectors, or sparse vectors.
+
+6
+00:00:36,028 --> 00:00:42,024
+Today: how to search them fast.
+Approximate nearest-neighbor search,
+
+7
+00:00:42,024 --> 00:00:48,548
+the graph method called HNSW, product
+quantization, and the FAISS library.
+
+8
+00:00:52,463 --> 00:00:58,408
+Finding the exact nearest neighbors means
+comparing against everything.
+
+9
+00:00:58,408 --> 00:01:03,935
+So large systems settle for approximate
+nearest neighbors, or ANN:
+
+10
+00:01:03,935 --> 00:01:10,633
+methods that find most of the true nearest
+neighbors while examining only a tiny
+
+11
+00:01:10,633 --> 00:01:12,894
+fraction of the collection.
+
+12
+00:01:13,315 --> 00:01:19,130
+The quality measure is recall. Of the true
+ten nearest neighbors,
+
+13
+00:01:19,130 --> 00:01:26,019
+how many did the method find? Every ANN
+method is a trade-off between recall,
+
+14
+00:01:26,019 --> 00:01:27,540
+speed and memory.
+
+15
+00:01:29,032 --> 00:01:35,425
+The first classic trick is clustering.
+Group all the vectors into, say,
+
+16
+00:01:35,425 --> 00:01:40,197
+a few thousand clusters with k-means. At
+search time,
+
+17
+00:01:40,197 --> 00:01:46,320
+find the clusters closest to the query,
+and search only inside them.
+
+18
+00:01:46,320 --> 00:01:50,462
+This is called an inverted file index, or
+IVF,
+
+19
+00:01:50,462 --> 00:01:55,864
+borrowing the idea of an inverted index
+from keyword search.
+
+20
+00:01:56,242 --> 00:02:00,953
+Search more clusters for better recall,
+fewer for more speed.
+
+21
+00:02:02,703 --> 00:02:09,191
+The second trick, and today the most
+widely used, is a graph: HNSW,
+
+22
+00:02:09,191 --> 00:02:14,226
+short for Hierarchical Navigable Small
+World graphs,
+
+23
+00:02:14,226 --> 00:02:17,615
+by Yury Malkov and Dmitry Yashunin.
+
+24
+00:02:17,971 --> 00:02:23,051
+Each vector is a node, linked to some of
+its nearest neighbors.
+
+25
+00:02:23,051 --> 00:02:26,035
+Searching is greedy. Start somewhere,
+
+26
+00:02:26,035 --> 00:02:30,067
+move to whichever neighbor is closer to
+the query,
+
+27
+00:02:30,067 --> 00:02:36,438
+and repeat until nothing is closer. On its
+own, that can be slow, or get stuck.
+
+28
+00:02:36,673 --> 00:02:43,274
+So HNSW builds several layers, like a map
+with highways and local streets.
+
+29
+00:02:43,274 --> 00:02:47,110
+The top layer has few nodes and long
+links.
+
+30
+00:02:47,110 --> 00:02:54,068
+Each lower layer has more nodes and
+shorter links. A search starts at the top,
+
+31
+00:02:54,068 --> 00:02:59,242
+makes big jumps, then drops down layer by
+layer to refine.
+
+32
+00:03:00,577 --> 00:03:07,517
+Its key settings control how many links
+each node keeps and how widely the search
+
+33
+00:03:07,517 --> 00:03:13,772
+explores. Turn them up for higher recall,
+at the cost of memory and time.
+
+34
+00:03:13,772 --> 00:03:20,027
+HNSW is fast and accurate, but it keeps
+the full vectors, plus the graph,
+
+35
+00:03:20,027 --> 00:03:24,739
+in memory. At billions of vectors, that
+gets expensive.
+
+36
+00:03:29,700 --> 00:03:35,830
+That's where compression comes in. Product
+quantization, from Hervé Jégou,
+
+37
+00:03:35,830 --> 00:03:41,795
+Matthijs Douze and Cordelia Schmid, splits
+each vector into chunks: say,
+
+38
+00:03:41,795 --> 00:03:46,765
+ninety-six chunks of eight numbers. For
+each chunk position,
+
+39
+00:03:46,765 --> 00:03:52,647
+it learns a small codebook of two hundred
+and fifty-six typical chunks.
+
+40
+00:03:52,647 --> 00:03:59,357
+Then each chunk is stored as just the ID
+of its closest codebook entry. One byte.
+
+41
+00:03:59,722 --> 00:04:06,127
+A vector of seven hundred and sixty-eight
+standard floating-point numbers takes
+
+42
+00:04:06,127 --> 00:04:12,371
+three thousand and seventy-two bytes. With
+this setting, it takes ninety-six:
+
+43
+00:04:12,371 --> 00:04:14,398
+thirty-two times smaller.
+
+44
+00:04:14,398 --> 00:04:20,398
+Distances can be computed directly on the
+codes using small lookup tables.
+
+45
+00:04:20,398 --> 00:04:22,263
+You lose some accuracy,
+
+46
+00:04:22,263 --> 00:04:28,587
+which is often recovered by re-checking
+the top results with the full vectors.
+
+47
+00:04:30,168 --> 00:04:34,882
+FAISS, the library from Meta's AI research
+team,
+
+48
+00:04:34,882 --> 00:04:42,345
+implements all of these and lets you
+combine them: exact search, clustering,
+
+49
+00:04:42,345 --> 00:04:46,372
+graphs and quantization, on CPUs or GPUs.
+
+50
+00:04:46,372 --> 00:04:52,362
+Its original paper demonstrated
+billion-scale search on GPUs.
+
+51
+00:04:52,738 --> 00:04:59,259
+Most vector databases build on the same
+ideas, and add filtering, updates,
+
+52
+00:04:59,259 --> 00:05:02,608
+and distribution across many machines.
+
+53
+00:05:04,258 --> 00:05:08,379
+One practical tip from episode two pays
+off here.
+
+54
+00:05:08,379 --> 00:05:12,417
+If your embeddings are normalized to
+length one,
+
+55
+00:05:12,417 --> 00:05:18,809
+searching by largest dot product and
+searching by cosine are the same thing.
+
+56
+00:05:18,809 --> 00:05:21,080
+That simplifies everything.
+
+57
+00:05:22,437 --> 00:05:27,954
+A common mistake: evaluating retrieval
+quality with exact search,
+
+58
+00:05:27,954 --> 00:05:32,708
+then deploying approximate search with
+default settings,
+
+59
+00:05:32,708 --> 00:05:39,243
+and never checking what was lost. Always
+measure ANN recall on your own data,
+
+60
+00:05:39,243 --> 00:05:42,978
+and tune the settings for your speed
+budget.
+
+61
+00:05:47,787 --> 00:05:53,581
+Let's measure the trade-off with FAISS, on
+a million real embedding vectors.
+
+62
+00:05:53,953 --> 00:05:57,378
+The first panel builds the exact answer:
+
+63
+00:05:57,378 --> 00:06:03,200
+a flat index that compares every query
+with every vector. It's slow,
+
+64
+00:06:03,200 --> 00:06:07,310
+but it gives us the true top ten for each
+query,
+
+65
+00:06:07,310 --> 00:06:10,820
+which we need in order to measure recall.
+
+66
+00:06:12,139 --> 00:06:19,545
+The second panel builds an HNSW graph with
+thirty-two links per node. A small detail:
+
+67
+00:06:19,545 --> 00:06:23,902
+this index measures ordinary distance, not
+cosine,
+
+68
+00:06:23,902 --> 00:06:30,088
+but because our vectors are normalized,
+the ranking comes out the same.
+
+69
+00:06:30,088 --> 00:06:36,536
+Then we search three times, letting each
+search explore more of the graph,
+
+70
+00:06:36,536 --> 00:06:40,631
+and print recall at ten and the time per
+query.
+
+71
+00:06:40,869 --> 00:06:45,831
+Predict the shape before you run it. As
+the exploration grows,
+
+72
+00:06:45,831 --> 00:06:49,752
+what happens to recall, and what happens
+to time?
+
+73
+00:06:52,389 --> 00:06:57,521
+Both go up. Recall climbs quickly toward
+one, then flattens,
+
+74
+00:06:57,521 --> 00:07:00,001
+while the time keeps growing.
+
+75
+00:07:00,001 --> 00:07:05,219
+Somewhere on that curve is the setting
+that fits your budget,
+
+76
+00:07:05,219 --> 00:07:09,923
+and finding it is the whole job of tuning
+an ANN index.
+
+77
+00:07:11,383 --> 00:07:15,267
+The last panel builds the compressed
+alternative:
+
+78
+00:07:15,267 --> 00:07:18,120
+a thousand and twenty-four clusters,
+
+79
+00:07:18,120 --> 00:07:22,876
+with product-quantized codes of ninety-six
+bytes per vector.
+
+80
+00:07:22,876 --> 00:07:28,028
+It needs a training step to learn the
+clusters and the codebooks,
+
+81
+00:07:28,028 --> 00:07:33,576
+and it uses a fraction of the memory.
+Measure its recall the same way,
+
+82
+00:07:33,576 --> 00:07:36,905
+and you'll see what the compression costs.
+
+83
+00:07:36,905 --> 00:07:42,532
+Then raise the number of cells it
+searches, and watch recall come back.
+
+84
+00:07:44,037 --> 00:07:51,454
+Let's recap. Exact search doesn't scale,
+so we use approximate nearest neighbors,
+
+85
+00:07:51,454 --> 00:07:55,392
+trading a little recall for huge
+speed-ups.
+
+86
+00:07:55,392 --> 00:08:01,435
+Clustering limits where we search. HNSW
+navigates a layered graph.
+
+87
+00:08:01,435 --> 00:08:06,289
+Product quantization compresses vectors
+dramatically.
+
+88
+00:08:06,289 --> 00:08:10,684
+FAISS and vector databases combine these
+pieces.

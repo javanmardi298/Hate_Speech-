@@ -1,0 +1,430 @@
+1
+00:00:04,766 --> 00:00:08,344
+Suppose you have ten thousand sentences,
+
+2
+00:00:08,344 --> 00:00:12,191
+and you want the two that are most
+similar.
+
+3
+00:00:12,191 --> 00:00:16,126
+Feed every possible pair into BERT
+together,
+
+4
+00:00:16,126 --> 00:00:19,973
+and that's about fifty million
+comparisons:
+
+5
+00:00:19,973 --> 00:00:23,998
+around sixty-five hours on a GPU of the
+time,
+
+6
+00:00:23,998 --> 00:00:27,308
+according to the Sentence-BERT paper.
+
+7
+00:00:27,669 --> 00:00:31,832
+With Sentence-BERT, it takes about five
+seconds.
+
+8
+00:00:33,255 --> 00:00:35,714
+Over the last two episodes,
+
+9
+00:00:35,714 --> 00:00:42,363
+we learned that raw BERT vectors are poor
+for comparing sentences. Today:
+
+10
+00:00:42,363 --> 00:00:49,195
+the fix that turned BERT into a practical
+sentence embedder. Sentence-BERT,
+
+11
+00:00:49,195 --> 00:00:54,751
+by Nils Reimers and Iryna Gurevych, in two
+thousand nineteen.
+
+12
+00:00:58,677 --> 00:01:03,390
+First, two ways to compare sentences with
+a Transformer.
+
+13
+00:01:03,390 --> 00:01:08,525
+A cross-encoder feeds both sentences into
+the model together,
+
+14
+00:01:08,525 --> 00:01:15,174
+so every word of one can attend to every
+word of the other. It's very accurate.
+
+15
+00:01:15,174 --> 00:01:18,372
+But it produces a score, not a vector.
+
+16
+00:01:18,372 --> 00:01:22,665
+To compare a new sentence against a
+million others,
+
+17
+00:01:22,665 --> 00:01:26,200
+you have to run the model a million times.
+
+18
+00:01:26,589 --> 00:01:31,793
+A bi-encoder encodes each sentence
+separately into a vector.
+
+19
+00:01:31,793 --> 00:01:38,906
+Comparing is then just cosine similarity.
+You can encode a million sentences once,
+
+20
+00:01:38,906 --> 00:01:45,758
+store the vectors, and compare a new query
+against all of them in milliseconds.
+
+21
+00:01:45,758 --> 00:01:48,013
+The cost is some accuracy:
+
+22
+00:01:48,013 --> 00:01:52,870
+the two sentences never see each other
+inside the model.
+
+23
+00:01:56,885 --> 00:02:02,247
+Sentence-BERT is a bi-encoder trained the
+way InferSent was,
+
+24
+00:02:02,247 --> 00:02:08,144
+back in episode sixteen. Two sentences
+pass through the same BERT.
+
+25
+00:02:08,144 --> 00:02:14,668
+It's called a Siamese network, because the
+two copies share every weight.
+
+26
+00:02:14,668 --> 00:02:22,174
+Each output is pooled into one vector; by
+default, the average of the token vectors.
+
+27
+00:02:22,563 --> 00:02:27,840
+For natural language inference data, the
+two vectors u and v,
+
+28
+00:02:27,840 --> 00:02:30,868
+plus their element-wise difference,
+
+29
+00:02:30,868 --> 00:02:37,615
+go into a small classifier that predicts
+entailment, contradiction or neutral.
+
+30
+00:02:38,969 --> 00:02:40,684
+For similarity data,
+
+31
+00:02:40,684 --> 00:02:47,460
+the model directly adjusts the cosine
+between u and v to match human similarity
+
+32
+00:02:47,460 --> 00:02:50,720
+scores. And there's a triplet version:
+
+33
+00:02:50,720 --> 00:02:57,753
+pull an anchor sentence toward a positive
+example and push it away from a negative
+
+34
+00:02:57,753 --> 00:02:58,533
+one.
+
+35
+00:02:58,533 --> 00:03:02,352
+After training, the classifier is thrown
+away.
+
+36
+00:03:02,352 --> 00:03:09,159
+What's left is a BERT whose pooled outputs
+live in a space where cosine similarity
+
+37
+00:03:09,159 --> 00:03:12,230
+actually means similarity in meaning.
+
+38
+00:03:14,669 --> 00:03:20,728
+The effect was dramatic. On standard
+semantic-similarity benchmarks,
+
+39
+00:03:20,728 --> 00:03:25,361
+SBERT clearly beat raw BERT vectors,
+averaged GloVe,
+
+40
+00:03:25,361 --> 00:03:29,370
+InferSent and the Universal Sentence
+Encoder.
+
+41
+00:03:29,370 --> 00:03:35,696
+The authors also compared pooling
+strategies, and in their experiments,
+
+42
+00:03:35,696 --> 00:03:41,666
+averaging the token vectors worked better
+than using the CLS token.
+
+43
+00:03:42,092 --> 00:03:45,780
+They released the sentence-transformers
+library,
+
+44
+00:03:45,780 --> 00:03:49,930
+which made training and using sentence
+embedders easy.
+
+45
+00:03:49,930 --> 00:03:52,542
+It grew into the standard toolkit,
+
+46
+00:03:52,542 --> 00:03:58,843
+and many of the models we'll meet later in
+this series are distributed through it.
+
+47
+00:04:00,597 --> 00:04:07,250
+A year later, the same authors extended
+this to many languages with a neat trick.
+
+48
+00:04:07,250 --> 00:04:13,657
+A multilingual student model learns to
+reproduce the English teacher's vector,
+
+49
+00:04:13,657 --> 00:04:18,092
+both for an English sentence and for its
+translations.
+
+50
+00:04:18,092 --> 00:04:24,088
+Now a German sentence and its English
+translation land in the same place.
+
+51
+00:04:25,398 --> 00:04:31,675
+A common mistake is to think you must
+choose: bi-encoder or cross-encoder.
+
+52
+00:04:31,675 --> 00:04:34,220
+In practice, you combine them.
+
+53
+00:04:34,220 --> 00:04:40,327
+The bi-encoder quickly pulls the top
+hundred candidates out of millions,
+
+54
+00:04:40,327 --> 00:04:44,992
+and the cross-encoder carefully re-ranks
+those hundred.
+
+55
+00:04:44,992 --> 00:04:49,064
+We'll build exactly that pipeline in
+module six.
+
+56
+00:04:54,022 --> 00:04:57,979
+Let's train a Sentence-BERT model
+ourselves.
+
+57
+00:04:57,979 --> 00:05:05,353
+With the sentence-transformers library,
+the whole recipe fits on two small panels.
+
+58
+00:05:05,765 --> 00:05:09,359
+In the first panel we start from plain
+BERT.
+
+59
+00:05:09,359 --> 00:05:14,177
+The library adds a mean-pooling layer on
+top automatically,
+
+60
+00:05:14,177 --> 00:05:19,486
+so we already have a bi-encoder: one
+sentence in, one vector out.
+
+61
+00:05:19,486 --> 00:05:26,020
+Then we load natural language inference
+data, sentence pairs labeled entailment,
+
+62
+00:05:26,020 --> 00:05:28,062
+neutral or contradiction,
+
+63
+00:05:28,062 --> 00:05:33,861
+and use the classification objective from
+this episode. Under the hood,
+
+64
+00:05:33,861 --> 00:05:40,722
+the two sentence vectors and the absolute
+difference between them are joined and fed
+
+65
+00:05:40,722 --> 00:05:45,295
+to a small classifier. The trainer handles
+the batching,
+
+66
+00:05:45,295 --> 00:05:47,664
+the optimizer and the saving.
+
+67
+00:05:49,137 --> 00:05:56,152
+The second panel continues training on
+STS-B with the regression objective:
+
+68
+00:05:56,152 --> 00:06:03,634
+the cosine between two sentence vectors
+should match the human similarity score.
+
+69
+00:06:03,634 --> 00:06:09,527
+That's the original Sentence-BERT order:
+first NLI, then STS-B.
+
+70
+00:06:09,747 --> 00:06:17,024
+Then the payoff. We encode a few thousand
+FAQ questions once, store the vectors,
+
+71
+00:06:17,024 --> 00:06:21,663
+and answer a new question with one
+similarity call.
+
+72
+00:06:21,663 --> 00:06:25,665
+That's the bi-encoder advantage in
+practice:
+
+73
+00:06:25,665 --> 00:06:28,939
+documents are encoded ahead of time,
+
+74
+00:06:28,939 --> 00:06:34,306
+so each new query costs one encoding plus
+fast comparisons.
+
+75
+00:06:34,545 --> 00:06:39,039
+Before you run the evaluation in the
+notebook,
+
+76
+00:06:39,039 --> 00:06:46,660
+predict the order of three models on the
+STS-B test set: raw mean-pooled BERT,
+
+77
+00:06:46,660 --> 00:06:52,620
+the model after NLI only, and the model
+after NLI plus STS-B.
+
+78
+00:06:55,037 --> 00:07:01,469
+Raw BERT comes last, by a wide margin. NLI
+training alone gives a big jump.
+
+79
+00:07:01,469 --> 00:07:06,014
+And adding STS-B on top usually gives the
+best score,
+
+80
+00:07:06,014 --> 00:07:12,960
+because it's trained on the same kind of
+data as the test. That's also a warning:
+
+81
+00:07:12,960 --> 00:07:19,991
+a model tuned on one benchmark can look
+better on that benchmark than it really is
+
+82
+00:07:19,991 --> 00:07:21,192
+anywhere else.
+
+83
+00:07:21,470 --> 00:07:25,926
+On a free cloud GPU, the NLI step takes a
+while,
+
+84
+00:07:25,926 --> 00:07:31,311
+so the notebook includes a smaller sample
+for a quick run.
+
+85
+00:07:31,311 --> 00:07:36,324
+A model you can actually use, trained in
+an afternoon:
+
+86
+00:07:36,324 --> 00:07:40,038
+that's what Sentence-BERT made possible.
+
+87
+00:07:41,535 --> 00:07:46,296
+Let's recap. Cross-encoders are accurate
+but slow;
+
+88
+00:07:46,296 --> 00:07:49,819
+bi-encoders produce reusable vectors.
+
+89
+00:07:49,819 --> 00:07:56,675
+Sentence-BERT fine-tuned BERT as a Siamese
+bi-encoder on sentence pairs,
+
+90
+00:07:56,675 --> 00:08:02,102
+with mean pooling, and made cosine
+similarity meaningful.

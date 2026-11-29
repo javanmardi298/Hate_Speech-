@@ -1,0 +1,25 @@
+By the end of this episode you can describe the two-stage training recipe of modern embedders, what E5, GTE and BGE contributed, why prefixes and instructions matter, and the difference between symmetric and asymmetric tasks.
+
+Chapters
+00:00 Introduction
+00:48 The two-stage recipe
+03:40 Instructions
+05:19 A common mistake
+05:40 Hands-on in Python
+07:50 Recap
+
+Sources (textbooks and papers)
+- Wang, L. et al. (2022). Text Embeddings by Weakly-Supervised Contrastive Pre-training (E5). https://arxiv.org/abs/2212.03533
+- Li, Z. et al. (2023). Towards General Text Embeddings with Multi-stage Contrastive Learning (GTE). https://arxiv.org/abs/2308.03281
+- Xiao, S. et al. (2023). C-Pack: Packed Resources For General Chinese Embeddings (BGE). SIGIR 2024. https://arxiv.org/abs/2309.07597
+- Su, H. et al. (2023). One Embedder, Any Task: Instruction-Finetuned Text Embeddings (INSTRUCTOR). Findings of ACL. https://arxiv.org/abs/2212.09741
+- Neelakantan, A. et al. (2022). Text and Code Embeddings by Contrastive Pre-Training. https://arxiv.org/abs/2201.10005
+- Ni, J. et al. (2022). Large Dual Encoders Are Generalizable Retrievers (GTR). EMNLP. https://arxiv.org/abs/2112.07899
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module7.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

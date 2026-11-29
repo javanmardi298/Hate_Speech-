@@ -1,0 +1,452 @@
+1
+00:00:04,566 --> 00:00:09,824
+Picture a room full of people. Your job:
+stand close to your friend,
+
+2
+00:00:09,824 --> 00:00:11,912
+and far from everyone else.
+
+3
+00:00:12,364 --> 00:00:16,886
+Now do that for every person in the room
+at the same time,
+
+4
+00:00:16,886 --> 00:00:22,889
+and you've described the training method
+behind almost every modern embedding
+
+5
+00:00:22,889 --> 00:00:26,007
+model. It's called contrastive learning.
+
+6
+00:00:27,488 --> 00:00:33,462
+Last time, Sentence-BERT learned from
+labeled sentence pairs. Today:
+
+7
+00:00:33,462 --> 00:00:39,523
+the general principle of contrastive
+learning, the loss at its heart,
+
+8
+00:00:39,523 --> 00:00:43,740
+why it fixes the anisotropy problem, and
+SimCSE,
+
+9
+00:00:43,740 --> 00:00:50,153
+which trains surprisingly good sentence
+embeddings with no labels at all.
+
+10
+00:00:50,153 --> 00:00:57,005
+Plus hard negatives: the detail that
+separates good embedders from great ones.
+
+11
+00:01:01,213 --> 00:01:07,091
+Contrastive learning needs three
+ingredients. An anchor: say, a question.
+
+12
+00:01:07,091 --> 00:01:13,614
+A positive: something that should be close
+to it, like its answer. And negatives:
+
+13
+00:01:13,614 --> 00:01:18,767
+things that should be far away, like
+answers to other questions.
+
+14
+00:01:19,172 --> 00:01:22,504
+The most common loss is called InfoNCE,
+
+15
+00:01:22,504 --> 00:01:29,424
+from the contrastive predictive coding
+paper by Aäron van den Oord and colleagues
+
+16
+00:01:29,424 --> 00:01:31,559
+in two thousand eighteen.
+
+17
+00:01:31,559 --> 00:01:37,881
+Compute the anchor's similarity with the
+positive and with every negative.
+
+18
+00:01:37,881 --> 00:01:42,836
+Turn those similarities into probabilities
+with a softmax.
+
+19
+00:01:42,836 --> 00:01:48,816
+The loss is low when the positive takes
+nearly all of the probability.
+
+20
+00:01:50,446 --> 00:01:53,569
+There's one more knob: the temperature.
+
+21
+00:01:53,569 --> 00:01:59,176
+Dividing the similarities by a small
+temperature sharpens the softmax,
+
+22
+00:01:59,176 --> 00:02:05,022
+so the model focuses harder on the
+negatives that are closest to winning.
+
+23
+00:02:05,448 --> 00:02:10,198
+And notice, this is a multiple-choice
+question again.
+
+24
+00:02:10,198 --> 00:02:13,694
+Remember negative sampling in word2vec?
+
+25
+00:02:13,694 --> 00:02:19,340
+"Contrast real against noise." InfoNCE is
+its grown-up version:
+
+26
+00:02:19,340 --> 00:02:22,836
+pick the right partner out of a lineup.
+
+27
+00:02:25,363 --> 00:02:31,956
+Where do the negatives come from? A cheap
+and powerful trick: in-batch negatives.
+
+28
+00:02:31,956 --> 00:02:36,515
+Put many pairs in one training batch. For
+each question,
+
+29
+00:02:36,515 --> 00:02:43,190
+its own answer is the positive, and every
+other answer in the batch is a negative.
+
+30
+00:02:43,190 --> 00:02:49,376
+A batch of a thousand pairs gives each
+question nine hundred and ninety-nine
+
+31
+00:02:49,376 --> 00:02:51,004
+negatives, for free.
+
+32
+00:02:51,351 --> 00:02:56,540
+That's one reason larger batches often
+train better embedders.
+
+33
+00:02:57,977 --> 00:03:05,189
+Why does this work so well? Tongzhou Wang
+and Phillip Isola gave a beautiful answer.
+
+34
+00:03:05,189 --> 00:03:10,598
+The contrastive loss rewards two
+properties at once. Alignment:
+
+35
+00:03:10,598 --> 00:03:14,634
+positive pairs should be close. And
+uniformity:
+
+36
+00:03:14,634 --> 00:03:19,957
+all the vectors together should spread
+evenly over the sphere.
+
+37
+00:03:20,385 --> 00:03:26,485
+Uniformity is exactly the cure for the
+anisotropy from episode twenty.
+
+38
+00:03:26,485 --> 00:03:32,497
+Pushing every negative away spreads the
+cloud out of its narrow cone.
+
+39
+00:03:32,497 --> 00:03:38,684
+So contrastive training doesn't just put
+similar things close together.
+
+40
+00:03:38,684 --> 00:03:40,601
+It fixes the geometry.
+
+41
+00:03:44,820 --> 00:03:50,181
+Now, SimCSE, from Tianyu Gao, Xingcheng
+Yao and Danqi Chen,
+
+42
+00:03:50,181 --> 00:03:56,905
+in two thousand twenty-one. Its
+unsupervised version asks: without labels,
+
+43
+00:03:56,905 --> 00:03:59,995
+where do positive pairs come from?
+
+44
+00:04:00,380 --> 00:04:06,625
+The answer is almost cheeky. Feed the same
+sentence into the encoder twice.
+
+45
+00:04:06,625 --> 00:04:08,207
+Because of dropout,
+
+46
+00:04:08,207 --> 00:04:14,203
+a technique that randomly switches off
+small parts of the network during
+
+47
+00:04:14,203 --> 00:04:18,699
+training, the two outputs come out
+slightly different.
+
+48
+00:04:18,699 --> 00:04:21,614
+Treat those two as a positive pair,
+
+49
+00:04:21,614 --> 00:04:25,777
+and the other sentences in the batch as
+negatives.
+
+50
+00:04:25,999 --> 00:04:29,989
+That's it. No data augmentation, no
+labels.
+
+51
+00:04:29,989 --> 00:04:36,206
+And it beat far more complicated
+unsupervised methods on similarity
+
+52
+00:04:36,206 --> 00:04:37,227
+benchmarks.
+
+53
+00:04:38,725 --> 00:04:45,124
+The supervised version uses natural
+language inference data in a clever way.
+
+54
+00:04:45,124 --> 00:04:50,007
+For each premise, the sentence it entails
+is the positive,
+
+55
+00:04:50,007 --> 00:04:57,079
+and the sentence that contradicts it is a
+hard negative: close in topic and wording,
+
+56
+00:04:57,079 --> 00:04:59,100
+but opposite in meaning.
+
+57
+00:05:04,269 --> 00:05:09,383
+That's the idea of hard negatives, and it
+matters enormously.
+
+58
+00:05:09,383 --> 00:05:11,563
+Random negatives are easy.
+
+59
+00:05:11,563 --> 00:05:18,103
+Telling "symptoms of a cold" apart from
+football scores teaches the model very
+
+60
+00:05:18,103 --> 00:05:22,965
+little. Hard negatives share words or
+topic but are wrong,
+
+61
+00:05:22,965 --> 00:05:29,505
+like "how to keep food cold". They force
+the model to learn fine distinctions.
+
+62
+00:05:29,852 --> 00:05:33,897
+Modern embedders mine hard negatives on
+purpose,
+
+63
+00:05:33,897 --> 00:05:40,302
+often by using an existing retriever to
+find passages that look relevant but
+
+64
+00:05:40,302 --> 00:05:41,102
+aren't.
+
+65
+00:05:42,619 --> 00:05:44,463
+There's a trap, though.
+
+66
+00:05:44,463 --> 00:05:50,796
+Some "hard negatives" are actually correct
+answers that simply weren't labeled.
+
+67
+00:05:50,796 --> 00:05:56,087
+Train on those, and you teach the model to
+push good results away.
+
+68
+00:05:56,087 --> 00:06:02,660
+Good pipelines filter them out, often by
+checking candidates with a cross-encoder.
+
+69
+00:06:04,044 --> 00:06:10,774
+A common mistake is assuming contrastive
+learning just needs more negatives.
+
+70
+00:06:10,774 --> 00:06:17,505
+Quantity helps, but quality matters more:
+hard, correctly labeled negatives,
+
+71
+00:06:17,505 --> 00:06:19,896
+and diverse positive pairs.
+
+72
+00:06:19,896 --> 00:06:26,095
+That insight drives the data pipelines of
+every model in module seven.
+
+73
+00:06:28,811 --> 00:06:34,891
+Unsupervised SimCSE sounds almost too
+simple to work, so let's try it.
+
+74
+00:06:35,307 --> 00:06:42,805
+We take a hundred thousand sentences from
+Wikipedia, and pair every sentence with...
+
+75
+00:06:42,805 --> 00:06:47,714
+itself. The anchor and the positive are
+identical text.
+
+76
+00:06:47,714 --> 00:06:51,820
+The loss is called multiple negatives
+ranking:
+
+77
+00:06:51,820 --> 00:06:56,730
+the library's name for InfoNCE with
+in-batch negatives.
+
+78
+00:06:56,730 --> 00:07:02,442
+Its default scale of twenty is a
+temperature of point zero five,
+
+79
+00:07:02,442 --> 00:07:05,745
+the same value the SimCSE paper used.
+
+80
+00:07:06,009 --> 00:07:11,534
+So where does the learning signal come
+from, if the two inputs are identical?
+
+81
+00:07:14,011 --> 00:07:16,424
+From dropout. During training,
+
+82
+00:07:16,424 --> 00:07:22,296
+the model randomly switches off small
+parts of the network on every pass,
+
+83
+00:07:22,296 --> 00:07:27,525
+so the same sentence comes out as two
+slightly different vectors.
+
+84
+00:07:27,525 --> 00:07:31,064
+The model learns to keep those two
+together,
+
+85
+00:07:31,064 --> 00:07:35,408
+while pushing apart every other sentence
+in the batch.
+
+86
+00:07:35,647 --> 00:07:41,108
+One epoch is enough to see a clear gain
+over raw BERT on STS-B.
+
+87
+00:07:41,108 --> 00:07:45,269
+Then the notebook trains the supervised
+version,
+
+88
+00:07:45,269 --> 00:07:51,510
+with entailment pairs as positives and
+contradictions as hard negatives,
+
+89
+00:07:51,510 --> 00:07:54,024
+so you can compare all three.
+
+90
+00:07:55,590 --> 00:07:56,694
+Let's recap.
+
+91
+00:07:56,694 --> 00:08:03,408
+Contrastive learning pulls positives
+together and pushes negatives apart,
+
+92
+00:08:03,408 --> 00:08:09,295
+usually with the InfoNCE loss. In-batch
+negatives make it cheap.
+
+93
+00:08:09,295 --> 00:08:15,458
+It optimizes alignment and uniformity,
+which also cures anisotropy.
+
+94
+00:08:15,458 --> 00:08:21,989
+SimCSE showed that even dropout noise can
+create useful positive pairs.
+
+95
+00:08:21,989 --> 00:08:26,312
+And hard negatives teach the fine
+distinctions.

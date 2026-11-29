@@ -1,0 +1,24 @@
+By the end of this episode you can explain approximate nearest-neighbor search and recall, IVF clustering, HNSW graphs and their settings, product quantization, and what FAISS and vector databases provide.
+
+Chapters
+00:00 Introduction
+00:49 Approximate search
+03:26 Compression
+05:21 A common mistake
+05:44 Hands-on in Python
+07:43 Recap
+
+Sources (textbooks and papers)
+- Malkov, Y. & Yashunin, D. (2020). Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs. IEEE TPAMI 42(4). https://arxiv.org/abs/1603.09320
+- Jégou, H., Douze, M. & Schmid, C. (2011). Product Quantization for Nearest Neighbor Search. IEEE TPAMI 33(1). https://doi.org/10.1109/TPAMI.2010.57
+- Johnson, J., Douze, M. & Jégou, H. (2019). Billion-scale similarity search with GPUs. IEEE Transactions on Big Data. https://arxiv.org/abs/1702.08734
+- Douze, M. et al. (2024). The Faiss library. https://arxiv.org/abs/2401.08281
+- Aumüller, M., Bernhardsson, E. & Faithfull, A. (2020). ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms. Information Systems 87. https://arxiv.org/abs/1807.05614
+
+Practice notebook: <GitHub repository URL>/blob/main/notebooks/module6.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion.
+
+#NLP #Embeddings #MachineLearning

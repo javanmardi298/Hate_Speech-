@@ -1,0 +1,434 @@
+1
+00:00:04,744 --> 00:00:10,341
+Search for "who wrote the novel about a
+whale?" A keyword engine looks for
+
+2
+00:00:10,341 --> 00:00:15,862
+"wrote", "novel" and "whale"... and
+happily returns whale-watching tours.
+
+3
+00:00:16,256 --> 00:00:21,758
+The passage that actually answers you
+might be about Moby-Dick and Herman
+
+4
+00:00:21,758 --> 00:00:26,883
+Melville, and never phrase it your way.
+Today: searching by meaning.
+
+5
+00:00:28,681 --> 00:00:32,320
+This module is about embeddings for
+search:
+
+6
+00:00:32,320 --> 00:00:36,637
+the use case that put embeddings
+everywhere. Today:
+
+7
+00:00:36,637 --> 00:00:43,239
+dense retrieval with bi-encoders, how it
+compares with classic keyword search,
+
+8
+00:00:43,239 --> 00:00:46,878
+and how cross-encoders re-rank the
+results.
+
+9
+00:00:50,889 --> 00:00:54,920
+Classic search engines use sparse
+retrieval.
+
+10
+00:00:54,920 --> 00:01:02,157
+Each document is a huge vector with one
+slot per vocabulary word, mostly zeros:
+
+11
+00:01:02,157 --> 00:01:09,578
+the term-document idea from episode three.
+The standard scoring function is BM25,
+
+12
+00:01:09,578 --> 00:01:15,716
+a refined TF-IDF. It rewards query words
+that appear in a document,
+
+13
+00:01:15,716 --> 00:01:22,404
+with diminishing returns for repeats. It
+gives more weight to rare words.
+
+14
+00:01:22,404 --> 00:01:25,610
+And it adjusts for document length.
+
+15
+00:01:25,950 --> 00:01:34,127
+BM25 is fast, needs no training, and is
+very hard to beat on exact matches: names,
+
+16
+00:01:34,127 --> 00:01:39,611
+codes, rare terms. Its weakness is
+vocabulary mismatch:
+
+17
+00:01:39,611 --> 00:01:43,101
+different words for the same thing.
+
+18
+00:01:44,874 --> 00:01:50,692
+Dense retrieval replaces those sparse
+vectors with learned embeddings.
+
+19
+00:01:50,692 --> 00:01:52,604
+In two thousand twenty,
+
+20
+00:01:52,604 --> 00:01:58,422
+Vladimir Karpukhin and colleagues at
+Facebook introduced Dense Passage
+
+21
+00:01:58,422 --> 00:02:04,573
+Retrieval, or DPR. Two BERT encoders: one
+for questions, one for passages.
+
+22
+00:02:04,573 --> 00:02:10,641
+Encode every passage in the collection in
+advance, and store the vectors.
+
+23
+00:02:10,641 --> 00:02:11,804
+At query time,
+
+24
+00:02:11,804 --> 00:02:17,789
+encode the question and fetch the passages
+with the highest dot product.
+
+25
+00:02:18,179 --> 00:02:22,826
+Training is contrastive, exactly like last
+episode.
+
+26
+00:02:22,826 --> 00:02:27,199
+Each question's correct passage is the
+positive.
+
+27
+00:02:27,199 --> 00:02:34,397
+Other passages in the batch are negatives.
+Plus one hard negative per question:
+
+28
+00:02:34,397 --> 00:02:40,775
+a passage that BM25 ranks highly, but that
+doesn't contain the answer.
+
+29
+00:02:42,469 --> 00:02:45,853
+On open-domain question answering,
+
+30
+00:02:45,853 --> 00:02:53,516
+DPR beat a strong BM25 system by nine to
+nineteen points in how often the top
+
+31
+00:02:53,516 --> 00:02:57,198
+twenty passages contained the answer.
+
+32
+00:02:59,665 --> 00:03:01,633
+But there was a catch.
+
+33
+00:03:01,633 --> 00:03:09,059
+When Nandan Thakur and colleagues tested
+retrievers across many domains in the BEIR
+
+34
+00:03:09,059 --> 00:03:09,954
+benchmark,
+
+35
+00:03:09,954 --> 00:03:16,843
+dense models trained on one dataset often
+lost to BM25 on unfamiliar domains,
+
+36
+00:03:16,843 --> 00:03:19,885
+like biomedical text or arguments.
+
+37
+00:03:19,885 --> 00:03:24,895
+They didn't generalize well outside their
+training data.
+
+38
+00:03:25,243 --> 00:03:30,866
+One answer was to pre-train retrievers
+without labels. Contriever,
+
+39
+00:03:30,866 --> 00:03:33,932
+from Gautier Izacard and colleagues,
+
+40
+00:03:33,932 --> 00:03:39,896
+trained contrastively on pairs of random
+crops from the same document,
+
+41
+00:03:39,896 --> 00:03:44,751
+before any fine-tuning. And as we'll see
+in module seven,
+
+42
+00:03:44,751 --> 00:03:50,204
+modern embedders solved much of the
+problem by training on huge,
+
+43
+00:03:50,204 --> 00:03:53,100
+diverse collections of text pairs.
+
+44
+00:03:57,399 --> 00:04:02,531
+In real systems, retrieval is usually a
+pipeline. First,
+
+45
+00:04:02,531 --> 00:04:07,846
+a fast stage gathers a hundred, or a
+thousand, candidates.
+
+46
+00:04:07,846 --> 00:04:13,711
+Often that stage is hybrid: BM25 and a
+dense retriever together,
+
+47
+00:04:13,711 --> 00:04:17,560
+so you get both exact matches and meaning.
+
+48
+00:04:17,560 --> 00:04:24,250
+A simple and robust way to merge their
+results is reciprocal rank fusion,
+
+49
+00:04:24,250 --> 00:04:29,015
+which combines rank positions instead of
+raw scores.
+
+50
+00:04:29,387 --> 00:04:33,392
+Then a cross-encoder re-ranks the
+candidates.
+
+51
+00:04:33,392 --> 00:04:40,333
+Remember from episode twenty-one: it reads
+the query and the passage together,
+
+52
+00:04:40,333 --> 00:04:47,274
+so it's much more precise, but far too
+slow to run over millions of documents.
+
+53
+00:04:47,274 --> 00:04:49,410
+On a hundred, it's fine.
+
+54
+00:04:49,410 --> 00:04:56,707
+Rodrigo Nogueira and Kyunghyun Cho showed
+early on that a BERT re-ranker gives big
+
+55
+00:04:56,707 --> 00:04:58,576
+gains on top of BM25.
+
+56
+00:05:00,353 --> 00:05:07,051
+A common mistake is to replace keyword
+search entirely with embeddings.
+
+57
+00:05:07,051 --> 00:05:15,069
+For product codes, names, legal citations,
+or brand-new terms the embedder never saw,
+
+58
+00:05:15,069 --> 00:05:21,295
+BM25 is often better. Hybrid search is
+usually the safest default.
+
+59
+00:05:26,591 --> 00:05:32,056
+Let's build the whole pipeline from this
+episode, on SciFact:
+
+60
+00:05:32,056 --> 00:05:37,701
+scientific claims as queries, and paper
+abstracts as documents.
+
+61
+00:05:38,064 --> 00:05:44,295
+The first panel builds two retrievers.
+BM25, with the bm25s library:
+
+62
+00:05:44,295 --> 00:05:51,351
+tokenize the abstracts, index them, and
+retrieve the top hundred for a query.
+
+63
+00:05:51,351 --> 00:05:53,459
+Then a dense retriever:
+
+64
+00:05:53,459 --> 00:05:59,323
+a small sentence-transformers model
+encodes every abstract once,
+
+65
+00:05:59,323 --> 00:06:04,455
+and a query becomes one dot product
+against all of them.
+
+66
+00:06:04,455 --> 00:06:10,044
+The vectors are normalized, so the dot
+product is the cosine,
+
+67
+00:06:10,044 --> 00:06:12,427
+exactly as in episode two.
+
+68
+00:06:14,070 --> 00:06:19,809
+The second panel fuses the two lists with
+reciprocal rank fusion.
+
+69
+00:06:19,809 --> 00:06:25,284
+Each document earns one over sixty plus
+its rank in each list,
+
+70
+00:06:25,284 --> 00:06:31,906
+and the sums decide the new order. No
+score calibration needed, only ranks.
+
+71
+00:06:31,906 --> 00:06:38,793
+Then a cross-encoder rereads the top
+twenty, each query and abstract together,
+
+72
+00:06:38,793 --> 00:06:40,382
+and reorders them.
+
+73
+00:06:40,602 --> 00:06:47,131
+That gives us four systems: BM25 alone,
+dense alone, the fusion,
+
+74
+00:06:47,131 --> 00:06:54,681
+and the fusion plus the cross-encoder.
+Predict their order by nDCG at ten.
+
+75
+00:06:57,003 --> 00:07:00,788
+On SciFact, BM25 is famously hard to beat,
+
+76
+00:07:00,788 --> 00:07:06,465
+and a small general-purpose dense model
+may not win on its own.
+
+77
+00:07:06,465 --> 00:07:12,233
+The fusion is usually at least as good as
+the better of the two.
+
+78
+00:07:12,233 --> 00:07:17,189
+And the cross-encoder often adds a further
+gain on top,
+
+79
+00:07:17,189 --> 00:07:21,695
+at the cost of running a model on every
+candidate.
+
+80
+00:07:21,973 --> 00:07:27,967
+The notebook computes the real numbers
+with BEIR's relevance judgments,
+
+81
+00:07:27,967 --> 00:07:32,779
+so your results, not my predictions, have
+the final word.
+
+82
+00:07:32,779 --> 00:07:37,338
+Then change one thing at a time: a bigger
+dense model,
+
+83
+00:07:37,338 --> 00:07:43,332
+the top fifty instead of twenty for
+reranking, or a k other than sixty.
+
+84
+00:07:43,332 --> 00:07:46,202
+That's how real search teams work.
+
+85
+00:07:47,893 --> 00:07:53,975
+Let's recap. BM25 is strong on exact
+matches but blind to synonyms.
+
+86
+00:07:53,975 --> 00:08:00,602
+Dense retrieval encodes queries and
+passages into vectors and searches by
+
+87
+00:08:00,602 --> 00:08:06,231
+similarity; DPR trained it contrastively,
+with hard negatives.
+
+88
+00:08:06,231 --> 00:08:10,134
+Generalizing to new domains was a
+weakness,
+
+89
+00:08:10,134 --> 00:08:15,218
+addressed by unsupervised pre-training and
+diverse data.
+
+90
+00:08:15,218 --> 00:08:20,302
+And real systems chain the stages: a
+hybrid first stage,
+
+91
+00:08:20,302 --> 00:08:23,116
+then a cross-encoder re-ranker.
