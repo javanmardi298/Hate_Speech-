@@ -116,6 +116,6 @@ export const ep27: EpisodeDefinition = {
   scenes: { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06, s07: S07, s08: S08, s09: S09, s10: S10, s11: S11 },
   keyScene: "s05",
   recapLabels: ["Fix causal attention", "LLMs also make the data", "Big backbones, small students"],
-  citations: { s03: "Tao et al., 2025 (survey)", s04: "Wang et al., 2024 (E5-Mistral)", s05: ["BehnamGhader et al., 2024 (LLM2Vec)", "Lee et al., 2024 (NV-Embed)"], s06: ["Springer et al., 2024", "Jiang et al., 2023"], s07: "Muennighoff et al., 2024 (GritLM)", s08: ["Lee et al., 2025", "Zhang et al., 2025", "Schechter Vera et al., 2025", "Babakhin et al., 2025", "Akram et al., 2026"], s10: "Tao et al., 2025" },
+  citations: { s03: "Tao et al., 2025 (survey)", s04: "Wang et al., 2024 (E5-Mistral)", s05: ["BehnamGhader et al., 2024 (LLM2Vec)", "Lee et al., 2024 (NV-Embed)"], s06: ["Springer et al., 2024", "Jiang et al., 2023"], s07: "Muennighoff et al., 2024 (GritLM)", s08: ["Lee, Zhang, Schechter Vera, Babakhin et al., 2025", "Akram et al., 2026"], s10: "Tao et al., 2025" },
   thumbnailWords: "LLMs That Embed",
 };

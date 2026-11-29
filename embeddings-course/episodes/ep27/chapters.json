@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "How do you turn a",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "average all tokens",
+      "title": "The causal-attention problem",
       "role": "beat1"
     },
     {
-      "scene": "s05",
-      "title": "LLM2Vec in three steps: (1)",
-      "role": "beat2"
-    },
-    {
       "scene": "s08",
-      "title": "Gemini Embedding · 2025",
-      "role": "beat3"
+      "title": "Today's LLM embedders",
+      "role": "beat2"
     },
     {
       "scene": "s10",
@@ -33,7 +28,7 @@
     },
     {
       "scene": "s12",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]
