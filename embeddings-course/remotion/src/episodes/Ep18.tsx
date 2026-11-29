@@ -85,7 +85,7 @@ const S05 = formula([
 const S06 = custom((f, at) => {
   const words = ["The", "cup", "didn't", "fit", "because", "it", "was", "big"];
   const x = (i: number) => 220 + i * 200;
-  const heads: [number, number, string, string][] = [[5, 1, C.secondary, "pronouns to nouns"], [0, 1, C.primary, "neighboring words"], [2, 3, C.primary, "neighboring words"], [6, 7, C.primary, "neighboring words"], [4, 5, C.primary, "neighboring words"]];
+  const heads: [number, number, string, string][] = [[5, 1, C.secondary, "link pronouns"], [0, 1, C.primary, "neighboring words"], [2, 3, C.primary, "neighboring words"], [6, 7, C.primary, "neighboring words"], [4, 5, C.primary, "neighboring words"]];
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
       <svg width={size.width} height={size.height} style={{ position: "absolute" }}>
