@@ -10,7 +10,7 @@ const S01 = custom((f, at) => {
   const items = ["Arrow", "Window", "Grid", "Dial", "Loop", "Library"];
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
-      <MeaningMap at={0} points={[{ label: "cat", x: -0.5, y: 0.3 }, { label: "dog", x: -0.4, y: 0.4 }, { label: "carburetor", x: 0.7, y: -0.6, color: C.secondary }]} />
+      <MeaningMap at={0} box={{ left: 640, top: 300, width: 640, height: 460 }} points={[{ label: "cat", x: -0.5, y: 0.3 }, { label: "dog", x: -0.4, y: 0.4 }, { label: "carburetor", x: 0.7, y: -0.6, color: C.secondary }]} />
       {items.map((m, i) => {
         const a = (i / items.length) * Math.PI * 2, t = progress(f, at("We've come a long way") + i * 6, 25);
         return <div key={m} style={{ position: "absolute", left: lerp(960, 960 + 700 * Math.cos(a), t) - 90, top: lerp(540, 520 + 380 * Math.sin(a), t) - 26, width: 180, textAlign: "center", padding: "10px 0", borderRadius: 12, border: `2px solid ${C.primary}`, background: C.panel, fontSize: size.minText, color: C.text, opacity: t }}>{m}</div>;
