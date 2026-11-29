@@ -1,98 +1,109 @@
 {
   "episode": 24,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1024,
-  "total_sec": 457.057,
-  "speech_sec": 388.019,
+  "total_sec": 506.75,
+  "speech_sec": 437.712,
   "words": 853,
-  "wpm": 131.9,
+  "wpm": 116.9,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 21.518,
+      "end": 22.105,
       "lead_in": 1.399
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 21.518,
-      "end": 42.118,
+      "start": 22.105,
+      "end": 48.624,
       "lead_in": 1.195
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 44.618,
-      "end": 92.721,
+      "start": 51.124,
+      "end": 101.969,
       "lead_in": 1.415
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 92.721,
-      "end": 132.456,
+      "start": 101.969,
+      "end": 145.33,
       "lead_in": 1.05
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 132.456,
-      "end": 182.093,
+      "start": 147.83,
+      "end": 206.088,
       "lead_in": 1.361
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 184.593,
-      "end": 209.553,
+      "start": 206.088,
+      "end": 236.578,
       "lead_in": 1.491
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 209.553,
-      "end": 233.125,
+      "start": 236.578,
+      "end": 264.706,
       "lead_in": 1.437
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 233.125,
-      "end": 258.45,
+      "start": 264.706,
+      "end": 292.964,
       "lead_in": 1.399
     },
     {
       "id": "s09",
       "kind": "notebook",
-      "start": 260.95,
-      "end": 338.532,
+      "start": 295.464,
+      "end": 374.354,
       "lead_in": 1.078
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 338.532,
-      "end": 400.14,
+      "start": 374.354,
+      "end": 442.568,
       "lead_in": 1.174
     },
     {
       "id": "s11",
       "kind": "recap",
-      "start": 400.14,
-      "end": 424.657,
+      "start": 442.568,
+      "end": 474.35,
       "lead_in": 1.018
     },
     {
       "id": "s12",
       "kind": "end_screen",
-      "start": 437.057,
-      "end": 457.057,
+      "start": 486.75,
+      "end": 506.75,
       "lead_in": 20.0
     }
   ],
@@ -102,7 +113,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.899,
-      "end": 11.267,
+      "end": 12.57,
       "text": "A dense retriever squeezes an entire passage, maybe two hundred words, into one vector."
     },
     {
@@ -110,31 +121,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 11.267,
-      "end": 11.665
+      "start": 12.57,
+      "end": 12.968
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 11.665,
-      "end": 21.218,
+      "start": 12.968,
+      "end": 21.805,
       "text": "What gets lost in the squeeze? Often the small details a query is actually about: a date, a name, a number."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 22.713,
-      "end": 41.818,
+      "start": 23.3,
+      "end": 48.324,
       "text": "Last time: dense retrieval with one vector per passage, and BM25 with sparse word vectors. Today, two influential ideas that sit between the two. ColBERT keeps a vector for every token. SPLADE learns sparse vectors with a Transformer. Both are widely used."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 46.033,
-      "end": 62.409,
+      "start": 52.539,
+      "end": 69.991,
       "text": "ColBERT, from Omar Khattab and Matei Zaharia in two thousand twenty, keeps a small vector for every token of the passage, instead of one for the whole passage. The query also gets one vector per token."
     },
     {
@@ -142,23 +153,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 62.409,
-      "end": 62.853
+      "start": 69.991,
+      "end": 70.435
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 62.853,
-      "end": 92.421,
+      "start": 70.435,
+      "end": 101.669,
       "text": "To score a passage: for each query token, find the most similar passage token, and keep that maximum similarity. Then add up those maxima across all the query tokens. This is called MaxSim, and the whole approach is called late interaction. Query and passage are encoded separately, like a bi-encoder. But they interact token by token at the very end, a little like a cross-encoder."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 93.771,
-      "end": 106.963,
+      "start": 103.019,
+      "end": 117.331,
       "text": "That puts it in a sweet spot. Passages can still be encoded ahead of time, so search stays fast. But fine-grained matches, like a specific name, aren't averaged away."
     },
     {
@@ -166,15 +177,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 106.963,
-      "end": 107.365
+      "start": 117.331,
+      "end": 117.733
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 107.365,
-      "end": 131.019,
+      "start": 117.733,
+      "end": 143.893,
       "text": "The price is storage: one vector per token instead of one per passage. That can mean a hundred times more vectors. ColBERTv2 attacked this with aggressive compression: each token vector is stored as a pointer to a nearby cluster center, plus a tiny correction. That shrinks the index six to ten times."
     },
     {
@@ -182,15 +193,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "pause",
-      "start": 131.019,
-      "end": 132.156
+      "start": 143.893,
+      "end": 145.03
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 133.817,
-      "end": 149.283,
+      "start": 149.191,
+      "end": 166.894,
       "text": "SPLADE, from Thibault Formal and colleagues at Naver Labs, goes the other way. Keep sparse vectors, so you can use a classic inverted index just like BM25. But learn the weights with a Transformer."
     },
     {
@@ -198,15 +209,15 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 149.283,
-      "end": 149.709
+      "start": 166.894,
+      "end": 167.32
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 149.709,
-      "end": 168.359,
+      "start": 167.32,
+      "end": 190.927,
       "text": "It reuses BERT's masked-language-model head, which can score every word in the vocabulary. For a document, SPLADE asks: which vocabulary words should represent this text, and how strongly? A regularizer pushes most weights to exactly zero, so the vector stays sparse."
     },
     {
@@ -214,23 +225,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "para",
-      "start": 168.359,
-      "end": 168.601
+      "start": 190.927,
+      "end": 191.169
     },
     {
       "id": "s05_k05",
       "scene": "s05",
       "type": "speech",
-      "start": 168.601,
-      "end": 181.793,
+      "start": 191.169,
+      "end": 205.788,
       "text": "Crucially, it can add words that aren't in the text, like \"airfare\" for a document about cheap flights. That's called expansion, and it attacks the vocabulary-mismatch problem head on."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 186.084,
-      "end": 200.64,
+      "start": 207.579,
+      "end": 223.372,
       "text": "Learned sparse vectors have a nice bonus: you can read them. You can see exactly which terms matched and why, which makes debugging much easier. And they run on existing search infrastructure."
     },
     {
@@ -238,31 +249,31 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 200.64,
-      "end": 201.065
+      "start": 223.372,
+      "end": 223.797
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 201.065,
-      "end": 209.253,
+      "start": 223.797,
+      "end": 236.278,
       "text": "Across many domains, ColBERT-style and SPLADE-style models tend to generalize better than single-vector dense retrievers of similar size."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 210.99,
-      "end": 232.825,
+      "start": 238.015,
+      "end": 264.406,
       "text": "And the ideas have spread. Some modern embedding models output dense, sparse and multi-vector representations all at once, so you can mix them. We'll meet one, BGE-M3, in module seven. Late interaction is even used to search scanned documents, matching query tokens against patches of the page image."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 234.524,
-      "end": 257.269,
+      "start": 266.105,
+      "end": 291.783,
       "text": "A common mistake is to think \"sparse\" means outdated keyword search. Learned sparse models are neural models; they just express their output in the coordinates of the vocabulary. In the same way, \"multi-vector\" doesn't automatically mean slow. With compression and a good search engine, it can be practical at scale."
     },
     {
@@ -270,15 +281,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "pause",
-      "start": 257.269,
-      "end": 258.15
+      "start": 291.783,
+      "end": 292.664
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 262.028,
-      "end": 267.032,
+      "start": 296.542,
+      "end": 301.553,
       "text": "Two models, two ways of keeping detail. Let's open both up."
     },
     {
@@ -286,15 +297,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "beat",
-      "start": 267.032,
-      "end": 267.429
+      "start": 301.553,
+      "end": 301.95
     },
     {
       "id": "s09_k03",
       "scene": "s09",
       "type": "speech",
-      "start": 267.429,
-      "end": 302.91,
+      "start": 301.95,
+      "end": 337.319,
       "text": "The first panel runs SPLADE on a single document. The model is a masked language model, the BERT kind, so for every token in the document, it produces a score for every word in its vocabulary: about thirty thousand scores per token. Then the SPLADE recipe: clip the negatives with ReLU, soften with a log, and take the maximum over the document's tokens. What's left is one weight per vocabulary word, and almost all of them are zero."
     },
     {
@@ -302,15 +313,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "para",
-      "start": 302.91,
-      "end": 303.178
+      "start": 337.319,
+      "end": 337.587
     },
     {
       "id": "s09_k05",
       "scene": "s09",
       "type": "speech",
-      "start": 303.178,
-      "end": 313.64,
+      "start": 337.587,
+      "end": 347.762,
       "text": "We print the fifteen heaviest words. Before you look, here's the question. Will they all be words that actually appear in the document?"
     },
     {
@@ -318,23 +329,23 @@
       "scene": "s09",
       "type": "silence",
       "kind": "predict",
-      "start": 313.64,
-      "end": 316.397
+      "start": 347.762,
+      "end": 350.519
     },
     {
       "id": "s09_k07",
       "scene": "s09",
       "type": "speech",
-      "start": 316.397,
-      "end": 338.232,
+      "start": 350.519,
+      "end": 374.054,
       "text": "No. Most of the top words come from the document, but you'll usually spot a few that don't: synonyms and related terms the model decided belong there. That's learned expansion. The document now \"contains\" words a searcher might type, and it still fits in an ordinary inverted index."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 339.706,
-      "end": 363.815,
+      "start": 375.528,
+      "end": 402.421,
       "text": "The second panel is ColBERT, through the PyLate library. The query and the document each become one vector per token. Every query token is compared with every document token, each query token keeps only its best match, and the best matches are added up. That's MaxSim, the whole scoring rule, in two lines."
     },
     {
@@ -342,15 +353,15 @@
       "scene": "s10",
       "type": "silence",
       "kind": "para",
-      "start": 363.815,
-      "end": 364.101
+      "start": 402.421,
+      "end": 402.707
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 364.101,
-      "end": 383.206,
+      "start": 402.707,
+      "end": 423.337,
       "text": "The last line prints which document token each query token matched. It's a small window into why ColBERT handles details well: a query token like a name, a date or a number can find its exact partner, instead of being averaged away."
     },
     {
@@ -358,23 +369,23 @@
       "scene": "s10",
       "type": "silence",
       "kind": "para",
-      "start": 383.206,
-      "end": 383.464
+      "start": 423.337,
+      "end": 423.595
     },
     {
       "id": "s10_k05",
       "scene": "s10",
       "type": "speech",
-      "start": 383.464,
-      "end": 399.84,
+      "start": 423.595,
+      "end": 442.268,
       "text": "The price is storage. Count the rows in that document matrix: one vector per token, instead of one per document. Multiply by a few million documents, and you'll see why ColBERTv2 worked so hard on compression."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 401.158,
-      "end": 424.357,
+      "start": 443.586,
+      "end": 474.05,
       "text": "Let's recap. ColBERT keeps one vector per token and scores with MaxSim: late interaction, between bi-encoders and cross-encoders. SPLADE learns sparse, expandable term weights that work with inverted indexes and can be read by people. Both often generalize better than single-vector retrievers, and modern models combine all three kinds of output."
     }
   ],
@@ -387,37 +398,37 @@
     {
       "type": "section",
       "before": "s03",
-      "start": 42.118,
-      "end": 44.618,
-      "title": "who · wrote · moby",
-      "subtitle": "",
+      "start": 48.624,
+      "end": 51.124,
+      "title": "ColBERT",
+      "subtitle": "Late interaction with MaxSim",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
-      "before": "s06",
-      "start": 182.093,
-      "end": 184.593,
-      "title": "Side by side: a dense",
-      "subtitle": "",
+      "before": "s05",
+      "start": 145.33,
+      "end": 147.83,
+      "title": "SPLADE",
+      "subtitle": "Learned sparse vectors",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
       "before": "s09",
-      "start": 258.45,
-      "end": 260.95,
+      "start": 292.964,
+      "end": 295.464,
       "title": "Hands-on",
-      "subtitle": "",
+      "subtitle": "Open up SPLADE and ColBERT",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 424.657,
-      "end": 437.057
+      "start": 474.35,
+      "end": 486.75
     }
   ]
 }
