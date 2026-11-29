@@ -1,0 +1,433 @@
+1
+00:00:04,682 --> 00:00:08,764
+These two sentences use exactly the same
+words.
+
+2
+00:00:08,764 --> 00:00:13,714
+If you build a sentence vector by
+averaging word vectors,
+
+3
+00:00:13,714 --> 00:00:15,625
+they become identical.
+
+4
+00:00:16,012 --> 00:00:18,592
+Same vector. Very different news.
+
+5
+00:00:18,592 --> 00:00:24,456
+So how do you turn a whole sentence into
+one vector that keeps its meaning?
+
+6
+00:00:25,930 --> 00:00:29,570
+We now have good word vectors. But search,
+
+7
+00:00:29,570 --> 00:00:36,762
+clustering and classification usually work
+with sentences, paragraphs or documents.
+
+8
+00:00:36,762 --> 00:00:43,175
+Today: the main ways people built sentence
+embeddings before Transformers,
+
+9
+00:00:43,175 --> 00:00:50,194
+from simple averages to trained encoders.
+Many of their ideas still matter today.
+
+10
+00:00:54,274 --> 00:00:59,254
+The simplest method: average the word
+vectors. It's fast,
+
+11
+00:00:59,254 --> 00:01:06,245
+and it's a surprisingly strong baseline
+for many tasks. But it has two problems.
+
+12
+00:01:06,245 --> 00:01:10,526
+Word order is lost, as we just saw. And
+frequent,
+
+13
+00:01:10,526 --> 00:01:16,118
+uninformative words like "the" and "is"
+pull the average around.
+
+14
+00:01:16,535 --> 00:01:19,866
+In two thousand seventeen, Sanjeev Arora,
+
+15
+00:01:19,866 --> 00:01:24,740
+Yingyu Liang and Tengyu Ma proposed a
+simple fix called SIF,
+
+16
+00:01:24,740 --> 00:01:27,096
+for smooth inverse frequency.
+
+17
+00:01:27,096 --> 00:01:33,676
+Give each word a weight that's small for
+frequent words and close to one for rare
+
+18
+00:01:33,676 --> 00:01:38,144
+words. Compute the weighted average for
+every sentence.
+
+19
+00:01:38,144 --> 00:01:44,155
+Then remove the single direction that all
+the sentence vectors share most,
+
+20
+00:01:44,155 --> 00:01:49,679
+which mostly carries frequency and generic
+information, not meaning.
+
+21
+00:01:51,306 --> 00:01:57,392
+Their paper was titled "A Simple but
+Tough-to-Beat Baseline for Sentence
+
+22
+00:01:57,392 --> 00:02:03,732
+Embeddings", and it lived up to the name.
+On several similarity benchmarks,
+
+23
+00:02:03,732 --> 00:02:08,043
+it beat far more complex neural models of
+the time.
+
+24
+00:02:13,044 --> 00:02:15,925
+Earlier, in two thousand fourteen,
+
+25
+00:02:15,925 --> 00:02:21,940
+Quoc Le and Tomas Mikolov extended
+word2vec to documents with Paragraph
+
+26
+00:02:21,940 --> 00:02:24,651
+Vector, better known as doc2vec.
+
+27
+00:02:24,651 --> 00:02:28,972
+Every paragraph gets its own ID and its
+own vector,
+
+28
+00:02:28,972 --> 00:02:31,937
+trained alongside the word vectors:
+
+29
+00:02:31,937 --> 00:02:38,969
+the paragraph's vector joins the context
+when predicting words. For a new document,
+
+30
+00:02:38,969 --> 00:02:44,900
+you freeze the word vectors and train a
+fresh paragraph vector for it.
+
+31
+00:02:45,296 --> 00:02:47,693
+doc2vec became very popular.
+
+32
+00:02:47,693 --> 00:02:53,085
+But some of its strongest early results
+were hard to reproduce,
+
+33
+00:02:53,085 --> 00:02:59,676
+and later careful studies found its
+performance depended heavily on settings.
+
+34
+00:03:01,430 --> 00:03:08,281
+Then came encoders trained specifically to
+produce sentence vectors. Skip-Thought,
+
+35
+00:03:08,281 --> 00:03:12,877
+from Ryan Kiros and colleagues in two
+thousand fifteen,
+
+36
+00:03:12,877 --> 00:03:17,807
+applied the skip-gram idea to sentences.
+Encode a sentence,
+
+37
+00:03:17,807 --> 00:03:24,407
+then try to generate the sentences before
+and after it from that single vector.
+
+38
+00:03:24,407 --> 00:03:31,008
+Just like words, sentences that appear in
+similar contexts got similar vectors.
+
+39
+00:03:32,547 --> 00:03:34,797
+In two thousand seventeen,
+
+40
+00:03:34,797 --> 00:03:41,721
+Alexis Conneau and colleagues showed that
+a supervised signal works even better.
+
+41
+00:03:41,721 --> 00:03:44,923
+Their model, InferSent, used an LSTM:
+
+42
+00:03:44,923 --> 00:03:51,674
+a recurrent network that reads a sentence
+word by word while keeping a running
+
+43
+00:03:51,674 --> 00:03:52,280
+memory.
+
+44
+00:03:52,280 --> 00:03:58,857
+Bidirectional means one reader goes left
+to right and another right to left.
+
+45
+00:03:59,258 --> 00:04:04,945
+They trained it on natural language
+inference. Given two sentences,
+
+46
+00:04:04,945 --> 00:04:11,057
+decide whether the first implies the
+second, contradicts it, or neither.
+
+47
+00:04:11,057 --> 00:04:14,877
+Both sentences pass through the same
+encoder,
+
+48
+00:04:14,877 --> 00:04:19,546
+and a small classifier looks at their
+vectors combined.
+
+49
+00:04:19,804 --> 00:04:26,580
+To decide entailment, the encoder has to
+capture meaning: negation, quantities,
+
+50
+00:04:26,580 --> 00:04:33,014
+who did what to whom. And the vectors
+transferred well to many other tasks.
+
+51
+00:04:33,014 --> 00:04:38,332
+Remember this setup, two sentences through
+one shared encoder.
+
+52
+00:04:38,332 --> 00:04:40,991
+It comes back in Sentence-BERT.
+
+53
+00:04:42,579 --> 00:04:44,720
+In two thousand eighteen,
+
+54
+00:04:44,720 --> 00:04:51,315
+Google's Universal Sentence Encoder
+trained on a mix of tasks and came in two
+
+55
+00:04:51,315 --> 00:04:55,341
+versions: a Transformer-based one for
+accuracy,
+
+56
+00:04:55,341 --> 00:04:58,681
+and a deep averaging network for speed.
+
+57
+00:05:00,071 --> 00:05:06,478
+To compare all these models, Conneau and
+Douwe Kiela released SentEval:
+
+58
+00:05:06,478 --> 00:05:13,788
+a toolkit that trains simple classifiers
+on top of frozen sentence vectors across
+
+59
+00:05:13,788 --> 00:05:14,781
+many tasks.
+
+60
+00:05:14,781 --> 00:05:21,911
+It was the standard yardstick until the
+much larger benchmark suites we'll meet
+
+61
+00:05:21,911 --> 00:05:22,711
+later.
+
+62
+00:05:24,941 --> 00:05:26,965
+Now, the common mistake:
+
+63
+00:05:26,965 --> 00:05:32,362
+assuming a sentence embedding captures
+everything about meaning.
+
+64
+00:05:32,362 --> 00:05:38,939
+Many of these models are good at topic and
+paraphrase, and weak at word order,
+
+65
+00:05:38,939 --> 00:05:40,710
+negation and numbers.
+
+66
+00:05:40,710 --> 00:05:47,709
+Even trained encoders can put "the dog bit
+the man" and "the man bit the dog" close
+
+67
+00:05:47,709 --> 00:05:54,202
+together. Always test the distinctions
+your application actually cares about.
+
+68
+00:05:58,183 --> 00:06:01,506
+Two quick experiments: one about
+weighting,
+
+69
+00:06:01,506 --> 00:06:04,520
+and one about what averaging can't see.
+
+70
+00:06:04,966 --> 00:06:08,261
+The first panel is SIF in a few lines.
+
+71
+00:06:08,261 --> 00:06:13,031
+Each word is weighted by a over a plus its
+probability,
+
+72
+00:06:13,031 --> 00:06:16,673
+so frequent words like "the" barely count.
+
+73
+00:06:16,673 --> 00:06:22,744
+Then we find the single direction that all
+the sentence vectors share,
+
+74
+00:06:22,744 --> 00:06:26,213
+and subtract it. On the STS-B benchmark,
+
+75
+00:06:26,213 --> 00:06:33,324
+the notebook compares this with a plain
+average, and SIF usually wins comfortably,
+
+76
+00:06:33,324 --> 00:06:35,492
+for almost no extra work.
+
+77
+00:06:36,958 --> 00:06:42,895
+The second panel brings back our two
+sentences about the dog and the man,
+
+78
+00:06:42,895 --> 00:06:47,043
+plus a negated version. Before running it,
+predict:
+
+79
+00:06:47,043 --> 00:06:51,354
+what cosine will plain averaging give the
+first pair?
+
+80
+00:06:53,698 --> 00:06:59,071
+Exactly one. Same words, same average,
+identical vectors,
+
+81
+00:06:59,071 --> 00:07:07,084
+and SIF gives exactly the same answer. The
+negated sentence will look very close too,
+
+82
+00:07:07,084 --> 00:07:14,908
+because "not" is just one more word in the
+average. Both methods are bags of words.
+
+83
+00:07:15,167 --> 00:07:21,471
+That's the honest summary of this episode
+in a few numbers: strong on topic,
+
+84
+00:07:21,471 --> 00:07:25,535
+blind to structure. Keep this little test
+around.
+
+85
+00:07:25,535 --> 00:07:29,517
+We'll run it again on trained sentence
+encoders,
+
+86
+00:07:29,517 --> 00:07:33,913
+and you may be surprised how often they
+struggle too.
+
+87
+00:07:35,619 --> 00:07:40,683
+Let's recap. Averaging word vectors is a
+strong baseline,
+
+88
+00:07:40,683 --> 00:07:46,902
+especially with SIF weighting. doc2vec
+learns one vector per document.
+
+89
+00:07:46,902 --> 00:07:50,011
+And trained encoders, Skip-Thought,
+
+90
+00:07:50,011 --> 00:07:54,009
+InferSent and the Universal Sentence
+Encoder,
+
+91
+00:07:54,009 --> 00:07:57,030
+learned sentence vectors directly,
+
+92
+00:07:57,030 --> 00:08:02,538
+with InferSent showing the power of
+supervised sentence pairs.

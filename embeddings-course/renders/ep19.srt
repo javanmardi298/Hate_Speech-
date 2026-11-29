@@ -1,0 +1,423 @@
+1
+00:00:04,517 --> 00:00:10,861
+Hide one word and ask a model to guess it
+from both sides. "The chef tasted the...
+
+2
+00:00:10,861 --> 00:00:13,182
+blank... and added more salt."
+
+3
+00:00:13,548 --> 00:00:19,357
+Soup? Sauce? To answer, the model has to
+understand the whole sentence.
+
+4
+00:00:19,357 --> 00:00:24,021
+Train on billions of puzzles like this,
+and you get BERT.
+
+5
+00:00:25,710 --> 00:00:29,007
+Last time, the Transformer. Today, BERT:
+
+6
+00:00:29,007 --> 00:00:35,436
+the encoder that shaped NLP from two
+thousand eighteen on. How it was trained,
+
+7
+00:00:35,436 --> 00:00:39,474
+what its embeddings look like, which ones
+to use,
+
+8
+00:00:39,474 --> 00:00:43,678
+and what researchers found when they
+looked inside.
+
+9
+00:00:47,701 --> 00:00:51,892
+BERT, from Jacob Devlin and colleagues at
+Google,
+
+10
+00:00:51,892 --> 00:00:57,622
+stands for Bidirectional Encoder
+Representations from Transformers.
+
+11
+00:00:57,622 --> 00:01:00,530
+It was pre-trained with two tasks.
+
+12
+00:01:00,988 --> 00:01:08,362
+The main one is masked language modeling.
+Pick about fifteen percent of the tokens.
+
+13
+00:01:08,362 --> 00:01:14,581
+Most are replaced with a special mask
+token, some with a random token,
+
+14
+00:01:14,581 --> 00:01:20,445
+and some are left unchanged. The model
+must recover the originals,
+
+15
+00:01:20,445 --> 00:01:23,821
+using context from both sides at once.
+
+16
+00:01:24,108 --> 00:01:30,252
+The second task was next-sentence
+prediction: given two segments of text,
+
+17
+00:01:30,252 --> 00:01:36,816
+decide whether the second really followed
+the first. Later work, like RoBERTa,
+
+18
+00:01:36,816 --> 00:01:39,930
+found this second task wasn't needed.
+
+19
+00:01:41,344 --> 00:01:43,890
+BERT came in two sizes. Base,
+
+20
+00:01:43,890 --> 00:01:50,210
+with twelve layers and vectors of seven
+hundred and sixty-eight numbers.
+
+21
+00:01:50,210 --> 00:01:57,145
+And large, with twenty-four layers and
+vectors of one thousand and twenty-four.
+
+22
+00:01:57,145 --> 00:02:02,324
+Its vocabulary held about thirty thousand
+WordPiece tokens.
+
+23
+00:02:07,359 --> 00:02:13,342
+For each input, BERT gives you a vector
+for every token, at every layer:
+
+24
+00:02:13,342 --> 00:02:19,575
+the input embedding layer plus twelve
+Transformer layers in the base model.
+
+25
+00:02:19,960 --> 00:02:25,072
+At the front of every input sits a special
+token called CLS,
+
+26
+00:02:25,072 --> 00:02:28,650
+short for classification. In pre-training,
+
+27
+00:02:28,650 --> 00:02:33,166
+its top vector was used for next-sentence
+prediction.
+
+28
+00:02:33,166 --> 00:02:37,426
+When BERT is fine-tuned for a
+classification task,
+
+29
+00:02:37,426 --> 00:02:41,857
+that vector is the standard input to the
+classifier.
+
+30
+00:02:41,857 --> 00:02:46,713
+So it's tempting to treat it as "the
+sentence embedding".
+
+31
+00:02:48,156 --> 00:02:53,815
+To get one vector for a word or a
+sentence, you make two choices.
+
+32
+00:02:53,815 --> 00:02:59,126
+Which layer? And how to pool the tokens:
+take the CLS vector,
+
+33
+00:02:59,126 --> 00:03:03,392
+average all the token vectors, or take a
+maximum.
+
+34
+00:03:03,392 --> 00:03:09,400
+For a word split into several pieces, you
+usually average its pieces.
+
+35
+00:03:09,767 --> 00:03:11,715
+For word-level features,
+
+36
+00:03:11,715 --> 00:03:17,964
+the original paper found that combining
+the last four layers worked best on a
+
+37
+00:03:17,964 --> 00:03:23,239
+named-entity task, almost as well as
+fine-tuning the whole model.
+
+38
+00:03:24,591 --> 00:03:30,338
+What do these vectors know? Researchers
+answer with probes: small,
+
+39
+00:03:30,338 --> 00:03:36,434
+simple classifiers trained on frozen
+vectors to predict some property.
+
+40
+00:03:36,434 --> 00:03:38,785
+If a simple probe succeeds,
+
+41
+00:03:38,785 --> 00:03:43,226
+the information is easy to read out of the
+vectors.
+
+42
+00:03:43,644 --> 00:03:50,017
+Ian Tenney and colleagues found that
+BERT's layers roughly follow the classic
+
+43
+00:03:50,017 --> 00:03:55,645
+NLP pipeline: parts of speech in lower
+layers, syntax in the middle,
+
+44
+00:03:55,645 --> 00:04:01,521
+and higher-level relations, like which
+phrases refer to the same thing,
+
+45
+00:04:01,521 --> 00:04:07,066
+further up. The information overlaps a
+lot, but the trend is clear.
+
+46
+00:04:08,570 --> 00:04:13,797
+John Hewitt and Christopher Manning found
+a structural probe:
+
+47
+00:04:13,797 --> 00:04:20,481
+a linear transformation under which
+distances between word vectors approximate
+
+48
+00:04:20,481 --> 00:04:23,909
+distances in the sentence's syntax tree.
+
+49
+00:04:24,271 --> 00:04:25,356
+Anna Rogers,
+
+50
+00:04:25,356 --> 00:04:32,409
+Olga Kovaleva and Anna Rumshisky gathered
+hundreds of findings like these in a
+
+51
+00:04:32,409 --> 00:04:37,383
+survey with a memorable title: "A Primer
+in BERTology".
+
+52
+00:04:40,071 --> 00:04:46,708
+Now the surprise that matters most for
+this series. Take raw BERT vectors,
+
+53
+00:04:46,708 --> 00:04:51,283
+either the CLS vector or the average of
+all tokens,
+
+54
+00:04:51,283 --> 00:04:57,292
+and compare sentences with cosine
+similarity. The results are poor.
+
+55
+00:04:57,292 --> 00:04:59,714
+In the Sentence-BERT paper,
+
+56
+00:04:59,714 --> 00:05:06,530
+both did worse on standard similarity
+benchmarks than simply averaging GloVe
+
+57
+00:05:06,530 --> 00:05:07,330
+vectors.
+
+58
+00:05:07,666 --> 00:05:10,558
+BERT knows a lot about language.
+
+59
+00:05:10,558 --> 00:05:17,157
+But its vector space isn't organized for
+comparing sentences with cosine.
+
+60
+00:05:17,157 --> 00:05:23,755
+Next episode, we'll see why. The geometry
+of contextual space is strange.
+
+61
+00:05:25,292 --> 00:05:31,454
+So here's the common mistake: using the
+CLS vector of a pre-trained BERT,
+
+62
+00:05:31,454 --> 00:05:36,435
+as it is, as a sentence embedding for
+search or similarity.
+
+63
+00:05:36,435 --> 00:05:41,331
+Without further training, it's one of the
+weakest options.
+
+64
+00:05:41,331 --> 00:05:47,493
+It becomes useful after the model is
+trained for the task you care about.
+
+65
+00:05:51,711 --> 00:05:57,721
+Let's put raw BERT to the test it famously
+struggles with: sentence similarity.
+
+66
+00:05:58,120 --> 00:06:04,775
+The first panel turns a batch of sentences
+into one vector each, in two ways.
+
+67
+00:06:04,775 --> 00:06:10,048
+The "cls" option takes the vector of the
+special first token.
+
+68
+00:06:10,048 --> 00:06:14,283
+The "mean" option averages all the token
+vectors,
+
+69
+00:06:14,283 --> 00:06:19,037
+using the attention mask so that padding
+doesn't count.
+
+70
+00:06:19,037 --> 00:06:25,865
+That mask line is easy to forget, and
+forgetting it quietly hurts your results.
+
+71
+00:06:27,466 --> 00:06:32,526
+The second panel runs both options on the
+STS-B test set:
+
+72
+00:06:32,526 --> 00:06:38,474
+about fourteen hundred sentence pairs with
+human similarity scores.
+
+73
+00:06:38,474 --> 00:06:41,670
+For each pair we compute the cosine,
+
+74
+00:06:41,670 --> 00:06:46,641
+and then the Spearman correlation with the
+human scores.
+
+75
+00:06:46,868 --> 00:06:52,719
+Here's the prediction. Which will score
+higher, the CLS token or the mean?
+
+76
+00:06:52,719 --> 00:06:57,780
+And how will either compare with simply
+averaging GloVe vectors?
+
+77
+00:07:00,301 --> 00:07:07,401
+Mean pooling usually beats CLS by a clear
+margin. And in the Sentence-BERT paper,
+
+78
+00:07:07,401 --> 00:07:11,695
+both did worse than plain averaged GloVe
+vectors.
+
+79
+00:07:11,695 --> 00:07:18,006
+A model that understands sentences well
+enough to fill in blanks doesn't
+
+80
+00:07:18,006 --> 00:07:23,265
+automatically produce vectors that compare
+well with cosine.
+
+81
+00:07:23,507 --> 00:07:27,371
+The notebook also runs the probing
+experiment:
+
+82
+00:07:27,371 --> 00:07:33,419
+a simple classifier that reads
+part-of-speech tags off different layers.
+
+83
+00:07:33,419 --> 00:07:38,207
+Try it, and see which layers know the most
+about grammar.
+
+84
+00:07:39,756 --> 00:07:40,798
+Let's recap.
+
+85
+00:07:40,798 --> 00:07:47,314
+BERT was pre-trained with masked language
+modeling on huge amounts of text.
+
+86
+00:07:47,314 --> 00:07:52,787
+It produces a contextual vector for every
+token at every layer.
+
+87
+00:07:52,787 --> 00:07:59,216
+Probes show its layers capture a rough
+pipeline of linguistic information.
+
+88
+00:07:59,216 --> 00:08:03,907
+But raw BERT vectors are poor for sentence
+similarity.

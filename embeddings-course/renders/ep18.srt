@@ -1,0 +1,408 @@
+1
+00:00:04,697 --> 00:00:08,231
+In this sentence, what does "it" refer to?
+The cup.
+
+2
+00:00:08,664 --> 00:00:13,599
+Change one word, "big" to "small", and now
+"it" means the box.
+
+3
+00:00:13,599 --> 00:00:16,147
+To build a good vector for "it",
+
+4
+00:00:16,147 --> 00:00:22,833
+a model has to look at the whole sentence
+and decide what matters. That's attention.
+
+5
+00:00:24,488 --> 00:00:32,212
+Last time, ELMo built contextual vectors
+with LSTMs that read one word at a time.
+
+6
+00:00:32,212 --> 00:00:37,265
+Today: the Transformer, the architecture
+behind BERT,
+
+7
+00:00:37,265 --> 00:00:44,226
+GPT and nearly every modern embedding
+model. We'll focus on one question.
+
+8
+00:00:44,226 --> 00:00:48,803
+How does it turn tokens into contextual
+vectors?
+
+9
+00:00:50,441 --> 00:00:55,187
+Step one is familiar. Split the text into
+subword tokens,
+
+10
+00:00:55,187 --> 00:01:00,016
+and look up a vector for each token in an
+embedding table.
+
+11
+00:01:00,450 --> 00:01:04,446
+But a table lookup knows nothing about
+order.
+
+12
+00:01:04,446 --> 00:01:10,662
+"Dog bites man" and "man bites dog" would
+get the same set of vectors.
+
+13
+00:01:10,662 --> 00:01:16,700
+So the Transformer adds position
+information to each token's vector.
+
+14
+00:01:16,700 --> 00:01:20,962
+The original design used patterns of sine
+waves;
+
+15
+00:01:20,962 --> 00:01:25,136
+many later models learn their position
+signals,
+
+16
+00:01:25,136 --> 00:01:29,309
+or encode the relative distance between
+tokens.
+
+17
+00:01:33,267 --> 00:01:36,998
+Step two is the heart of it:
+self-attention.
+
+18
+00:01:36,998 --> 00:01:42,510
+Each token's vector is projected into
+three new vectors. A query:
+
+19
+00:01:42,510 --> 00:01:47,683
+what am I looking for? A key: what do I
+contain? And a value:
+
+20
+00:01:47,683 --> 00:01:52,347
+what will I contribute if someone pays
+attention to me?
+
+21
+00:01:52,775 --> 00:01:54,942
+To update the token "it",
+
+22
+00:01:54,942 --> 00:02:00,491
+take its query and compute a dot product
+with every token's key.
+
+23
+00:02:00,491 --> 00:02:04,305
+Those scores say how relevant each token
+is.
+
+24
+00:02:04,305 --> 00:02:08,900
+A softmax turns them into weights that add
+up to one.
+
+25
+00:02:08,900 --> 00:02:13,321
+Then "it" becomes a weighted mix of all
+the values.
+
+26
+00:02:14,714 --> 00:02:20,672
+Here's the whole thing in one line. Dot
+products of queries with keys.
+
+27
+00:02:20,672 --> 00:02:27,650
+Divide by the square root of the vector
+size, so the numbers don't grow too large.
+
+28
+00:02:27,650 --> 00:02:31,395
+A softmax. And a weighted sum of the
+values.
+
+29
+00:02:31,798 --> 00:02:37,442
+Notice the familiar tool: the dot product,
+as a measure of match.
+
+30
+00:02:37,442 --> 00:02:41,176
+The same idea we've used since episode
+two,
+
+31
+00:02:41,176 --> 00:02:45,692
+now deciding what each word should pay
+attention to.
+
+32
+00:02:48,173 --> 00:02:54,001
+And this is done several times in
+parallel, with different projections.
+
+33
+00:02:54,001 --> 00:03:00,896
+Each copy is called a head. One head might
+link pronouns to the nouns they refer to;
+
+34
+00:03:00,896 --> 00:03:06,560
+another might focus on neighboring words.
+Their outputs are combined.
+
+35
+00:03:10,736 --> 00:03:12,049
+After attention,
+
+36
+00:03:12,049 --> 00:03:18,202
+each token's vector passes through a small
+feed-forward network on its own.
+
+37
+00:03:18,202 --> 00:03:23,699
+Both steps add their result back onto the
+vector they started from.
+
+38
+00:03:23,699 --> 00:03:26,653
+That's called a residual connection,
+
+39
+00:03:26,653 --> 00:03:31,001
+and it keeps information flowing through
+many layers.
+
+40
+00:03:31,355 --> 00:03:38,056
+That's one layer. Stack twelve, or
+twenty-four, or many more. At every layer,
+
+41
+00:03:38,056 --> 00:03:42,755
+every token can look at every other token.
+By the top,
+
+42
+00:03:42,755 --> 00:03:46,846
+each token's vector reflects its whole
+context.
+
+43
+00:03:46,846 --> 00:03:51,545
+Those top-layer vectors are the contextual
+embeddings.
+
+44
+00:03:53,201 --> 00:03:58,229
+There's one important variation. In an
+encoder, like BERT,
+
+45
+00:03:58,229 --> 00:04:04,383
+every token can attend to every other
+token, to its left and its right.
+
+46
+00:04:04,383 --> 00:04:10,885
+In a decoder, like GPT, each token can
+only attend to the tokens before it,
+
+47
+00:04:10,885 --> 00:04:14,872
+because it's trained to predict the next
+word.
+
+48
+00:04:15,307 --> 00:04:18,944
+That difference will matter in module
+seven,
+
+49
+00:04:18,944 --> 00:04:23,407
+when people turn decoder models into
+embedding models.
+
+50
+00:04:23,678 --> 00:04:30,658
+Why did Transformers replace LSTMs? All
+tokens are processed at the same time,
+
+51
+00:04:30,658 --> 00:04:37,459
+which suits modern hardware. And any two
+words can connect in a single step,
+
+52
+00:04:37,459 --> 00:04:39,875
+however far apart they are.
+
+53
+00:04:41,511 --> 00:04:47,997
+A common mistake is to read attention
+weights as the explanation of a model's
+
+54
+00:04:47,997 --> 00:04:54,314
+decision. They show where information was
+mixed, in one layer and one head.
+
+55
+00:04:54,314 --> 00:04:59,620
+Researchers have debated how far attention
+can explain a model,
+
+56
+00:04:59,620 --> 00:05:05,853
+and the cautious conclusion is: treat
+attention maps as hints, not proofs.
+
+57
+00:05:10,739 --> 00:05:15,282
+Self-attention looks intimidating on
+paper. In code,
+
+58
+00:05:15,282 --> 00:05:17,903
+it's about ten lines of numpy.
+
+59
+00:05:18,313 --> 00:05:24,684
+We take six tokens, and give each one a
+random vector of sixteen numbers.
+
+60
+00:05:24,684 --> 00:05:30,532
+In a real model these come from the
+embedding table plus positions,
+
+61
+00:05:30,532 --> 00:05:34,983
+but random numbers are enough to see the
+mechanics.
+
+62
+00:05:34,983 --> 00:05:41,703
+Three small random matrices turn every
+token into a query, a key and a value.
+
+63
+00:05:41,983 --> 00:05:43,799
+Then the heart of it.
+
+64
+00:05:43,799 --> 00:05:48,813
+Every query is compared with every key
+using dot products,
+
+65
+00:05:48,813 --> 00:05:52,444
+scaled by the square root of the key size.
+
+66
+00:05:52,444 --> 00:05:57,372
+A softmax turns each row into weights that
+add up to one.
+
+67
+00:05:57,372 --> 00:06:01,521
+And each output is a weighted mix of the
+values.
+
+68
+00:06:01,521 --> 00:06:07,919
+That's the Grid you've seen all episode,
+as a six-by-six table of numbers.
+
+69
+00:06:08,204 --> 00:06:09,616
+Print the weights,
+
+70
+00:06:09,616 --> 00:06:15,106
+and you'll see each row spreading its
+attention across the six tokens.
+
+71
+00:06:15,106 --> 00:06:19,184
+With random matrices, the pattern means
+nothing yet.
+
+72
+00:06:19,184 --> 00:06:22,870
+Training is what teaches "it" to look at
+"cup".
+
+73
+00:06:24,467 --> 00:06:29,174
+The second panel adds the causal mask.
+Before running it,
+
+74
+00:06:29,174 --> 00:06:32,972
+predict which part of the table turns to
+zero.
+
+75
+00:06:35,388 --> 00:06:41,565
+Everything above the diagonal. The first
+token can only attend to itself,
+
+76
+00:06:41,565 --> 00:06:44,864
+the second to the first two, and so on.
+
+77
+00:06:44,864 --> 00:06:51,887
+That one line is the difference between an
+encoder, which reads in both directions,
+
+78
+00:06:51,887 --> 00:06:58,402
+and a decoder, which only looks back. Hold
+on to it: in episode twenty-seven,
+
+79
+00:06:58,402 --> 00:07:05,340
+this mask becomes the central problem when
+we turn decoders into embedding models.
+
+80
+00:07:07,131 --> 00:07:08,250
+Let's recap.
+
+81
+00:07:08,250 --> 00:07:15,245
+Transformers start from subword token
+embeddings plus position information.
+
+82
+00:07:15,245 --> 00:07:22,892
+Self-attention lets each token rebuild its
+vector as a weighted mix of all tokens,
+
+83
+00:07:22,892 --> 00:07:29,793
+using query–key dot products. Stacking
+layers produces contextual vectors.
+
+84
+00:07:29,793 --> 00:07:34,363
+Encoders look both ways; decoders look
+only back.

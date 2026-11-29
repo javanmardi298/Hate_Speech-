@@ -1,0 +1,409 @@
+1
+00:00:04,741 --> 00:00:10,362
+In episode fourteen, "bank" was stuck
+between two meanings. Now watch.
+
+2
+00:00:10,362 --> 00:00:15,020
+In these two sentences, "bank" gets two
+different vectors,
+
+3
+00:00:15,020 --> 00:00:18,634
+computed on the fly from the words around
+it.
+
+4
+00:00:19,050 --> 00:00:21,288
+That's a contextual embedding.
+
+5
+00:00:22,683 --> 00:00:27,365
+Today: the shift from static embeddings to
+contextual ones,
+
+6
+00:00:27,365 --> 00:00:32,840
+through the model that made it famous in
+two thousand eighteen. ELMo.
+
+7
+00:00:36,687 --> 00:00:41,828
+Every embedding so far was a lookup table:
+one row per word,
+
+8
+00:00:41,828 --> 00:00:44,485
+the same no matter the context.
+
+9
+00:00:44,485 --> 00:00:48,341
+A contextual embedding is a function
+instead.
+
+10
+00:00:48,341 --> 00:00:55,196
+It takes the whole sentence and returns a
+vector for each word in it. Same word,
+
+11
+00:00:55,196 --> 00:00:58,366
+different sentence, different vector.
+
+12
+00:00:58,743 --> 00:01:04,719
+A year earlier, a model called CoVe had
+shown the idea could work,
+
+13
+00:01:04,719 --> 00:01:09,155
+using vectors from a machine-translation
+encoder.
+
+14
+00:01:09,155 --> 00:01:12,505
+ELMo turned it into a general recipe.
+
+15
+00:01:16,451 --> 00:01:22,438
+ELMo, from Matthew Peters and colleagues
+at the Allen Institute for AI,
+
+16
+00:01:22,438 --> 00:01:26,064
+stands for Embeddings from Language
+Models.
+
+17
+00:01:26,064 --> 00:01:31,714
+Its core is a language model trained on a
+large collection of text,
+
+18
+00:01:31,714 --> 00:01:33,653
+but in both directions.
+
+19
+00:01:34,085 --> 00:01:40,169
+One LSTM reads the sentence left to right,
+predicting each next word.
+
+20
+00:01:40,169 --> 00:01:47,223
+Another reads right to left, predicting
+each previous word. Each has two layers.
+
+21
+00:01:47,223 --> 00:01:51,632
+And at the bottom, instead of a word
+lookup table,
+
+22
+00:01:51,632 --> 00:01:57,452
+ELMo builds each token's first
+representation from its characters,
+
+23
+00:01:57,452 --> 00:02:00,097
+so there are no unknown words.
+
+24
+00:02:01,885 --> 00:02:08,387
+So for every word in a sentence, ELMo
+gives you not one vector, but a stack.
+
+25
+00:02:08,387 --> 00:02:13,092
+The character-based one, plus one from
+each LSTM layer,
+
+26
+00:02:13,092 --> 00:02:17,541
+each combining the forward and the
+backward reading.
+
+27
+00:02:17,882 --> 00:02:23,319
+Which one should you use? ELMo's answer:
+let the task decide.
+
+28
+00:02:23,319 --> 00:02:28,935
+Each downstream task learns its own
+weighted mix of the layers,
+
+29
+00:02:28,935 --> 00:02:30,896
+plus an overall scale.
+
+30
+00:02:32,339 --> 00:02:36,139
+The authors probed what each layer
+captures.
+
+31
+00:02:36,139 --> 00:02:41,752
+The lower LSTM layer was better for
+syntax, like parts of speech.
+
+32
+00:02:41,752 --> 00:02:44,947
+The top layer was better for meaning,
+
+33
+00:02:44,947 --> 00:02:49,178
+like telling which sense of a word is
+being used.
+
+34
+00:02:51,905 --> 00:02:58,909
+Adding ELMo vectors to existing models
+improved results across a wide range of
+
+35
+00:02:58,909 --> 00:03:03,848
+tasks at once: answering questions,
+textual entailment,
+
+36
+00:03:03,848 --> 00:03:10,762
+labeling semantic roles, resolving
+coreference, finding names, and sentiment.
+
+37
+00:03:10,762 --> 00:03:17,497
+It made a convincing case that you should
+pre-train a language model first,
+
+38
+00:03:17,497 --> 00:03:21,089
+then reuse its internal representations.
+
+39
+00:03:21,505 --> 00:03:27,682
+Around the same time, ULMFiT, from Jeremy
+Howard and Sebastian Ruder,
+
+40
+00:03:27,682 --> 00:03:35,113
+showed a related idea: fine-tune the whole
+pre-trained language model on your task.
+
+41
+00:03:36,725 --> 00:03:38,804
+That two-stage pattern,
+
+42
+00:03:38,804 --> 00:03:44,858
+pre-train on lots of raw text and then
+reuse it for specific tasks,
+
+43
+00:03:44,858 --> 00:03:50,010
+is the foundation of everything that
+followed: BERT, GPT,
+
+44
+00:03:50,010 --> 00:03:52,540
+and modern embedding models.
+
+45
+00:03:54,129 --> 00:04:00,979
+A common mistake: assuming that because
+ELMo gives great word vectors in context,
+
+46
+00:04:00,979 --> 00:04:06,221
+averaging them gives a great sentence
+vector. Not necessarily.
+
+47
+00:04:06,221 --> 00:04:12,056
+These models were trained to predict
+words, not to compare sentences.
+
+48
+00:04:12,056 --> 00:04:17,722
+We'll meet this problem again with BERT,
+and see how it was solved.
+
+49
+00:04:22,815 --> 00:04:28,953
+Let's watch one word get two meanings.
+ELMo itself is rarely used today,
+
+50
+00:04:28,953 --> 00:04:33,130
+so we'll borrow a newer contextual
+encoder, BERT,
+
+51
+00:04:33,130 --> 00:04:37,051
+which we'll meet properly in episode
+nineteen.
+
+52
+00:04:37,051 --> 00:04:43,188
+For this experiment it plays the same
+role: it reads the whole sentence,
+
+53
+00:04:43,188 --> 00:04:48,303
+and gives every word a vector that depends
+on its neighbors.
+
+54
+00:04:48,699 --> 00:04:54,785
+The first panel loads BERT and defines one
+helper function. It takes a sentence,
+
+55
+00:04:54,785 --> 00:05:01,251
+runs it through the model, and returns the
+vector at the position of the word "bank".
+
+56
+00:05:01,251 --> 00:05:05,815
+Notice the line with "no_grad": we're not
+training anything,
+
+57
+00:05:05,815 --> 00:05:08,250
+only reading the model's output.
+
+58
+00:05:08,250 --> 00:05:11,977
+And notice that we find the word by its
+token ID.
+
+59
+00:05:11,977 --> 00:05:15,705
+That works here because "bank" is a single
+token.
+
+60
+00:05:15,705 --> 00:05:22,095
+A longer word might be split into several
+pieces, and then you'd average the pieces.
+
+61
+00:05:23,432 --> 00:05:28,790
+The second panel feeds in twenty
+sentences. Ten use the river sense,
+
+62
+00:05:28,790 --> 00:05:34,228
+like "the boat drifted toward the bank",
+and ten use the money sense,
+
+63
+00:05:34,228 --> 00:05:39,665
+like "she opened an account at the bank".
+The sentences are shuffled,
+
+64
+00:05:39,665 --> 00:05:45,732
+and the model never sees our labels. We
+get twenty vectors for the same word,
+
+65
+00:05:45,732 --> 00:05:49,357
+and ask k-means to split them into two
+groups.
+
+66
+00:05:49,815 --> 00:05:53,647
+Prediction: will the two clusters match
+the two meanings?
+
+67
+00:05:56,250 --> 00:06:03,121
+With sentences this clear, they usually
+match perfectly, or nearly. One spelling,
+
+68
+00:06:03,121 --> 00:06:06,853
+two neighborhoods, found without any
+labels.
+
+69
+00:06:06,853 --> 00:06:11,264
+That's exactly what a single static vector
+can't do.
+
+70
+00:06:11,495 --> 00:06:17,579
+The last two lines are there for contrast:
+the one GloVe vector for "bank",
+
+71
+00:06:17,579 --> 00:06:23,339
+compared with "river" and with "money".
+Expect it to lean toward money,
+
+72
+00:06:23,339 --> 00:06:29,910
+since that sense dominates news text, with
+the river sense pulled in only weakly.
+
+73
+00:06:29,910 --> 00:06:33,398
+One point on the map, forced to
+compromise.
+
+74
+00:06:33,621 --> 00:06:39,003
+Two experiments to try next. First, write
+a few ambiguous sentences,
+
+75
+00:06:39,003 --> 00:06:45,334
+like "they sat by the bank all afternoon",
+and see which cluster each one joins.
+
+76
+00:06:45,334 --> 00:06:50,795
+Second, take the vectors from a middle
+layer instead of the last one;
+
+77
+00:06:50,795 --> 00:06:53,565
+the notebook has a switch for that.
+
+78
+00:06:53,565 --> 00:06:59,263
+Middle layers often separate word senses
+differently from the top layer,
+
+79
+00:06:59,263 --> 00:07:03,220
+which echoes the layer findings from this
+episode,
+
+80
+00:07:03,220 --> 00:07:06,940
+and hints at what's coming in episode
+nineteen.
+
+81
+00:07:08,695 --> 00:07:16,019
+Let's recap. Contextual embeddings compute
+a vector for every occurrence of a word,
+
+82
+00:07:16,019 --> 00:07:17,608
+from its sentence.
+
+83
+00:07:17,608 --> 00:07:24,667
+ELMo did it with forward and backward LSTM
+language models and character inputs,
+
+84
+00:07:24,667 --> 00:07:30,491
+and let each task mix its layers. Lower
+layers lean toward syntax,
+
+85
+00:07:30,491 --> 00:07:33,050
+higher layers toward meaning.

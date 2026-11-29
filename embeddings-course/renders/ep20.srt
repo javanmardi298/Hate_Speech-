@@ -1,0 +1,437 @@
+1
+00:00:04,556 --> 00:00:11,321
+Take two completely unrelated sentences,
+run them through a pre-trained BERT,
+
+2
+00:00:11,321 --> 00:00:17,998
+and compare their vectors. The cosine
+similarity is often surprisingly high.
+
+3
+00:00:18,393 --> 00:00:23,268
+Almost every vector points in roughly the
+same direction. Why?
+
+4
+00:00:24,771 --> 00:00:31,328
+Last time, we learned that raw BERT
+vectors are poor for sentence similarity.
+
+5
+00:00:31,328 --> 00:00:37,969
+Today we find out why: the geometry of
+contextual embedding space is lopsided.
+
+6
+00:00:37,969 --> 00:00:39,928
+It's called anisotropy.
+
+7
+00:00:39,928 --> 00:00:46,314
+And we'll look at the fixes that came
+before a better kind of training took
+
+8
+00:00:46,314 --> 00:00:47,114
+over.
+
+9
+00:00:50,630 --> 00:00:54,780
+"Isotropic" means the same in every
+direction.
+
+10
+00:00:54,780 --> 00:01:00,374
+An isotropic set of vectors is spread
+evenly around the space.
+
+11
+00:01:00,374 --> 00:01:06,780
+"Anisotropic" means the opposite: the
+vectors crowd into a narrow cone.
+
+12
+00:01:07,214 --> 00:01:14,363
+In two thousand nineteen, Kawin Ethayarajh
+measured this in contextual models: ELMo,
+
+13
+00:01:14,363 --> 00:01:20,660
+BERT and GPT-2. Representations of
+randomly chosen words were, on average,
+
+14
+00:01:20,660 --> 00:01:25,000
+far more similar to each other than they
+should be,
+
+15
+00:01:25,000 --> 00:01:29,171
+and the effect grew stronger in the upper
+layers.
+
+16
+00:01:29,171 --> 00:01:34,106
+He also found that upper layers are more
+context-specific:
+
+17
+00:01:34,106 --> 00:01:40,319
+the same word's vectors vary more from
+sentence to sentence as you go up.
+
+18
+00:01:41,920 --> 00:01:46,882
+Why is that a problem? Cosine similarity
+measures angles.
+
+19
+00:01:46,882 --> 00:01:52,801
+If all vectors are crammed into a narrow
+cone, all angles are small,
+
+20
+00:01:52,801 --> 00:01:54,977
+and all cosines are high.
+
+21
+00:01:54,977 --> 00:02:01,418
+The differences that carry meaning become
+tiny compared with the direction
+
+22
+00:02:01,418 --> 00:02:02,985
+everything shares.
+
+23
+00:02:05,505 --> 00:02:10,334
+Several causes have been proposed. One is
+word frequency.
+
+24
+00:02:10,334 --> 00:02:15,332
+When a model is trained with a softmax
+over the vocabulary,
+
+25
+00:02:15,332 --> 00:02:21,431
+how a token's vector gets pushed depends
+strongly on how frequent it is,
+
+26
+00:02:21,431 --> 00:02:25,159
+and rare tokens drift in a shared
+direction.
+
+27
+00:02:25,159 --> 00:02:30,665
+Jun Gao and colleagues called this
+"representation degeneration".
+
+28
+00:02:31,038 --> 00:02:35,191
+Even static word vectors show a version of
+this.
+
+29
+00:02:35,191 --> 00:02:42,458
+Jiaqi Mu and Pramod Viswanath found that a
+few dominant directions are shared by all
+
+30
+00:02:42,458 --> 00:02:48,427
+words and mostly encode frequency. Their
+fix was refreshingly simple:
+
+31
+00:02:48,427 --> 00:02:54,570
+subtract the mean vector, then remove the
+top few principal directions.
+
+32
+00:02:54,570 --> 00:02:57,425
+They called it "all-but-the-top".
+
+33
+00:03:01,379 --> 00:03:07,725
+For BERT, two post-processing fixes stood
+out. In two thousand twenty,
+
+34
+00:03:07,725 --> 00:03:11,623
+Bohan Li and colleagues proposed
+BERT-flow.
+
+35
+00:03:11,623 --> 00:03:17,606
+It learns an invertible transformation,
+called a normalizing flow,
+
+36
+00:03:17,606 --> 00:03:24,950
+that maps BERT's sentence vectors onto a
+nicely spread-out Gaussian distribution,
+
+37
+00:03:24,950 --> 00:03:27,216
+without any labeled data.
+
+38
+00:03:27,605 --> 00:03:30,081
+Then in two thousand twenty-one,
+
+39
+00:03:30,081 --> 00:03:35,961
+Jianlin Su and colleagues showed that a
+much simpler method works as well or
+
+40
+00:03:35,961 --> 00:03:37,354
+better: whitening.
+
+41
+00:03:38,878 --> 00:03:42,385
+Whitening is a classic statistics trick.
+
+42
+00:03:42,385 --> 00:03:46,417
+Subtract the mean of all the sentence
+vectors.
+
+43
+00:03:46,417 --> 00:03:50,362
+Rotate to their main directions of
+variation.
+
+44
+00:03:50,362 --> 00:03:56,323
+Then rescale every direction to have the
+same spread. The stretched,
+
+45
+00:03:56,323 --> 00:04:01,145
+off-center cloud becomes a round ball
+centered at zero.
+
+46
+00:04:01,490 --> 00:04:05,788
+As a bonus, you can keep only the
+strongest directions,
+
+47
+00:04:05,788 --> 00:04:08,680
+which also makes the vectors shorter.
+
+48
+00:04:08,948 --> 00:04:10,359
+After whitening,
+
+49
+00:04:10,359 --> 00:04:16,532
+cosine similarities between raw BERT
+sentence vectors became much more
+
+50
+00:04:16,532 --> 00:04:19,706
+meaningful on similarity benchmarks.
+
+51
+00:04:22,204 --> 00:04:28,861
+These fixes helped, and they're still
+useful tricks. But they treat the symptom.
+
+52
+00:04:28,861 --> 00:04:33,188
+The space was never trained for comparing
+sentences.
+
+53
+00:04:33,188 --> 00:04:38,764
+The real leap came from training the space
+directly for similarity.
+
+54
+00:04:38,764 --> 00:04:42,009
+And as we'll see in episode twenty-two,
+
+55
+00:04:42,009 --> 00:04:47,168
+the best training objective fixes
+anisotropy as a side effect:
+
+56
+00:04:47,168 --> 00:04:50,497
+it explicitly spreads the vectors apart.
+
+57
+00:04:50,852 --> 00:04:54,484
+The problem hasn't gone away, by the way.
+
+58
+00:04:54,484 --> 00:05:01,482
+Recent surveys note that large decoder
+language models show the same anisotropy
+
+59
+00:05:01,482 --> 00:05:04,139
+in their native vector spaces.
+
+60
+00:05:05,516 --> 00:05:11,936
+A common mistake is to judge an embedding
+model by its absolute cosine values.
+
+61
+00:05:11,936 --> 00:05:17,862
+A cosine of zero point eight might mean
+"nearly identical" in one model,
+
+62
+00:05:17,862 --> 00:05:22,471
+and "unrelated" in another. What matters
+is the ranking:
+
+63
+00:05:22,471 --> 00:05:29,220
+does the similar pair score higher than
+the unrelated one? If you need thresholds,
+
+64
+00:05:29,220 --> 00:05:32,594
+calibrate them separately for each model.
+
+65
+00:05:37,740 --> 00:05:40,675
+Let's measure the cone, and then flatten
+it.
+
+66
+00:05:41,090 --> 00:05:47,725
+The first panel takes two thousand random
+sentences, embeds them with the raw,
+
+67
+00:05:47,725 --> 00:05:51,042
+mean-pooled BERT from episode nineteen,
+
+68
+00:05:51,042 --> 00:05:55,465
+and computes the cosine for a thousand
+random pairs.
+
+69
+00:05:55,465 --> 00:05:59,803
+These sentences have nothing to do with
+each other.
+
+70
+00:06:00,016 --> 00:06:03,116
+So what should the average cosine be?
+
+71
+00:06:03,116 --> 00:06:09,398
+For truly unrelated directions in seven
+hundred and sixty-eight dimensions,
+
+72
+00:06:09,398 --> 00:06:12,833
+close to zero. Now guess what BERT gives.
+
+73
+00:06:15,256 --> 00:06:21,438
+Something far higher. Unrelated sentences
+look substantially similar,
+
+74
+00:06:21,438 --> 00:06:28,606
+because almost every vector points into
+the same narrow cone. That's anisotropy,
+
+75
+00:06:28,606 --> 00:06:30,667
+measured in four lines.
+
+76
+00:06:32,055 --> 00:06:36,744
+The second panel applies whitening.
+Subtract the mean,
+
+77
+00:06:36,744 --> 00:06:41,868
+which removes the shared direction
+everything points along.
+
+78
+00:06:41,868 --> 00:06:47,079
+Then compute the covariance, rotate onto
+its principal axes,
+
+79
+00:06:47,079 --> 00:06:51,247
+and rescale each axis so it has the same
+spread.
+
+80
+00:06:51,247 --> 00:06:57,847
+Keep the first two hundred and fifty-six
+axes, normalize, and measure again.
+
+81
+00:06:58,068 --> 00:07:03,207
+The average cosine for random pairs should
+now sit near zero.
+
+82
+00:07:03,207 --> 00:07:05,734
+The space has been spread out,
+
+83
+00:07:05,734 --> 00:07:12,474
+and in the notebook you'll see the STS-B
+correlation improve too, often clearly.
+
+84
+00:07:12,753 --> 00:07:17,575
+Two cautions. Whitening is fit on a sample
+of your data,
+
+85
+00:07:17,575 --> 00:07:23,085
+so if the sample is small or
+unrepresentative, the fix can hurt.
+
+86
+00:07:23,085 --> 00:07:28,423
+And it treats the symptom. As we'll see in
+episode twenty-two,
+
+87
+00:07:28,423 --> 00:07:35,311
+contrastive training spreads the vectors
+apart by design. Try both, and compare.
+
+88
+00:07:37,016 --> 00:07:41,409
+Let's recap. Contextual embeddings are
+anisotropic:
+
+89
+00:07:41,409 --> 00:07:47,094
+they crowd into a narrow cone, so cosines
+are high for everything.
+
+90
+00:07:47,094 --> 00:07:53,555
+Frequency effects are one key cause.
+Post-processing, like all-but-the-top,
+
+91
+00:07:53,555 --> 00:07:59,843
+BERT-flow and whitening, spreads the
+vectors out and improves similarity.
+
+92
+00:07:59,843 --> 00:08:06,045
+But the lasting solution was to train the
+space for similarity directly.
