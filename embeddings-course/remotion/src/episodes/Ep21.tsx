@@ -93,11 +93,12 @@ const S07 = custom((f, at) => (
     <div style={{ position: "absolute", left: 260, top: 560, padding: "26px 40px", borderRadius: 18, border: `4px solid ${C.primary}`, fontSize: size.label + 2, color: C.text, opacity: fade(f, at("multilingual student"), 15) }}>multilingual student</div>
     {["The cat sleeps.", "Die Katze schläft."].map((s, i) => <div key={s} style={{ position: "absolute", left: 900, top: 520 + i * 90, fontSize: size.label, color: i ? C.tertiary : C.text, opacity: fade(f, at("for its translations") - 20 + i * 15, 15) }}>{s}</div>)}
     <div style={{ position: "absolute", left: 1450, top: 260, width: 24, height: 24, borderRadius: 12, background: C.secondary, opacity: fade(f, at("reproduce the English teacher's vector"), 15) }} />
+    <div style={{ position: "absolute", left: 1350, top: 300, width: 224, textAlign: "center", fontSize: size.minText, color: C.muted, opacity: fade(f, at("reproduce the English teacher's vector"), 15) }}>teacher's vector</div>
     <svg width={size.width} height={size.height} style={{ position: "absolute" }}>{[0, 1].map((i) => <line key={i} x1={1250} y1={545 + i * 90} x2={lerp(1250, 1460, progress(f, at("land in the same place"), 30))} y2={lerp(545 + i * 90, 272, progress(f, at("land in the same place"), 30))} stroke={i ? C.tertiary : C.primary} strokeWidth={4} />)}</svg>
   </div>
 ));
 
-const S08 = pipeline([{ text: "millions of documents", at: 0, color: C.muted }, { text: "bi-encoder → top 100", at: "quickly pulls the top hundred" }, { text: "cross-encoder → top 10", at: "carefully re-ranks", color: C.secondary }], { notes: [{ text: "Bi-encoder for recall. Cross-encoder for precision.", at: "In practice, you combine them", color: "primary", size: size.label + 6 }] });
+const S08 = pipeline([{ text: "all documents", at: 0, color: C.muted }, { text: "bi-encoder → 100", at: "quickly pulls the top hundred" }, { text: "cross-encoder → 10", at: "carefully re-ranks", color: C.secondary }], { notes: [{ text: "Bi-encoder for recall. Cross-encoder for precision.", at: "In practice, you combine them", color: "primary", size: size.label + 6 }] });
 
 export const ep21: EpisodeDefinition = {
   scenes: { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06, s07: S07, s08: S08 },
