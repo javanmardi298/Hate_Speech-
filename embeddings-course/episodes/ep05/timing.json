@@ -1,105 +1,116 @@
 {
   "episode": 5,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1005,
-  "total_sec": 453.644,
-  "speech_sec": 383.926,
+  "total_sec": 468.143,
+  "speech_sec": 398.425,
   "words": 844,
-  "wpm": 131.9,
+  "wpm": 127.1,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 27.324,
+      "end": 25.639,
       "lead_in": 1.242
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 27.324,
-      "end": 43.449,
+      "start": 25.639,
+      "end": 43.129,
       "lead_in": 1.269
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 45.949,
-      "end": 85.852,
+      "start": 45.629,
+      "end": 88.383,
       "lead_in": 1.438
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 85.852,
-      "end": 131.054,
+      "start": 90.883,
+      "end": 137.102,
       "lead_in": 1.497
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 131.054,
-      "end": 171.831,
+      "start": 137.102,
+      "end": 177.767,
       "lead_in": 1.244
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 171.831,
-      "end": 191.016,
+      "start": 177.767,
+      "end": 197.587,
       "lead_in": 1.162
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 193.516,
-      "end": 222.477,
+      "start": 197.587,
+      "end": 228.968,
       "lead_in": 1.404
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 222.477,
-      "end": 276.127,
+      "start": 228.968,
+      "end": 287.487,
       "lead_in": 1.29
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 276.127,
-      "end": 303.772,
+      "start": 287.487,
+      "end": 316.728,
       "lead_in": 1.048
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 306.272,
-      "end": 344.921,
+      "start": 319.228,
+      "end": 357.216,
       "lead_in": 1.148
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 344.921,
-      "end": 406.41,
+      "start": 357.216,
+      "end": 417.07,
       "lead_in": 1.237
     },
     {
       "id": "s12",
       "kind": "recap",
-      "start": 406.41,
-      "end": 422.444,
+      "start": 417.07,
+      "end": 436.943,
       "lead_in": 1.178
     },
     {
       "id": "s13",
       "kind": "end_screen",
-      "start": 433.644,
-      "end": 453.644,
+      "start": 448.143,
+      "end": 468.143,
       "lead_in": 20.0
     }
   ],
@@ -109,7 +120,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.742,
-      "end": 12.02,
+      "end": 11.695,
       "text": "Your phone guesses the next word you're going to type. \"I'll see you...\" tomorrow. Soon. Later."
     },
     {
@@ -117,31 +128,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 12.02,
-      "end": 12.468
+      "start": 11.695,
+      "end": 12.143
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 12.468,
-      "end": 27.024,
+      "start": 12.143,
+      "end": 25.339,
       "text": "To guess well, a model has to know that \"tomorrow\" and \"later\" can play the same role in a sentence. And that knowledge, it turns out, is exactly what an embedding is."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 28.593,
-      "end": 43.149,
+      "start": 26.908,
+      "end": 42.829,
       "text": "So far, we've built word vectors by counting and compressing. Today we flip the approach. We let a neural network learn the vectors, just by practicing one task: predicting the next word."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 47.387,
-      "end": 63.308,
+      "start": 47.067,
+      "end": 64.829,
       "text": "A language model assigns probabilities to what comes next. Classic language models did this with counts of short word sequences, called n-grams. How often does \"sat on the mat\" appear, compared with \"sat on the\"?"
     },
     {
@@ -149,23 +160,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 63.308,
-      "end": 63.717
+      "start": 64.829,
+      "end": 65.238
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 63.717,
-      "end": 85.552,
+      "start": 65.238,
+      "end": 88.083,
       "text": "The trouble is generalization. Suppose the training text contained \"the cat sat on the mat\" but never \"the dog sat on the rug\". A count-based model has no idea these are almost the same sentence. To it, every word is still a separate symbol. The one-hot problem, again."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 87.349,
-      "end": 95.082,
+      "start": 92.38,
+      "end": 102.117,
       "text": "In two thousand three, Yoshua Bengio and colleagues proposed a neural probabilistic language model. Here's the idea."
     },
     {
@@ -173,15 +184,15 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 95.082,
-      "end": 95.465
+      "start": 102.117,
+      "end": 102.5
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 95.465,
-      "end": 121.394,
+      "start": 102.5,
+      "end": 127.734,
       "text": "Every word in the vocabulary gets a row in a table: a short vector of, say, sixty or a hundred numbers. To predict the next word, the network looks up the vectors of the previous few words, joins them together, passes them through a hidden layer, and finally gives a score to every word in the vocabulary."
     },
     {
@@ -189,23 +200,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "para",
-      "start": 121.394,
-      "end": 121.656
+      "start": 127.734,
+      "end": 127.996
     },
     {
       "id": "s04_k05",
       "scene": "s04",
       "type": "speech",
-      "start": 121.656,
-      "end": 130.754,
+      "start": 127.996,
+      "end": 136.802,
       "text": "The crucial part: that table of word vectors is not fixed. It's learned, together with the rest of the network."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 132.298,
-      "end": 156.407,
+      "start": 138.346,
+      "end": 162.326,
       "text": "Training works like this. The model predicts. We compare its prediction with the word that actually came next. Then we nudge every number in the network, including the word vectors, a little bit in the direction that would have made the right word more likely. That's gradient descent. Repeat it millions of times."
     },
     {
@@ -213,23 +224,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "pause",
-      "start": 156.407,
-      "end": 157.429
+      "start": 162.326,
+      "end": 163.348
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 157.429,
-      "end": 171.531,
+      "start": 163.348,
+      "end": 177.467,
       "text": "And here's what falls out. Words that appear in similar contexts need to produce similar predictions. The cheapest way for the network to do that is to give them similar vectors."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 172.993,
-      "end": 181.636,
+      "start": 178.929,
+      "end": 187.513,
       "text": "So \"cat\" and \"dog\" drift together. Not because anyone told them to, but because it helps the prediction task."
     },
     {
@@ -237,23 +248,23 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 181.636,
-      "end": 182.073
+      "start": 187.513,
+      "end": 187.95
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 182.073,
-      "end": 190.716,
+      "start": 187.95,
+      "end": 197.287,
       "text": "That's the big idea of this whole module. Embeddings are learned parameters. They're a by-product of a prediction task."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 194.92,
-      "end": 210.841,
+      "start": 198.991,
+      "end": 216.799,
       "text": "There was one big problem: speed. To turn scores into probabilities, the network applies a function called softmax. It makes every score positive and divides by the total, so the probabilities add up to one."
     },
     {
@@ -261,23 +272,23 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 210.841,
-      "end": 211.26
+      "start": 216.799,
+      "end": 217.218
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 211.26,
-      "end": 222.177,
+      "start": 217.218,
+      "end": 228.668,
       "text": "But that means computing a score for every word in the vocabulary, at every single training step. With a hundred thousand words, that's slow."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 223.767,
-      "end": 247.876,
+      "start": 230.258,
+      "end": 255.196,
       "text": "Others pushed the idea forward with cheaper training signals. Around two thousand eight, Ronan Collobert and Jason Weston trained word vectors without predicting the exact next word. The network only had to give a real piece of text a higher score than the same text with one word swapped for a random one."
     },
     {
@@ -285,15 +296,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "beat",
-      "start": 247.876,
-      "end": 248.221
+      "start": 255.196,
+      "end": 255.541
     },
     {
       "id": "s08_k03",
       "scene": "s08",
       "type": "speech",
-      "start": 248.221,
-      "end": 260.503,
+      "start": 255.541,
+      "end": 267.743,
       "text": "Their vectors helped many tasks at once: tagging parts of speech, finding names of people and places, and labeling who did what to whom in a sentence."
     },
     {
@@ -301,15 +312,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "para",
-      "start": 260.503,
-      "end": 260.773
+      "start": 267.743,
+      "end": 268.013
     },
     {
       "id": "s08_k05",
       "scene": "s08",
       "type": "speech",
-      "start": 260.773,
-      "end": 274.875,
+      "start": 268.013,
+      "end": 286.235,
       "text": "Then, in two thousand ten, Joseph Turian and colleagues showed that simply plugging pre-trained word vectors into existing systems as extra features made those systems better. Word vectors had become reusable."
     },
     {
@@ -317,15 +328,15 @@
       "scene": "s08",
       "type": "silence",
       "kind": "pause",
-      "start": 274.875,
-      "end": 275.827
+      "start": 286.235,
+      "end": 287.187
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 277.175,
-      "end": 289.002,
+      "start": 288.535,
+      "end": 300.603,
       "text": "A common misunderstanding is that these early networks were designed to make word embeddings. They weren't. The embeddings were a side effect of a different goal."
     },
     {
@@ -333,23 +344,23 @@
       "scene": "s09",
       "type": "silence",
       "kind": "beat",
-      "start": 289.002,
-      "end": 289.37
+      "start": 300.603,
+      "end": 300.971
     },
     {
       "id": "s09_k03",
       "scene": "s09",
       "type": "speech",
-      "start": 289.37,
-      "end": 303.472,
+      "start": 300.971,
+      "end": 316.428,
       "text": "You'll see this pattern again and again in this series. BERT, sentence embedders, even large language models: all of them produce useful vectors because of what they were trained to predict."
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 307.42,
-      "end": 311.514,
+      "start": 320.376,
+      "end": 325.035,
       "text": "Let's build Bengio's idea at toy scale, in PyTorch."
     },
     {
@@ -357,23 +368,23 @@
       "scene": "s10",
       "type": "silence",
       "kind": "beat",
-      "start": 311.514,
-      "end": 311.869
+      "start": 325.035,
+      "end": 325.39
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 311.869,
-      "end": 344.621,
+      "start": 325.39,
+      "end": 356.916,
       "text": "The first panel is the whole model. An embedding table with fifty numbers per word: that's the part we actually care about. The three previous words are looked up, joined into one long vector, passed through a hidden layer, and turned into one score for every word in the vocabulary. Look at the output line. One score per word. That's the softmax bottleneck from this episode, sitting right there in the code."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 346.158,
-      "end": 363.444,
+      "start": 358.453,
+      "end": 374.653,
       "text": "The second panel trains it. Batches of three words in, the next word out, a cross-entropy loss, and the Loop: predict, compare, nudge. On a small corpus, a few minutes on a laptop is enough to see something."
     },
     {
@@ -381,15 +392,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 363.444,
-      "end": 363.722
+      "start": 374.653,
+      "end": 374.931
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 363.722,
-      "end": 374.639,
+      "start": 374.931,
+      "end": 386.614,
       "text": "After training, we throw the prediction machinery away and keep only the embedding table. Then we ask: which words ended up closest to \"three\"?"
     },
     {
@@ -397,15 +408,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "predict",
-      "start": 374.639,
-      "end": 377.21
+      "start": 386.614,
+      "end": 389.185
     },
     {
       "id": "s11_k05",
       "scene": "s11",
       "type": "speech",
-      "start": 377.21,
-      "end": 397.68,
+      "start": 389.185,
+      "end": 408.633,
       "text": "If training worked, you should see other numbers, like \"two\", \"four\" and \"five\". Nobody told the model these words are related. It discovered that they can fill the same slot in a sentence, which was the only thing it needed to get better at predicting."
     },
     {
@@ -413,23 +424,23 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 397.68,
-      "end": 397.922
+      "start": 408.633,
+      "end": 408.875
     },
     {
       "id": "s11_k07",
       "scene": "s11",
       "type": "speech",
-      "start": 397.922,
-      "end": 406.11,
+      "start": 408.875,
+      "end": 416.77,
       "text": "The notebook also projects the whole table with PCA, so you can go looking for these clusters yourself."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 407.588,
-      "end": 422.144,
+      "start": 418.248,
+      "end": 436.643,
       "text": "Let's recap. A neural language model learns a vector for every word. Similar words get similar vectors because that makes prediction easier. But computing a probability over the whole vocabulary was expensive."
     }
   ],
@@ -442,37 +453,37 @@
     {
       "type": "section",
       "before": "s03",
-      "start": 43.449,
-      "end": 45.949,
-      "title": "the cat sat on the",
-      "subtitle": "",
+      "start": 43.129,
+      "end": 45.629,
+      "title": "Predicting the next word",
+      "subtitle": "Why counts do not generalize",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
-      "before": "s07",
-      "start": 191.016,
-      "end": 193.516,
-      "title": "The output layer stretches into",
-      "subtitle": "",
+      "before": "s04",
+      "start": 88.383,
+      "end": 90.883,
+      "title": "Bengio's neural language model",
+      "subtitle": "Embeddings as learned parameters",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
       "before": "s10",
-      "start": 303.772,
-      "end": 306.272,
+      "start": 316.728,
+      "end": 319.228,
       "title": "Hands-on",
-      "subtitle": "",
+      "subtitle": "A tiny language model in PyTorch",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 422.444,
-      "end": 433.644
+      "start": 436.943,
+      "end": 448.143
     }
   ]
 }

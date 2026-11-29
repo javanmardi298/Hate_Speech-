@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Cold open",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "Harris, 1954",
+      "title": "The distributional hypothesis",
       "role": "beat1"
     },
     {
-      "scene": "s05",
-      "title": "cat",
+      "scene": "s06",
+      "title": "Pointwise mutual information",
       "role": "beat2"
-    },
-    {
-      "scene": "s08",
-      "title": "the",
-      "role": "beat3"
     },
     {
       "scene": "s10",
@@ -28,7 +23,7 @@
     },
     {
       "scene": "s12",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]

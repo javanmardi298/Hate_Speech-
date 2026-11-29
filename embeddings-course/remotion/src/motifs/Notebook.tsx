@@ -44,7 +44,7 @@ export type NotebookProps = {
 
 export const Notebook: React.FC<NotebookProps> = ({
   lines, output, typeFrom, typeTo, highlightLine, highlightTo, predict, predictFrom = 0, predictTo = 0, outputAt,
-  width = 1240, left = 120, top = 110, title,
+  width = 1340, left = 40, top = 100, title,
 }) => {
   const frame = useCurrentFrame();
   if (lines.length > limits.codeLines) console.warn(`Notebook panel over ${limits.codeLines} lines`);

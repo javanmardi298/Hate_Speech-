@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "(fox, quick) · real →",
-      "subtitle": ""
-    },
-    {
-      "scene": "s08",
-      "title": "about 17 decisions, not 100,000",
-      "subtitle": ""
-    },
-    {
-      "scene": "s12",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Negative sampling", "subtitle": "One yes-or-no question at a time"},
+  {"scene": "s06", "title": "The training tricks", "subtitle": "Noise, subsampling, trees and phrases"},
+  {"scene": "s12", "title": "Hands-on", "subtitle": "Negative sampling in PyTorch"}
+]}

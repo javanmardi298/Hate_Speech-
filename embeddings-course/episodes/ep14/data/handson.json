@@ -1,0 +1,83 @@
+{
+  "episode": 14,
+  "date": "2026-11-29T03:23:43",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import numpy as np",
+        "from gensim.models import Word2Vec",
+        "from scipy.linalg import orthogonal_procrustes",
+        "opts = dict(vector_size=100, window=5, min_count=20, seed=0)",
+        "old = Word2Vec(early_news, **opts).wv           # first period",
+        "new = Word2Vec(late_news, **opts).wv            # second period",
+        "shared = [w for w in old.index_to_key if w in new.key_to_index]",
+        "A = np.stack([old.get_vector(w, norm=True) for w in shared])",
+        "B = np.stack([new.get_vector(w, norm=True) for w in shared])",
+        "R, _ = orthogonal_procrustes(A, B)              # rotate old onto new"
+      ],
+      "status": "ok",
+      "seconds": 86.58,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "shift = 1 - np.sum((A @ R) * B, axis=1)         # cosine distance",
+        "for i in np.argsort(shift)[::-1][:20]:",
+        "    print(shared[i], round(float(shift[i]), 2))"
+      ],
+      "status": "ok",
+      "seconds": 0.02,
+      "output": [
+        "esa 1.03",
+        "er 1.0",
+        "brook 0.97",
+        "rwanda 0.94",
+        "christianity 0.94",
+        "petty 0.94"
+      ],
+      "output_trimmed": true,
+      "output_full": "esa 1.03\ner 1.0\nbrook 0.97\nrwanda 0.94\nchristianity 0.94\npetty 0.94\npresumably 0.92\nalli 0.91\ngentlemen 0.91\nparadise 0.91\nbarbecue 0.91\ncoutinho 0.91\nreeves 0.9\nisa 0.9\nreindeer 0.9\ncop 0.9\nlever 0.89\nnightly 0.89\nnorris 0.88\nadvertisements 0.87\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 70.28,
+    "log": "",
+    "error": null
+  },
+  "extras": {
+    "status": "ok",
+    "seconds": 51.04,
+    "output": "cloud shift 0.21 · same-period noise 0.09\nstream shift 0.37 · same-period noise 0.1\ntweet shift 0.29 · same-period noise 0.04\nvirus shift 0.5 · same-period noise 0.1\nlockdown shift 0.72 · same-period noise 0.11\n",
+    "error": null
+  }
+}

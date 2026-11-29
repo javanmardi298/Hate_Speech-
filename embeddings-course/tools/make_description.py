@@ -81,8 +81,14 @@ def draft_chapters(script: dict, timing: dict) -> list[dict]:
 
     body_end = min(x for x in [mistake, nb[0] if nb else None, recap[0] if recap else None, end] if x is not None)
     body = list(range(t_idx + 1, body_end))
-    chapters = [{"scene": scenes[0]["id"],
-                 "title": short_title(cold_open_question(scenes)), "role": "cold_open"}]
+    chapters = [{"scene": scenes[0]["id"], "title": "Introduction", "role": "cold_open"}]
+    sec_path = ep_dir(script["episode"]) / "sections.json"
+    secs = load_json(sec_path)["sections"] if sec_path.exists() else []
+    topical = [x for x in secs if not (nb and x["scene"] == scenes[nb[0]]["id"])]
+    if topical and not load_json(sec_path).get("draft"):
+        for k, x in enumerate(topical):   # the owner's topics become the beat chapters
+            chapters.append({"scene": x["scene"], "title": x["title"], "role": f"beat{k + 1}"})
+        body = []
     if body:
         # three beats: split the body scenes into three groups of similar length
         t0, t1 = start[scenes[body[0]]["id"]], start[scenes[body_end]["id"]] if body_end < len(scenes) else timing["total_sec"]
@@ -99,7 +105,7 @@ def draft_chapters(script: dict, timing: dict) -> list[dict]:
     if nb:
         chapters.append({"scene": scenes[nb[0]]["id"], "title": "Hands-on in Python", "role": "handson"})
     if recap:
-        chapters.append({"scene": scenes[recap[0]]["id"], "title": "Recap and next", "role": "recap"})
+        chapters.append({"scene": scenes[recap[0]]["id"], "title": "Recap", "role": "recap"})
     chapters.sort(key=lambda c: start[c["scene"]])
     return chapters
 

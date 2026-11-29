@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Cold open",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
-      "scene": "s03",
-      "title": "car",
+      "scene": "s04",
+      "title": "The singular value decomposition",
       "role": "beat1"
     },
     {
-      "scene": "s05",
-      "title": "k = 300",
-      "role": "beat2"
-    },
-    {
       "scene": "s07",
-      "title": "LSA, 1990",
-      "role": "beat3"
+      "title": "Latent Semantic Analysis",
+      "role": "beat2"
     },
     {
       "scene": "s09",
@@ -33,7 +28,7 @@
     },
     {
       "scene": "s12",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]

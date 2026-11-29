@@ -9,6 +9,7 @@
 - No reference to the video description in the narration (removed from Episode 1).
 - No mention of the next video in the closing: the last "Next…" paragraph of the recap was removed in Episodes 1–31; the end screen no longer names the next episode.
 - Source names on the relevant scenes, and all sources listed again before the end screen.
+- Episode 7, scene 1 (visual only): the on-screen card is now “‘quick’ near ‘fox’? Yes / No” (6 words; was 10, over the 8-word rule).
 
 Corrections to the guide and the pipeline. Errata for published episodes also go into the pinned comment and
 the next episode's recap (guide 3.9 item 9).

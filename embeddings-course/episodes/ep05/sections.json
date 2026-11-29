@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "the cat sat on the",
-      "subtitle": ""
-    },
-    {
-      "scene": "s07",
-      "title": "The output layer stretches into",
-      "subtitle": ""
-    },
-    {
-      "scene": "s10",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Predicting the next word", "subtitle": "Why counts do not generalize"},
+  {"scene": "s04", "title": "Bengio's neural language model", "subtitle": "Embeddings as learned parameters"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "A tiny language model in PyTorch"}
+]}

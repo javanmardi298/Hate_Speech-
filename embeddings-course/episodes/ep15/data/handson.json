@@ -1,0 +1,78 @@
+{
+  "episode": 15,
+  "date": "2026-11-29T03:28:06",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import numpy as np",
+        "",
+        "X = np.stack([en[s] for s, t in train_pairs])   # 5,000 English words",
+        "Y = np.stack([de[t] for s, t in train_pairs])   # their translations",
+        "U, _, Vt = np.linalg.svd(Y.T @ X)",
+        "W = U @ Vt                                      # the best rotation",
+        "",
+        "unit = lambda M: M / np.linalg.norm(M, axis=1, keepdims=True)",
+        "src = unit(np.stack([en[s] for s, _ in test_pairs]) @ W.T)",
+        "tgt = unit(de_top)                              # 10,000 German words"
+      ],
+      "status": "ok",
+      "seconds": 2.03,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "cos = src @ tgt.T",
+        "r_src = np.sort(cos, axis=1)[:, -10:].mean(1)          # crowded sources",
+        "r_tgt = np.sort(en_top_mapped @ tgt.T, axis=0)[-10:].mean(0)  # hubs",
+        "csls = 2 * cos - r_src[:, None] - r_tgt[None, :]",
+        "for name, S in [(\"nearest neighbor\", cos), (\"CSLS\", csls)]:",
+        "    hits = [de_words[j] == t",
+        "            for j, (_, t) in zip(S.argmax(1), test_pairs)]",
+        "    print(name, \"precision@1:\", round(np.mean(hits), 3))"
+      ],
+      "status": "ok",
+      "seconds": 1.5,
+      "output": [
+        "nearest neighbor precision@1: 0.542",
+        "CSLS precision@1: 0.579"
+      ],
+      "output_trimmed": false,
+      "output_full": "nearest neighbor precision@1: 0.542\nCSLS precision@1: 0.579\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 54.66,
+    "log": "[setup] streaming the first 200,000 lines of https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.en.vec\n[setup] streaming the first 200,000 lines of https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.de.vec\n[setup] downloading https://dl.fbaipublicfiles.com/arrival/dictionaries/en-de.0-5000.txt\n[setup] downloading https://dl.fbaipublicfiles.com/arrival/dictionaries/en-de.5000-6500.txt\n",
+    "error": null
+  }
+}

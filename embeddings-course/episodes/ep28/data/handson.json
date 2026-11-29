@@ -1,0 +1,78 @@
+{
+  "episode": 28,
+  "date": "2026-11-29T03:30:54",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import numpy as np",
+        "from sentence_transformers import SentenceTransformer",
+        "",
+        "labse = SentenceTransformer(\"sentence-transformers/LaBSE\")",
+        "enc = lambda texts: labse.encode(texts, normalize_embeddings=True)",
+        "en, de, fa = enc(english), enc(german), enc(persian)   # same order",
+        "for name, other in [(\"German\", de), (\"Persian\", fa)]:",
+        "    found = (en @ other.T).argmax(axis=1)",
+        "    print(name, np.mean(found == np.arange(len(en))))"
+      ],
+      "status": "ok",
+      "seconds": 70.52,
+      "output": [
+        "German 1.0",
+        "Persian 1.0"
+      ],
+      "output_trimmed": false,
+      "output_full": "German 1.0\nPersian 1.0\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "from PIL import Image",
+        "",
+        "clip = SentenceTransformer(\"clip-ViT-B-32\")",
+        "images = clip.encode([Image.open(p) for p in photo_paths])",
+        "query = clip.encode([\"a dog playing in the snow\"])",
+        "best = clip.similarity(query, images)[0].topk(3).indices",
+        "print([photo_paths[i] for i in best])"
+      ],
+      "status": "ok",
+      "seconds": 14.27,
+      "output": [
+        "['/home/user/Hate_Speech-/embeddings-course/notebooks/assets/photos/dog…"
+      ],
+      "output_trimmed": true,
+      "output_full": "['/home/user/Hate_Speech-/embeddings-course/notebooks/assets/photos/dog_playing_snow.jpg', '/home/user/Hate_Speech-/embeddings-course/notebooks/assets/photos/cat_sleeping_sofa.jpg', '/home/user/Hate_Speech-/embeddings-course/notebooks/assets/photos/bicycle_city_street.jpg']\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

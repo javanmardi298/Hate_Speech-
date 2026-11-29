@@ -1,0 +1,96 @@
+{
+  "episode": 32,
+  "date": "2026-11-29T03:32:22",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import json, faiss",
+        "from sentence_transformers import SentenceTransformer",
+        "",
+        "config = {\"model\": \"intfloat/multilingual-e5-base\", \"revision\": REV,",
+        "          \"query_prefix\": \"query: \", \"doc_prefix\": \"passage: \",",
+        "          \"normalize\": True, \"chunk_tokens\": 256, \"overlap\": 32}",
+        "model = SentenceTransformer(config[\"model\"], revision=REV)"
+      ],
+      "status": "ok",
+      "seconds": 20.33,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "vecs = model.encode([config[\"doc_prefix\"] + c for c in chunks],",
+        "                    normalize_embeddings=True)",
+        "index = faiss.IndexHNSWFlat(vecs.shape[1], 32)",
+        "index.add(vecs)",
+        "faiss.write_index(index, \"help_center.index\")",
+        "json.dump(config, open(\"help_center.index.json\", \"w\"), indent=2)"
+      ],
+      "status": "ok",
+      "seconds": 5.52,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s12",
+      "panel": 3,
+      "code": [
+        "def search(question, k=10):",
+        "    q = model.encode(config[\"query_prefix\"] + question,",
+        "                     normalize_embeddings=True)",
+        "    _, dense = index.search(q[None, :], 100)",
+        "    lexical = bm25_search(question, 100)           # Episode 23",
+        "    top = rrf(list(dense[0]), list(lexical))[:20]  # hybrid fusion",
+        "    s = reranker.predict([(question, chunks[c]) for c in top])",
+        "    return [top[i] for i in s.argsort()[::-1][:k]]"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  },
+  "extras": {
+    "status": "ok",
+    "seconds": 115.54,
+    "output": "Export notes as PDF. You can export any note as a PDF file. Open the n\nExport your whole library. To export every note at once, go to Setting\nAdd images and files. Drag a file into a note or choose the paper clip\n",
+    "error": null
+  }
+}

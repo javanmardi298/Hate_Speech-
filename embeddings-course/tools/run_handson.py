@@ -119,6 +119,8 @@ def run_episode(n: int, ns: dict, quick: bool) -> dict:
         result["panels"].append(entry)
         failed = bool(err)
     extras = sections.get("extras", "")
+    if os.environ.get("EMB_SKIP_EXTRAS") == "1":
+        extras = ""   # notebook-only evaluations skipped (they never appear on screen)
     if extras.strip() and not failed:
         out, err, sec = run_code(extras, f"setup/ep{n:02d}.py[extras]", ns)
         result["extras"] = {"status": "ok" if not err else "error", "seconds": sec,

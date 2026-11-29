@@ -9,12 +9,12 @@
     {
       "id": "s01",
       "kind": "scene",
-      "visual": "A multiple-choice question whose answer options scroll endlessly: “option 1 … option 100,000”. It snaps into a single card: “Is ‘quick’ a real neighbor of ‘fox’? Yes / No”.",
+      "visual": "A multiple-choice question whose answer options scroll endlessly: “option 1 … option 100,000”. It snaps into a single card: “‘quick’ near ‘fox’? Yes / No”.",
       "motifs": [],
       "onscreen": [],
       "labels": [
         "option 1 … option 100,000",
-        "Is ‘quick’ a real neighbor of ‘fox’? Yes / No"
+        "‘quick’ near ‘fox’? Yes / No"
       ],
       "segments": [
         {

@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Cold open",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
-      "scene": "s03",
-      "title": "The network from Episode 5",
+      "scene": "s04",
+      "title": "Two training tasks",
       "role": "beat1"
     },
     {
       "scene": "s06",
-      "title": "center vectors v",
+      "title": "Inside skip-gram",
       "role": "beat2"
-    },
-    {
-      "scene": "s08",
-      "title": "forest",
-      "role": "beat3"
     },
     {
       "scene": "s11",
@@ -28,7 +23,7 @@
     },
     {
       "scene": "s12",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]

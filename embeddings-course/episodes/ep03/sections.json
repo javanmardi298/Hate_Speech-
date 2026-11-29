@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "Harris, 1954",
-      "subtitle": ""
-    },
-    {
-      "scene": "s08",
-      "title": "the",
-      "subtitle": ""
-    },
-    {
-      "scene": "s10",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "The distributional hypothesis", "subtitle": "You shall know a word by its company"},
+  {"scene": "s06", "title": "Pointwise mutual information", "subtitle": "More often than chance?"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "Counting contexts in text8"}
+]}

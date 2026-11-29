@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Cold open",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "the cat sat on the",
+      "title": "Predicting the next word",
       "role": "beat1"
     },
     {
-      "scene": "s05",
-      "title": "predict",
+      "scene": "s04",
+      "title": "Bengio's neural language model",
       "role": "beat2"
-    },
-    {
-      "scene": "s07",
-      "title": "The output layer stretches into",
-      "role": "beat3"
     },
     {
       "scene": "s09",
@@ -33,7 +28,7 @@
     },
     {
       "scene": "s12",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]

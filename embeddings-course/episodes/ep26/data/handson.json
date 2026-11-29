@@ -1,0 +1,79 @@
+{
+  "episode": 26,
+  "date": "2026-11-29T03:29:06",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "from sentence_transformers import SentenceTransformer",
+        "",
+        "e5 = SentenceTransformer(\"intfloat/e5-base-v2\")",
+        "q = e5.encode(\"query: how do vaccines train the immune system\",",
+        "              normalize_embeddings=True)",
+        "docs = e5.encode([\"passage: \" + p for p in passages],",
+        "                 normalize_embeddings=True)",
+        "print((docs @ q).argsort()[::-1][:5])       # top five passages"
+      ],
+      "status": "ok",
+      "seconds": 33.93,
+      "output": [
+        "[ 0  3  5 11  9]"
+      ],
+      "output_trimmed": false,
+      "output_full": "[ 0  3  5 11  9]\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "inst = SentenceTransformer(\"intfloat/multilingual-e5-large-instruct\")",
+        "cands = inst.encode([answer_passage, paraphrase_question],",
+        "                    normalize_embeddings=True)     # no instruction",
+        "tasks = [\"Given a web search query, retrieve passages that answer it\",",
+        "         \"Given a question, retrieve semantically equivalent questions\"]",
+        "for task in tasks:",
+        "    q = inst.encode(f\"Instruct: {task}\\nQuery: how do vaccines work?\",",
+        "                    normalize_embeddings=True)",
+        "    print(task[:24], (cands @ q).round(3))"
+      ],
+      "status": "ok",
+      "seconds": 25.21,
+      "output": [
+        "Given a web search query [0.862 0.927]",
+        "Given a question, retrie [0.867 0.964]"
+      ],
+      "output_trimmed": false,
+      "output_full": "Given a web search query [0.862 0.927]\nGiven a question, retrie [0.867 0.964]\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

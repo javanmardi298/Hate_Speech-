@@ -1,22 +1,5 @@
-{
-  "approved": false,
-  "draft": true,
-  "notes": "Automatic draft; titles are rewritten when the episode is built.",
-  "sections": [
-    {
-      "scene": "s03",
-      "title": "car",
-      "subtitle": ""
-    },
-    {
-      "scene": "s07",
-      "title": "LSA, 1990",
-      "subtitle": ""
-    },
-    {
-      "scene": "s10",
-      "title": "Hands-on",
-      "subtitle": ""
-    }
-  ]
-}
+{"approved": false, "sections": [
+  {"scene": "s04", "title": "The singular value decomposition", "subtitle": "The best axes for the data"},
+  {"scene": "s07", "title": "Latent Semantic Analysis", "subtitle": "Search by hidden meaning"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "Truncated SVD in scikit-learn"}
+]}

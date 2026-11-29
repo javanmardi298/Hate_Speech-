@@ -1,0 +1,60 @@
+{
+  "episode": 27,
+  "date": "2026-11-29T03:30:08",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "6eb79e995a7a",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s11",
+      "panel": 1,
+      "code": [
+        "from sentence_transformers import SentenceTransformer",
+        "",
+        "qwen = SentenceTransformer(\"Qwen/Qwen3-Embedding-0.6B\")",
+        "print(qwen)                                   # find the pooling layer",
+        "q = qwen.encode([\"how do vaccines train the immune system\"],",
+        "                prompt_name=\"query\")          # adds the instruction",
+        "d = qwen.encode(passages)                     # documents: plain text",
+        "print(qwen.similarity(q, d).topk(3))"
+      ],
+      "status": "ok",
+      "seconds": 44.04,
+      "output": [
+        "SentenceTransformer(",
+        "  (0): Transformer({'max_seq_length': 32768, 'do_lower_case': False, 'a…",
+        "  (1): Pooling({'word_embedding_dimension': 1024, 'pooling_mode_cls_tok…",
+        "  (2): Normalize()",
+        ")",
+        "torch.return_types.topk("
+      ],
+      "output_trimmed": true,
+      "output_full": "SentenceTransformer(\n  (0): Transformer({'max_seq_length': 32768, 'do_lower_case': False, 'architecture': 'Qwen3Model'})\n  (1): Pooling({'word_embedding_dimension': 1024, 'pooling_mode_cls_token': False, 'pooling_mode_mean_tokens': False, 'pooling_mode_max_tokens': False, 'pooling_mode_mean_sqrt_len_tokens': False, 'pooling_mode_weightedmean_tokens': False, 'pooling_mode_lasttoken': True, 'include_prompt': True})\n  (2): Normalize()\n)\ntorch.return_types.topk(\nvalues=tensor([[0.7233, 0.5481, 0.4930]]),\nindices=tensor([[0, 5, 9]]))\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "[setup] running Episode 26's setup and panels first (it defines variables used here)\n",
+    "error": null
+  }
+}

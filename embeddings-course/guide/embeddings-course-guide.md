@@ -1149,7 +1149,7 @@ Let's recap. word2vec drops the hidden layer and keeps a lookup table plus a pre
 
 **Script**
 
-[VISUAL] A multiple-choice question whose answer options scroll endlessly: “option 1 … option 100,000”. It snaps into a single card: “Is ‘quick’ a real neighbor of ‘fox’? Yes / No”.
+[VISUAL] A multiple-choice question whose answer options scroll endlessly: “option 1 … option 100,000”. It snaps into a single card: “‘quick’ near ‘fox’? Yes / No”.
 
 Imagine a test where every question has a hundred thousand answer options. [beat] Now imagine the same test, but every question is just yes or no. That switch is a big part of why word2vec could train on billions of words.
 
