@@ -10,7 +10,8 @@ const S01 = custom((f, at) => {
   const avg = progress(f, at("averaging word vectors"), 30);
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
-      {["The dog bit the man.", "The man bit the dog."].map((s, i) => <div key={s} style={{ position: "absolute", left: lerp(i ? 1000 : 260, 660, avg), width: 600, textAlign: "center", top: 260, fontSize: 56, color: i ? C.secondary : C.primary, opacity: i ? 0.9 : 1 }}>{s}</div>)}
+      {["The dog bit the man.", "The man bit the dog."].map((s, i) => <div key={s} style={{ position: "absolute", left: lerp(i ? 1000 : 260, 660, avg), width: 600, textAlign: "center", top: lerp(260, i ? 250 : 160, avg), fontSize: 56, color: i ? C.secondary : C.primary }}>{s}</div>)}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 370, textAlign: "center", fontFamily: font.mono, fontSize: 40, color: C.muted, opacity: fade(f, at("averaging word vectors") + 30, 15) }}>{"{ the, dog, bit, the, man }"} → one average</div>
       {f >= at("they become identical") - 5 && <Dial value={1} at={at("they become identical")} cx={960} cy={720} r={150} label="cos" />}
       <div style={{ position: "absolute", left: 0, right: 0, top: 900, textAlign: "center", fontSize: size.label + 2, color: C.negative, opacity: fade(f, at("Very different news"), 15) }}>same vector, very different news</div>
     </div>
@@ -59,7 +60,7 @@ const S05 = custom((f, at) => {
 
 const S06 = network([
   { label: "previous sentence", nodes: 3, at: "generate the sentences before", color: C.secondary },
-  { label: "encoder → one vector", nodes: 1, at: "Encode a sentence" },
+  { label: "encoder", nodes: 1, at: "Encode a sentence" },
   { label: "next sentence", nodes: 3, at: "and after it", color: C.secondary },
 ], { notes: [{ text: "Skip-Thought: skip-gram for sentences", at: "applied the skip-gram idea", color: "primary" }] });
 

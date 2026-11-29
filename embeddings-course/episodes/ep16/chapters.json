@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "So how do you turn",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "a cat is sitting on",
+      "title": "Averaging word vectors",
       "role": "beat1"
     },
     {
       "scene": "s05",
-      "title": "¶42",
+      "title": "Trained sentence encoders",
       "role": "beat2"
-    },
-    {
-      "scene": "s07",
-      "title": "u, v, |u − v|",
-      "role": "beat3"
     },
     {
       "scene": "s10",
@@ -33,7 +28,7 @@
     },
     {
       "scene": "s13",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]
