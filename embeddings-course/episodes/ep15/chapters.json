@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "What if we could simply",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "cat – Katze",
+      "title": "Mapping between languages",
       "role": "beat1"
     },
     {
       "scene": "s05",
-      "title": "mapped English",
+      "title": "Without a dictionary",
       "role": "beat2"
-    },
-    {
-      "scene": "s07",
-      "title": "Søgaard et al., 2018",
-      "role": "beat3"
     },
     {
       "scene": "s09",
@@ -33,7 +28,7 @@
     },
     {
       "scene": "s12",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]
