@@ -1,105 +1,116 @@
 {
   "episode": 17,
-  "engine": "estimate",
-  "estimated": true,
+  "engine": "kokoro",
+  "estimated": false,
   "voice": {
-    "wpm": 131.9
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
   },
   "seed": 1017,
-  "total_sec": 451.848,
-  "speech_sec": 384.382,
+  "total_sec": 483.35,
+  "speech_sec": 415.884,
   "words": 845,
-  "wpm": 131.9,
+  "wpm": 121.9,
   "scenes": [
     {
       "id": "s01",
       "kind": "scene",
       "start": 3.5,
-      "end": 20.469,
+      "end": 21.588,
       "lead_in": 1.241
     },
     {
       "id": "s02",
       "kind": "title_sting",
-      "start": 20.469,
-      "end": 31.417,
+      "start": 21.588,
+      "end": 33.14,
       "lead_in": 1.095
     },
     {
       "id": "s03",
       "kind": "scene",
-      "start": 33.917,
-      "end": 67.938,
+      "start": 35.64,
+      "end": 72.805,
       "lead_in": 1.047
     },
     {
       "id": "s04",
       "kind": "scene",
-      "start": 67.938,
-      "end": 108.482,
+      "start": 75.305,
+      "end": 120.397,
       "lead_in": 1.146
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 108.482,
-      "end": 137.449,
+      "start": 120.397,
+      "end": 151.196,
       "lead_in": 1.488
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 137.449,
-      "end": 156.261,
+      "start": 151.196,
+      "end": 170.471,
       "lead_in": 1.143
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 158.761,
-      "end": 193.208,
+      "start": 170.471,
+      "end": 215.413,
       "lead_in": 1.434
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 193.208,
-      "end": 208.012,
+      "start": 215.413,
+      "end": 232.84,
       "lead_in": 1.312
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 208.012,
-      "end": 231.454,
+      "start": 232.84,
+      "end": 258.95,
       "lead_in": 1.289
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 233.954,
-      "end": 295.605,
+      "start": 261.45,
+      "end": 322.395,
       "lead_in": 1.365
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 295.605,
-      "end": 399.623,
+      "start": 322.395,
+      "end": 427.24,
       "lead_in": 1.037
     },
     {
       "id": "s12",
       "kind": "recap",
-      "start": 399.623,
-      "end": 421.848,
+      "start": 427.24,
+      "end": 453.35,
       "lead_in": 1.455
     },
     {
       "id": "s13",
       "kind": "end_screen",
-      "start": 431.848,
-      "end": 451.848,
+      "start": 463.35,
+      "end": 483.35,
       "lead_in": 20.0
     }
   ],
@@ -109,7 +120,7 @@
       "scene": "s01",
       "type": "speech",
       "start": 4.741,
-      "end": 17.933,
+      "end": 18.634,
       "text": "In episode fourteen, \"bank\" was stuck between two meanings. Now watch. In these two sentences, \"bank\" gets two different vectors, computed on the fly from the words around it."
     },
     {
@@ -117,31 +128,31 @@
       "scene": "s01",
       "type": "silence",
       "kind": "beat",
-      "start": 17.933,
-      "end": 18.349
+      "start": 18.634,
+      "end": 19.05
     },
     {
       "id": "s01_k03",
       "scene": "s01",
       "type": "speech",
-      "start": 18.349,
-      "end": 20.169,
+      "start": 19.05,
+      "end": 21.288,
       "text": "That's a contextual embedding."
     },
     {
       "id": "s02_k01",
       "scene": "s02",
       "type": "speech",
-      "start": 21.564,
-      "end": 31.117,
+      "start": 22.683,
+      "end": 32.84,
       "text": "Today: the shift from static embeddings to contextual ones, through the model that made it famous in two thousand eighteen. ELMo."
     },
     {
       "id": "s03_k01",
       "scene": "s03",
       "type": "speech",
-      "start": 34.964,
-      "end": 55.434,
+      "start": 36.687,
+      "end": 58.366,
       "text": "Every embedding so far was a lookup table: one row per word, the same no matter the context. A contextual embedding is a function instead. It takes the whole sentence and returns a vector for each word in it. Same word, different sentence, different vector."
     },
     {
@@ -149,23 +160,23 @@
       "scene": "s03",
       "type": "silence",
       "kind": "beat",
-      "start": 55.434,
-      "end": 55.811
+      "start": 58.366,
+      "end": 58.743
     },
     {
       "id": "s03_k03",
       "scene": "s03",
       "type": "speech",
-      "start": 55.811,
-      "end": 67.638,
+      "start": 58.743,
+      "end": 72.505,
       "text": "A year earlier, a model called CoVe had shown the idea could work, using vectors from a machine-translation encoder. ELMo turned it into a general recipe."
     },
     {
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 69.084,
-      "end": 85.005,
+      "start": 76.451,
+      "end": 93.653,
       "text": "ELMo, from Matthew Peters and colleagues at the Allen Institute for AI, stands for Embeddings from Language Models. Its core is a language model trained on a large collection of text, but in both directions."
     },
     {
@@ -173,23 +184,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 85.005,
-      "end": 85.437
+      "start": 93.653,
+      "end": 94.085
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 85.437,
-      "end": 108.182,
+      "start": 94.085,
+      "end": 120.097,
       "text": "One LSTM reads the sentence left to right, predicting each next word. Another reads right to left, predicting each previous word. Each has two layers. And at the bottom, instead of a word lookup table, ELMo builds each token's first representation from its characters, so there are no unknown words."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 109.97,
-      "end": 124.981,
+      "start": 121.885,
+      "end": 137.541,
       "text": "So for every word in a sentence, ELMo gives you not one vector, but a stack. The character-based one, plus one from each LSTM layer, each combining the forward and the backward reading."
     },
     {
@@ -197,23 +208,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 124.981,
-      "end": 125.322
+      "start": 137.541,
+      "end": 137.882
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 125.322,
-      "end": 137.149,
+      "start": 137.882,
+      "end": 150.896,
       "text": "Which one should you use? ELMo's answer: let the task decide. Each downstream task learns its own weighted mix of the layers, plus an overall scale."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 138.592,
-      "end": 154.968,
+      "start": 152.339,
+      "end": 169.178,
       "text": "The authors probed what each layer captures. The lower LSTM layer was better for syntax, like parts of speech. The top layer was better for meaning, like telling which sense of a word is being used."
     },
     {
@@ -221,15 +232,15 @@
       "scene": "s06",
       "type": "silence",
       "kind": "pause",
-      "start": 154.968,
-      "end": 155.961
+      "start": 169.178,
+      "end": 170.171
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 160.195,
-      "end": 181.575,
+      "start": 171.905,
+      "end": 201.089,
       "text": "Adding ELMo vectors to existing models improved results across a wide range of tasks at once: answering questions, textual entailment, labeling semantic roles, resolving coreference, finding names, and sentiment. It made a convincing case that you should pre-train a language model first, then reuse its internal representations."
     },
     {
@@ -237,31 +248,31 @@
       "scene": "s07",
       "type": "silence",
       "kind": "beat",
-      "start": 181.575,
-      "end": 181.991
+      "start": 201.089,
+      "end": 201.505
     },
     {
       "id": "s07_k03",
       "scene": "s07",
       "type": "speech",
-      "start": 181.991,
-      "end": 192.908,
+      "start": 201.505,
+      "end": 215.113,
       "text": "Around the same time, ULMFiT, from Jeremy Howard and Sebastian Ruder, showed a related idea: fine-tune the whole pre-trained language model on your task."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 194.52,
-      "end": 207.712,
+      "start": 216.725,
+      "end": 232.54,
       "text": "That two-stage pattern, pre-train on lots of raw text and then reuse it for specific tasks, is the foundation of everything that followed: BERT, GPT, and modern embedding models."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 209.301,
-      "end": 230.226,
+      "start": 234.129,
+      "end": 257.722,
       "text": "A common mistake: assuming that because ELMo gives great word vectors in context, averaging them gives a great sentence vector. Not necessarily. These models were trained to predict words, not to compare sentences. We'll meet this problem again with BERT, and see how it was solved."
     },
     {
@@ -269,15 +280,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "pause",
-      "start": 230.226,
-      "end": 231.154
+      "start": 257.722,
+      "end": 258.65
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 235.319,
-      "end": 258.973,
+      "start": 262.815,
+      "end": 288.303,
       "text": "Let's watch one word get two meanings. ELMo itself is rarely used today, so we'll borrow a newer contextual encoder, BERT, which we'll meet properly in episode nineteen. For this experiment it plays the same role: it reads the whole sentence, and gives every word a vector that depends on its neighbors."
     },
     {
@@ -285,23 +296,23 @@
       "scene": "s10",
       "type": "silence",
       "kind": "beat",
-      "start": 258.973,
-      "end": 259.369
+      "start": 288.303,
+      "end": 288.699
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 259.369,
-      "end": 295.305,
+      "start": 288.699,
+      "end": 322.095,
       "text": "The first panel loads BERT and defines one helper function. It takes a sentence, runs it through the model, and returns the vector at the position of the word \"bank\". Notice the line with \"no_grad\": we're not training anything, only reading the model's output. And notice that we find the word by its token ID. That works here because \"bank\" is a single token. A longer word might be split into several pieces, and then you'd average the pieces."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 296.642,
-      "end": 324.39,
+      "start": 323.432,
+      "end": 349.357,
       "text": "The second panel feeds in twenty sentences. Ten use the river sense, like \"the boat drifted toward the bank\", and ten use the money sense, like \"she opened an account at the bank\". The sentences are shuffled, and the model never sees our labels. We get twenty vectors for the same word, and ask k-means to split them into two groups."
     },
     {
@@ -309,15 +320,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "beat",
-      "start": 324.39,
-      "end": 324.848
+      "start": 349.357,
+      "end": 349.815
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 324.848,
-      "end": 328.942,
+      "start": 349.815,
+      "end": 353.647,
       "text": "Prediction: will the two clusters match the two meanings?"
     },
     {
@@ -325,15 +336,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "predict",
-      "start": 328.942,
-      "end": 331.545
+      "start": 353.647,
+      "end": 356.25
     },
     {
       "id": "s11_k05",
       "scene": "s11",
       "type": "speech",
-      "start": 331.545,
-      "end": 343.827,
+      "start": 356.25,
+      "end": 371.264,
       "text": "With sentences this clear, they usually match perfectly, or nearly. One spelling, two neighborhoods, found without any labels. That's exactly what a single static vector can't do."
     },
     {
@@ -341,15 +352,15 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 343.827,
-      "end": 344.058
+      "start": 371.264,
+      "end": 371.495
     },
     {
       "id": "s11_k07",
       "scene": "s11",
       "type": "speech",
-      "start": 344.058,
-      "end": 365.893,
+      "start": 371.495,
+      "end": 393.398,
       "text": "The last two lines are there for contrast: the one GloVe vector for \"bank\", compared with \"river\" and with \"money\". Expect it to lean toward money, since that sense dominates news text, with the river sense pulled in only weakly. One point on the map, forced to compromise."
     },
     {
@@ -357,23 +368,23 @@
       "scene": "s11",
       "type": "silence",
       "kind": "para",
-      "start": 365.893,
-      "end": 366.116
+      "start": 393.398,
+      "end": 393.621
     },
     {
       "id": "s11_k09",
       "scene": "s11",
       "type": "speech",
-      "start": 366.116,
-      "end": 399.323,
+      "start": 393.621,
+      "end": 426.94,
       "text": "Two experiments to try next. First, write a few ambiguous sentences, like \"they sat by the bank all afternoon\", and see which cluster each one joins. Second, take the vectors from a middle layer instead of the last one; the notebook has a switch for that. Middle layers often separate word senses differently from the top layer, which echoes the layer findings from this episode, and hints at what's coming in episode nineteen."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 401.078,
-      "end": 421.548,
+      "start": 428.695,
+      "end": 453.05,
       "text": "Let's recap. Contextual embeddings compute a vector for every occurrence of a word, from its sentence. ELMo did it with forward and backward LSTM language models and character inputs, and let each task mix its layers. Lower layers lean toward syntax, higher layers toward meaning."
     }
   ],
@@ -386,37 +397,37 @@
     {
       "type": "section",
       "before": "s03",
-      "start": 31.417,
-      "end": 33.917,
-      "title": "f(sentence, position)",
-      "subtitle": "",
+      "start": 33.14,
+      "end": 35.64,
+      "title": "Contextual embeddings",
+      "subtitle": "A function, not a table",
       "index": 1,
       "of": 3
     },
     {
       "type": "section",
-      "before": "s07",
-      "start": 156.261,
-      "end": 158.761,
-      "title": "questions",
-      "subtitle": "",
+      "before": "s04",
+      "start": 72.805,
+      "end": 75.305,
+      "title": "How ELMo works",
+      "subtitle": "Two-way language models and a layer mix",
       "index": 2,
       "of": 3
     },
     {
       "type": "section",
       "before": "s10",
-      "start": 231.454,
-      "end": 233.954,
+      "start": 258.95,
+      "end": 261.45,
       "title": "Hands-on",
-      "subtitle": "",
+      "subtitle": "One word, two meanings",
       "index": 3,
       "of": 3
     },
     {
       "type": "sources",
-      "start": 421.848,
-      "end": 431.848
+      "start": 453.35,
+      "end": 463.35
     }
   ]
 }
