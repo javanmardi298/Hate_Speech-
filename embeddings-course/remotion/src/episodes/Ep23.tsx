@@ -59,19 +59,19 @@ const S06 = custom((f, at) => {
 });
 
 const S07 = pipeline([
-  { text: "query", at: 0, color: C.secondary }, { text: "BM25 + dense (hybrid)", at: "Often that stage is hybrid" }, { text: "top 100", at: "a hundred, or a thousand", color: C.muted }, { text: "cross-encoder re-ranker", at: "Then a cross-encoder re-ranks", color: C.tertiary }, { text: "top 10", at: "On a hundred, it's fine", color: C.muted },
+  { text: "query", at: 0, color: C.secondary }, { text: "BM25 + dense", at: "Often that stage is hybrid" }, { text: "top 100", at: "a hundred, or a thousand", color: C.muted }, { text: "re-ranker", at: "Then a cross-encoder re-ranks", color: C.tertiary }, { text: "top 10", at: "On a hundred, it's fine", color: C.muted },
 ], { notes: [{ text: "Reciprocal rank fusion merges by rank", at: "reciprocal rank fusion", color: "primary" }] });
 
 const S08 = statement([{ text: "Dense isn't always better than BM25.", at: 0 }, { text: "Codes, names, new terms: keep BM25", at: "product codes", color: "secondary", size: size.label + 8 }]);
 
-const RESULTS: [string, number, string][] = [["BM25", 0.662, C.muted], ["dense", 0.648, C.primary], ["fusion", 0.69, C.secondary], ["+ cross-encoder", 0.686, C.tertiary]];
+const RESULTS: [string, number, string][] = [["BM25", 0.662, C.muted], ["dense", 0.648, C.primary], ["fusion", 0.69, C.secondary], ["+ re-rank", 0.686, C.tertiary]];
 const S10 = notebookWith(custom((f, at) => {
   const a = at("The notebook computes the real numbers");
   return (
-    <div style={{ position: "absolute", left: 1240, top: 160, width: 620, fontFamily: font.sans, opacity: fade(f, a, 15) }}>
-      <div style={{ fontSize: size.minText, color: C.muted, marginBottom: 20 }}>notebook result · SciFact nDCG@10</div>
+    <div style={{ position: "absolute", left: 1180, top: 760, width: 680, fontFamily: font.sans, opacity: fade(f, a, 15) }}>
+      <div style={{ fontSize: size.minText, color: C.muted, marginBottom: 14 }}>notebook result · SciFact nDCG@10</div>
       {RESULTS.map(([l, v, c], i) => (
-        <div key={l} style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 22 }}>
+        <div key={l} style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 12 }}>
           <div style={{ width: 230, fontSize: 32, color: C.text }}>{l}</div>
           <div style={{ width: 260 * (v / 0.7) * progress(f, a + i * 8, 20), height: 34, borderRadius: 8, background: c }} />
           <div style={{ fontFamily: font.mono, fontSize: 32, color: C.text }}>{v.toFixed(3)}</div>
@@ -79,7 +79,7 @@ const S10 = notebookWith(custom((f, at) => {
       ))}
     </div>
   );
-}));
+}), { width: 1840 });
 
 export const ep23: EpisodeDefinition = {
   scenes: { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06, s07: S07, s08: S08, s10: S10 },

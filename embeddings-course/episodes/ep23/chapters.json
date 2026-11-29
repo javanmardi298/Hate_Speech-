@@ -3,23 +3,18 @@
   "chapters": [
     {
       "scene": "s01",
-      "title": "Search for who wrote the",
+      "title": "Introduction",
       "role": "cold_open"
     },
     {
       "scene": "s03",
-      "title": "term frequency (with diminishing returns)",
+      "title": "Keyword vs dense retrieval",
       "role": "beat1"
     },
     {
-      "scene": "s05",
-      "title": "top-20 retrieval accuracy",
-      "role": "beat2"
-    },
-    {
       "scene": "s07",
-      "title": "BM25 + dense (hybrid)",
-      "role": "beat3"
+      "title": "The retrieval pipeline",
+      "role": "beat2"
     },
     {
       "scene": "s08",
@@ -33,7 +28,7 @@
     },
     {
       "scene": "s11",
-      "title": "Recap and next",
+      "title": "Recap",
       "role": "recap"
     }
   ]
