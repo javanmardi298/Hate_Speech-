@@ -69,7 +69,7 @@ const S05 = custom((f, at) => {
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
       <div style={{ position: "absolute", left: 160, top: 170, fontSize: 38, color: C.muted, opacity: fade(f, 0, 12) }}>GELU MLP: expand → nonlinearity → contract</div>
-      {[0, 1].map((k) => <div key={k} style={{ position: "absolute", left: 300, top: 320 + k * 200, width: 380, height: 120, borderRadius: 14, border: `3px solid ${k ? C.secondary : C.primary}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, color: C.text, opacity: fade(f, g + k * 8, 12) }}>{k ? "projection → Swish (gate)" : "projection"}</div>)}
+      {[0, 1].map((k) => <div key={k} style={{ position: "absolute", left: 300, top: 320 + k * 200, width: 380, height: 120, borderRadius: 14, border: `3px solid ${k ? C.secondary : C.primary}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: k ? 30 : 36, color: C.text, opacity: fade(f, g + k * 8, 12) }}>{k ? "Swish gate" : "projection"}</div>)}
       <div style={{ position: "absolute", left: 760, top: 430, fontSize: 80, color: C.text, opacity: fade(f, at("multiplying the other"), 12) }}>⊗</div>
       <div style={{ position: "absolute", left: 880, top: 420, width: 260, height: 120, borderRadius: 14, border: `3px solid ${C.tertiary}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, color: C.text, opacity: fade(f, at("multiplying the other") + 10, 12) }}>contract</div>
       {[["GELU", 0.8], ["SwiGLU", 0.66]].map(([l, v], i) => (

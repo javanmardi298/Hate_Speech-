@@ -1,0 +1,354 @@
+{
+  "episode": 7,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1007,
+  "total_sec": 553.465,
+  "speech_sec": 481.339,
+  "words": 914,
+  "wpm": 113.9,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 36.242,
+      "lead_in": 1.428
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 36.242,
+      "end": 54.94,
+      "lead_in": 1.444
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 57.44,
+      "end": 121.03,
+      "lead_in": 1.371
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 121.03,
+      "end": 190.51,
+      "lead_in": 1.112
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 193.01,
+      "end": 240.622,
+      "lead_in": 1.317
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 240.622,
+      "end": 296.895,
+      "lead_in": 1.279
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 296.895,
+      "end": 350.423,
+      "lead_in": 1.223
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 350.423,
+      "end": 377.473,
+      "lead_in": 1.451
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 379.973,
+      "end": 432.193,
+      "lead_in": 1.218
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 432.193,
+      "end": 479.255,
+      "lead_in": 1.463
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 479.255,
+      "end": 518.665,
+      "lead_in": 1.061
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 533.465,
+      "end": 553.465,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.928,
+      "end": 28.199,
+      "text": "Put the configuration of GPT-2 from twenty nineteen next to a small open model from twenty twenty-five. The skeleton is the same: embeddings, a stack of attention and MLP blocks, an unembedding. But almost every component has been swapped for a refined version."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 28.199,
+      "end": 28.635
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 28.635,
+      "end": 34.914,
+      "text": "Today: the four changes that make up the modern recipe, and why each one stuck."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 34.914,
+      "end": 35.942
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 37.686,
+      "end": 54.64,
+      "text": "Last episode we opened GPT-2. Today we upgrade it, one component at a time, into the design used by most open models today, such as the Llama, Qwen and Mistral families."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 58.811,
+      "end": 85.368,
+      "text": "Change one: normalization. Layer normalization centers each vector by subtracting its mean, then rescales it. Biao Zhang and Rico Sennrich proposed RMSNorm, which skips the centering and simply divides by the root-mean-square of the vector, then applies a learned scale. It's cheaper and works about as well."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 85.368,
+      "end": 85.805
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 85.805,
+      "end": 120.73,
+      "text": "Where you normalize matters too. The original transformer normalized after each sublayer; modern models normalize the input before each sublayer, leaving the residual highway itself untouched. Ruibin Xiong and colleagues showed why this \"pre-norm\" placement trains more stably, especially in deep models, with less need for careful warm-up. Some recent models also normalize the queries and keys inside attention, for the same reason."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 122.142,
+      "end": 155.442,
+      "text": "Change two: positions. GPT-2 added a learned vector for each absolute position, which also capped it at the positions it was trained on. Rotary position embeddings, or RoPE, from Jianlin Su and colleagues, take a different approach. Split each query and key vector into pairs of numbers, and rotate each pair by an angle proportional to the token's position, with different pairs rotating at different speeds."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 155.442,
+      "end": 155.899
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 155.899,
+      "end": 190.21,
+      "text": "When a query at position five meets a key at position three, the rotations partly cancel, and the attention score depends only on their distance, two. That gives a relative sense of position with no extra parameters, and, as we'll see in Episode sixteen, it's the starting point for stretching models to much longer contexts. Another option, ALiBi, simply subtracts a penalty proportional to distance from each attention score."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 194.327,
+      "end": 240.322,
+      "text": "Change three: the feed-forward layer. Noam Shazeer tested several \"gated\" variants of the MLP. Instead of one expansion followed by a nonlinearity, the input goes through two parallel projections; one passes through a smooth function called Swish and acts as a gate, multiplying the other element by element. In his experiments, gated variants such as SwiGLU gave better results than the standard design at the same compute. To keep the parameter count equal, models shrink the hidden width a little, to about eight thirds of the model width instead of four times."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 241.901,
+      "end": 296.595,
+      "text": "Change four: attention heads, for faster generation. When a model generates text, it stores the keys and values of every previous token, the KV cache that Episode fifteen covers in detail, and that memory grows with every head. Multi-query attention, again from Shazeer, lets all query heads share a single key and value head: far less memory, but some loss in quality. Grouped-query attention, from Joshua Ainslie and colleagues, is the compromise: query heads are split into groups, and each group shares one key-value head. With sixteen query heads and eight key-value heads, the cache is half the size, with little loss in quality."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 298.118,
+      "end": 330.631,
+      "text": "There are smaller changes too: dropping bias terms from linear layers, much larger vocabularies, around a hundred fifty thousand tokens in some families, which also helps the multilingual fairness problem from Episode four, and much longer training contexts. Look at the technical reports of today's open models and you'll find this same recipe, with small variations, almost everywhere."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 330.631,
+      "end": 331.005
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 331.005,
+      "end": 350.123,
+      "text": "Notice what didn't change: the residual stream, causal attention, the MLP, next-token prediction. The big gains of the last few years came less from new architecture than from data and scale, the subject of Module three."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 351.874,
+      "end": 376.313,
+      "text": "A common mistake is to think today's models are a completely different architecture from twenty seventeen. They're refinements of the same design, chosen for training stability, efficient inference and longer context. If you understand GPT-2, you understand the core of the newest open models."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 376.313,
+      "end": 377.173
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 381.191,
+      "end": 410.296,
+      "text": "Let's read the two configurations directly. For GPT-2: layers, width, heads and vocabulary. For Qwen3 with six hundred million parameters: the same, plus the number of key-value heads, the activation function, the RoPE base frequency, and the maximum number of positions. How many key-value heads does Qwen3 use for its query heads?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 410.296,
+      "end": 412.562
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 412.562,
+      "end": 431.893,
+      "text": "Half as many: two query heads share each key-value head. That's grouped-query attention. The activation reads \"silu\", another name for Swish, used inside SwiGLU. And the vocabulary is about three times GPT-2's."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 433.656,
+      "end": 460.702,
+      "text": "Now RoPE in a few lines of NumPy. Split a vector into pairs, and rotate each pair by an angle equal to the position divided by a frequency that differs from pair to pair. Then a test: take a random query and key, and compute their attention score at positions five and three, and again at twelve and ten. Will the two scores match?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 460.702,
+      "end": 463.503
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 463.503,
+      "end": 478.955,
+      "text": "Exactly, up to rounding. Both pairs are two positions apart, so the rotations cancel to the same relative angle. That's the whole idea: absolute rotations, relative scores."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 480.316,
+      "end": 518.365,
+      "text": "Let's recap. Modern open models keep the transformer's skeleton but use pre-normalization with RMSNorm for stable training, and rotary embeddings that make attention depend on relative position. SwiGLU's gated MLP improves quality at the same compute, and grouped-query attention shares keys and values across heads to shrink the memory needed during generation. And these refinements, not a new architecture, define the modern recipe; the bigger gains came from data and scale."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 54.94,
+      "end": 57.44,
+      "title": "Norms and positions",
+      "subtitle": "RMSNorm, pre-norm and RoPE",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 190.51,
+      "end": 193.01,
+      "title": "Gated MLPs and shared heads",
+      "subtitle": "SwiGLU and grouped-query attention",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 377.473,
+      "end": 379.973,
+      "title": "Hands-on",
+      "subtitle": "Two configurations and RoPE in NumPy",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 518.665,
+      "end": 533.465
+    }
+  ]
+}
