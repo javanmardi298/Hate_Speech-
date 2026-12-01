@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1462,
+      "reply": "The payload of the Lumen Rover X3 is 150 kg. This is specified in the [rover-x3-manual] source. \n\n[id]rover-x3-manual[id]"
+    }
+  ]
+}

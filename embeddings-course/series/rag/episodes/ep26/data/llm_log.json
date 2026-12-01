@@ -153,6 +153,26 @@
       "date": "2026-12-01",
       "prompt_chars": 692,
       "reply": "NO"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 161,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1016,
+      "reply": "YES"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1190,
+      "reply": "The reseller page says that the Lumen Rover X3 costs €9,900. [reseller-page]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 293,
+      "reply": "YES."
     }
   ]
 }
