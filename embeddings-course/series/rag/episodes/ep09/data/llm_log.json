@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 2159,
+      "reply": "The question is about whether spare batteries can be stored in an unheated warehouse in winter. The relevant passage is the one that discusses battery storage conditions. \n\nLooking at the options:\n\n- **[0]**: Talks about charging and storage temperatures, which is directly relevant.\n- **[1]**: Talks about warranty and battery coverage, not storage.\n- **[2]**: Talks about robot specifications and d"
+    }
+  ]
+}

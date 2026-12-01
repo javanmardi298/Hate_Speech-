@@ -1,0 +1,84 @@
+{
+  "episode": 9,
+  "date": "2026-12-01T12:23:30",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s08",
+      "panel": 1,
+      "code": [
+        "from sentence_transformers import CrossEncoder",
+        "ce = CrossEncoder(\"BAAI/bge-reranker-base\")",
+        "def rerank(q, ids, k=3):",
+        "    s = ce.predict([(q, by_id[i][\"text\"]) for i in ids])",
+        "    return [ids[j] for j in s.argsort()[::-1][:k]]",
+        "q = \"Can I store spare batteries in an unheated warehouse in winter?\"",
+        "cands = hybrid(q, k=10)",
+        "print(\"first stage:\", cands[:3])",
+        "print(\"reranked:   \", rerank(q, cands))"
+      ],
+      "status": "ok",
+      "seconds": 111.13,
+      "output": [
+        "first stage: ['battery-safety', 'warranty', 'rover-x2-manual']",
+        "reranked:    ['battery-safety', 'maintenance-table', 'rover-x2-manual']"
+      ],
+      "output_trimmed": false,
+      "output_full": "first stage: ['battery-safety', 'warranty', 'rover-x2-manual']\nreranked:    ['battery-safety', 'maintenance-table', 'rover-x2-manual']\n",
+      "error": null
+    },
+    {
+      "scene": "s09",
+      "panel": 2,
+      "code": [
+        "import time",
+        "t = time.perf_counter(); rerank(q, cands)",
+        "print(f\"cross-encoder, 10 pairs: {time.perf_counter() - t:.2f} s\")",
+        "listing = \"\\n\".join(f\"[{j}] {by_id[i]['text'][:200]}\"",
+        "                    for j, i in enumerate(cands))",
+        "order = llm(f\"Rank the passages by relevance to: {q}\\n{listing}\\n\"",
+        "            \"Answer with the numbers only, best first, like 3 > 1 > 2.\")",
+        "print(order)"
+      ],
+      "status": "ok",
+      "seconds": 1361.91,
+      "output": [
+        "cross-encoder, 10 pairs: 65.69 s",
+        "The question is about whether spare batteries can be stored in an",
+        "  unheated warehouse in winter. The relevant passage is the one that",
+        "  discusses battery storage conditions.",
+        "Looking at the options:",
+        "- **[0]**: Talks about charging and storage temperatures,"
+      ],
+      "output_trimmed": true,
+      "output_full": "cross-encoder, 10 pairs: 65.69 s\nThe question is about whether spare batteries can be stored in an unheated warehouse in winter. The relevant passage is the one that discusses battery storage conditions. \n\nLooking at the options:\n\n- **[0]**: Talks about charging and storage temperatures, which is directly relevant.\n- **[1]**: Talks about warranty and battery coverage, not storage.\n- **[2]**: Talks about robot specifications and daily use, not storage.\n- **[3]**: Talks about product discontinuation and spare parts, not storage.\n- **[4]**: Talks about charging stations and software, not storage.\n- **[5]**: Talks about robot specifications and daily use, not storage.\n- **[6]**: Talks about error codes and maintenance, not storage.\n- **[7]**: Talks about parental leave, not storage.\n- **[8]**: Talks about maintenance schedule, not storage.\n- **[9]**: Talks about expense claims, not storage.\n\nOnly **[0]** directly addresses battery storage conditions.\n\nSo the correct ranking is:\n\n**0 > 1 > 2 > 3 > 4 > 5 > 6 > 7 > 8 > 9**\n\nFinal answer:  \n**0 > 1 > 2**\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 14.17,
+    "log": "",
+    "error": null
+  }
+}
