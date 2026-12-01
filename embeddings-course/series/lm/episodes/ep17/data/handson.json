@@ -1,0 +1,77 @@
+{
+  "episode": 17,
+  "date": "2026-12-01T09:24:43",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "94b22e4e8bc7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import torch, torch.nn as nn",
+        "d, n_exp, k = 16, 8, 2",
+        "experts = nn.ModuleList(nn.Linear(d, d) for _ in range(n_exp))",
+        "router = nn.Linear(d, n_exp)",
+        "x = torch.randn(5, d)                                # 5 tokens",
+        "w, idx = router(x).softmax(-1).topk(k, dim=-1)       # top-2 experts",
+        "def moe(t):",
+        "    return sum(w[t, j] * experts[idx[t, j]](x[t]) for j in range(k))",
+        "out = torch.stack([moe(t) for t in range(len(x))])",
+        "print(idx.tolist())"
+      ],
+      "status": "ok",
+      "seconds": 0.8,
+      "output": [
+        "[[3, 2], [4, 5], [7, 6], [3, 1], [6, 5]]"
+      ],
+      "output_trimmed": false,
+      "output_full": "[[3, 2], [4, 5], [7, 6], [3, 1], [6, 5]]\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "d, ff, layers, n_exp, k = 4096, 14336, 32, 8, 2  # Mixtral 8x7B",
+        "expert = 3 * d * ff                 # SwiGLU expert: 3 matrices",
+        "attn = 2 * d * d + 2 * d * 1024     # Q, O full; K, V for 8 KV heads",
+        "total = layers * (n_exp * expert + attn)",
+        "active = layers * (k * expert + attn)",
+        "print(f\"total {total/1e9:.0f}B, active per token {active/1e9:.0f}B\")"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "total 46B, active per token 13B"
+      ],
+      "output_trimmed": false,
+      "output_full": "total 46B, active per token 13B\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.2,
+    "log": "",
+    "error": null
+  }
+}

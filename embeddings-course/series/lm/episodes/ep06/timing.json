@@ -1,0 +1,385 @@
+{
+  "episode": 6,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1006,
+  "total_sec": 563.9,
+  "speech_sec": 492.04,
+  "words": 956,
+  "wpm": 116.6,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 33.923,
+      "lead_in": 1.173
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 33.923,
+      "end": 55.728,
+      "lead_in": 1.465
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 58.228,
+      "end": 110.38,
+      "lead_in": 1.161
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 110.38,
+      "end": 162.752,
+      "lead_in": 1.105
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 162.752,
+      "end": 198.06,
+      "lead_in": 1.381
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 198.06,
+      "end": 252.349,
+      "lead_in": 1.154
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 254.849,
+      "end": 307.257,
+      "lead_in": 1.035
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 307.257,
+      "end": 360.685,
+      "lead_in": 1.154
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 360.685,
+      "end": 386.157,
+      "lead_in": 1.136
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 388.657,
+      "end": 441.625,
+      "lead_in": 1.369
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 441.625,
+      "end": 493.053,
+      "lead_in": 1.367
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 493.053,
+      "end": 530.3,
+      "lead_in": 1.392
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 543.9,
+      "end": 563.9,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.673,
+      "end": 22.558,
+      "text": "GPT-2 reads \"The capital of France is\" and, twelve layers later, produces the Dice. Between the input and the output are a hundred and twenty-four million numbers, arranged in a very particular way."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 22.558,
+      "end": 22.925
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 22.925,
+      "end": 32.769,
+      "text": "Today we open the box, layer by layer. This is the architecture inside nearly every language model you've used."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 32.769,
+      "end": 33.623
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 35.388,
+      "end": 55.428,
+      "text": "Last episode we met recurrent networks, which read one token at a time. In twenty seventeen, a paper called \"Attention Is All You Need\" replaced recurrence entirely. Its decoder half became the language model of the modern era."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 59.389,
+      "end": 80.894,
+      "text": "Step one: each token id is looked up in an embedding table, giving a vector, seven hundred sixty-eight numbers in GPT-2 small. Because the rest of the model has no built-in sense of order, GPT-2 also adds a learned vector for each position."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 80.894,
+      "end": 81.234
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 81.234,
+      "end": 110.08,
+      "text": "These vectors enter what's best pictured as a highway running up through the model: the residual stream. Every layer reads from the stream, computes something, and adds its result back. Nothing is overwritten; each layer makes an edit. This addition is also what lets gradients flow through deep stacks, the same lesson as the LSTM's additive memory."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 111.485,
+      "end": 144.974,
+      "text": "Each block has two parts. The first is self-attention: the way tokens share information. Every position produces three vectors from its current state: a query, a key and a value. A query asks \"what am I looking for?\"; keys say \"what do I contain?\". Each position compares its query with the keys of other positions, the comparisons go through a softmax to become weights, and the position receives a weighted mix of their values."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 144.974,
+      "end": 145.376
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 145.376,
+      "end": 162.452,
+      "text": "In a language model, attention is causal: a position may look only at itself and earlier positions, never ahead, enforced by a triangular mask. Otherwise predicting the next token would be cheating."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 164.133,
+      "end": 197.76,
+      "text": "And the model doesn't do this once per layer, but several times in parallel. Multi-head attention splits the vectors into smaller pieces, twelve heads in GPT-2 small, each with its own queries, keys and values. Different heads learn to track different relations: the previous word, the subject of a verb, a matching bracket. Interpretability research has looked inside some of these heads and found exactly such roles."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 199.214,
+      "end": 235.901,
+      "text": "The second part of each block is a small feed-forward network, usually called the MLP, applied to every position separately: expand the vector to four times its width, apply a nonlinearity, and project it back. Attention moves information between positions; the MLP processes information at each position, and it holds about two thirds of each block's parameters. Before each part, a normalization step keeps the numbers in a healthy range."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 235.901,
+      "end": 236.259
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 236.259,
+      "end": 252.049,
+      "text": "After the last block, a final normalization, and the unembedding matrix turns the vector at the last position into one score per vocabulary token. Softmax, and there's the Dice."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 255.884,
+      "end": 284.907,
+      "text": "Here's the trick that made transformers win. During training, we feed in a whole sequence at once. Because of the causal mask, each position can predict its next token without seeing it, so a single forward pass produces predictions for every position in parallel, and the loss is the average cross-entropy across all of them. This is called teacher forcing."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 284.907,
+      "end": 285.352
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 285.352,
+      "end": 306.957,
+      "text": "An LSTM must process tokens one after another; a transformer processes the whole sequence in parallel, which is exactly what GPUs are good at. Generation is still one token at a time, which is why Episode fifteen is about making it fast."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 308.411,
+      "end": 360.385,
+      "text": "How big are these models? A useful rule of thumb: each block has about twelve times the width squared parameters, four for attention and eight for the MLP. Multiply by the number of layers. GPT-2 small: twelve layers of width seven hundred sixty-eight, about eighty-five million parameters in its blocks, plus about forty million in its embeddings. GPT-3, in twenty twenty: ninety-six layers of width twelve thousand two hundred eighty-eight, and the formula gives about a hundred seventy-four billion, close to its reported hundred seventy-five. Same architecture, just much wider and deeper."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 361.821,
+      "end": 384.712,
+      "text": "A common mistake is to think the transformer is \"just attention\". Attention routes information between tokens, but most of the parameters sit in the MLPs, and interpretability research suggests that's where much of a model's factual knowledge is stored. Both halves matter."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 384.712,
+      "end": 385.857
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 390.026,
+      "end": 410.91,
+      "text": "Let's check the numbers on GPT-2 itself. We read its configuration: layers, width, heads and maximum context length. Then we count every parameter, and compare with the rule of thumb for the blocks. How far apart will the two numbers be?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 410.91,
+      "end": 413.612
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 413.612,
+      "end": 441.325,
+      "text": "About forty million apart: roughly a hundred twenty-four million in total, versus eighty-five million in the blocks. The difference is mostly the embedding table, fifty thousand tokens times seven hundred sixty-eight numbers. In a small model, the vocabulary is a big share of the parameters; in GPT-3, it's a rounding error."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 442.992,
+      "end": 462.211,
+      "text": "Now teacher forcing in action. One forward pass over the whole sentence gives a prediction at every position, and we print each token next to the model's top guess for what follows it. At \"cabinet\", will GPT-2 guess \"is\" or \"are\"?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 462.211,
+      "end": 464.366
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 464.366,
+      "end": 492.753,
+      "text": "Watch that line closely. Small models often follow the nearest noun, \"cabinet\", and guess \"is\", even though the subject is \"keys\". All nine predictions came from a single pass, which is why transformers train so efficiently. And that \"is\" or \"are\" question is exactly the kind of test Episode thirteen uses to probe what models know about grammar."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 494.445,
+      "end": 530.0,
+      "text": "Let's recap. A decoder-only transformer embeds tokens, sends them up a residual stream through blocks of causal multi-head attention and MLPs, and unembeds the last position into the Dice. Teacher forcing lets one pass train every position in parallel, which is why transformers scale so well on GPUs. And a model's size is roughly twelve times layers times width squared, the same design from GPT-2 to GPT-3."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 55.728,
+      "end": 58.228,
+      "title": "Inside one block",
+      "subtitle": "The residual stream, attention and the MLP",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s07",
+      "start": 252.349,
+      "end": 254.849,
+      "title": "Why transformers scale",
+      "subtitle": "One pass trains every position",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 386.157,
+      "end": 388.657,
+      "title": "Hands-on",
+      "subtitle": "GPT-2's numbers and teacher forcing",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 530.3,
+      "end": 543.9
+    }
+  ]
+}

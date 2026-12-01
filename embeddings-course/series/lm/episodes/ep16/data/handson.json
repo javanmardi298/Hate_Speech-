@@ -1,0 +1,82 @@
+{
+  "episode": 16,
+  "date": "2026-12-01T07:58:27",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "94b22e4e8bc7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import numpy as np",
+        "d, base, trained = 64, 10000, 4096",
+        "inv_freq = 1 / base ** (np.arange(0, d, 2) / d)",
+        "slowest = inv_freq[-1]                          # lowest-frequency pair",
+        "for pos in [4000, 16000]:",
+        "    plain = pos * slowest",
+        "    interp = (pos * trained / 16000) * slowest  # squeeze 16k into 4k",
+        "    print(pos, f\"angle {plain:.2f} rad | interpolated {interp:.2f} rad\")",
+        "print(\"largest angle seen in training:\", round(trained * slowest, 2))"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "4000 angle 0.53 rad | interpolated 0.14 rad",
+        "16000 angle 2.13 rad | interpolated 0.55 rad",
+        "largest angle seen in training: 0.55"
+      ],
+      "output_trimmed": false,
+      "output_full": "4000 angle 0.53 rad | interpolated 0.14 rad\n16000 angle 2.13 rad | interpolated 0.55 rad\nlargest angle seen in training: 0.55\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "needle = \"The secret code is 7419. \"",
+        "filler = \"The sky was clear and the market was busy. \" * 400",
+        "for frac in [0.1, 0.5, 0.9]:",
+        "    cut = int(len(filler) * frac)",
+        "    text = filler[:cut] + needle + filler[cut:] + \"\\nThe secret code is\"",
+        "    ids = qtok(text, return_tensors=\"pt\").input_ids",
+        "    out = qwen.generate(ids, max_new_tokens=8, do_sample=False)",
+        "    print(frac, ids.shape[1], qtok.decode(out[0, ids.shape[1]:]))"
+      ],
+      "status": "ok",
+      "seconds": 4873.44,
+      "output": [
+        "0.1 4015  7419. The sky",
+        "0.5 4015  7419. The sky",
+        "0.9 4015  7419. The sky"
+      ],
+      "output_trimmed": false,
+      "output_full": "0.1 4015  7419. The sky\n0.5 4015  7419. The sky\n0.9 4015  7419. The sky\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 170.38,
+    "log": "",
+    "error": null
+  }
+}
