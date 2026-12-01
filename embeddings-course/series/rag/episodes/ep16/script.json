@@ -1,0 +1,406 @@
+{
+  "episode": 16,
+  "title": "GraphRAG and Structured Knowledge",
+  "module": 5,
+  "module_title": "Advanced and agentic RAG",
+  "target": "7–8 min",
+  "goals": "distinguish local questions from global and relational ones, explain how GraphRAG builds an entity graph and community summaries, describe LightRAG and HippoRAG, say when a table belongs in SQL rather than in a vector index, and weigh the evidence on when graphs help.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A question card: “What are the main themes across all our support tickets this year?” Vector search returns five ticket cards out of a shelf of thousands; the rest of the shelf stays dark.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "What are the main themes across all our support tickets this year?"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "\"What are the main themes across all our support tickets this year?\" Vector search returns the five tickets most similar to the question, out of thousands. But the answer isn't in any five tickets. It's spread across all of them.",
+          "emphasis": [
+            "in"
+          ]
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Some questions aren't about finding a passage. They're about the shape of the whole collection."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 16”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 16"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode, systems learned when to retrieve. Today, a different kind of index: graphs of entities and relations, built to answer questions that passage search can't."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Three question types as three icons. “Local”: a magnifier over one card. “Global”: a wide lens over the whole shelf. “Relational”: two cards connected by a chain.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Local",
+        "Global",
+        "Relational"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "It helps to sort questions by shape. Local questions are answered by a few passages: what's the X2's payload? Global questions need a view of the whole corpus: what are the recurring problems? Researchers call these sensemaking questions. And relational questions follow connections: which products are affected by issues that firmware 4.2 fixes? Passage search is built for the first kind.",
+          "emphasis": [
+            "Local",
+            "Global",
+            "relational"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Text flows into an extractor; out come nodes (“Rover X3”, “E-217”, “lidar firmware mismatch”, “firmware 4.2”) and labeled edges (“shows”, “means”, “resolved by”). The Graph motif assembles.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Rover X3",
+        "E-217",
+        "lidar firmware mismatch",
+        "firmware 4.2",
+        "shows",
+        "means",
+        "resolved by"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "A knowledge graph stores entities as nodes and relations as edges. \"Rover X3, shows error, E two-seventeen.\" \"E two-seventeen, means, lidar firmware mismatch.\" \"Lidar firmware mismatch, resolved by, firmware 4.2.\" Today, a language model can extract such triples straight from text, which is what makes graph-based RAG practical. Each edge can keep a pointer back to the passage it came from, so answers drawn from the graph can still be cited."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "The graph's nodes cluster into colored communities, nested at two levels. Each community gets a summary card. A global question fans out to all summaries (“map”), partial answers return, and merge into one (“reduce”). Chip: “Edge et al., 2024 (GraphRAG)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "map",
+        "reduce",
+        "Edge et al., 2024 (GraphRAG)"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Microsoft's GraphRAG, from Darren Edge and colleagues, is built for global questions. At indexing time, a model extracts entities and relationships from every chunk. The graph is split into communities of densely connected entities, using the Leiden algorithm, at several levels of granularity. Then a model writes a summary of each community."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "At question time, \"global search\" works map-reduce style: each community summary is asked the question and produces a partial answer, and the partial answers are merged into one. On sensemaking questions over corpora of about a million tokens, the authors report clear gains over plain RAG in how comprehensive and diverse the answers were, as judged head to head by a language model, a method with known biases that Episode twenty-two examines."
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k05",
+          "type": "speech",
+          "text": "The price is indexing: many model calls per chunk, repeated as the corpus changes."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Two lighter-weight designs. Left: a graph with two retrieval paths, “specific entities” and “broad themes”, and a plus sign merging new documents into the existing graph. Right: query entities seed a glowing spread across the graph, labeled “Personalized PageRank”, lighting the passages it reaches. Chip: “Guo et al., 2025 (LightRAG); Gutiérrez et al., 2024 (HippoRAG)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "specific entities",
+        "broad themes",
+        "Personalized PageRank",
+        "Guo et al., 2025 (LightRAG); Gutiérrez et al., 2024 (HippoRAG)"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Lighter designs followed. LightRAG, from Zirui Guo and colleagues, combines graph indexing with dual-level retrieval, one level for specific entities and one for broader themes, and it can merge new documents into the graph incrementally instead of rebuilding it."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "HippoRAG, from Bernal Jiménez Gutiérrez and colleagues, takes inspiration from how the hippocampus indexes memories. Entities in the question seed a Personalized PageRank walk over the graph, which spreads to connected entities and finds multi-hop evidence in a single retrieval step, without the repeated loops of Episode ten."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A Lumen price table as rows and columns. A question “What is the average price of our robots?” becomes a SQL query; the query runs; a single number returns.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "What is the average price of our robots?"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "And some knowledge is already structured. If the answer lives in a table or a database, such as prices, dates, inventory or counts, don't embed rows as text and hope. Let the model write a database query, run it with read-only permissions, check the result, and then phrase the answer. Averages and counts are arithmetic, not retrieval. Text-to-SQL has its own failure modes, like wrong joins and misread column names, so validate each query, and show it to the user when the stakes are high."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A balance scale: “GraphRAG” on one side, “plain RAG” on the other, wobbling around level. Labels appear on each pan: “diverse summaries, global questions” and “fine-grained details, lower cost”. Evidence badge: debated. Chip: “Han et al., 2025”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "GraphRAG",
+        "plain RAG",
+        "diverse summaries, global questions",
+        "fine-grained details, lower cost",
+        "Han et al., 2025"
+      ],
+      "evidence": "debated",
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "So, do graphs win? The evidence is mixed. Haoyu Han and colleagues compared RAG and GraphRAG under controlled conditions and found them complementary: plain RAG captured fine-grained details better, while GraphRAG produced more diverse, multi-faceted summaries, and combining the two helped. When the amount of retrieved text was matched, the gap on one multi-hop benchmark almost vanished. Graphs help some question types; they are not a free upgrade."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "“On-screen: Add a graph when your evaluation demands one.” A big “knowledge graph” project card gets a price tag: “indexing cost, extraction errors, upkeep”.",
+      "motifs": [],
+      "onscreen": [
+        "Add a graph when your evaluation demands one."
+      ],
+      "labels": [
+        "knowledge graph",
+        "indexing cost, extraction errors, upkeep"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A common mistake is to start with a knowledge graph because it sounds more intelligent. Graphs cost model calls to build, they inherit extraction errors, and they need maintenance. Start with hybrid retrieval, and add a graph when your evaluation set shows global or relational questions failing."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Three documents pass through an extractor; small triple cards pile up, and the count appears.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import json",
+          "def triples(text):",
+          "    out = llm(\"List facts as JSON [[subject, relation, object], ...].\"",
+          "              f\" Use short names.\\nText: {text}\\nJSON:\")",
+          "    try: return json.loads(out[out.find(\"[\"): out.rfind(\"]\") + 1])",
+          "    except ValueError: return []",
+          "kg = []",
+          "for i in [\"rover-x3-manual\", \"firmware-4-2-notes\", \"ticket-1182\"]:",
+          "    kg += [tuple(t) for t in triples(by_id[i][\"text\"]) if len(t) == 3]",
+          "print(len(kg)); print(kg[:5])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's extract a tiny knowledge graph. For three documents, the X3 manual, the firmware notes and the support ticket, we ask the model for facts as subject, relation, object triples in JSON, and keep the well-formed ones. If the model returns broken JSON, we skip that document instead of crashing. How many facts will three short documents produce?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "Typically a dozen or two. Look at the names: \"E-217\", \"lidar firmware mismatch\", \"firmware 4.2\". Whether the same thing gets the same name in different documents decides what happens next."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. The triples become a Graph; starting from the E-217 node, paths of length two light up.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import networkx as nx",
+          "G = nx.Graph()",
+          "for s, r, o in kg: G.add_edge(s.lower(), o.lower(), rel=r)",
+          "start = next((n for n in G if \"e-217\" in n), None)",
+          "if start:",
+          "    for path in nx.single_source_shortest_path(G, start, 2).values():",
+          "        if len(path) == 3: print(\" -> \".join(path))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Now we load the triples into a graph and walk two steps out from the error code. Is there a two-step path from E-217 to firmware 4.2?"
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "If the extractor called the mismatch by the same name in the manual and the release notes, yes: E two-seventeen, to lidar firmware mismatch, to firmware 4.2. A multi-hop answer, found by walking the graph. If it wrote two different names, the path breaks. That's entity resolution, deciding when two names mean the same thing, and it's the quiet, hard part of every graph RAG system."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. Local questions suit passage search, while global and relational questions may need a graph or a database. GraphRAG builds community summaries for map-reduce answers, LightRAG adds cheaper dual-level and incremental indexing, and HippoRAG walks the graph with Personalized PageRank. And the evidence says graphs and passages are complementary, so add a graph when your evaluation shows you need one, and send arithmetic to SQL."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Edge, D. et al. (2024). From Local to Global: A Graph RAG Approach to Query-Focused Summarization. Preprint. [arXiv:2404.16130](https://arxiv.org/abs/2404.16130)",
+    "Guo, Z. et al. (2025). LightRAG: Simple and Fast Retrieval-Augmented Generation. *Findings of EMNLP 2025*. [arXiv:2410.05779](https://arxiv.org/abs/2410.05779)",
+    "Gutiérrez, B. J. et al. (2024). HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models. *NeurIPS 2024*. [arXiv:2405.14831](https://arxiv.org/abs/2405.14831)",
+    "Han, H. et al. (2025). RAG vs. GraphRAG: A Systematic Evaluation and Key Insights. Preprint. [arXiv:2502.11371](https://arxiv.org/abs/2502.11371)",
+    "Peng, B. et al. (2024). Graph Retrieval-Augmented Generation: A Survey. Preprint. [arXiv:2408.08921](https://arxiv.org/abs/2408.08921)",
+    "Traag, V. A., Waltman, L. & van Eck, N. J. (2019). From Louvain to Leiden: Guaranteeing Well-Connected Communities. *Scientific Reports* 9. [arXiv:1810.08473](https://arxiv.org/abs/1810.08473)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2404.16130",
+    "https://arxiv.org/abs/2410.05779",
+    "https://arxiv.org/abs/2405.14831",
+    "https://arxiv.org/abs/2502.11371",
+    "https://arxiv.org/abs/2408.08921",
+    "https://arxiv.org/abs/1810.08473"
+  ],
+  "related": [],
+  "practice": "extract triples from the whole Lumen Handbook, normalize entity names (lowercase, strip punctuation, merge obvious synonyms), and count how many two-hop paths connect error codes to fixes before and after normalization.",
+  "short": "\"The question no single document can answer.\"",
+  "check_yourself": [
+    {
+      "q": "What is a global, or sensemaking, question?",
+      "a": "A question whose answer depends on the whole corpus, such as recurring themes, rather than on a few passages."
+    },
+    {
+      "q": "How does GraphRAG answer a global question?",
+      "a": "Map-reduce over community summaries: each summary yields a partial answer, and the partial answers are merged."
+    },
+    {
+      "q": "What did controlled comparisons of RAG and GraphRAG find?",
+      "a": "They are complementary: plain RAG is better on fine-grained details, GraphRAG on diverse summaries, and gaps shrink when retrieved text is matched."
+    }
+  ],
+  "word_count": 890,
+  "word_count_handson": 184
+}

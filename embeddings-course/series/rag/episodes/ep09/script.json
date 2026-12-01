@@ -1,0 +1,381 @@
+{
+  "episode": 9,
+  "title": "Reranking: Cross-Encoders and LLM Rerankers",
+  "module": 3,
+  "module_title": "Retrieval that finds the right evidence",
+  "target": "7–8 min",
+  "goals": "explain the retrieve-then-rerank design, contrast bi-encoders with cross-encoders, describe pointwise and listwise LLM reranking, estimate the latency cost of reranking, and choose how many candidates to rerank.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A ranked list of ten Evidence Cards. The card that answers the question sits at position 7, glowing faintly. A Context Window with only three slots takes cards 1 to 3; card 7 is left outside. Then a reranker sweeps over the list and card 7 jumps to position 1.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Retrieval found the right passage. It's in the list, at position seven. But the context only has room for three passages, so the model never sees it, and answers from the wrong ones."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "A reranker reads the ten candidates more carefully and moves position seven to the top."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 9”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 9"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time we improved the query. Today we improve the order of what comes back, with rerankers: the second stage that turns good recall into good precision."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "A funnel labeled “first stage: fast, recall” narrows to “reranker: slow, precision”, then to the Context Window. A stopwatch over each stage shows “milliseconds for millions” and “a model call per candidate”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "first stage: fast, recall",
+        "reranker: slow, precision",
+        "milliseconds for millions",
+        "a model call per candidate"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Search systems have long worked in stages. The first stage must be fast, because it scans the whole collection, so it uses cheap scoring: BM25 and vector similarity. Its job is recall, getting the right passage somewhere into the top fifty or a hundred."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "The second stage only sees those candidates, so it can afford an expensive model that reads each one carefully. Its job is precision: putting the best passages at the very top, where the context window can use them."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Left: a bi-encoder, two separate towers, query and passage each becoming one vector, joined by a dot product. Right: a cross-encoder, one tower reading “query + passage” together, with attention lines crossing between query words and passage words, producing one score. Chip: “Nogueira & Cho, 2019”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "query + passage",
+        "Nogueira & Cho, 2019"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "The difference is in how the model reads. A bi-encoder, the kind used for dense retrieval, encodes the query and the passage separately. That's why passages can be embedded in advance. But it also means the query and the passage never look at each other.",
+          "emphasis": [
+            "separately"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "A cross-encoder reads the query and the passage together, in one input, so every query word can attend to every passage word. It notices that \"unheated warehouse in winter\" is about charging temperatures, or that a passage mentions the X2 when the question asked about the X3. The price is one full model pass for every pair, which is fine for fifty candidates and impossible for millions. The cross-encoder in our notebook has under three hundred million parameters and runs comfortably on one GPU.",
+          "emphasis": [
+            "together"
+          ]
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k05",
+          "type": "speech",
+          "text": "Rodrigo Nogueira and Kyunghyun Cho showed in twenty nineteen that a BERT cross-encoder reranking BM25's results gave large gains on the MS MARCO benchmark. Later, monoT5 recast reranking as generation: given a query and a passage, the model answers \"true\" or \"false\", and the probability of \"true\" becomes the score."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "An LLM receives a numbered list of passages and outputs a permutation: “[3] > [1] > [7] > [2]”. A sliding window moves over a longer list, reranking twenty at a time from the bottom up. Evidence badge: strong evidence. Chip: “Sun et al., 2023 (RankGPT)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "[3] > [1] > [7] > [2]",
+        "Sun et al., 2023 (RankGPT)"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Large language models can rerank too, in three styles. Pointwise: score each passage on its own. Pairwise: compare two passages at a time. Or listwise: show the model the whole numbered list and ask for the best order."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Weiwei Sun and colleagues showed with RankGPT that listwise reranking with GPT-4 could beat supervised rerankers on standard benchmarks, using a sliding window to handle lists longer than the context. They also distilled that skill into a much smaller model, and open listwise rerankers such as RankZephyr followed."
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k05",
+          "type": "speech",
+          "text": "Two cautions. Listwise prompts can be sensitive to the order you present the passages in, so the model may favor what comes first; one remedy is to rerank twice with the passages shuffled and combine the two orders. And a large model per query adds real latency and cost. For most RAG systems, a dedicated cross-encoder is the efficient default; LLM reranking is a tool for the hardest queries."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "The Trace motif: spans for “embed query”, “hybrid search”, “rerank 50”, “LLM answer”. The rerank span grows as a slider for “candidates” moves from 10 to 200, while a recall bar for the first stage rises and flattens.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "embed query",
+        "hybrid search",
+        "rerank 50",
+        "LLM answer",
+        "candidates"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Reranking also gives you a useful number: a relevance score per passage. Set a threshold, and you can drop candidates that are clearly irrelevant instead of always filling the context with exactly k passages. That helps when the honest answer is \"the documents don't say\", which is Episode twelve's topic. Calibrate that threshold on your test set, because raw reranker scores are not probabilities."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "“On-screen: A reranker can't rescue what wasn't retrieved.” The answer card sits outside the first stage's top 20, and the reranker's sweep never reaches it.",
+      "motifs": [],
+      "onscreen": [
+        "A reranker can't rescue what wasn't retrieved."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "A common mistake is to rerank too few candidates. If the right passage isn't in the first stage's list, no reranker can bring it back. The opposite mistake is reranking hundreds and blowing the latency budget. Measure the first stage's recall at different depths, and rerank up to where recall stops climbing."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Ten candidate cards from the hybrid search; the cross-encoder reads each with the query and they reorder.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from sentence_transformers import CrossEncoder",
+          "ce = CrossEncoder(\"BAAI/bge-reranker-base\")",
+          "def rerank(q, ids, k=3):",
+          "    s = ce.predict([(q, by_id[i][\"text\"]) for i in ids])",
+          "    return [ids[j] for j in s.argsort()[::-1][:k]]",
+          "q = \"Can I store spare batteries in an unheated warehouse in winter?\"",
+          "cands = hybrid(q, k=10)",
+          "print(\"first stage:\", cands[:3])",
+          "print(\"reranked:   \", rerank(q, cands))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Let's add a reranker to our pipeline. We load an open cross-encoder, and write `rerank`: score every pair of query and candidate, and keep the best three. Our question asks about storing batteries in an unheated warehouse in winter. The handbook's answer is in the battery safety guide, which talks about temperatures, not warehouses. Will the reranker put battery safety first?"
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "It should. The cross-encoder reads the question and each passage together, and connects \"unheated warehouse in winter\" with storage temperatures. If the first stage already had it on top, the reranker confirms it. What matters is how often it fixes the order across many questions, which our evaluation set will tell us."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A stopwatch runs over the rerank call. Then a numbered list of passages goes to the LLM, and a permutation string comes back.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import time",
+          "t = time.perf_counter(); rerank(q, cands)",
+          "print(f\"cross-encoder, 10 pairs: {time.perf_counter() - t:.2f} s\")",
+          "listing = \"\\n\".join(f\"[{j}] {by_id[i]['text'][:200]}\"",
+          "                    for j, i in enumerate(cands))",
+          "order = llm(f\"Rank the passages by relevance to: {q}\\n{listing}\\n\"",
+          "            \"Answer with the numbers only, best first, like 3 > 1 > 2.\")",
+          "print(order)"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "The second panel measures what reranking costs, then tries the listwise style. First, a stopwatch around the cross-encoder. Then we number the ten candidates, show them to our language model, and ask for the best order. Does the language model agree with the cross-encoder about which passage is best?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Usually, on a question this clear. But compare the costs: the cross-encoder is a small, dedicated model, and the listwise call sends all ten passages through a much larger one. On hard, ambiguous questions the larger model can be worth it. On most questions, it's not."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's recap. Retrieval is staged: a fast first stage for recall, then a reranker for precision at the top. Cross-encoders read the query and passage together, which makes them far more precise than bi-encoders and far too slow for a whole collection. And language models can rerank listwise, but cost and order sensitivity make them a tool for hard cases, while the right candidate depth is set by measuring recall."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Nogueira, R. & Cho, K. (2019). Passage Re-ranking with BERT. Preprint. [arXiv:1901.04085](https://arxiv.org/abs/1901.04085)",
+    "Nogueira, R. et al. (2020). Document Ranking with a Pretrained Sequence-to-Sequence Model (monoT5). *Findings of EMNLP 2020*. [arXiv:2003.06713](https://arxiv.org/abs/2003.06713)",
+    "Sun, W. et al. (2023). Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents (RankGPT). *EMNLP 2023*. [arXiv:2304.09542](https://arxiv.org/abs/2304.09542)",
+    "Pradeep, R. et al. (2023). RankZephyr: Effective and Robust Zero-Shot Listwise Reranking is a Breeze! Preprint. [arXiv:2312.02724](https://arxiv.org/abs/2312.02724)",
+    "Khattab, O. & Zaharia, M. (2020). ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT. *SIGIR 2020*. [arXiv:2004.12832](https://arxiv.org/abs/2004.12832)",
+    "Lin, J., Nogueira, R. & Yates, A. (2021). *Pretrained Transformers for Text Ranking: BERT and Beyond*, Ch. 3. Morgan & Claypool. [arXiv:2010.06467](https://arxiv.org/abs/2010.06467)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/1901.04085",
+    "https://arxiv.org/abs/2003.06713",
+    "https://arxiv.org/abs/2304.09542",
+    "https://arxiv.org/abs/2312.02724",
+    "https://arxiv.org/abs/2004.12832",
+    "https://arxiv.org/abs/2010.06467"
+  ],
+  "related": [
+    "EMB 21 · Sentence-BERT: Siamese Networks for Similarity"
+  ],
+  "practice": "measure the first stage's recall at 5, 10, 20 and 50 on your gold questions, then add the cross-encoder and compare nDCG@3 with and without it; record the added latency per query.",
+  "short": "\"The right answer was at position seven.\"",
+  "check_yourself": [
+    {
+      "q": "Why can't a cross-encoder be used as the first stage?",
+      "a": "It needs a full model pass for every query-passage pair, which is far too slow over a whole collection; passages can't be encoded in advance."
+    },
+    {
+      "q": "What is listwise reranking?",
+      "a": "Giving a model the whole numbered list of candidates and asking it to output the best order, often with a sliding window for long lists."
+    },
+    {
+      "q": "How do you choose how many candidates to rerank?",
+      "a": "Measure first-stage recall at increasing depths and rerank up to the depth where recall stops improving, within the latency budget."
+    }
+  ],
+  "word_count": 885,
+  "word_count_handson": 208
+}

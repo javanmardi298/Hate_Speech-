@@ -1,0 +1,413 @@
+{
+  "episode": 4,
+  "title": "Parsing Real Documents: PDFs, Tables and Layout",
+  "module": 2,
+  "module_title": "Ingestion: getting documents ready",
+  "target": "7–8 min",
+  "goals": "explain why extracting text from a PDF is hard, compare text-layer extractors, layout-aware pipelines and vision-language parsers, describe how ColPali retrieves page images directly, and turn a table into chunks that stay meaningful on their own.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A neat table from a PDF: “Component | Task | Interval”, with rows for wheels, lidar and battery. A “copy text” cursor drags over it, and the pasted result below is a scrambled run of words: “Wheels Lidar Battery inspection cleaning check every 6 months monthly every 3 months”. A question appears: “How often should the lidar be cleaned?” and the answer “Every 6 months” gets a red ✗.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Component | Task | Interval",
+        "copy text",
+        "Wheels Lidar Battery inspection cleaning check every 6 months monthly every 3 months",
+        "How often should the lidar be cleaned?",
+        "Every 6 months"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Here's a maintenance table from a robot manual. Clear to any human. Now extract its text the simple way, and the columns collapse into one jumbled line. Ask a chatbot built on that text how often to clean the lidar, and it says every six months. Wrong."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "The model was fine. The retriever was fine. The document was broken before either of them saw it."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 4”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 4"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Module two is about the offline track: getting documents ready for retrieval. Today we start at the very first station, parsing, where real-world RAG projects most often break."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Pipeline's offline track appears; the “Parse” station lights up. A PDF page zooms in until single letters float apart, each with tiny coordinates and a font label. Chip: “Poznanski et al., 2025”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Parse",
+        "Poznanski et al., 2025"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Why is this hard? Because a PDF isn't a text document. It's a set of drawing instructions: put this letter, in this font, at these coordinates on the page. There's no notion of a paragraph, no reading order, and a table is just text that happens to line up, with some lines drawn around it."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "Two columns of text? The file doesn't say which one to read first. A scanned page? There may be no text at all, only a picture of text. And headers and footers repeat on every page, so page numbers can land in the middle of a sentence."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Three lanes appear, each with a sample output. Lane 1, “text layer”: a fast arrow, output is a flat stream of words. Lane 2, “layout-aware pipeline”: boxes are drawn around a title, paragraphs, a table and a figure; arrows show reading order; the table becomes a grid. Lane 3, “vision-language model”: the page image goes into a model that writes clean text. Date stamp.",
+      "motifs": [
+        "Arrow",
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "text layer",
+        "layout-aware pipeline",
+        "vision-language model"
+      ],
+      "datestamp": true,
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "There are three families of parsers. The first reads the text layer directly. Libraries like pypdf are fast and free, but they lose layout, and they can't read scans."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "The second family runs a layout-aware pipeline. A vision model first finds the regions on the page: titles, paragraphs, tables, figures, captions. Then it decides the reading order and rebuilds tables cell by cell. Docling, from IBM, works this way and is open source. GROBID is the long-standing specialist for scientific papers, and MinerU and Marker are other open toolkits in this family."
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k05",
+          "type": "speech",
+          "text": "The third family skips the rules and reads the page like a person: a vision-language model looks at the page image and writes out clean text, tables and formulas included. Meta's Nougat did this for scientific papers. olmOCR, from the Allen Institute for AI, fine-tuned a seven-billion-parameter model on two hundred sixty thousand pages, and its authors report converting a million pages for about one hundred seventy-six dollars on their own hardware. The trade-off: more compute per page, and a model that can occasionally invent text, where a pipeline would leave a gap."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A page image is cut into a grid of patches. Each patch becomes a small vector; a query's words, also vectors, light up the patches they match. Chip: “Faysse et al., 2025 (ColPali)”.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Faysse et al., 2025 (ColPali)"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "And there's a radical alternative: don't parse at all. ColPali, from Manuel Faysse and colleagues, embeds each page image with a vision-language model. Each patch of the page gets its own vector, and a query is matched against all the patches, in the late-interaction style of ColBERT. Charts, tables and layout come along for free.",
+          "emphasis": [
+            "image"
+          ]
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "The costs: many vectors per page to store, and the generator still needs to read the page, so you need a model that understands images, or text extracted later."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "The table returns. Each row peels off into its own card: “Maintenance schedule — lidar — cleaning — monthly”. The cards slot into the Library.",
+      "motifs": [
+        "Library"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Maintenance schedule — lidar — cleaning — monthly"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Whatever parser you choose, tables need one more step. A chunk containing just \"monthly\" means nothing. So write each row as a self-contained line: the table's name, the column headers and the cell values together. Now any single row can be retrieved, and still makes sense on its own."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "And check the output, because parsing errors are silent. Sample pages from each document type, compare the parse with the original, and look specifically at reading order, tables, headers and footers. Benchmarks such as olmOCR-Bench, with fourteen hundred difficult PDFs, show how much tools still differ on old scans, tiny fonts and formulas."
+        },
+        {
+          "id": "s06_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k05",
+          "type": "speech",
+          "text": "Finally, keep the page number and a link to the original file with every chunk. When an answer cites a source, the reader can open the exact page and see the table as it was printed."
+        },
+        {
+          "id": "s06_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "“On-screen: Parsing is not solved preprocessing.” The Pipeline: a crack at “Parse” sends a faint red stain flowing through every later station.",
+      "motifs": [],
+      "onscreen": [
+        "Parsing is not solved preprocessing."
+      ],
+      "labels": [
+        "Parse"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "A common mistake is to treat parsing as solved, pick any PDF library, and move on. Remember the first failure point from Episode three: the answer isn't in the knowledge base. Very often it was in the documents, and was lost here. Nothing downstream can retrieve text that parsing scrambled.",
+          "emphasis": [
+            "was"
+          ]
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Two output areas side by side: “text layer” on the left and “layout-aware” on the right.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "text layer",
+        "layout-aware"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from pypdf import PdfReader",
+          "from docling.document_converter import DocumentConverter",
+          "raw = PdfReader(\"maintenance.pdf\").pages[0].extract_text()",
+          "print(raw[:200])                                # text layer only",
+          "doc = DocumentConverter().convert(\"maintenance.pdf\").document",
+          "print(doc.export_to_markdown()[:300])           # layout-aware"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Let's parse the maintenance page from the Lumen handbook two ways. First, pypdf reads the text layer and returns one string. Then Docling converts the same file into a structured document, which we export as Markdown."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "Before the outputs appear: which one keeps each table row together?"
+        },
+        {
+          "id": "s08_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s08_k05",
+          "type": "speech",
+          "text": "Docling. It returns a Markdown table, one row per line, with the headers on top. The plain text layer depends on how the PDF was made; here it loses the row structure, so \"monthly\" is no longer attached to \"lidar\"."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Three row cards form; the question card “How often should the lidar be cleaned?” slides over them, and one card lights up.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "How often should the lidar be cleaned?"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "rows = [(\"wheels\", \"inspection\", \"every 6 months\"),",
+          "        (\"lidar\", \"cleaning\", \"monthly\"),",
+          "        (\"battery\", \"check\", \"every 3 months\")]",
+          "chunks = [f\"Maintenance schedule: {c} {t}: {i}.\" for c, t, i in rows]",
+          "print(\"\\n\".join(chunks))",
+          "q = \"How often should the lidar be cleaned?\"",
+          "print(max(chunks, key=lambda c: len(words(q) & words(c))))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Now the second step. Here are the three rows Docling found. We turn each row into a self-contained sentence that carries the table's name and its values, and then retrieve with our word-overlap scorer from Episode one. Which chunk comes back for the lidar question?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "The lidar row: cleaning, monthly. A small fix, but it turns a table from noise into three facts that can each be found and cited on their own."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's recap. A PDF stores glyphs and positions, not text, so reading order, tables and scans need real parsing. Text-layer extractors are fast, layout-aware pipelines like Docling rebuild structure, vision-language parsers like olmOCR read pages like a person, and ColPali skips parsing by retrieving page images. And whatever you use, serialize tables row by row and check samples, because parsing errors are silent."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Auer, C. et al. (2024). Docling Technical Report. Preprint. [arXiv:2408.09869](https://arxiv.org/abs/2408.09869)",
+    "Poznanski, J. et al. (2025). olmOCR: Unlocking Trillions of Tokens in PDFs with Vision Language Models. Preprint. [arXiv:2502.18443](https://arxiv.org/abs/2502.18443)",
+    "Blecher, L. et al. (2024). Nougat: Neural Optical Understanding for Academic Documents. *ICLR 2024*. [arXiv:2308.13418](https://arxiv.org/abs/2308.13418)",
+    "Faysse, M. et al. (2025). ColPali: Efficient Document Retrieval with Vision Language Models. *ICLR 2025*. [arXiv:2407.01449](https://arxiv.org/abs/2407.01449)",
+    "Wang, B. et al. (2024). MinerU: An Open-Source Solution for Precise Document Content Extraction. Preprint. [arXiv:2409.18839](https://arxiv.org/abs/2409.18839)",
+    "GROBID, official documentation and repository. [github.com/kermitt2/grobid](https://github.com/kermitt2/grobid)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2408.09869",
+    "https://arxiv.org/abs/2502.18443",
+    "https://arxiv.org/abs/2308.13418",
+    "https://arxiv.org/abs/2407.01449",
+    "https://arxiv.org/abs/2409.18839",
+    "https://github.com/kermitt2/grobid"
+  ],
+  "related": [
+    "EMB 24 · Late Interaction and Learned Sparse: ColBERT and SPLADE"
+  ],
+  "practice": "parse three different Lumen documents (a two-column manual page, the maintenance table and a scanned page) with pypdf and Docling; for each, write down one error you find and whether it would change an answer.",
+  "short": "\"Why your PDF chatbot gets tables wrong.\"",
+  "check_yourself": [
+    {
+      "q": "Why can't you simply \"read the text\" of a PDF?",
+      "a": "A PDF stores glyphs with fonts and coordinates, not paragraphs, reading order or table structure; scanned PDFs may contain only images."
+    },
+    {
+      "q": "How does ColPali avoid parsing?",
+      "a": "It embeds page images with a vision-language model, one vector per patch, and matches query tokens against patches with late interaction."
+    },
+    {
+      "q": "Why serialize each table row with the table name and headers?",
+      "a": "So every row is a self-contained chunk that can be retrieved and understood on its own, instead of a bare value like \"monthly\"."
+    }
+  ],
+  "word_count": 875,
+  "word_count_handson": 160
+}

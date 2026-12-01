@@ -1,0 +1,420 @@
+{
+  "episode": 8,
+  "title": "Query Understanding: Rewriting, HyDE, Step-Back and Routing",
+  "module": 3,
+  "module_title": "Retrieval that finds the right evidence",
+  "target": "7–8 min",
+  "goals": "explain why user questions make poor search queries, rewrite conversational follow-ups into standalone queries, explain how HyDE and multi-query retrieval work, describe step-back prompting, decomposition and routing, and say when not to transform a query.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A chat thread. User: “Tell me about the Lumen Rover X3.” Assistant: a short reply. User: “And how long does its battery last?” The follow-up alone travels to the Library and returns the X2 manual card; a red ✗ appears. Then a rewritten query card, “How long does the Lumen Rover X3 battery last?”, travels and returns the X3 manual with a teal ✓.",
+      "motifs": [
+        "Library"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Tell me about the Lumen Rover X3.",
+        "And how long does its battery last?",
+        "How long does the Lumen Rover X3 battery last?"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "A user asks about the X3 robot, then follows up: \"and how long does its battery last?\" To a person, \"its\" is obvious. To a retriever, that follow-up mentions no robot at all, and it happily returns the battery life of the X2.",
+          "emphasis": [
+            "X2"
+          ]
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Rewrite the question so it stands alone, and the right manual comes back."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 8”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 8"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode we built a strong retriever. Today we fix what goes into it: the query. Most retrieval failures that look like bad search are really bad queries."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Pipeline; a new small station “Rewrite” appears between Query and Retrieve. Three problem tags float over a user's question: “short”, “ambiguous”, “different words”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Rewrite",
+        "short",
+        "ambiguous",
+        "different words"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "User questions are often poor search queries. They're short. They depend on the conversation. They use everyday words where documents use official ones. And sometimes they ask several things at once."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "Information retrieval has worked on this for decades. Query expansion adds related terms; pseudo-relevance feedback runs a search, assumes the top results are relevant, and adds their words to the query. Language models give us new versions of the same old ideas."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A rewrite box takes the chat history and the follow-up; out comes a standalone query. A small model icon labeled “trainable rewriter” sits beside a larger frozen reader; a reward arrow flows from the reader's answer back to the rewriter. Chip: “Ma et al., 2023”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "trainable rewriter",
+        "Ma et al., 2023"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "The first is rewriting. Give a model the conversation and the latest question, and ask for a standalone search query: resolve \"its\", restore the product name, drop the chit-chat. In a chat interface, nearly every follow-up needs this step, because people talk in context.",
+          "emphasis": [
+            "rewriting"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "Xinbei Ma and colleagues framed this as rewrite, retrieve, then read, and went further: they trained a small rewriting model with reinforcement learning, rewarded when the frozen reader answered correctly. The rewriter learns what kind of query helps the reader, not just what sounds natural."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A question card produces a fake answer passage, outlined with a dashed border and labeled “hypothetical”. The fake passage's vector lands among real passages on the Meaning Map; the nearest real passages light up. Chip: “Gao et al., 2023 (HyDE)”.",
+      "motifs": [
+        "MeaningMap"
+      ],
+      "onscreen": [],
+      "labels": [
+        "hypothetical",
+        "Gao et al., 2023 (HyDE)"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "The second idea is surprising. HyDE, from Luyu Gao and colleagues, asks a model to write a hypothetical answer document: a passage that would answer the question, true or not. Then it embeds that fake passage and retrieves real documents near it.",
+          "emphasis": [
+            "hypothetical"
+          ]
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Why would that work? Because an answer looks more like other answers than a question does. The fake passage uses the vocabulary and shape of real documents, and details it gets wrong rarely matter for finding neighbors. HyDE worked with no relevance labels at all. It can mislead, though, when the model confidently invents the wrong framing, such as the wrong product. A related method, Query2doc, appends the generated passage to the original query instead of replacing it."
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k05",
+          "type": "speech",
+          "text": "A third, simpler trick is multi-query retrieval: ask a model for several paraphrases of the question, retrieve for each, and fuse the lists with reciprocal rank fusion. More views of the question, more chances to hit the right wording, at the cost of one extra model call and several searches per question.",
+          "emphasis": [
+            "multi-query"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A specific question, “Can I charge my Rover at minus five degrees?”, steps back to a broader card, “What are the battery charging temperature rules?”. Both retrieve; the broad one finds the safety rule. Chip: “Zheng et al., 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Can I charge my Rover at minus five degrees?",
+        "What are the battery charging temperature rules?",
+        "Zheng et al., 2024"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "The fourth idea goes in the opposite direction from specifics. Step-back prompting, from Huaixiu Steven Zheng and colleagues at Google DeepMind, first asks a more general question, \"what principles apply here?\", retrieves or reasons about that, and then answers the specific question. The general rule is often what the documents actually state.",
+          "emphasis": [
+            "Step-back"
+          ]
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "Related to it is decomposition: split a question that asks two things into two sub-questions and retrieve for each. We'll build on that in Episode ten for multi-hop questions.",
+          "emphasis": [
+            "decomposition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A router node with three outgoing tracks: “manuals index”, “HR index”, “no retrieval”. Questions arrive and are sent down different tracks.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "manuals index",
+        "HR index",
+        "no retrieval"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "And the last tool is routing: deciding where a query should go. Manuals or HR policies? The vector index or a database query? Or no retrieval at all, because the question is \"thanks!\" Routers can be simple rules, a small classifier, or a model call. A good router saves money and keeps irrelevant sources out of the context. Log its decision with every query, so you can see when it sends questions to the wrong place.",
+          "emphasis": [
+            "routing"
+          ]
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: Don't rewrite every query by default.” A rewrite card silently drops the word “2026”, and the result card changes from the 2026 policy to the 2024 one.",
+      "motifs": [],
+      "onscreen": [
+        "Don't rewrite every query by default."
+      ],
+      "labels": [
+        "2026"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to send every query through a model rewrite by default. It adds latency and cost, and rewrites can drift: drop a year, a product name, or a negation, and the search goes somewhere else. Measure rewriting on your test set, and keep the original query in the mix, for example by fusing the results of the original and the rewrite."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A chat history and a follow-up feed a rewrite box; the standalone question appears; two result lists, “before” and “after”, fill in.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "before",
+        "after"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "history = \"User: Tell me about the Lumen Rover X3.\\nAssistant: ...\"",
+          "follow = \"And how long does its battery last?\"",
+          "rewrite = llm(f\"Rewrite the last question so it stands alone.\\n\"",
+          "              f\"{history}\\nUser: {follow}\\nStandalone question:\")",
+          "print(rewrite)",
+          "print(\"before:\", hybrid(follow, k=2))",
+          "print(\"after: \", hybrid(rewrite, k=2))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's rewrite the follow-up from the opening. We give the model the conversation and the new question, and ask for a version that stands alone. Then we search with both, using last episode's hybrid retriever. Which manual comes first after the rewrite?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "The X3 manual. The rewrite should read something like \"How long does the battery of the Lumen Rover X3 last?\" Before it, the search had nothing to anchor on, and the two manuals were a toss-up."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A dashed “hypothetical” passage forms from the question; its vector and the question's vector each light their nearest real documents.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "hypothetical"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "q = \"Can I get money back for a taxi to the airport?\"",
+          "hypo = llm(\"Write two sentences of company policy that answer: \" + q)",
+          "print(hypo)",
+          "print(\"query:\", dense_ids(q, 2))",
+          "print(\"HyDE: \", dense_ids(hypo, 2))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now HyDE. The question uses everyday words: \"money back\" and \"taxi\". We ask the model to write two sentences of a policy that would answer it, and search with that fake passage instead of the question. Will HyDE's top results include the expenses policy?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "They should. The hypothetical passage talks about \"expense claims\" and \"reimbursement\", the handbook's own vocabulary, so it lands close to the real policy, even though the model knows nothing about Lumen. When a question already uses the documents' words, HyDE adds little but cost, which is why you measure before adopting it."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. User questions are short, contextual and phrased in everyday words, so the query itself is often what fails. Rewriting, hypothetical documents, multiple paraphrases, step-back questions and decomposition each reshape the query toward how documents are written. And routing decides where a query goes, or whether to retrieve at all, but every transformation costs time and can drift, so measure it."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Ma, X. et al. (2023). Query Rewriting for Retrieval-Augmented Large Language Models. *EMNLP 2023*. [arXiv:2305.14283](https://arxiv.org/abs/2305.14283)",
+    "Gao, L., Ma, X., Lin, J. & Callan, J. (2023). Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE). *ACL 2023*. [arXiv:2212.10496](https://arxiv.org/abs/2212.10496)",
+    "Wang, L., Yang, N. & Wei, F. (2023). Query2doc: Query Expansion with Large Language Models. *EMNLP 2023*. [arXiv:2303.07678](https://arxiv.org/abs/2303.07678)",
+    "Zheng, H. S. et al. (2024). Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models. *ICLR 2024*. [arXiv:2310.06117](https://arxiv.org/abs/2310.06117)",
+    "Manning, Raghavan & Schütze (2008). *Introduction to Information Retrieval*, Ch. 9 \"Relevance feedback and query expansion\". [nlp.stanford.edu/IR-book](https://nlp.stanford.edu/IR-book/)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2305.14283",
+    "https://arxiv.org/abs/2212.10496",
+    "https://arxiv.org/abs/2303.07678",
+    "https://arxiv.org/abs/2310.06117",
+    "https://nlp.stanford.edu/IR-book/"
+  ],
+  "related": [],
+  "practice": "build a multi-query retriever (three model-written paraphrases plus the original, fused with `rrf`) and compare its recall@3 with plain `hybrid` on your gold questions; then find one question where rewriting makes retrieval worse.",
+  "short": "\"Your chatbot forgot what 'it' means.\"",
+  "check_yourself": [
+    {
+      "q": "Why can HyDE retrieve well even if its hypothetical passage contains wrong facts?",
+      "a": "The fake passage shares the vocabulary and form of real answer documents, so its embedding lands near them; wrong details rarely move it far."
+    },
+    {
+      "q": "What is a risk of rewriting every query with a model?",
+      "a": "Extra latency and cost, and drift: the rewrite can drop constraints such as a year, a product or a negation."
+    },
+    {
+      "q": "What does a router decide?",
+      "a": "Which source or index a query should go to, or whether to retrieve at all."
+    }
+  ],
+  "word_count": 875,
+  "word_count_handson": 174
+}

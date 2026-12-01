@@ -1,0 +1,407 @@
+{
+  "episode": 5,
+  "title": "Chunking: Size, Overlap and Context",
+  "module": 2,
+  "module_title": "Ingestion: getting documents ready",
+  "target": "7–8 min",
+  "goals": "explain why documents are split into chunks, compare fixed-size, structure-aware, semantic and proposition chunking, describe the context-loss problem, and explain contextual retrieval and late chunking as fixes.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A manual page is cut by scissors into two chunks. Chunk A ends: “… Error E-217 means”. Chunk B begins: “lidar firmware mismatch. To fix it …”. The question card “What does E-217 mean on the X3?” floats between them; neither chunk lights up.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "… Error E-217 means",
+        "lidar firmware mismatch. To fix it …",
+        "What does E-217 mean on the X3?"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Here's a page from a robot manual, split into two chunks. The first chunk ends with \"Error E two-seventeen means...\" and the second begins with the answer. Ask what E two-seventeen means on the X3, and neither chunk answers it alone. Worse: the second chunk never says which robot it's about."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 5”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 5"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode we turned messy files into clean text. Today we cut that text into pieces for retrieval: how big, where to cut, and how to keep each piece from losing its meaning."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Pipeline's offline track; “Chunk” lights up. A long document stretches across the screen. Three reasons appear as icons over it: “embedder input limit”, “one topic per vector”, “context budget”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Chunk",
+        "embedder input limit",
+        "one topic per vector",
+        "context budget"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Why chunk at all? Three reasons. Embedding models accept a limited number of tokens. A single vector for a long document blurs many topics together, so it matches nothing precisely. And the generator's context has a budget: we want to send the paragraph that answers the question, not the whole manual. Chunks are also what we cite, so they set how precise a citation can be."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A slider labeled “chunk size” moves from small to large. At the small end, a card holds one sentence: sharp, but without its surroundings. At the large end, a card holds a whole page: complete, but its vector glows a muddy mix of colors. Evidence badge: strong evidence.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "chunk size"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Chunk size is a trade-off. Small chunks match precisely, but they lose their surroundings. Large chunks keep context, but their vectors average many ideas, and they bring more irrelevant text into the prompt."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "Tong Chen and colleagues tested the extreme: retrieving propositions, short self-contained facts written out by a model, instead of passages. In their experiments, propositions improved dense retrieval, especially for models used outside their training domain. The general lesson holds widely: the unit you retrieve changes what you find.",
+          "emphasis": [
+            "propositions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Four chunking methods appear as four cutting styles on the same page. “Fixed-size”: evenly spaced cuts, with shaded overlaps. “Structure-aware”: cuts at headings and paragraphs. “Semantic”: cuts where a similarity line between neighboring sentences dips. “Propositions”: the page rewritten as a list of short facts.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Fixed-size",
+        "Structure-aware",
+        "Semantic",
+        "Propositions"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "There are four main ways to cut. Fixed-size chunking counts tokens, say three hundred, with some overlap between neighbors so a fact on a boundary appears whole in at least one chunk. Overlap costs storage and creates near-duplicates, so keep it modest. And count tokens with the embedder's own tokenizer, not words, so no chunk is silently cut off at the model's input limit.",
+          "emphasis": [
+            "Fixed-size"
+          ]
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Structure-aware chunking cuts at the document's own boundaries: headings, sections, paragraphs, list items, falling back to sentences only when a section is too long. It's usually the best first choice for manuals and policies.",
+          "emphasis": [
+            "Structure-aware"
+          ]
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k05",
+          "type": "speech",
+          "text": "Semantic chunking embeds every sentence and cuts where the topic seems to shift, where the similarity between neighbors drops. It sounds smarter, but evidence is mixed. Renyi Qu and colleagues found that its extra computation was not justified by consistent gains over simple fixed-size chunks.",
+          "emphasis": [
+            "Semantic"
+          ]
+        },
+        {
+          "id": "s05_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k07",
+          "type": "speech",
+          "text": "And proposition chunking, as we saw, rewrites text into atomic facts, at the cost of a model call per passage.",
+          "emphasis": [
+            "proposition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A chunk card reads “It must not be charged below zero degrees.” A question mark hovers over “It”. Then a context line slides in above the text: “From: Battery safety guide. This passage is about Lumen robot batteries.” The card's vector moves next to the question's vector. Chip: “Anthropic, 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "It must not be charged below zero degrees.",
+        "It",
+        "From: Battery safety guide. This passage is about Lumen robot batteries.",
+        "Anthropic, 2024"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Even a perfect cut leaves a deeper problem: chunks lose their context. \"It must not be charged below zero degrees.\" What is \"it\"? Which product? Which document? The embedder can only encode what's in the chunk."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "The cheapest fix is to prepend the document's title and section headings to every chunk. A stronger fix is contextual retrieval, described by Anthropic in twenty twenty-four: a language model reads the whole document and writes a short note for each chunk that situates it, and the note is prepended before the chunk is embedded and indexed for keyword search. The authors report that this cut failed retrievals among the top twenty chunks by thirty-five percent with contextual embeddings, forty-nine percent when keyword search used the notes too, and sixty-seven percent with reranking added.",
+          "emphasis": [
+            "contextual retrieval"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A long-context embedder reads an entire document in one pass; token vectors light up along its length; then brackets mark chunk boundaries and each bracket's tokens pool into one vector. Chip: “Günther et al., 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Günther et al., 2024"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "A third fix changes the order of operations. Late chunking, from Michael Günther and colleagues at Jina AI, runs a long-context embedding model over the whole document first, and only then pools the token vectors inside each chunk's boundaries. Every chunk vector was computed while seeing the full document, so \"it\" already knows it's a battery. It needs an embedder with a long input window, and it helps only within a document, not across documents.",
+          "emphasis": [
+            "Late chunking"
+          ]
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: There is no universal chunk size.” A tutorial card reading “512 tokens, 50 overlap” gets stamped with a question mark.",
+      "motifs": [],
+      "onscreen": [
+        "There is no universal chunk size."
+      ],
+      "labels": [
+        "512 tokens, 50 overlap"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to copy a chunk size from a tutorial and never test it. The right size depends on your documents, your embedder and your questions. Pick two or three candidates and measure recall on your own test set. That takes an afternoon, and it's one of the highest-value experiments in RAG. And repeat it whenever you change the embedder, because a size that suited one model may not suit the next."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A manual's text runs across the panel and is sliced into overlapping windows; one window is pulled out and shown.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def chunk(text, size=40, overlap=10):",
+          "    w = text.split()",
+          "    step = size - overlap",
+          "    return [\" \".join(w[i:i + size]) for i in range(0, len(w), step)]",
+          "x3 = by_id[\"rover-x3-manual\"]",
+          "pieces = chunk(x3[\"text\"])",
+          "q = \"What does E-217 mean on the X3?\"",
+          "print(len(pieces)); print(pieces[1][:120])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Here's a fixed-size chunker in four lines: split into words, step forward by size minus overlap, and join each window. We cut the X3 manual into windows of forty words with ten words of overlap, and print the second chunk. Does the second chunk say which robot it's about?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Most likely not. In this manual, the product name appears only in the first sentence, so every later chunk is anonymous."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Chunks from both manuals form two piles; a header strip slides onto each chunk in the second round. The query lights up its best match in each round, and the source label appears.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "plain, hdr, src = [], [], []",
+          "for d in (by_id[\"rover-x2-manual\"], by_id[\"rover-x3-manual\"]):",
+          "    for p in chunk(d[\"text\"]):",
+          "        plain.append(p)",
+          "        hdr.append(f\"{d['title']}: {p}\")",
+          "        src.append(d[\"id\"])",
+          "qv = emb.encode(q, normalize_embeddings=True)",
+          "for name, cs in [(\"plain\", plain), (\"header\", hdr)]:",
+          "    best = (emb.encode(cs, normalize_embeddings=True) @ qv).argmax()",
+          "    print(name, \"->\", src[best])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now both manuals: the X2 and the X3 each use error code E two-seventeen, with different meanings. We chunk both, once plain and once with the document title prepended to every chunk, and we ask the embedder which chunk best matches our question. Which manual wins in each round?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "Without headers, nothing in either error chunk says which robot it describes, so the choice between the manuals is close to a coin flip. With the title in front, the X3 chunk wins. One line of code, and the chunk carries its context with it."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. Chunking trades precision against context, and the unit you retrieve changes what you find. Structure-aware chunking is a strong default, semantic chunking's benefits are inconsistent, and the best size is something you measure, not copy. And chunks lose context, which you can restore with titles, contextual notes or late chunking."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Chen, T. et al. (2024). Dense X Retrieval: What Retrieval Granularity Should We Use? *EMNLP 2024*. [arXiv:2312.06648](https://arxiv.org/abs/2312.06648)",
+    "Qu, R., Tu, R. & Bao, F. (2025). Is Semantic Chunking Worth the Computational Cost? *Findings of NAACL 2025*. [arXiv:2410.13070](https://arxiv.org/abs/2410.13070)",
+    "Günther, M. et al. (2024). Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models. Preprint. [arXiv:2409.04701](https://arxiv.org/abs/2409.04701)",
+    "Anthropic (2024). Introducing Contextual Retrieval. Engineering blog post. [anthropic.com/engineering/contextual-retrieval](https://www.anthropic.com/engineering/contextual-retrieval)",
+    "Gao, Y. et al. (2023). Retrieval-Augmented Generation for Large Language Models: A Survey (section on indexing and chunking). Preprint. [arXiv:2312.10997](https://arxiv.org/abs/2312.10997)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2312.06648",
+    "https://arxiv.org/abs/2410.13070",
+    "https://arxiv.org/abs/2409.04701",
+    "https://www.anthropic.com/engineering/contextual-retrieval",
+    "https://arxiv.org/abs/2312.10997"
+  ],
+  "related": [
+    "EMB 26 · General-Purpose Embedders: E5, GTE, BGE and Instructions"
+  ],
+  "practice": "on the Lumen Handbook, compare three chunkers (fixed 100 words, fixed 300 words, structure-aware by heading), each with and without title headers. Measure recall@3 on the gold questions from Episode 3 and keep the best setting.",
+  "short": "\"The one-line fix that tells every chunk where it came from.\"",
+  "check_yourself": [
+    {
+      "q": "What is the trade-off between small and large chunks?",
+      "a": "Small chunks match precisely but lose surrounding context; large chunks keep context but blur many topics into one vector and add irrelevant text to the prompt."
+    },
+    {
+      "q": "What does contextual retrieval add to each chunk?",
+      "a": "A short model-written note that situates the chunk within its document, prepended before embedding and keyword indexing."
+    },
+    {
+      "q": "How does late chunking differ from normal chunking?",
+      "a": "It embeds the whole document first with a long-context model and pools token vectors per chunk afterwards, so each chunk vector reflects the full document."
+    }
+  ],
+  "word_count": 889,
+  "word_count_handson": 164
+}

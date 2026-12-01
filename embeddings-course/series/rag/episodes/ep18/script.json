@@ -1,0 +1,408 @@
+{
+  "episode": 18,
+  "title": "Deep Research Agents and Search-Trained Models",
+  "module": 5,
+  "module_title": "Advanced and agentic RAG",
+  "target": "7–8 min",
+  "goals": "describe the architecture of a deep research agent, explain how reinforcement learning trains a model to search (Search-R1), describe the BrowseComp and GAIA benchmarks, and list the main ways research reports fail and how to check them.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A timer counts minutes, not seconds. A research agent sends dozens of search arrows outward; pages fly in and stack up; a long report with numbered citations assembles at the end. A counter shows “searches: 47 · pages read: 180”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "searches: 47 · pages read: 180"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Ask a deep research agent a hard question, and it doesn't answer in seconds. It plans, runs dozens of searches, reads hundreds of pages, notices gaps, searches again, and minutes later delivers a report with citations."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Under the hood, it's the same RAG ideas from this series, assembled into one long loop."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 18”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 18"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode we built an agent harness. Today, its most ambitious use, deep research, and a new way to build it: training the model itself to search."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Five stations arranged in a circle around a lead agent: “plan”, “search”, “read”, “reflect”, “write”. Parallel sub-agents branch off from “search”, each with its own small Context Window, and return short notes. Date stamp. Chip: “Huang et al., 2025”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "plan",
+        "search",
+        "read",
+        "reflect",
+        "write",
+        "search",
+        "Huang et al., 2025"
+      ],
+      "datestamp": true,
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Deep research systems from OpenAI, Google, Perplexity, Anthropic and others share a common architecture, which a survey by Yuxuan Huang and colleagues describes in detail. A planner breaks the task into sub-questions. A searcher queries the web or private sources. A reader fetches pages and extracts what matters. A reflector checks for gaps and contradictions and decides the next searches. And a writer synthesizes a report with citations.",
+          "emphasis": [
+            "planner",
+            "searcher",
+            "reader",
+            "reflector",
+            "writer"
+          ]
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "Many systems split the work across agents: a lead agent that plans, and sub-agents that each pursue one thread in parallel, with their own clean context, and report back in condensed form, the sub-agent tactic from Episode seventeen."
+        },
+        {
+          "id": "s03_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k05",
+          "type": "speech",
+          "text": "The reflector is what separates research from search: it notices that two sources disagree, or that a sub-question is still open, and sends the searcher back out."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Two bars: “single agent” and “lead + sub-agents”, with the second much taller. A pie chart labeled “what explains performance?” with a large slice for “tokens used”. Chip: “Anthropic, 2025”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "single agent",
+        "lead + sub-agents",
+        "what explains performance?",
+        "tokens used",
+        "Anthropic, 2025"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Anthropic's engineering team published unusually concrete numbers for its own system. On their internal research evaluation, a lead agent with parallel sub-agents outperformed a single agent by about ninety percent. On the BrowseComp benchmark, they found that token usage alone explained about eighty percent of the variance in performance. Running searches in parallel also cut research time on complex queries sharply, by their account. The catch: such systems use roughly fifteen times as many tokens as a chat. Deep research spends compute to buy thoroughness, which only pays when the question is worth it."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A model's output stream with special tags: “think”, then “search: query”, then an “information” block that appears gray, then more thinking and a final answer. A reward signal flows back only from the final answer's correctness. The gray information block is marked “masked from the loss”. Chip: “Jin et al., 2025 (Search-R1)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "think",
+        "search: query",
+        "information",
+        "masked from the loss",
+        "Jin et al., 2025 (Search-R1)"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Prompting a general model to act as a researcher works, but there's another route: train the model to search. Search-R1, from Bowen Jin and colleagues, uses reinforcement learning. The model reasons, and when it wants information it emits a search query between special tags. The search engine's results are inserted into its stream, and it continues. The only reward is whether the final answer is correct."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "One detail matters: the retrieved text is masked out of the training loss, so the model learns when and what to search, not to imitate the search results. The reward is deliberately simple, a match with the gold answer, which keeps training cheap but favors short factual answers over long reports. The authors report substantial gains over standard RAG baselines on several question-answering benchmarks, and a wave of similar methods followed, including some trained against the live web.",
+          "emphasis": [
+            "when and what"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Two benchmark cards. “BrowseComp: 1,266 questions, hard to find, easy to verify.” A small bar for “browsing model” near zero, a taller bar for “deep research agent” at about half. “GAIA: real assistant tasks”, with bars for “humans: 92%” and “GPT-4 with plugins: 15%”. Date stamp. Chip: “Wei et al., 2025; Mialon et al., 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "BrowseComp: 1,266 questions, hard to find, easy to verify.",
+        "browsing model",
+        "deep research agent",
+        "GAIA: real assistant tasks",
+        "humans: 92%",
+        "GPT-4 with plugins: 15%",
+        "Wei et al., 2025; Mialon et al., 2024"
+      ],
+      "datestamp": true,
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "How do we measure research ability? BrowseComp, from OpenAI, has twelve hundred sixty-six questions whose answers are hard to find but easy to verify, like a specific detail buried across several sources. At release, a browsing-enabled chat model solved almost none, while OpenAI's deep research agent solved about half."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "GAIA, from Grégoire Mialon and colleagues, tests real-world assistant tasks that combine browsing, reasoning and tools. When it was published, humans solved ninety-two percent, while GPT-4 with plugins solved fifteen. Scores like these move quickly, so check the current leaderboards rather than these numbers."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A long report under a magnifier. Three citation threads are traced: one leads to a solid source, one to a page that doesn't contain the claim, and one to a low-quality content-farm page. Evidence badge: debated.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "evidence": "debated",
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Evaluating the reports is harder still. A report can be long, fluent and well structured, and still contain unsupported claims, misattributed citations, or facts from low-quality pages. How reliable today's research reports are, claim by claim, is not settled, and published evaluations are still young. Everything from Episode thirteen applies here, at a larger scale.",
+          "emphasis": [
+            "reports"
+          ]
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: Eighty citations aren't eighty checks.” A report's citation count ticks upward while a “verified” counter stays at three.",
+      "motifs": [],
+      "onscreen": [
+        "Eighty citations aren't eighty checks."
+      ],
+      "labels": [
+        "verified"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to trust a report because it's long and full of citations. Spot-check the claims that matter most, look at the quality of the sources, and prefer systems that show supporting quotes. A deep research agent inherits every weakness of the web it reads. And check the dates: a research agent may happily mix a statistic from twenty nineteen with one from twenty twenty-six."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A task card splits into three sub-question cards; each sends a search arrow and returns two document ids.",
+      "motifs": [
+        "Arrow",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "plan = llm(\"Split this task into 3 search questions, one per line:\\n\"",
+          "           \"Summarize Lumen's rules for batteries: charging, storage, \"",
+          "           \"warranty.\").strip().splitlines()[:3]",
+          "notes = {}",
+          "for sq in plan:",
+          "    ids = rerank(sq, hybrid(sq, k=10), k=2)",
+          "    notes[sq] = grounded(sq, ids)",
+          "    print(\"-\", sq, \"->\", ids)"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's build a miniature deep research loop over our handbook. The task: summarize Lumen's rules for batteries, covering charging, storage and warranty. First, the planner: the model splits the task into three search questions. Then, for each sub-question, we retrieve, rerank, and write a grounded note. Which documents will the three sub-questions find?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "The battery safety guide for charging and storage, and the warranty policy for the last one. Each note is grounded and cited, just as in Episode twelve. A real planner would also choose sources and a stopping rule; ours is fixed at three questions to keep it visible."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Three note cards merge into a short report; then a reflector card reads the report against the task and prints any gaps.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "report = llm(\"Write a 5-sentence report from the notes. Keep each [id].\"",
+          "             \"\\n\" + \"\\n\".join(f\"{k}: {v}\" for k, v in notes.items()))",
+          "gaps = llm(\"List any part of the task the report does not cover, or \"",
+          "           \"reply NONE.\\nTask: charging, storage, warranty.\\n\" + report)",
+          "print(report); print(\"GAPS:\", gaps)"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Then the writer and the reflector. The writer turns the notes into a five-sentence report, keeping every citation. The reflector compares the report with the task and lists anything missing. Will the reflector find a gap?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "If all three notes found their answers, it should say none. If one sub-question came back NOT IN SOURCES, the gap appears, and a real system would plan another round of searches. That loop, plan, search, write, reflect, is deep research in miniature."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. Deep research agents plan, search, read, reflect and write, often with parallel sub-agents, and spend many more tokens to buy thoroughness. Reinforcement learning can train a model to decide when and what to search, as Search-R1 does, with only the final answer as reward. And benchmarks like BrowseComp and GAIA show fast progress, while the reliability of long reports still has to be checked claim by claim."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Huang, Y. et al. (2025). Deep Research Agents: A Systematic Examination and Roadmap. Preprint. [arXiv:2506.18096](https://arxiv.org/abs/2506.18096)",
+    "Jin, B. et al. (2025). Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning. Preprint. [arXiv:2503.09516](https://arxiv.org/abs/2503.09516)",
+    "Wei, J. et al. (2025). BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents. Preprint. [arXiv:2504.12516](https://arxiv.org/abs/2504.12516)",
+    "Mialon, G. et al. (2024). GAIA: A Benchmark for General AI Assistants. *ICLR 2024*. [arXiv:2311.12983](https://arxiv.org/abs/2311.12983)",
+    "Anthropic (2025). How We Built Our Multi-Agent Research System. Engineering blog post. [anthropic.com/engineering/multi-agent-research-system](https://www.anthropic.com/engineering/multi-agent-research-system)",
+    "Liang, J. et al. (2025). Reasoning RAG via System 1 or System 2: A Survey on Reasoning Agentic Retrieval-Augmented Generation for Industry Challenges. Preprint. [arXiv:2506.10408](https://arxiv.org/abs/2506.10408)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2506.18096",
+    "https://arxiv.org/abs/2503.09516",
+    "https://arxiv.org/abs/2504.12516",
+    "https://arxiv.org/abs/2311.12983",
+    "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "https://arxiv.org/abs/2506.10408"
+  ],
+  "related": [
+    "LM 19 · Reasoning Models and Test-Time Compute"
+  ],
+  "practice": "extend the mini research loop so that the reflector's gaps become new sub-questions for one more round; cap it at two rounds and compare the final report with the one-round version.",
+  "short": "\"What a deep research agent does for five minutes.\"",
+  "check_yourself": [
+    {
+      "q": "What are the five roles in a typical deep research agent?",
+      "a": "Planner, searcher, reader, reflector and writer."
+    },
+    {
+      "q": "Why does Search-R1 mask retrieved text out of the training loss?",
+      "a": "So the model learns when and what to search, rather than learning to generate the retrieved passages themselves."
+    },
+    {
+      "q": "What does BrowseComp measure?",
+      "a": "The ability of browsing agents to find hard-to-find information whose answers are easy to verify."
+    }
+  ],
+  "word_count": 914,
+  "word_count_handson": 180
+}

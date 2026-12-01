@@ -1,0 +1,398 @@
+{
+  "episode": 13,
+  "title": "Citations and Attribution: Making Every Claim Checkable",
+  "module": 4,
+  "module_title": "Generating with evidence",
+  "target": "7–8 min",
+  "goals": "define attribution to identified sources, explain citation recall and citation precision, describe generation-time citation, post-hoc attribution and verification, and build a simple citation checker.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "An answer with three bracketed citations. Citation threads run to three Evidence Cards: the first card lights teal (supports), the second stays gray (unrelated), the third flashes red (contradicts). The answer still looks neat and confident.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Here's an answer with three citations. It looks trustworthy. Follow the threads: the first source supports its sentence, the second is about something else, and the third says the opposite."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Citations make an answer look checked. They don't make it checked.",
+          "emphasis": [
+            "look"
+          ]
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 13”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 13"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode we made the model stick to the evidence and abstain when it should. Today we make every claim checkable: what attribution means, how to measure it, and how to verify citations automatically."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Two bars appear. “Sentences fully supported by citations: 51.5%”. “Citations that support their sentence: 74.5%”. Chip: “Liu, Zhang & Liang, 2023”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Sentences fully supported by citations: 51.5%",
+        "Citations that support their sentence: 74.5%",
+        "Liu, Zhang & Liang, 2023"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "In twenty twenty-three, Nelson Liu, Tianyi Zhang and Percy Liang audited four popular generative search engines, answering questions with citations. On average, only about half of the generated sentences were fully supported by their citations, and about a quarter of the citations didn't support the sentence they were attached to."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "They also found that the answers people rated as more fluent and useful tended to have worse citations. Polish and faithfulness are different things.",
+          "emphasis": [
+            "worse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A sentence, “The battery warranty lasts 12 months”, and a source card. A reader figure asks: “According to the source, is it true that…?” A ✓ appears when the source fully supports it. Chip: “Rashkin et al., 2023 (AIS)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "The battery warranty lasts 12 months",
+        "According to the source, is it true that…?",
+        "Rashkin et al., 2023 (AIS)"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "What does it mean for a claim to be supported? Hannah Rashkin and colleagues defined attributable to identified sources, or A-I-S. A statement is attributable to a source if a generic reader would agree with \"according to this source, the statement is true.\" Not \"related to\". Not \"partly\". Fully supported.",
+          "emphasis": [
+            "attributable to identified sources"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "Notice that this is about the source, not the world: a statement can be true and still not attributable, if the cited source doesn't say it."
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k05",
+          "type": "speech",
+          "text": "That gives two ways to fail: a statement with no supporting source, which is a hallucination relative to the evidence, and a citation that points at the wrong source."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Two gauges on a Scoreboard. “Citation recall: are claims fully supported by their citations?” and “Citation precision: is each citation actually needed?”. An NLI model icon checks each sentence-source pair. Evidence badge: strong evidence. Chip: “Gao et al., 2023 (ALCE)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Citation recall: are claims fully supported by their citations?",
+        "Citation precision: is each citation actually needed?",
+        "Gao et al., 2023 (ALCE)"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Tianyu Gao and colleagues turned this into automatic metrics in the ALCE benchmark. Citation recall asks: is each statement fully supported by the passages it cites? Citation precision asks: is each citation actually doing work, or is it an irrelevant extra? Both are judged with a natural language inference model, trained to decide whether one text entails another. Entailment models are fast and cheap, but they make mistakes too, so check them against a sample of human judgments before trusting the numbers.",
+          "emphasis": [
+            "Citation recall",
+            "Citation precision"
+          ]
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Their finding echoed the audit: even the best models of the time lacked complete citation support about half of the time on one of the datasets. Across both studies and others since, the message is consistent: fluent, cited answers can still be poorly supported."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Three production strategies as three lanes. “Cite while generating”: the answer writes [id] after each claim. “Quote first”: supporting quotes are extracted, then the answer is written from them. “Attribute after”: a finished answer is split into sentences, and each one is matched to a passage or flagged.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Cite while generating",
+        "Quote first",
+        "Attribute after"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "How do you get good citations? Three strategies. First, cite while generating: number the passages, and require an id after every claim, as our grounded prompt does. Second, quote first: ask the model to extract the exact sentences that support the answer, then answer only from those quotes. Quotes are easy to verify, because they must appear word for word in the source, and they give a reviewer an exact span to check. Third, attribute after: generate the answer, split it into sentences, and for each sentence find the passage that supports it, or flag it.",
+          "emphasis": [
+            "cite while generating",
+            "quote first",
+            "attribute after"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A checker sits after “Generate” on the Pipeline, at the “Verify” station. Sentence-passage pairs pass through it; unsupported sentences get a ✗ and are highlighted for the user.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Generate",
+        "Verify"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Whichever you choose, add a verification step: the Verify station on our Pipeline. For every sentence and the passage it cites, ask an entailment model, or a language model acting as a judge, whether the passage fully supports the sentence. Remove unsupported sentences, or flag them visibly. And in the interface, show the supporting span from the source, not just a link, so a reader can check a claim in two seconds. Verification costs one extra check per sentence, so some systems verify every customer-facing answer and only a sample of the rest.",
+          "emphasis": [
+            "verification"
+          ]
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: A citation is a claim, too.” A decorative bracket floats away from a sentence and lands on an unrelated card.",
+      "motifs": [],
+      "onscreen": [
+        "A citation is a claim, too."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to treat the presence of citations as proof of grounding. A citation is itself a claim: \"this source supports this sentence.\" Like any claim, it can be false, and you should measure how often it is. Report citation recall and precision next to answer accuracy, every time you change the system."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A generated answer splits into sentences; each sentence shows the ids it cites in small chips.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import re",
+          "q = \"What does the warranty cover, and for how long?\"",
+          "ids = rerank(q, hybrid(q, k=10))",
+          "ans = grounded(q, ids)",
+          "pairs = [(s, re.findall(r\"\\[([\\w-]+)\\]\", s))",
+          "         for s in re.split(r\"(?<=[.!?])\\s+\", ans) if s.strip()]",
+          "for s, cites in pairs: print(cites, \"|\", s[:70])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's build a citation checker. First, generate a cited answer about the warranty, using last episode's grounded prompt. Then split the answer into sentences, and pull out the ids in square brackets from each one. Will every sentence carry a citation?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Usually most do. Any sentence without a bracket is the first thing to flag: it's a claim with no declared source. And a citation to an id that wasn't in the context at all is an immediate red flag: the model invented it."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Each sentence-source pair passes through the checker; labels “SUPPORTED” or “FLAG” appear beside each sentence.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "SUPPORTED",
+        "FLAG"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def supports(passage, claim):",
+          "    v = llm(f\"Passage: {passage}\\nClaim: {claim}\\n\"",
+          "            \"Is the claim fully supported by the passage? YES or NO.\")",
+          "    return v.strip().upper().startswith(\"YES\")",
+          "for s, cites in pairs:",
+          "    ok = any(supports(by_id[c][\"text\"], s) for c in cites if c in by_id)",
+          "    print(\"SUPPORTED\" if ok else \"FLAG     \", s[:60])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now verification. For each sentence, we ask the model whether any of its cited passages fully supports it. This is the A-I-S question, asked automatically. In production you might use a dedicated entailment model for speed. Will any sentence be flagged?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "If the answer swapped the two warranty periods, robots and batteries, this is where it shows: the claim and the passage disagree, so the sentence gets flagged. And a sentence that cited nothing is flagged automatically, because there's nothing to support it. Over many answers, the share of supported sentences is your citation recall, a number you can track from one version of the system to the next."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. A claim is attributable when a source fully supports it, and audits found that fluent, cited answers are often poorly supported. Citation recall and citation precision, judged by entailment, measure how well citations hold up. And good systems cite while generating or quote first, then verify every sentence against its source before the user sees it."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Rashkin, H. et al. (2023). Measuring Attribution in Natural Language Generation Models. *Computational Linguistics* 49(4). [arXiv:2112.12870](https://arxiv.org/abs/2112.12870)",
+    "Gao, T. et al. (2023). Enabling Large Language Models to Generate Text with Citations (ALCE). *EMNLP 2023*. [arXiv:2305.14627](https://arxiv.org/abs/2305.14627)",
+    "Liu, N. F., Zhang, T. & Liang, P. (2023). Evaluating Verifiability in Generative Search Engines. *Findings of EMNLP 2023*. [arXiv:2304.09848](https://arxiv.org/abs/2304.09848)",
+    "Honovich, O. et al. (2022). TRUE: Re-evaluating Factual Consistency Evaluation. *NAACL 2022*. [arXiv:2204.04991](https://arxiv.org/abs/2204.04991)",
+    "Gao, Y. et al. (2023). Retrieval-Augmented Generation for Large Language Models: A Survey (section on generation and verification). Preprint. [arXiv:2312.10997](https://arxiv.org/abs/2312.10997)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2112.12870",
+    "https://arxiv.org/abs/2305.14627",
+    "https://arxiv.org/abs/2304.09848",
+    "https://arxiv.org/abs/2204.04991",
+    "https://arxiv.org/abs/2312.10997"
+  ],
+  "related": [],
+  "practice": "run the citation checker on 20 answers from your test set and compute citation recall (supported sentences / cited sentences) and the share of uncited sentences; then switch the prompt to \"quote first\" and compare.",
+  "short": "\"Three citations. One supports the claim.\"",
+  "check_yourself": [
+    {
+      "q": "When is a statement attributable to a source in the AIS sense?",
+      "a": "When a generic reader would agree that, according to the source, the statement is true: full support, not mere relatedness."
+    },
+    {
+      "q": "What is the difference between citation recall and citation precision?",
+      "a": "Recall: are statements fully supported by their citations? Precision: is each citation relevant and needed?"
+    },
+    {
+      "q": "Why is \"quote first\" easy to verify?",
+      "a": "Quotes must appear word for word in the source, so they can be checked by string matching before the answer is written from them."
+    }
+  ],
+  "word_count": 875,
+  "word_count_handson": 193
+}

@@ -1,0 +1,398 @@
+{
+  "episode": 7,
+  "title": "Hybrid Retrieval: BM25, Dense Vectors and Fusion",
+  "module": 3,
+  "module_title": "Retrieval that finds the right evidence",
+  "target": "7–8 min",
+  "goals": "explain the three ingredients of BM25, say where keyword search and dense retrieval each fail, combine them with reciprocal rank fusion or a weighted score fusion, and decide how many candidates the first stage should return.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Two search boxes. Left: “error code 1182” returns the right ticket, labeled “keywords ✓”. Right: “Where do I charge the robot at night?” A keyword engine returns nothing useful, while a glossary card reading “Dock: the charging station where a Rover parks overnight” sits unlit on the shelf.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "error code 1182",
+        "keywords ✓",
+        "Where do I charge the robot at night?",
+        "Dock: the charging station where a Rover parks overnight"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Search for a ticket number, and keyword search finds it instantly. Ask \"where do I charge the robot at night?\", and keyword search stumbles, because the handbook says \"dock\" and \"overnight\", never \"charge\" and \"night\"."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "One method is great at exact matches. The other is great at meaning. Why not use both?"
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 7”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 7"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Module three is the online track, starting with the station everything else depends on: retrieval. Today we replace our toy retriever with the real thing, keyword search and dense search, and combine them."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Pipeline; “Retrieve” lights up. A formula assembles term by term, each term colored to match one of three sliders: “how rare is the word?”, “how often in this document? (with diminishing returns)”, “how long is the document?”. Chip: “Robertson & Zaragoza, 2009”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Retrieve",
+        "how rare is the word?",
+        "how often in this document? (with diminishing returns)",
+        "how long is the document?",
+        "Robertson & Zaragoza, 2009"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Keyword search in practice means BM25, the scoring function behind most search engines for three decades. For each query word, it combines three ingredients. Rarity: a word that appears in few documents, like a product code, carries more weight than a common word. Frequency: a document that uses the word more often scores higher, but with diminishing returns, so the tenth mention adds little. And length: long documents mention everything a little, so their scores are scaled down. Two knobs control the last two ingredients, and the textbook defaults work well almost everywhere. BM25 needs no training, works in any language you can tokenize, and searches millions of documents on a laptop."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Two columns of strengths and failures. BM25: “exact codes ✓”, “rare names ✓”, “new terms ✓”, “synonyms ✗”. Dense: “paraphrases ✓”, “synonyms ✓”, “codes and numbers ✗”, “unseen jargon ✗”. Evidence badge: strong evidence. Chip: “Thakur et al., 2021 (BEIR)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "exact codes ✓",
+        "rare names ✓",
+        "new terms ✓",
+        "synonyms ✗",
+        "paraphrases ✓",
+        "synonyms ✓",
+        "codes and numbers ✗",
+        "unseen jargon ✗",
+        "Thakur et al., 2021 (BEIR)"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Dense retrieval, which we built in Episode six, embeds the query and every chunk as vectors and searches by similarity. It understands paraphrases: \"charge at night\" lands near \"dock overnight\". But it's weak exactly where BM25 is strong. Identifiers, part numbers, error codes and rare names carry little meaning for an embedder, and terms it never saw in training can land anywhere."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "The BEIR benchmark made this concrete: across many domains, BM25 was a surprisingly strong baseline, and many dense retrievers lost to it outside the domain they were trained on. Modern embedders have narrowed the gap, but the two methods still fail on different questions. That's the case for combining them."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Two ranked lists, “BM25” and “dense”, side by side. Each document in either list collects small chips worth 1/(60 + rank); the chips stack and a fused list rises in the middle. Chip: “Cormack et al., 2009”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "BM25",
+        "dense",
+        "Cormack et al., 2009"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "The simplest robust combination is reciprocal rank fusion. Each document earns one over sixty plus its rank in each list, and we add up the earnings. A document ranked high in both lists wins; a document ranked high in just one still gets in."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Notice what it ignores: the raw scores. BM25 scores and cosine similarities live on completely different scales, and fusion by rank sidesteps the problem."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A second recipe: both score lists are squashed into the range zero to one, then mixed with a slider labeled α, from “all keywords” to “all dense”. Evidence badge: debated. Chip: “Bruch et al., 2023”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "all keywords",
+        "all dense",
+        "Bruch et al., 2023"
+      ],
+      "evidence": "debated",
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "The alternative is to normalize the two sets of scores, for example to the range zero to one, and mix them with a weight. Sebastian Bruch and colleagues analyzed both recipes and found that a tuned weighted mix can beat reciprocal rank fusion, and needs only a small set of labeled queries to tune. Which fusion is best for your data is an open question, so treat it as one more setting to measure."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "There's also a middle path between keywords and vectors: learned sparse retrievers like SPLADE, which keep the word-based index but let a model add related terms and weights. They're worth a look if you need keyword-style infrastructure with some understanding of meaning."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A funnel: “first stage: top 50” at the wide end, “reranker: top 5” in the middle, “context: 3” at the narrow end. A dial for “candidates” turns, and a recall bar rises and then flattens.",
+      "motifs": [
+        "Dial"
+      ],
+      "onscreen": [],
+      "labels": [
+        "first stage: top 50",
+        "reranker: top 5",
+        "context: 3",
+        "candidates"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "One more decision: how many candidates should the first stage return? Retrieval here is about recall: getting the right chunk somewhere into the list. Later stages, reranking in particular, take care of the order. So the first stage often returns fifty or a hundred candidates, and you choose the number by measuring where recall stops improving on your test set. It's cheap to check: log the rank of the correct passage for every test question.",
+          "emphasis": [
+            "recall"
+          ]
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: Embeddings don't replace keyword search.” A card with the code “E-217” slips past the dense retriever and is caught by BM25.",
+      "motifs": [],
+      "onscreen": [
+        "Embeddings don't replace keyword search."
+      ],
+      "labels": [
+        "E-217"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to replace keyword search with embeddings entirely, because vectors feel more modern. Then the first user who types a part number, an error code or a person's name gets a confident answer about something else. And names and codes are exactly what people type when something is urgent. Hybrid retrieval is the safe default."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Two retrievers build side by side: word cards on the left, glowing vectors on the right. Two queries run; their top-2 results appear in two columns.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import bm25s",
+          "bm25 = bm25s.BM25(); bm25.index(bm25s.tokenize(texts, stopwords=\"en\"))",
+          "def bm25_ids(q, k=5):",
+          "    hits, _ = bm25.retrieve(bm25s.tokenize([q], stopwords=\"en\"), k=k)",
+          "    return [docs[i][\"id\"] for i in hits[0]]",
+          "def dense_ids(q, k=5):",
+          "    s = E @ emb.encode(q, normalize_embeddings=True)",
+          "    return [docs[i][\"id\"] for i in s.argsort()[::-1][:k]]",
+          "for q in [\"ticket 1182\", \"Where do I charge the robot at night?\"]:",
+          "    print(q, \"| bm25:\", bm25_ids(q, 2), \"| dense:\", dense_ids(q, 2))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "The first panel builds both retrievers over the Lumen Handbook. BM25 with the bm25s library: tokenize, index, retrieve. Dense search with our small embedder: one dot product against every document vector. Then two queries: an exact ticket number, and the paraphrased charging question. On which query will the two retrievers disagree?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "On the charging question. BM25 latches onto words like \"charge\" and \"robot\", and returns battery safety and robot documents. The dense model finds the glossary entry about the dock, which shares no important word with the question. On the ticket number, both succeed here; in a real corpus with thousands of similar tickets, that exact match is where BM25 earns its keep."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. The two lists merge with rank chips into one fused list of three cards.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def rrf(*lists, k=60):",
+          "    score = {}",
+          "    for lst in lists:",
+          "        for r, d in enumerate(lst, start=1):",
+          "            score[d] = score.get(d, 0) + 1 / (k + r)",
+          "    return sorted(score, key=score.get, reverse=True)",
+          "def hybrid(q, k=3, n=10):",
+          "    return rrf(bm25_ids(q, n), dense_ids(q, n))[:k]",
+          "print(hybrid(\"Where do I charge the robot at night?\"))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now fusion. Each retriever returns its top ten, and reciprocal rank fusion merges them by rank alone. This function, `hybrid`, becomes our standard first stage for the rest of the series. Will the dock entry make the fused top three?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "It should. Because it ranks near the top of the dense list, it collects enough credit to survive the fusion, next to the strongest keyword match. The fused list covers both kinds of relevance, and we didn't have to calibrate a single score. Three lines of logic, and a hard default to beat."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. BM25 weighs rare words, saturating frequency and document length, and it's unbeatable on exact identifiers. Dense retrieval understands paraphrases but stumbles on codes and unseen terms, so the two fail on different questions. And fusion, by ranks or by a tuned weighted mix, gives a first stage that's robust to both, sized by measuring recall."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Robertson, S. & Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in IR* 3(4). [doi.org/10.1561/1500000019](https://doi.org/10.1561/1500000019)",
+    "Thakur, N. et al. (2021). BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models. *NeurIPS 2021 Datasets and Benchmarks*. [arXiv:2104.08663](https://arxiv.org/abs/2104.08663)",
+    "Cormack, G., Clarke, C. & Büttcher, S. (2009). Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. *SIGIR 2009*. [doi.org/10.1145/1571941.1572114](https://doi.org/10.1145/1571941.1572114)",
+    "Bruch, S., Gai, S. & Ingber, A. (2023). An Analysis of Fusion Functions for Hybrid Retrieval. *ACM Transactions on Information Systems*. [arXiv:2210.11934](https://arxiv.org/abs/2210.11934)",
+    "Formal, T. et al. (2021). SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking. *SIGIR 2021*. [arXiv:2107.05720](https://arxiv.org/abs/2107.05720)",
+    "Lù, X. H. (2024). BM25S: Orders of Magnitude Faster Lexical Search via Eager Sparse Scoring. Preprint. [arXiv:2407.03618](https://arxiv.org/abs/2407.03618)",
+    "Manning, Raghavan & Schütze (2008). *Introduction to Information Retrieval*, Ch. 6 and 11.4.3. [nlp.stanford.edu/IR-book](https://nlp.stanford.edu/IR-book/)"
+  ],
+  "source_links": [
+    "https://doi.org/10.1561/1500000019",
+    "https://arxiv.org/abs/2104.08663",
+    "https://doi.org/10.1145/1571941.1572114",
+    "https://arxiv.org/abs/2210.11934",
+    "https://arxiv.org/abs/2107.05720",
+    "https://arxiv.org/abs/2407.03618",
+    "https://nlp.stanford.edu/IR-book/"
+  ],
+  "related": [
+    "EMB 23 · Dense Retrieval: Bi-encoders, Cross-encoders, DPR and Contriever",
+    "EMB 24 · Late Interaction and Learned Sparse: ColBERT and SPLADE"
+  ],
+  "practice": "implement the weighted fusion (min-max normalize both score lists, mix with α) and compare it with reciprocal rank fusion on your gold questions for α = 0.3, 0.5 and 0.7.",
+  "short": "\"Why your AI search can't find part number 4417.\"",
+  "check_yourself": [
+    {
+      "q": "What three ingredients does BM25 combine?",
+      "a": "Word rarity (IDF), term frequency with diminishing returns, and document-length normalization."
+    },
+    {
+      "q": "Why does reciprocal rank fusion use ranks instead of scores?",
+      "a": "BM25 scores and cosine similarities are on different, uncalibrated scales; ranks are comparable without normalization."
+    },
+    {
+      "q": "How should you choose the number of first-stage candidates?",
+      "a": "Measure recall at different depths on a test set and pick the depth where recall stops improving, since later stages handle precision."
+    }
+  ],
+  "word_count": 889,
+  "word_count_handson": 206
+}

@@ -3,9 +3,10 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { fade, lerp, progress } from "../lib/anim";
-import { color, font, size, timing } from "../style";
+import { color, font, seriesInfo, size, timing } from "../style";
+import { SeriesBadge } from "./SeriesBadge";
 
-export const TitleSting: React.FC<{ episode: number; title: string }> = ({ episode, title }) => {
+export const TitleSting: React.FC<{ episode: number; title: string; series?: string }> = ({ episode, title, series = "emb" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const end = Math.round(timing.titleStingSec * fps);
@@ -20,7 +21,8 @@ export const TitleSting: React.FC<{ episode: number; title: string }> = ({ episo
         ))}
         <line x1={450 - 360} y1={150 + 0.2 * 120} x2={lerp(450 - 360, 450 + 0.9 * 360, draw)} y2={lerp(150 + 0.2 * 120, 150 - 0.2 * 120, draw)} stroke={color.primary} strokeWidth={5} strokeLinecap="round" />
       </svg>
-      <div style={{ fontFamily: font.sans, color: color.text, fontSize: 88, fontWeight: 700, opacity: fade(frame, fps * 0.6, fps * 0.5), marginTop: 120 }}>Embeddings, Explained</div>
+      <div style={{ fontFamily: font.sans, color: color.text, fontSize: 88, fontWeight: 700, opacity: fade(frame, fps * 0.6, fps * 0.5), marginTop: 120 }}>{seriesInfo[series]?.title ?? "Embeddings, Explained"}</div>
+      {series !== "emb" && <div style={{ position: "absolute", top: 150, opacity: fade(frame, fps * 0.3, fps * 0.4) }}><SeriesBadge series={series} episode={episode} /></div>}
       <div style={{ fontFamily: font.sans, color: color.primary, fontSize: size.label + 4, fontWeight: 600, marginTop: 18, opacity: fade(frame, fps * 1.1, fps * 0.5) }}>
         Episode {episode} · {title}
       </div>

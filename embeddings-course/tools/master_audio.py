@@ -14,7 +14,7 @@ import re
 import subprocess
 import sys
 
-from common import OUT, episode_numbers
+from common import OUT, episode_numbers, out_name
 
 TARGET = "I=-14:TP=-1.5:LRA=11"
 
@@ -39,7 +39,7 @@ def main(argv=None):
     ap.add_argument("--episodes", default="1")
     a = ap.parse_args(argv)
     for n in episode_numbers(a.episodes):
-        p = OUT / f"ep{n:02d}.mp4"
+        p = OUT / out_name(n, ".mp4")
         before = master(p)
         print(f"ep{n:02d}: mastered {p.name} (was {before} LUFS)")
     return 0

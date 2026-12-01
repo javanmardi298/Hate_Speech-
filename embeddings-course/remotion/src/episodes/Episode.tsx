@@ -5,9 +5,9 @@ import { AbsoluteFill, Freeze, Sequence, staticFile, useCurrentFrame, useVideoCo
 import { Audio } from "@remotion/media";
 import { EpisodeProvider, SceneProvider, sceneFrames, useCues, useEpisode, useScene } from "../lib/episode";
 import type { EpisodeData, Scene } from "../lib/types";
-import { AnimaticPlaceholder, Background, CitationChip, EndScreen, Notebook, RecapCard, SectionTitle, SourcesCard, TitleSting } from "../motifs";
+import { AnimaticPlaceholder, Background, CitationChip, DateStamp, EndScreen, EvidenceBadge, Notebook, RecapCard, SectionTitle, SeriesBadge, SourcesCard, TitleSting } from "../motifs";
 import { fade, progress } from "../lib/anim";
-import { color, font, music, size } from "../style";
+import { color, font, music, seriesInfo, size } from "../style";
 
 export type EpisodeDefinition = {
   /** scene id → component, for every scene of kind "scene" (and any override) */
@@ -23,7 +23,7 @@ export type EpisodeDefinition = {
   thumbnailWords: string;
 };
 
-export type EpisodeProps = { episode: number; animatic?: boolean; data?: EpisodeData };
+export type EpisodeProps = { episode: number; series?: string; animatic?: boolean; data?: EpisodeData };
 
 const DefaultNotebook: React.FC = () => {
   const ep = useEpisode();
@@ -90,6 +90,11 @@ const PromiseCard: React.FC = () => {
   );
 };
 
+const EndScreenFor: React.FC = () => {
+  const ep = useEpisode();
+  return <EndScreen series={seriesInfo[ep.series]?.title ?? "Embeddings, Explained"} playlist="The full series" code={ep.series} episode={ep.script.episode} />;
+};
+
 const SceneSwitch: React.FC<{ scene: Scene; def: EpisodeDefinition }> = ({ scene, def }) => {
   const Custom = def.scenes[scene.id];
   if (Custom) return <Custom />;
@@ -101,7 +106,7 @@ const SceneSwitch: React.FC<{ scene: Scene; def: EpisodeDefinition }> = ({ scene
     case "recap":
       return <DefaultRecap def={def} />;
     case "end_screen":
-      return <EndScreen series="Embeddings, Explained" playlist="The full series" />;
+      return <EndScreenFor />;
     default:
       return <AnimaticPlaceholder />;
   }
@@ -146,6 +151,7 @@ export const makeEpisode = (def: EpisodeDefinition): React.FC<EpisodeProps> => (
   const { fps } = useVideoConfig();
   if (!data) throw new Error("episode data not loaded (calculateMetadata)");
   const cards = data.timing.cards ?? [];
+  const firstBadge = data.script.scenes.find((x) => x.evidence)?.id;
   const frames = (a: number, b: number) => ({ from: Math.round(a * fps), durationInFrames: Math.max(1, Math.round(b * fps) - Math.round(a * fps)) });
   return (
     <EpisodeProvider value={data}>
@@ -153,7 +159,7 @@ export const makeEpisode = (def: EpisodeDefinition): React.FC<EpisodeProps> => (
         <Background />
         {cards.map((c, i) => (
           <Sequence key={`card${i}`} {...frames(c.start, c.end)} name={`card · ${c.type}`}>
-            {c.type === "title" && <TitleSting episode={data.script.episode} title={data.script.title} />}
+            {c.type === "title" && <TitleSting episode={data.script.episode} title={data.script.title} series={data.series} />}
             {c.type === "section" && <SectionTitle title={c.title} subtitle={c.subtitle} index={c.index} of={c.of} />}
             {c.type === "sources" && <SourcesCard sources={data.script.sources} />}
           </Sequence>
@@ -168,6 +174,8 @@ export const makeEpisode = (def: EpisodeDefinition): React.FC<EpisodeProps> => (
                   <SceneSwitch scene={scene} def={def} />
                 </SceneFrame>
                 {cite && <CitationChip text={Array.isArray(cite) ? cite.join(" · ") : cite} at={Math.round(fr.leadIn * fps)} />}
+                {scene.evidence && <EvidenceBadge level={scene.evidence} legend={scene.id === firstBadge} at={6} out={fr.durationInFrames - 8} />}
+                {scene.datestamp && <DateStamp belowBadge={Boolean(scene.evidence)} at={6} out={fr.durationInFrames - 8} />}
               </SceneProvider>
             </Sequence>
           );
@@ -199,7 +207,9 @@ export const makeThumbnail = (def: EpisodeDefinition): React.FC<EpisodeProps> =>
           </SceneProvider>
         </div>
         <div style={{ position: "absolute", left: 70, bottom: 60, whiteSpace: "nowrap", fontFamily: font.sans, fontSize: 100, fontWeight: 800, color: color.text, textShadow: "0 6px 30px #000" }}>{def.thumbnailWords}</div>
-        <div style={{ position: "absolute", right: 70, top: 60, width: 170, height: 170, borderRadius: 85, background: color.primary, color: color.background, fontFamily: font.sans, fontSize: 84, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{episode}</div>
+        {data.series === "emb"
+          ? <div style={{ position: "absolute", right: 70, top: 60, width: 170, height: 170, borderRadius: 85, background: color.primary, color: color.background, fontFamily: font.sans, fontSize: 84, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{episode}</div>
+          : <div style={{ position: "absolute", right: 60, top: 50 }}><SeriesBadge series={data.series} episode={episode} scale={1.6} /></div>}
       </AbsoluteFill>
     </EpisodeProvider>
   );

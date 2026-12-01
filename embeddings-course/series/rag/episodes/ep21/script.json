@@ -1,0 +1,440 @@
+{
+  "episode": 21,
+  "title": "Building an Evaluation Set: Benchmarks and Golden Data",
+  "module": 6,
+  "module_title": "The evaluation harness",
+  "target": "8–9 min",
+  "goals": "say what the main public RAG benchmarks test, design and maintain a golden test set for their own system, use synthetic questions responsibly, estimate how many questions they need, and compare two systems with a paired test.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A trophy labeled “85% on a public benchmark”. Beside it, a real user's question about the Lumen travel policy gets a wrong answer. The trophy's shine fades a little.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "85% on a public benchmark"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "\"Our system scores eighty-five percent on a well-known benchmark.\" That's nice. But your users ask about your handbook, in their words, with your edge cases.",
+          "emphasis": [
+            "your",
+            "their",
+            "your"
+          ]
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Public benchmarks tell you how capable a method is in general. Only your own test set tells you whether your system works. You need both."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 21”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 21"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode we chose what to measure. Today: the questions we measure on. Public benchmarks, your own golden set, and the statistics that tell you whether a difference is real."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "A row of benchmark cards, each with a tiny icon of what it stresses: “KILT: one Wikipedia, many tasks”, “RGB: four abilities”, “CRAG: changing facts, five domains”, “FRAMES: 2–15 articles per question”, “MultiHop-RAG: news, multi-hop”. Chip: “Petroni et al., 2021; Chen et al., 2024; Yang et al., 2024; Krishna et al., 2025”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "KILT: one Wikipedia, many tasks",
+        "RGB: four abilities",
+        "CRAG: changing facts, five domains",
+        "FRAMES: 2–15 articles per question",
+        "MultiHop-RAG: news, multi-hop",
+        "Petroni et al., 2021; Chen et al., 2024; Yang et al., 2024; Krishna et al., 2025"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "First, the public landscape. KILT, from Fabio Petroni and colleagues, put many knowledge-intensive tasks onto one Wikipedia snapshot, and scored not only answers but provenance: did the system point to the right page?",
+          "emphasis": [
+            "provenance"
+          ]
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "RGB, from Jiawei Chen and colleagues, tests four abilities that matter for RAG: robustness to noisy passages, rejecting questions when no passage has the answer, integrating information across passages, and resisting false information in the context."
+        },
+        {
+          "id": "s03_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k05",
+          "type": "speech",
+          "text": "CRAG, from Meta, has over four thousand questions across five domains and eight question types, including facts that change over time and facts about obscure entities."
+        },
+        {
+          "id": "s03_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k07",
+          "type": "speech",
+          "text": "FRAMES, from Google, has eight hundred twenty-four multi-hop questions that need two to fifteen Wikipedia articles each; the authors report that strong models reached about forty percent accuracy without retrieval, and about sixty-six percent with a multi-step retrieval pipeline. And MultiHop-RAG builds multi-hop questions over news articles."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A long answer is broken into small fact chips, “nuggets”. A checklist compares the chips with a reference list; matched nuggets light up. Chip: “Pradeep et al., 2024 (TREC RAG)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "nuggets",
+        "Pradeep et al., 2024 (TREC RAG)"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "For long answers, exact-match scoring breaks down. The TREC twenty twenty-four RAG track revived an idea from the TREC question-answering track of two thousand three: nugget evaluation. A good answer should contain certain atomic facts, the nuggets, and an answer is scored by how many it covers. Ronak Pradeep and colleagues used language models to create the nuggets and to match them against answers, and found a strong correlation with mostly manual nugget evaluation by human assessors. Nuggets are a good way to grade your own long-form answers, too.",
+          "emphasis": [
+            "nugget"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A golden-set card opens to show its fields: “question”, “gold answer”, “nuggets”, “supporting doc ids and spans”, “type”, “valid until”. Beside it, a pie chart of question types: “lookup”, “conditional”, “multi-hop”, “comparison”, “aggregation”, “time-sensitive”, “unanswerable”, “adversarial”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "question",
+        "gold answer",
+        "nuggets",
+        "supporting doc ids and spans",
+        "type",
+        "valid until",
+        "lookup",
+        "conditional",
+        "multi-hop",
+        "comparison",
+        "aggregation",
+        "time-sensitive",
+        "unanswerable",
+        "adversarial"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Now, your own golden set. Start from real questions: search logs, support tickets and chat transcripts, after a privacy review, plus questions written by experts for the areas that matter most."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Stratify it. Include simple lookups, conditional answers like \"yes, but only after six months\", multi-hop and comparison questions, aggregations, time-sensitive questions, and adversarial ones. Include questions from users with different permissions. And make roughly one in seven or one in five questions unanswerable from your documents, so you can measure abstention.",
+          "emphasis": [
+            "unanswerable"
+          ]
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k05",
+          "type": "speech",
+          "text": "For each question, store a short gold answer, its nuggets, the ids and spans of the supporting documents, its type, and a \"valid until\" date for facts that will change. Version the set like code, keep a frozen held-out part that you never tune on, and add every production failure as a new case."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A model generates questions from document chunks; many of them echo the chunk's exact words, highlighted in amber. A human reviewer edits and approves some, rejects others; approved cards get a “reviewed” stamp.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "reviewed"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Writing hundreds of questions by hand is slow, so many teams generate them. A model reads a chunk and writes questions it answers. Tools like RAGAS and ARES can do this at scale. But synthetic questions have predictable biases: they tend to reuse the chunk's own wording, which flatters retrieval, and to be answerable from a single chunk, which hides multi-hop failures. Use them to fill gaps, have a person review them, label them as synthetic, and report results on real and synthetic questions separately."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A number line for accuracy with an interval bar around 0.80 that shrinks as a slider for “questions” moves from 100 to 400. Formula chip: “SE = √(p(1−p)/n)”. Evidence badge: established.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "questions",
+        "SE = √(p(1−p)/n)"
+      ],
+      "evidence": "established",
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "How many questions do you need? Statistics gives a quick answer. If your system is right eighty percent of the time on a hundred questions, the standard error is about four points, so the ninety-five percent confidence interval is roughly plus or minus eight points. Four hundred questions halve that."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "When comparing two versions, evaluate both on the same questions and use a paired test, such as McNemar's test or a paired bootstrap. Pairing removes the variation between questions, so you can detect smaller differences with the same set. And when people label answers, have two of them label a sample, and measure their agreement, for example with Cohen's kappa. If humans don't agree, no metric will.",
+          "emphasis": [
+            "same"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: Don't tune on your test set.” A developer adjusts a prompt again and again while a test-set score creeps up; then a held-out set reveals a lower score.",
+      "motifs": [],
+      "onscreen": [
+        "Don't tune on your test set."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to tune prompts and settings against the whole test set until the number goes up. You end up fitting the test, not improving the system. Tune on a development split, and confirm on the held-out split. And never build gold answers from your own system's outputs: that measures agreement with yourself."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A document card produces two question cards; each gets the tags “synthetic” and “not reviewed”.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "synthetic",
+        "not reviewed"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import json",
+          "def synth_questions(doc, n=2):",
+          "    out = llm(f\"Write {n} questions a customer might ask that the text \"",
+          "              \"answers. Use everyday words, not the text's phrasing. \"",
+          "              f\"Return JSON list of strings.\\nText: {doc['text']}\")",
+          "    try: qs = json.loads(out[out.find(\"[\"): out.rfind(\"]\") + 1])",
+          "    except ValueError: qs = []",
+          "    return [{\"q\": q, \"gold_ids\": [doc[\"id\"]], \"source\": \"synthetic\",",
+          "             \"reviewed\": False} for q in qs]",
+          "print(synth_questions(by_id[\"remote-work\"]))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's generate synthetic test questions, carefully. For a document, we ask for questions a customer might ask, in everyday words rather than the document's phrasing, as a JSON list. Each question records its gold document, and two flags: source synthetic, and not yet reviewed. Will the questions avoid the document's own wording?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Partly. Even with the instruction, models often borrow phrases like \"work from home\" straight from the text. That's why the reviewed flag starts as false: a person edits, approves or rejects each question before it counts."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A bar for system A's accuracy with an error bar; then a histogram of bootstrap differences between B and A, with a shaded 95% interval.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import numpy as np",
+          "rng = np.random.default_rng(0)",
+          "a = rng.random(200) < 0.80               # simulated: A right or wrong",
+          "b = a.copy(); flip = rng.random(200) < 0.08; b[flip] = ~b[flip]",
+          "se = np.sqrt(a.mean() * (1 - a.mean()) / len(a))",
+          "print(f\"A: {a.mean():.2f} ± {1.96 * se:.2f}\")",
+          "idx = rng.integers(0, 200, (10_000, 200))    # paired bootstrap",
+          "diff = b[idx].mean(1) - a[idx].mean(1)",
+          "lo, hi = np.percentile(diff, [2.5, 97.5])",
+          "print(f\"B - A: {diff.mean():+.3f}  95% CI [{lo:+.3f}, {hi:+.3f}]\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now the statistics, on simulated results so the numbers are easy to follow; in your notebook, you'd use real per-question scores. System A is right on about eighty percent of two hundred questions. System B is A with eight percent of its answers flipped at random, so it should be slightly worse. First, A's accuracy with its confidence interval. Then a paired bootstrap: resample the same question indices for both systems ten thousand times, and look at the distribution of the difference. Is B reliably worse than A?",
+          "emphasis": [
+            "same"
+          ]
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "B comes out a few points worse, and the interval shows whether zero is a plausible difference. Here it should sit just below zero, so the drop is likely real. With fifty questions instead of two hundred, the same drop would usually be lost in noise."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. Public benchmarks like KILT, RGB, CRAG and FRAMES test general abilities, and nugget evaluation handles long answers. Your own golden set, built from real questions, stratified by type, with unanswerable cases and a frozen held-out split, is what tells you whether your system works. And confidence intervals and paired tests tell you whether a difference is real, so you need enough questions to see the changes you care about."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Petroni, F. et al. (2021). KILT: A Benchmark for Knowledge Intensive Language Tasks. *NAACL 2021*. [arXiv:2009.02252](https://arxiv.org/abs/2009.02252)",
+    "Chen, J. et al. (2024). Benchmarking Large Language Models in Retrieval-Augmented Generation (RGB). *AAAI 2024*. [arXiv:2309.01431](https://arxiv.org/abs/2309.01431)",
+    "Yang, X. et al. (2024). CRAG: Comprehensive RAG Benchmark. *NeurIPS 2024 Datasets and Benchmarks*. [arXiv:2406.04744](https://arxiv.org/abs/2406.04744)",
+    "Krishna, S. et al. (2025). Fact, Fetch, and Reason: A Unified Evaluation of Retrieval-Augmented Generation (FRAMES). *NAACL 2025*. [arXiv:2409.12941](https://arxiv.org/abs/2409.12941)",
+    "Tang, Y. & Yang, Y. (2024). MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries. *COLM 2024*. [arXiv:2401.15391](https://arxiv.org/abs/2401.15391)",
+    "Pradeep, R. et al. (2024). Initial Nugget Evaluation Results for the TREC 2024 RAG Track with the AutoNuggetizer Framework. Preprint. [arXiv:2411.09607](https://arxiv.org/abs/2411.09607)",
+    "Kwiatkowski, T. et al. (2019). Natural Questions: A Benchmark for Question Answering Research. *TACL* 7. [aclanthology.org/Q19-1026](https://aclanthology.org/Q19-1026/)",
+    "Dror, R. et al. (2018). The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing. *ACL 2018*. [aclanthology.org/P18-1128](https://aclanthology.org/P18-1128/)",
+    "Manning, Raghavan & Schütze (2008). *Introduction to Information Retrieval*, Ch. 8.5 (assessing relevance; kappa). [nlp.stanford.edu/IR-book](https://nlp.stanford.edu/IR-book/)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2009.02252",
+    "https://arxiv.org/abs/2309.01431",
+    "https://arxiv.org/abs/2406.04744",
+    "https://arxiv.org/abs/2409.12941",
+    "https://arxiv.org/abs/2401.15391",
+    "https://arxiv.org/abs/2411.09607",
+    "https://aclanthology.org/Q19-1026/",
+    "https://aclanthology.org/P18-1128/",
+    "https://nlp.stanford.edu/IR-book/"
+  ],
+  "related": [],
+  "practice": "grow the Lumen gold set to 60 questions (at least 8 unanswerable, 8 conditional, 8 multi-hop), with gold answers, nuggets and supporting ids; split it 40/20 into development and held-out sets, and record the baseline's scores on both.",
+  "short": "\"How many test questions do you actually need?\"",
+  "check_yourself": [
+    {
+      "q": "Name two of RGB's four abilities.",
+      "a": "Any two of: noise robustness, negative rejection, information integration, counterfactual robustness."
+    },
+    {
+      "q": "What biases do synthetic test questions tend to have?",
+      "a": "They reuse the source chunk's wording, which flatters retrieval, and are usually answerable from a single chunk, which hides multi-hop failures."
+    },
+    {
+      "q": "Why use a paired test when comparing two systems?",
+      "a": "Evaluating both on the same questions removes variation between questions, so smaller real differences can be detected with the same number of questions."
+    }
+  ],
+  "word_count": 997,
+  "word_count_handson": 222
+}

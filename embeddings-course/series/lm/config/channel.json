@@ -1,0 +1,17 @@
+{
+  "notes": "Fill in links after the repository and playlists exist.",
+  "repo_url": "<GitHub repository URL>",
+  "notebook_url_template": "<GitHub repository URL>/blob/main/series/lm/notebooks/module{module}.ipynb",
+  "series_playlist": "<series playlist link>",
+  "episodes": {},
+  "corrections": {},
+  "voice": "tts",
+  "transparency": "Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.",
+  "hashtags": [
+    "#LanguageModels",
+    "#LLM",
+    "#NLP",
+    "#MachineLearning",
+    "#DeepLearning"
+  ]
+}

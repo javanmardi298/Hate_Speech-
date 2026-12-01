@@ -1,0 +1,427 @@
+{
+  "episode": 25,
+  "title": "Production Engineering: Latency, Cost, Caching and Freshness",
+  "module": 7,
+  "module_title": "Production and frontier",
+  "target": "7–8 min",
+  "goals": "break a request's latency into its stages, explain prefill and decode time, choose caching strategies and their risks, keep an index fresh through updates, deletions and embedder changes, estimate cost per query, and design graceful degradation.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A user waits; a spinner turns for eight seconds and the user leaves. Then the Trace motif: “embed 20 ms”, “search 30 ms”, “rerank 400 ms”, “LLM 6,800 ms”. The LLM span dwarfs the others.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "embed 20 ms",
+        "search 30 ms",
+        "rerank 400 ms",
+        "LLM 6,800 ms"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Eight seconds. That's how long one answer took, and the user didn't wait. The trace shows where the time went: twenty milliseconds to embed the question, thirty to search, four hundred to rerank... and almost seven seconds in the language model."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "If you'd started by tuning the vector database, you'd have saved fifty milliseconds."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 25”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 25"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode we secured the system. Today we make it fast, affordable and fresh: the engineering that decides whether people actually use what we've built."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The LLM span splits in two: “prefill” (proportional to prompt length) and “decode” (one token at a time, proportional to answer length). A marker shows “time to first token” at the end of prefill. Evidence badge: established. Chip: “Pope et al., 2023”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "prefill",
+        "decode",
+        "time to first token",
+        "Pope et al., 2023"
+      ],
+      "evidence": "established",
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Start with the model, because it usually dominates. Generation has two phases. Prefill reads the whole prompt in parallel; its time grows with the prompt's length. Decode then produces the answer one token at a time; its time grows with the answer's length.",
+          "emphasis": [
+            "Prefill",
+            "Decode"
+          ]
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "That gives you three levers. Shorter prompts: fewer, better passages, from Episode eleven. Shorter answers: ask for concise ones. And streaming: show tokens as they're generated, so the user sees the first words after prefill instead of waiting for the end. Time to first token is what users feel most."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A serving engine's memory as a grid of pages; key-value cache blocks for different requests fill the pages without gaps. A shared prefix block (“system prompt + tools”) is reused by several requests. Chip: “Kwon et al., 2023 (vLLM)”.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "system prompt + tools",
+        "Kwon et al., 2023 (vLLM)"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "How you serve the model matters too. vLLM, from Woosuk Kwon and colleagues, manages the model's attention memory, the key-value cache, in pages, like an operating system manages memory. Less memory is wasted, so more requests fit at once, and the authors report two to four times higher throughput than earlier systems at similar latency. Serving engines can also reuse the computation for a shared prompt prefix, such as your system prompt and tool definitions, across requests; hosted providers offer similar prompt caching."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "And use the right size of model for each job: a small model for routing, rewriting and judging, and the large one only for the final answer."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Retrieval at scale: an ANN graph, a vector compressed from long floats to short codes, a “rescore top 100 with full vectors” step, and BM25 and dense searches running in parallel lanes. Chip: “Douze et al., 2024 (FAISS)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "rescore top 100 with full vectors",
+        "Douze et al., 2024 (FAISS)"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Retrieval is rarely the bottleneck, but at scale it needs care. Approximate nearest-neighbor indexes, like the HNSW graphs and product quantization covered in our Embeddings series, trade a little recall for a lot of speed and memory. Compressed vectors can be rescored with full precision for the top candidates. Run BM25 and dense search in parallel, not one after the other. And put the reranker on a GPU, or choose a smaller one, since it's often the slowest retrieval step."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Three caches. “Embedding cache”: repeated queries skip the embedder. “Exact answer cache”: the key holds question, permissions and index version. “Semantic cache”: “X2 payload?” and “X3 payload?” sit almost on top of each other on the Meaning Map, and the cached X2 answer is served for X3 with a red ✗.",
+      "motifs": [
+        "MeaningMap"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Embedding cache",
+        "Exact answer cache",
+        "Semantic cache",
+        "X2 payload?",
+        "X3 payload?"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Caching is the cheapest speed-up, and the easiest to get wrong. Caching embeddings for repeated queries is safe. Caching answers is riskier. Key an answer cache on the normalized question, the user's permissions and the index version, so a cached answer is never shown to someone who can't see its sources, and never outlives a document update. Semantic caching, reusing an answer for any similar-looking question, is the riskiest of all: \"what's the X2's payload?\" and \"what's the X3's payload?\" are nearly identical vectors with different answers.",
+          "emphasis": [
+            "answers",
+            "Semantic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "An index lifecycle: a change feed sends “new”, “edited” and “deleted” events; tombstones mark deletions; a second index labeled “embedder v2” builds in the background, is evaluated by the harness, and then traffic switches over atomically.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "new",
+        "edited",
+        "deleted",
+        "embedder v2"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Freshness is an engineering pipeline, not a setting. Listen for changes in the source systems: new, edited and deleted documents. Re-chunk and re-embed only what changed, and make deletions take effect immediately everywhere."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "And when you upgrade the embedding model, remember that vectors from different models aren't comparable: you must re-embed everything. Build the new index alongside the old one, run the evaluation harness on it, and switch traffic over in one step, with the old index kept for rollback."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A cost-per-query bar split into segments: “embedding”, “reranker”, “LLM input tokens”, “LLM output tokens”. The input segment shrinks when “k” changes from 10 to 5. Then a fallback ladder: “vector DB down → BM25 only”, “LLM timeout → cached FAQ answer”, “else → honest error”. Date stamp. Chip: “Wampler et al., 2026”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "embedding",
+        "reranker",
+        "LLM input tokens",
+        "LLM output tokens",
+        "k",
+        "vector DB down → BM25 only",
+        "LLM timeout → cached FAQ answer",
+        "else → honest error",
+        "Wampler et al., 2026"
+      ],
+      "datestamp": true,
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Cost per query is mostly tokens: the input to the model, which grows with every passage you add, and the output. Halving the passages roughly halves the input cost. At a million queries a month, that's the difference between a rounding error and a budget line."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "Finally, plan for failure. Give each stage a timeout. If the vector database is down, fall back to keyword search. If the model times out, serve a cached answer for common questions, or an honest error. A system that degrades gracefully keeps users' trust."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "“On-screen: Profile before you optimize.” A developer polishing a tiny “search” span while the giant “LLM” span looms behind.",
+      "motifs": [],
+      "onscreen": [
+        "Profile before you optimize."
+      ],
+      "labels": [
+        "search",
+        "LLM"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A common mistake is to optimize the part that's fun to tune, usually the vector search, before measuring. In most RAG systems, the model dominates both latency and cost. Look at your traces first, and fix the biggest span."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A stopwatch above each stage; three numbers appear in milliseconds.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import time",
+          "def timed(fn, *a):",
+          "    t = time.perf_counter(); out = fn(*a)",
+          "    return out, round((time.perf_counter() - t) * 1000)",
+          "q = \"How long does the X3 battery last?\"",
+          "cands, t1 = timed(hybrid, q, 10)",
+          "top, t2 = timed(rerank, q, cands)",
+          "ans, t3 = timed(grounded, q, top)",
+          "print(f\"retrieve {t1} ms | rerank {t2} ms | generate {t3} ms\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's profile our own pipeline. A tiny `timed` helper measures any function call in milliseconds. Then we time the three stages: hybrid retrieval, reranking and grounded generation, for a battery question. Which stage will be slowest?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "Generation, by a wide margin, even with a small local model. Retrieval takes milliseconds on our handbook; the reranker takes longer, especially on a CPU; and generation takes most of the time. That's the trace from the opening, on your own machine."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A cache box; the first call goes all the way through the pipeline, the second returns instantly from the cache. Two timings appear.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import hashlib, json",
+          "cache = {}",
+          "def key(q, groups, version):",
+          "    raw = json.dumps([q.strip().lower(), sorted(groups), version])",
+          "    return hashlib.sha256(raw.encode()).hexdigest()",
+          "def answer_cached(q, groups, version=\"lumen-v7\"):",
+          "    k = key(q, groups, version)",
+          "    if k not in cache: cache[k] = grounded(q, rerank(q, hybrid(q, 10)))",
+          "    return cache[k]",
+          "print([timed(answer_cached, q, {\"staff\"})[1] for _ in range(2)], \"ms\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Now a careful answer cache. The key combines the normalized question, the user's permission groups and the index version, hashed into one string. In the full notebook, retrieval also applies the user's groups, as in Episode six. We ask the same question twice. How long will the second call take?"
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Practically zero milliseconds. And because the index version is part of the key, the moment we publish a new index, every old answer simply stops matching. Speed, without serving stale or unauthorized answers."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. The language model usually dominates latency and cost, so shorten prompts and answers, stream, serve efficiently and use small models for side jobs. Caching is cheap speed, but answer caches must be keyed on permissions and index version, and semantic caches are risky. And freshness is a pipeline of change events, immediate deletions and evaluated, atomic index switches, backed by timeouts and fallbacks that degrade gracefully."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Pope, R. et al. (2023). Efficiently Scaling Transformer Inference. *MLSys 2023*. [arXiv:2211.05102](https://arxiv.org/abs/2211.05102)",
+    "Kwon, W. et al. (2023). Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM). *SOSP 2023*. [arXiv:2309.06180](https://arxiv.org/abs/2309.06180)",
+    "Douze, M. et al. (2024). The Faiss Library. Preprint. [arXiv:2401.08281](https://arxiv.org/abs/2401.08281)",
+    "Malkov, Y. A. & Yashunin, D. A. (2020). Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs. *IEEE TPAMI* 42(4). [arXiv:1603.09320](https://arxiv.org/abs/1603.09320)",
+    "Wampler, D., Nielson, D. & Seddighi, A. (2026). Engineering the RAG Stack: A Comprehensive Review of the Architecture and Trust Frameworks for Retrieval-Augmented Generation Systems. Preprint. [arXiv:2601.05264](https://arxiv.org/abs/2601.05264)",
+    "Manning, Raghavan & Schütze (2008). *Introduction to Information Retrieval*, Ch. 4–5 (index construction and compression). [nlp.stanford.edu/IR-book](https://nlp.stanford.edu/IR-book/)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2211.05102",
+    "https://arxiv.org/abs/2309.06180",
+    "https://arxiv.org/abs/2401.08281",
+    "https://arxiv.org/abs/1603.09320",
+    "https://arxiv.org/abs/2601.05264",
+    "https://nlp.stanford.edu/IR-book/"
+  ],
+  "related": [
+    "EMB 25 · Vector Search at Scale: ANN, HNSW and Product Quantization",
+    "LM 15 · Fast Inference: KV Cache, Quantization and Speculative Decoding"
+  ],
+  "practice": "add timing spans to every stage of your pipeline, run 50 gold questions, and report p50 and p95 latency per stage; then reduce the context from 5 to 3 passages and measure the change in latency, cost and your evaluation metrics.",
+  "short": "\"We optimized the wrong 50 milliseconds.\"",
+  "check_yourself": [
+    {
+      "q": "What are prefill and decode?",
+      "a": "Prefill processes the whole prompt in parallel (time grows with prompt length); decode generates the answer token by token (time grows with answer length)."
+    },
+    {
+      "q": "Why is semantic answer caching risky in RAG?",
+      "a": "Questions with nearly identical embeddings can need different answers (for example, the X2 versus the X3), so a cached answer can be served for the wrong question."
+    },
+    {
+      "q": "What must happen when you change the embedding model?",
+      "a": "Re-embed the whole corpus into a new index, evaluate it, and switch traffic atomically, because vectors from different models aren't comparable."
+    }
+  ],
+  "word_count": 887,
+  "word_count_handson": 161
+}

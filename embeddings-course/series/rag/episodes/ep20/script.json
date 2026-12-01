@@ -1,0 +1,448 @@
+{
+  "episode": 20,
+  "title": "What to Measure: A Map of RAG Evaluation",
+  "module": 6,
+  "module_title": "The evaluation harness",
+  "target": "7–8 min",
+  "goals": "separate component-level from end-to-end evaluation, compute recall@k, MRR and nDCG@k, explain the eRAG idea of judging documents by their usefulness to the generator, and name the main generation and system metrics, including faithfulness, answer relevance, citation quality, abstention, latency and cost.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Two Scoreboards side by side, both reading “accuracy: 82%”. Then each opens like a cabinet: inside System A, the retrieval gauge is high and the faithfulness gauge is low; inside System B, it's the opposite. Arrows point to two different fixes: “fix the prompt” and “fix the retriever”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "accuracy: 82%",
+        "fix the prompt",
+        "fix the retriever"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Two RAG systems. Both score eighty-two percent. Same number, same dashboard."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Open them up: one retrieves well but ignores its evidence; the other uses its evidence faithfully but retrieves the wrong passages. They need opposite fixes, and the single number can't tell you which is which."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 20”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 20"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Module six builds the evaluation harness, the frame that tells you whether anything you've built actually works. Today: a map of what to measure, station by station."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Pipeline with a small gauge under each station: “retrieval”, “reranking”, “generation”, plus “end to end” at the far right. Three axes appear as labels: “component ↔ end-to-end”, “offline ↔ online”, “with reference ↔ without”. The notation card returns with “@k” added. Chip: “Yu et al., 2024; Gan et al., 2025”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "retrieval",
+        "reranking",
+        "generation",
+        "end to end",
+        "component ↔ end-to-end",
+        "offline ↔ online",
+        "with reference ↔ without",
+        "@k",
+        "Yu et al., 2024; Gan et al., 2025"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Two recent surveys of RAG evaluation organize the field in a similar way, and three distinctions matter most. Component evaluation measures each station, while end-to-end evaluation measures the final answer. Offline evaluation uses a fixed test set; online evaluation watches live traffic. And reference-based metrics compare with a known correct answer or passage, while reference-free metrics judge an answer without one, for example by checking it against the retrieved context.",
+          "emphasis": [
+            "Component",
+            "end-to-end",
+            "Offline",
+            "online",
+            "reference-based",
+            "reference-free"
+          ]
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "A good harness uses all of them, because each catches problems the others miss."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A ranked list of ten cards with one relevant card highlighted. Three formulas build beside it, each with a small worked example: “recall@k: found / relevant”, “MRR: 1 ÷ rank of first hit”, “nDCG@k: hits discounted by position”. Evidence badge: established. Chip: “IIR, Ch. 8”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "recall@k: found / relevant",
+        "MRR: 1 ÷ rank of first hit",
+        "nDCG@k: hits discounted by position",
+        "IIR, Ch. 8"
+      ],
+      "evidence": "established",
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Start with retrieval. Recall at k asks: of the relevant passages, what fraction appears in the top k? With one relevant passage per question, it's simply the hit rate. Precision at k asks the reverse: what fraction of the top k is relevant? Mean reciprocal rank looks at where the first relevant passage lands: one over its rank, averaged over questions, so rank one scores one, rank two scores a half, rank three a third.",
+          "emphasis": [
+            "Recall at k",
+            "Precision at k",
+            "Mean reciprocal rank"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "And nDCG at k, normalized discounted cumulative gain, rewards relevant passages more the higher they appear, with a logarithmic discount by position, and it handles graded relevance: \"perfect\", \"partly useful\", \"irrelevant\". It's normalized by the best possible ordering, so a perfect ranking scores one.",
+          "emphasis": [
+            "nDCG at k"
+          ]
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k05",
+          "type": "speech",
+          "text": "For RAG, first-stage retrieval is mainly about recall at a generous k; what enters the context is about precision and nDCG at small k. So report recall for the first stage, nDCG or MRR for the final ranking, and always at the k your system actually uses."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Each retrieved card is handed to the generator alone; the generator's answer from that one card is graded ✓ or ✗, and the card inherits the mark. The marks then feed recall and nDCG. Chip: “Salemi & Zamani, 2024 (eRAG)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Salemi & Zamani, 2024 (eRAG)"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "But \"relevant\" according to whom? A passage a human calls relevant may not help the model, and vice versa. Alireza Salemi and Hamed Zamani proposed eRAG: give the generator each retrieved document on its own, check whether its answer is correct, and use that as the document's relevance label. Then compute the usual retrieval metrics on those labels. Their scores correlated better with the full system's downstream performance than standard relevance labels did, and were far cheaper to compute than end-to-end runs.",
+          "emphasis": [
+            "on its own"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Generation metrics appear as gauges on a Scoreboard: “correctness”, “faithfulness”, “answer relevance”, “citation recall and precision”, “abstention”. Under them, system gauges: “latency p50 / p95” and “cost per query”. A triangle connects “context relevance”, “faithfulness” and “answer relevance”, labeled “the RAG triad”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "correctness",
+        "faithfulness",
+        "answer relevance",
+        "citation recall and precision",
+        "abstention",
+        "latency p50 / p95",
+        "cost per query",
+        "context relevance",
+        "faithfulness",
+        "answer relevance",
+        "the RAG triad"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Now the generator. Correctness compares the answer with a reference: exact match or token overlap for short answers, and a judge or key facts for long ones. Faithfulness, also called groundedness, asks whether every claim in the answer is supported by the retrieved context. Answer relevance asks whether it addresses the question at all. Together with context relevance, these form what the TruLens project calls the RAG triad.",
+          "emphasis": [
+            "Correctness",
+            "Faithfulness",
+            "Answer relevance"
+          ]
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "Add citation recall and precision from Episode thirteen, and abstention: how often the system correctly says \"not in the sources\" on unanswerable questions, and how often it wrongly refuses answerable ones.",
+          "emphasis": [
+            "citation recall and precision",
+            "abstention"
+          ]
+        },
+        {
+          "id": "s06_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k05",
+          "type": "speech",
+          "text": "And never forget the system metrics: latency, at the median and at the ninety-fifth percentile, because an average hides the slow tail that users remember, and cost per query."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "Two cards: “faithful but wrong” (the answer copies an outdated policy exactly) and “correct but unfaithful” (the answer is right, but no passage supports it). Both get an amber warning.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "faithful but wrong",
+        "correct but unfaithful"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Note that faithfulness and correctness are different. An answer can be perfectly faithful to an outdated policy, and wrong. Or correct, from the model's memory, and unsupported by any source. You need both measures to tell these cases apart. Some teams also track context recall: whether the retrieved context contains every fact the reference answer needs."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: One number hides where it broke.” The single “82%” gauge cracks open into six small gauges.",
+      "motifs": [],
+      "onscreen": [
+        "One number hides where it broke."
+      ],
+      "labels": [
+        "82%"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to report one end-to-end score. It tells you whether the system got worse, never where. Measure each station, and slice the results by question type, so a regression in multi-hop questions isn't averaged away by easy lookups.",
+          "emphasis": [
+            "whether",
+            "where"
+          ]
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Three small formula cards turn into three Python functions as the lines type.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import numpy as np",
+          "def recall_at_k(r, gold, k): return len(set(r[:k]) & gold) / len(gold)",
+          "def mrr(r, gold):",
+          "    return next((1 / i for i, d in enumerate(r, 1) if d in gold), 0.0)",
+          "def ndcg_at_k(r, gold, k):",
+          "    dcg = sum(1 / np.log2(i + 1)",
+          "              for i, d in enumerate(r[:k], 1) if d in gold)",
+          "    m = min(k, len(gold))",
+          "    return dcg / sum(1 / np.log2(i + 1) for i in range(1, m + 1))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's write the three retrieval metrics. Recall at k: the share of gold documents found in the top k. MRR: one over the rank of the first gold document, or zero if none is found. And nDCG at k, with binary relevance: a gain of one for each gold document, discounted by the log of its position, divided by the best possible score. Here's a quick test: if the only relevant document is at rank three, what are recall at three, MRR and nDCG at three?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Recall is one: it was found. MRR is one third. And nDCG is one half, because one over log base two of four is a half. Same list, three different stories."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Three retrievers run over the gold questions; a small table fills with recall@3 and MRR for “bm25”, “dense” and “hybrid”.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "bm25",
+        "dense",
+        "hybrid"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "r = [\"warranty\", \"price-list-2026\", \"battery-safety\"]",
+          "g = {\"battery-safety\"}",
+          "print(recall_at_k(r, g, 3), mrr(r, g), ndcg_at_k(r, g, 3))",
+          "for name, fn in [(\"bm25\", bm25_ids), (\"dense\", dense_ids),",
+          "                 (\"hybrid\", hybrid)]:",
+          "    runs = [(fn(q, 10), g) for q, g in gold]",
+          "    rec = np.mean([recall_at_k(r, g, 3) for r, g in runs])",
+          "    rr = np.mean([mrr(r, g) for r, g in runs])",
+          "    print(f\"{name:7s} recall@3={rec:.2f}  MRR={rr:.2f}\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "The first lines check our worked example. Then the real test: our three retrievers from Episode seven, run on the Lumen gold set, which now holds thirty answerable questions with their relevant documents. Which retriever will have the best MRR?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "Usually hybrid, with BM25 and dense each winning on different questions. But look at the gap between recall and MRR: when recall is high and MRR is lower, the right document is found but not ranked first, and that's a job for the reranker, not the retriever. This is what component metrics are for."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. A harness measures each station and the whole, offline and online, with and without references, because one number hides where things broke. Recall, MRR and nDCG describe retrieval, and eRAG grounds relevance in what actually helps the generator. And generation needs correctness, faithfulness, answer relevance, citation quality and abstention, plus latency and cost, measured side by side."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Manning, Raghavan & Schütze (2008). *Introduction to Information Retrieval*, Ch. 8 \"Evaluation in information retrieval\". [nlp.stanford.edu/IR-book](https://nlp.stanford.edu/IR-book/)",
+    "Järvelin, K. & Kekäläinen, J. (2002). Cumulated Gain-Based Evaluation of IR Techniques. *ACM Transactions on Information Systems* 20(4). [doi.org/10.1145/582415.582418](https://doi.org/10.1145/582415.582418)",
+    "Yu, H. et al. (2024). Evaluation of Retrieval-Augmented Generation: A Survey. Preprint. [arXiv:2405.07437](https://arxiv.org/abs/2405.07437)",
+    "Gan, A. et al. (2025). Retrieval Augmented Generation Evaluation in the Era of Large Language Models: A Comprehensive Survey. Preprint. [arXiv:2504.14891](https://arxiv.org/abs/2504.14891)",
+    "Salemi, A. & Zamani, H. (2024). Evaluating Retrieval Quality in Retrieval-Augmented Generation (eRAG). *SIGIR 2024*. [arXiv:2404.13781](https://arxiv.org/abs/2404.13781)",
+    "TruLens, official documentation (the RAG triad). [trulens.org](https://www.trulens.org)"
+  ],
+  "source_links": [
+    "https://nlp.stanford.edu/IR-book/",
+    "https://doi.org/10.1145/582415.582418",
+    "https://arxiv.org/abs/2405.07437",
+    "https://arxiv.org/abs/2504.14891",
+    "https://arxiv.org/abs/2404.13781",
+    "https://www.trulens.org"
+  ],
+  "related": [],
+  "practice": "compute recall@3, MRR and nDCG@3 for `hybrid` and for `hybrid` followed by `rerank` on your gold set, sliced by question type (lookup, conditional, multi-hop); write one sentence about where each system loses points.",
+  "short": "\"Same score, opposite problems.\"",
+  "check_yourself": [
+    {
+      "q": "If the only relevant document is ranked third, what are recall@3, MRR and nDCG@3?",
+      "a": "Recall@3 = 1, MRR = 1/3, nDCG@3 = 1/log₂(4) = 0.5."
+    },
+    {
+      "q": "How does eRAG label a retrieved document's relevance?",
+      "a": "By giving the generator that document alone and checking whether the resulting answer is correct."
+    },
+    {
+      "q": "How can an answer be faithful but wrong?",
+      "a": "It can accurately reflect a retrieved passage that is itself wrong or outdated; faithfulness checks support by the context, not truth."
+    }
+  ],
+  "word_count": 900,
+  "word_count_handson": 211
+}

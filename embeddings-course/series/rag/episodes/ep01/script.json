@@ -1,0 +1,451 @@
+{
+  "episode": 1,
+  "title": "Why Language Models Need Retrieval",
+  "module": 1,
+  "module_title": "Why retrieval",
+  "target": "7–8 min",
+  "goals": "explain the difference between parametric and non-parametric memory, name four situations where a model's weights are not enough, connect hallucination to the long tail of rare facts, and describe retrieval-augmented generation in one sentence.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A chat window. The question types in: “What is the daily meal allowance in Lumen's 2026 travel policy?” A confident answer appears: “€40 per day.” A red ✗ fades in beside it. Then the same question with a small Evidence Card attached; the answer “€55 per day [travel-policy-2026]” appears with a teal ✓.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "What is the daily meal allowance in Lumen's 2026 travel policy?",
+        "€40 per day.",
+        "€55 per day [travel-policy-2026]"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Here is a question about a company's travel policy. Ask a language model, and it answers instantly, with confidence... and the answer is wrong."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Now give the same model one page from the company handbook, and ask again. Fifty-five euros, with the source. Same model. Same question. What changed?"
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 1”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 1"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Welcome to this series on retrieval-augmented generation, or RAG. Over twenty-seven episodes we'll build, evaluate and ship systems that let language models look things up. Today: what a model knows, what it can't know, and why retrieval is the fix."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Pipeline motif appears for the first time, all six stations dim: Query, Retrieve, Assemble, Generate, Verify, Log. A label above it: “On-screen: Your map for this series.”",
+      "motifs": [],
+      "onscreen": [
+        "Your map for this series."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "First, a map. This line of stations is the path every question takes in a RAG system. Each episode lights up the station it's about. Today, we stand in front of the whole line and ask why it exists."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A giant neural network made of glowing weights. Pages of text pour in from the left and dissolve into the weights. A clock icon labeled “training cutoff” stops the flow.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "training cutoff"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "A large language model learns by reading enormous amounts of text and adjusting billions of numbers, its parameters, to predict the next word. Whatever it learns about the world ends up compressed into those numbers. Researchers call this parametric memory: knowledge stored in the parameters.",
+          "emphasis": [
+            "parametric"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "In two thousand nineteen, Fabio Petroni and colleagues showed how much is in there. They asked a pretrained model fill-in-the-blank questions, like \"Dante was born in blank,\" and it often filled in the right fact, with no database at all. The model behaved a little like a knowledge base."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Four cracks appear in the network, each with a label: “after the cutoff”, “rare facts”, “private data”, “no source”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "after the cutoff",
+        "rare facts",
+        "private data",
+        "no source"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "But parametric memory has four cracks. The first is time. Training stops at a cutoff date, and nothing after it is in the weights."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "The second is privacy. Your company handbook, your tickets, your contracts were never in the training data."
+        },
+        {
+          "id": "s05_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k05",
+          "type": "speech",
+          "text": "The third is provenance. Even when the model is right, the weights can't tell you where a fact came from.",
+          "emphasis": [
+            "where"
+          ]
+        },
+        {
+          "id": "s05_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k07",
+          "type": "speech",
+          "text": "And the fourth is the long tail."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A bar chart of entities sorted by popularity: a few tall bars on the left, a long flat tail on the right. A line for \"model accuracy\" follows the bars down. Evidence badge: strong evidence. Chip: “Mallen et al., 2023; Kandpal et al., 2023”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Mallen et al., 2023; Kandpal et al., 2023"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Some facts appear millions of times on the web. Others appear a handful of times. Nikhil Kandpal and colleagues found that a model's accuracy on a question depends strongly on how many training documents mention the relevant facts. Alex Mallen and colleagues built a benchmark of questions about entities of different popularity, and saw the same pattern: models do well on famous entities and poorly on obscure ones. Making the model bigger helped mostly on the popular side. The long tail stayed hard."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "When a model doesn't know but answers anyway, we call it a hallucination: fluent, plausible text that isn't supported by any source. The long tail is where hallucinations breed."
+        },
+        {
+          "id": "s06_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "Beside the network, a Library of glowing cards appears. An arrow labeled “search at question time” connects the question to the shelves; three Evidence Cards fly into the prompt, and the model answers with citation threads to them.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "search at question time"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "The fix is old and simple: let the model look things up. Keep the knowledge outside the model, in a collection of documents you can search, and fetch the relevant passages at the moment a question arrives. This is non-parametric memory.",
+          "emphasis": [
+            "non-parametric"
+          ]
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "Retrieval-augmented generation puts the two together: retrieve relevant passages, place them in the model's input, and generate an answer grounded in them, ideally with citations. Patrick Lewis and colleagues coined the name in two thousand twenty."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "Three small icons light up in turn: a pencil editing a card (“update by editing”), a padlock on a shelf (“access control”), a thread from answer to card (“citations”).",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "update by editing",
+        "access control",
+        "citations"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "And look what this buys you. To update knowledge, you edit a document instead of retraining a model. To protect data, you control who can retrieve which documents. To build trust, you show the sources. Mallen's study even found a cheaper trick: retrieve only for rare entities, and let the model answer popular ones from memory. Better accuracy, and fewer searches."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "“On-screen: RAG doesn't end hallucination.” Below it, three cracks in the Pipeline: at Retrieve, at Assemble, at Generate. Evidence badge: strong evidence. Chip: “Yang et al., 2024 (CRAG)”.",
+      "motifs": [],
+      "onscreen": [
+        "RAG doesn't end hallucination."
+      ],
+      "labels": [
+        "Yang et al., 2024 (CRAG)"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A common mistake is to think RAG eliminates hallucinations. It doesn't. It moves the problem. Now retrieval can miss the right document, the context can mislead, and the model can ignore what it was given. In the CRAG benchmark from Meta, adding retrieval in a straightforward way raised accuracy only to about forty-four percent, and even strong industry systems answered only about sixty-three percent of questions without any hallucination, according to the authors. Every one of those cracks gets its own episode in this series."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A chat bubble labeled “closed book” and one labeled “open book” sit side by side, waiting for output.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "closed book",
+        "open book"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "q = \"What is the daily meal allowance in the 2026 travel policy?\"",
+          "print(llm(q))                        # closed book: weights only",
+          "policy = next(d for d in docs if d[\"id\"] == \"travel-policy-2026\")",
+          "prompt = f\"Answer from the text.\\n\\nText: {policy['text']}\\n\\nQ: {q}\"",
+          "print(llm(prompt))                   # open book: retrieved text"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's see the difference in code. In our notebook, `llm` is a tiny helper that sends a prompt to a language model. We use a small open model running locally, but any model works. And `docs` is the Lumen Handbook: a small knowledge base for a fictional robot company, written for this series."
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "First, closed book: the bare question. Then open book: we pick the twenty-twenty-six travel policy by hand, paste its text into the prompt, and ask again. Before the output appears: will the closed-book answer be right?"
+        },
+        {
+          "id": "s10_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k05",
+          "type": "speech",
+          "text": "It can't be. Lumen doesn't exist outside this notebook, so the facts were never in the training data. A careful model says it doesn't know. A less careful one invents a number. The open-book answer reads it straight from the policy: fifty-five euros per day."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. The Library's cards each show a small number: how many words they share with the question. The two travel-policy cards rise to the top.",
+      "motifs": [
+        "Library",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import re",
+          "def words(t): return set(re.findall(r\"\\w+\", t.lower()))",
+          "def retrieve(q, k=2):",
+          "    scored = [(len(words(q) & words(d[\"text\"])), d[\"id\"]) for d in docs]",
+          "    return sorted(scored, reverse=True)[:k]",
+          "print(retrieve(q))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "But we cheated: we picked the right page ourselves. The second panel lets the computer pick. It scores every document by how many words it shares with the question, and returns the top two. Which two documents come back, and in which order?"
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Both travel policies, with the twenty-twenty-six version first, because it shares the word \"2026\" with the question. Notice the outdated policy right behind it. Word overlap is a crude retriever. Episode seven replaces it with real search, and Episode six shows how metadata keeps outdated documents out."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. A model's weights are parametric memory: powerful, but frozen at a cutoff, blind to private data, silent about sources, and weak on rare facts. Retrieval adds non-parametric memory that you can search, update and secure at question time. And RAG doesn't end hallucination; it moves the risk into retrieval and context, which is why this series measures every step."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Lewis, P. et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. *NeurIPS 2020*. [arXiv:2005.11401](https://arxiv.org/abs/2005.11401)",
+    "Petroni, F. et al. (2019). Language Models as Knowledge Bases? *EMNLP 2019*. [arXiv:1909.01066](https://arxiv.org/abs/1909.01066)",
+    "Kandpal, N. et al. (2023). Large Language Models Struggle to Learn Long-Tail Knowledge. *ICML 2023*. [arXiv:2211.08411](https://arxiv.org/abs/2211.08411)",
+    "Mallen, A. et al. (2023). When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories. *ACL 2023*. [arXiv:2212.10511](https://arxiv.org/abs/2212.10511)",
+    "Huang, L. et al. (2025). A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions. *ACM Transactions on Information Systems*. [arXiv:2311.05232](https://arxiv.org/abs/2311.05232)",
+    "Yang, X. et al. (2024). CRAG: Comprehensive RAG Benchmark. *NeurIPS 2024 Datasets and Benchmarks*. [arXiv:2406.04744](https://arxiv.org/abs/2406.04744)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 11 \"Information Retrieval and RAG\". [Book site](https://web.stanford.edu/~jurafsky/slp3/)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2005.11401",
+    "https://arxiv.org/abs/1909.01066",
+    "https://arxiv.org/abs/2211.08411",
+    "https://arxiv.org/abs/2212.10511",
+    "https://arxiv.org/abs/2311.05232",
+    "https://arxiv.org/abs/2406.04744",
+    "https://web.stanford.edu/~jurafsky/slp3/"
+  ],
+  "related": [
+    "EMB 1 · What Is an Embedding?"
+  ],
+  "practice": "ask the local model five questions about the Lumen Handbook, first closed book and then with the right document in the prompt. Record for each answer whether it is correct, a refusal or an invention.",
+  "short": "\"Ask an AI about a company that doesn't exist, then hand it one page.\"",
+  "check_yourself": [
+    {
+      "q": "Name three things a model's parametric memory is bad at.",
+      "a": "Facts after the training cutoff, private data that was never in training, rare long-tail facts, and saying where a fact came from (any three)."
+    },
+    {
+      "q": "Why does retrieval tend to help more for rare entities than for famous ones?",
+      "a": "Famous facts appear many times in pretraining and are learned well; rare facts appear a few times and are poorly memorized, so outside evidence adds the most there (Kandpal et al. 2023; Mallen et al. 2023)."
+    },
+    {
+      "q": "Does RAG eliminate hallucinations?",
+      "a": "No. It adds evidence but creates new failure points: retrieval can miss, context can mislead, and the model can ignore or misuse it. Benchmarks such as CRAG still show large error rates."
+    }
+  ],
+  "word_count": 910,
+  "word_count_handson": 224
+}

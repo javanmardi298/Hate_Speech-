@@ -1,0 +1,69 @@
+How does the chain rule turn sentence probability into next-word prediction?;P(x₁…x_T) = P(x₁)·P(x₂|x₁)·…·P(x_T|x₁…x_{T−1}), so scoring a sentence only requires predicting each word given the previous ones.;lm lm::ep01 module1
+What did Shannon's guessing game estimate?;That printed English carries only about one bit of information per letter for a skilled predictor.;lm lm::ep01 module1
+What does softmax do?;It turns a vector of real-valued scores (logits) into positive probabilities that sum to one.;lm lm::ep01 module1
+What is the surprisal of an event with probability 1/8?;−log₂(1/8) = 3 bits.;lm lm::ep02 module1
+What does a perplexity of 20 mean?;The model is, on average, as uncertain as if it were choosing uniformly among 20 equally likely tokens at each step.;lm lm::ep02 module1
+Why use bits per byte instead of perplexity to compare two models?;"Perplexity is per token and depends on the tokenizer; bits per byte normalizes by the text itself, so models with different tokenizers can be compared.";lm lm::ep02 module1
+What is the Markov assumption in an n-gram model?;That the next word depends only on the previous n−1 words.;lm lm::ep03 module1
+Why is add-one smoothing a poor choice for large vocabularies?;It adds a count to every possible pair, so the many unseen pairs steal too much probability from the observed ones.;lm lm::ep03 module1
+What does Kneser-Ney's continuation probability measure?;How many different words a word follows, rather than how frequent it is, which predicts how likely it is to appear in a new context.;lm lm::ep03 module1
+How does byte-pair encoding build its vocabulary?;It starts from characters or bytes and repeatedly merges the most frequent adjacent pair into a new symbol until the vocabulary reaches the target size.;lm lm::ep04 module1
+Why do byte-level vocabularies never produce unknown tokens?;Any text can be represented as a sequence of bytes, and all 256 bytes are in the base vocabulary.;lm lm::ep04 module1
+What did Petrov et al. find about tokenizers across languages?;The same content can require up to fifteen times more tokens in some languages than in English, raising cost and latency and reducing usable context.;lm lm::ep04 module1
+How does Bengio's neural language model generalize to unseen word sequences?;"Words get learned vectors; similar words get similar vectors, so evidence about one context transfers to similar contexts.";lm lm::ep05 module2
+Why do gradients vanish in recurrent networks?;"Backpropagation through time multiplies the error signal by similar factors at every step; factors below one shrink it toward zero over long distances.";lm lm::ep05 module2
+What did Khandelwal et al. find about LSTM language models?;They used about 200 tokens of context on average and were sensitive to word order only within roughly the last 50 tokens.;lm lm::ep05 module2
+Why must attention in a language model be causal?;"Each position predicts the next token, so it must not see future tokens; a triangular mask blocks them.";lm lm::ep06 module2
+What is teacher forcing, and why does it make training efficient?;Feeding the true sequence so that one forward pass produces next-token predictions at every position in parallel, instead of generating step by step.;lm lm::ep06 module2
+Roughly how many parameters does a transformer block have, and how are they split?;About 12·d²: 4·d² in attention (queries, keys, values, output) and 8·d² in the MLP.;lm lm::ep06 module2
+How does RMSNorm differ from LayerNorm?;"It doesn't subtract the mean; it divides by the root-mean-square of the vector and applies a learned scale.";lm lm::ep07 module2
+Why does RoPE make attention scores depend on relative position?;Queries and keys are rotated by angles proportional to their positions, so in their dot product the rotations combine into an angle that depends only on the distance between them.;lm lm::ep07 module2
+What does grouped-query attention save?;Memory for the KV cache during generation, by letting groups of query heads share one key-value head, with little loss in quality.;lm lm::ep07 module2
+What does AdamW change compared with Adam plus L2 regularization?;It applies weight decay directly to the weights, separately from the adaptive gradient update, so the adaptive scaling doesn't distort the decay.;lm lm::ep08 module3
+What is the practical advantage of a warmup-stable-decay schedule?;The learning rate stays constant for most of training, so you can decay at any point to get a finished checkpoint without fixing the total length in advance.;lm lm::ep08 module3
+What does ZeRO shard across GPUs?;Optimizer states, gradients and parameters, removing the duplicate copies kept by plain data parallelism.;lm lm::ep08 module3
+What did FineWeb-Edu and DCLM show about data quality?;Filtering web data with a learned quality classifier gave markedly better downstream results than simply using more unfiltered data.;lm lm::ep09 module3
+Why deduplicate pretraining data?;"Near-duplicates waste compute and increase memorization; deduplication made training more efficient and cut emitted memorized text about tenfold.";lm lm::ep09 module3
+How many times can data be repeated before its value drops sharply?;"About four epochs were almost as good as fresh data; beyond that, returns diminish quickly.";lm lm::ep09 module3
+What is the approximate training compute of a model with N parameters trained on D tokens?;About 6·N·D floating-point operations.;lm lm::ep10 module3
+What did the Chinchilla study conclude?;Model size and training tokens should scale in roughly equal proportion, about 20 tokens per parameter for compute-optimal training.;lm lm::ep10 module3
+Why do many deployed models train far beyond 20 tokens per parameter?;Inference costs: a smaller model trained longer is cheaper every time it is used, which outweighs the extra training compute for heavily used models.;lm lm::ep10 module3
+What changes inside a model during in-context learning?;"Only its activations; the weights are frozen, so the ""learning"" exists only while the prompt is in context.";lm lm::ep11 module4
+What did Min et al. find when they randomized demonstration labels?;Accuracy barely dropped on many tasks, suggesting demonstrations mostly convey format, label space and input distribution.;lm lm::ep11 module4
+What is an induction head?;An attention circuit that finds an earlier occurrence of the current token and copies the token that followed it, forming in a phase change linked to in-context learning.;lm lm::ep11 module4
+How did Wei et al. define an emergent ability?;An ability absent in smaller models and present in larger ones, so it can't be predicted by extrapolating smaller models' performance.;lm lm::ep12 module4
+How can a smooth improvement look like a sudden jump?;With an all-or-nothing metric such as exact match on a multi-token answer, the score behaves like p^k, staying near zero until per-token accuracy p gets high, then rising fast.;lm lm::ep12 module4
+What metric choice makes capability trends easier to forecast?;Continuous metrics, such as the probability of the correct answer or edit distance, measured across many model sizes.;lm lm::ep12 module4
+How does a minimal-pair test work?;"Two sentences differ in one grammatical feature; the model passes if it assigns higher probability to the grammatical one.";lm lm::ep13 module4
+What did Oh and Schuler find about large models and reading times?;Beyond a point, larger, better models fit human reading times worse, because they predict some words much better than people do.;lm lm::ep13 module4
+What did the impossible-languages experiments show?;GPT-2 learned synthetic impossible languages less efficiently than natural English, challenging the claim that models learn possible and impossible languages equally well.;lm lm::ep13 module4
+Why does maximizing probability degrade open-ended text?;"Human text isn't the most probable text; maximization yields bland, repetitive output, and repetition reinforces itself.";lm lm::ep14 module5
+How does top-p differ from top-k?;"Top-k keeps a fixed number of tokens; top-p keeps the smallest set whose probabilities sum to p, adapting to the model's confidence.";lm lm::ep14 module5
+What does min-p keep?;Tokens whose probability is at least a fixed fraction of the most likely token's probability.;lm lm::ep14 module5
+Why is decoding usually limited by memory bandwidth?;Each new token requires reading all the weights (and the KV cache) from memory, while doing relatively little arithmetic with them.;lm lm::ep15 module5
+What does the KV cache store, and why does it grow?;"The keys and values of all previous tokens in every layer; it grows by one entry per layer for every generated token.";lm lm::ep15 module5
+Why doesn't speculative decoding change the output quality?;Its acceptance and resampling rule makes the accepted tokens follow exactly the large model's distribution.;lm lm::ep15 module5
+Why do rotary embeddings fail beyond the training length?;The slowly rotating dimension pairs reach angles the model never saw during training.;lm lm::ep16 module5
+What does position interpolation do?;It scales positions down so that a longer context maps into the trained position range, followed by brief fine-tuning.;lm lm::ep16 module5
+What did RULER show about context length?;"Effective context is often much shorter than claimed; performance drops with length on tasks harder than a single needle.";lm lm::ep16 module5
+What is the difference between total and active parameters in an MoE model?;"Total parameters are all weights (which must be stored); active parameters are those used per token (which set compute per token).";lm lm::ep17 module5
+"What makes Mamba ""selective""?";The parameters that control what the state keeps or forgets depend on the current input, so it can choose what to remember.;lm lm::ep17 module5
+What did Jelassi et al. find about transformers and state-space models?;Transformers are much better at exact copying and retrieval from long contexts than models with a fixed-size state.;lm lm::ep17 module5
+Why does a base model often fail to answer a question directly?;It was trained to continue text, and on the web a question is often followed by more text of the same kind rather than an answer.;lm lm::ep18 module6
+What does the KL penalty in RLHF do?;It keeps the policy close to the reference model, limiting how far it can exploit the imperfect reward model.;lm lm::ep18 module6
+How does DPO differ from PPO-based RLHF?;It trains directly on preference pairs with a supervised loss built from policy-to-reference log-ratios, with no separate reward model or sampling loop.;lm lm::ep18 module6
+Why can a chain of thought help a transformer solve harder problems?;Each generated token adds another forward pass of computation, and intermediate results are written into the context for later steps to use.;lm lm::ep19 module6
+What does self-consistency do, and when does it fail?;"It samples several reasoning chains and takes a majority vote over their answers; it fails when one wrong answer is more common than the right one.";lm lm::ep19 module6
+What did Yue et al. find when comparing RL-trained and base models with pass@k?;RL models win at small k, but base models match or beat them at large k, suggesting RL mainly sharpens reasoning paths the base model already had.;lm lm::ep19 module6
+What two failure modes behind jailbreaks did Wei et al. identify?;Competing objectives (helpfulness set against safety) and mismatched generalization (capabilities reaching beyond what safety training covered).;lm lm::ep20 module6
+What replaces most human harmlessness labels in Constitutional AI?;A written list of principles, which the model uses to critique and revise its own answers and to judge pairs of answers.;lm lm::ep20 module6
+What did Qi et al. show about fine-tuning and safety?;Fine-tuning on as few as ten harmful examples largely removed GPT-3.5 Turbo's safety guardrails, and even harmless fine-tuning weakened safety somewhat.;lm lm::ep20 module6
+What is benchmark contamination?;Test questions or close copies appearing in a model's training data, which inflates its score.;lm lm::ep21 module7
+How did the GSM1k study detect overfitting?;It wrote new problems matching the original benchmark's style and difficulty and compared each model's scores on the old and new sets.;lm lm::ep21 module7
+What idea does Oren et al.'s contamination test use?;"A model that saw a test set prefers its examples in their published order over random shuffles; for an unseen set, all orders are equally likely.";lm lm::ep21 module7
+Which three factors increase memorization, according to Carlini et al. (2023)?;Model size, the number of duplicates of a sequence in the training data, and the length of the prompt.;lm lm::ep22 module7
+Why is deduplication a privacy defense?;Memorization rises steeply with duplication, so removing repeated text sharply reduces verbatim regurgitation.;lm lm::ep22 module7
+Why don't refusals or output filters solve memorization?;They hide outputs, but the memorized data stays in the weights, where new attacks may extract it.;lm lm::ep22 module7
+According to Villalobos et al., when might training sets reach the stock of public human text if trends continue?;Sometime between 2026 and 2032, at around 300 trillion tokens.;lm lm::ep23 module7
+Why do Kalai et al. argue that evaluation encourages hallucination?;"Most benchmarks give no credit for ""I don't know"", so guessing always scores at least as well as admitting uncertainty.";lm lm::ep23 module7
+How should surveys be used when learning a field?;As maps: trace important claims back to primary papers, check venue, date and replication, and test on your own data.;lm lm::ep23 module7

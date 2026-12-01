@@ -35,7 +35,11 @@ import argparse
 import re
 import sys
 
-from common import CONFIG, GUIDE, count_words, ep_dir, episode_numbers, save_json
+from common import BIBLE, CONFIG, GUIDE, SERIES, count_words, ep_dir, episode_numbers, save_json
+
+SERIES_TITLES = {"emb": "Embeddings, Explained", "lm": "Language Models, Explained", "rag": "RAG, Explained"}
+EVIDENCE = re.compile(r"Evidence badge:\s*(established|strong evidence|debated)", re.I)
+EVIDENCE_ANY = re.compile(r"Evidence badge:\s*([^.]+)", re.I)
 
 EP_HEADING = re.compile(r"^#### Episode (\d+) · (.+?)\s*$", re.M)
 MODULE_HEADING = re.compile(r"^### Module (\d+) · (.+?)\s*$", re.M)
@@ -184,6 +188,12 @@ def parse_script(script: str, n: int) -> list[dict]:
             sid = f"s{len(scenes) + 1:02d}"
             sc = {"id": sid, "kind": kind, "visual": visual, "motifs": motifs_in(visual),
                   "onscreen": onscreen, "labels": labels, "_paras": []}
+            ev = EVIDENCE_ANY.search(visual)
+            if ev:
+                m_ev = EVIDENCE.search(visual)
+                sc["evidence"] = {"established": "established", "strong evidence": "strong", "debated": "debated"}[m_ev.group(1).lower()] if m_ev else "INVALID:" + ev.group(1).strip()
+            if re.search(r"\bDate stamp\b", visual):
+                sc["datestamp"] = True
             if kind == "notebook":
                 sc["panel"] = sum(1 for s in scenes if s["kind"] == "notebook") + 1
             scenes.append(sc)
@@ -244,10 +254,12 @@ def parse_episode(ep: dict) -> dict:
     target = re.search(r"`Target ([^`]+?) · Module (\d+)`", body)
     goals = block(body, "**By the end, viewers can:**", ["**Script**"])
     script = block(body, "**Script**", ["**Sources**"])
-    sources = block(body, "**Sources**", ["**Practice"])
+    sources = block(body, "**Sources**", ["**Related", "**Practice"])
+    related = block(body, "**Related:**", ["**Practice"])
+    check = block(body, "**Check yourself:**", ["\n---", "\n#### ", "\n### "])
     practice_m = re.search(r"\*\*Practice[^*]*:\*\*", body)
     practice = block(body, practice_m.group(0), ["**Short:**"]) if practice_m else ""
-    short = block(body, "**Short:**", ["\n---", "\n#### ", "\n### "])
+    short = block(body, "**Short:**", ["**Check yourself", "\n---", "\n#### ", "\n### "])
     if not script:
         raise ParseError(f"Episode {n}: no **Script** block")
     scenes = parse_script(script, n)
@@ -262,8 +274,10 @@ def parse_episode(ep: dict) -> dict:
         "scenes": scenes,
         "sources": [s["text"] for s in parse_sources(sources)],
         "source_links": [u for s in parse_sources(sources) for u in s["links"]],
+        "related": [x.strip() for x in re.split(r"\s*;\s*", related) if x.strip()] if related else [],
         "practice": practice,
         "short": short,
+        "check_yourself": parse_check(check),
         "word_count": count_words(" ".join(speech)),
         "word_count_handson": count_words(" ".join(
             s["text"] for sc in scenes if sc["kind"] == "notebook"
@@ -271,8 +285,36 @@ def parse_episode(ep: dict) -> dict:
     }
 
 
+def parse_check(text: str) -> list[dict]:
+    items = []
+    for m in re.finditer(r"^\s*\d+\.\s*Q:\s*(.+?)\s+—\s+A:\s*(.+?)\s*$", text, re.M):
+        items.append({"q": m.group(1).strip(), "a": m.group(2).strip()})
+    return items
+
+
 def parse_pronunciation(text: str) -> dict:
+    if SERIES != "emb":
+        bible = BIBLE.read_text(encoding="utf-8")
+        sec = bible[bible.find("**Channel pronunciation table**"):bible.find("**Audio specifications:**")]
+        sec += text[text.find("### 3.C Pronunciation table"):text.find("### 3.D")]
+        table = _pron_table(sec)
+        # Stress capitals ("per-PLEX-ity") are spelled out letter by letter by the TTS
+        # front end; inside a word respelling they are lower-cased. Letter spellings
+        # such as "L-L-M" stay as they are.
+        def tts_safe(v: str) -> str:
+            if re.search(r"[a-z]", v):
+                return re.sub(r"\b[A-Z]{2,}\b", lambda m: m.group(0).lower(), v)
+            return v
+        out = {}
+        for k, v in table.items():   # "CRAG (benchmark)" -> CRAG; the other sense is spelled out in the script
+            k2 = re.sub(r"\s*\(.*\)$", "", k)
+            out.setdefault(k2, tts_safe(v))
+        return out
     sec = text[text.find("**Pronunciation table**"):text.find("**Audio specifications:**")]
+    return _pron_table(sec)
+
+
+def _pron_table(sec: str) -> dict:
     table = {}
     for line in sec.splitlines():
         m = re.match(r"\|\s*(.+?)\s*\|\s*(.+?)\s*\|$", line)
@@ -300,7 +342,7 @@ def main(argv=None) -> int:
     episodes = split_episodes(text)
     wanted = set(episode_numbers(args.episodes, [e["n"] for e in episodes]))
     errors = 0
-    series = {"title": "Embeddings, Explained", "episodes": []}
+    series = {"title": SERIES_TITLES[SERIES], "code": SERIES, "episodes": []}
     for ep in episodes:
         series["episodes"].append({"episode": ep["n"], "title": ep["title"],
                                    "module": ep["module"], "module_title": ep["module_title"]})

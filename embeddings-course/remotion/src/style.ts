@@ -65,6 +65,16 @@ export const timing = {
   endScreenSec: 20,
 } as const;
 
+/** Channel series (bible 3.12). One voice, one palette, one motif library for all of them. */
+export const seriesInfo: Record<string, { code: string; title: string }> = {
+  emb: { code: "EMB", title: "Embeddings, Explained" },
+  lm: { code: "LM", title: "Language Models, Explained" },
+  rag: { code: "RAG", title: "RAG, Explained" },
+};
+
+/** Recording month for the DateStamp (bible 3.6, 3.10): the build month of these renders. */
+export const recordingMonth = "Dec 2026";
+
 export const limits = { words: 8, codeLines: 10, codeChars: 72, outputLines: 6 } as const;
 
 // Ease-in-out motion only (3.2 rule 4): no fast zooms, shakes or bounces.

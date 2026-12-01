@@ -1,0 +1,406 @@
+{
+  "episode": 11,
+  "title": "Building the Context: Lost in the Middle, Noise and Compression",
+  "module": 4,
+  "module_title": "Generating with evidence",
+  "target": "7–8 min",
+  "goals": "describe the U-shaped position effect in long contexts, explain how distracting passages hurt answers, assemble a context with a token budget and a deliberate order, and explain extractive and abstractive compression.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A tall Context Window holds twenty Evidence Cards. The one answer card sits in slot 10; the model's answer gets a red ✗. The same card slides to slot 1; the answer turns to a teal ✓. The other nineteen cards never move.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Twenty passages in the context. One of them holds the answer, right in the middle, and the model gets it wrong. Move that same passage to the top, change nothing else, and the model gets it right."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Same evidence. Same question. Only the position changed."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 11”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 11"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Module four is about the generator's side of RAG: how the model uses the evidence we hand it. Today, the station between retrieval and generation, where retrieved passages become a context."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Pipeline; “Assemble” lights up. A curve draws across the Context Window from top to bottom: high at the top, sagging in the middle, rising again at the bottom. Evidence badge: strong evidence. Chip: “Liu et al., 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Assemble",
+        "Liu et al., 2024"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "In twenty twenty-three, Nelson Liu and colleagues ran a clean experiment. They gave models a question and ten, twenty or thirty documents, exactly one of which contained the answer, and moved that document from the first slot to the last. The result was a U-shaped curve. Accuracy was highest when the answer sat at the very beginning or the very end, and lowest in the middle."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "In some settings, a model given the answer in the middle did worse than the same model answering with no documents at all."
+        },
+        {
+          "id": "s03_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k05",
+          "type": "speech",
+          "text": "Newer long-context models flatten the curve, and later work traced part of it to a positional bias in attention that can be partly calibrated away. But the lesson has held up across many models: a long context is not read evenly."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A math word problem card with one irrelevant sentence highlighted in amber; the model's answer flips from ✓ to ✗. Then a Context Window where three “near-miss” cards (the X2 manual next to the X3 question) glow amber. Chip: “Shi et al., 2023”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "near-miss",
+        "Shi et al., 2023"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "The second problem is noise. Freda Shi and colleagues added a single irrelevant sentence to grade-school math problems, and accuracy dropped. Retrieved context is full of such sentences."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "The most dangerous distractors aren't random. They're the near misses: the X2 manual when the question is about the X3, last year's policy next to this year's. They look relevant, so the model leans on them."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A line chart: “passages in context” on the x-axis, “answer quality” on the y-axis, rising then falling. A second, puzzling card: “random documents helped?” with a question mark. Evidence badge: debated. Chip: “Jin et al., 2025; Cuconasu et al., 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "passages in context",
+        "answer quality",
+        "random documents helped?",
+        "Jin et al., 2025; Cuconasu et al., 2024"
+      ],
+      "evidence": "debated",
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "So does more retrieval help or hurt? Bowen Jin and colleagues found that for many models, answer quality first rises as you add retrieved passages, then falls, and the culprit is hard negatives: plausible but wrong passages that strong retrievers also find."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "One result muddies the water. Florin Cuconasu and colleagues reported that adding random, unrelated documents sometimes improved accuracy, while related distractors hurt. Why that happens, and whether it generalizes, is still debated. What's not debated: related-but-wrong passages are the ones to remove.",
+          "emphasis": [
+            "random"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "An assembly line: candidates enter; a filter drops low reranker scores; a deduplicator merges two near-identical cards; a token meter fills; the best card goes to the top slot and the second best to the bottom slot. Label: “best at both ends”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "best at both ends"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "That gives us a recipe for assembly. First, fewer, better passages: rerank, and drop candidates below a relevance threshold. Second, deduplicate, because near-copies waste tokens and double a passage's weight. Third, set a token budget, and stop adding passages when it's full. Fourth, order deliberately: put the strongest passage first and the second strongest last, where attention is highest, and the weaker ones in the middle."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "And keep each passage intact, with its id, title and date, so the model can cite it and judge its freshness. Group passages from the same document together, in their original order, so the model reads a section as it was written."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "Two compressors. “Extractive”: a passage with three sentences highlighted; only those survive. “Abstractive”: several passages flow into a short summary card written for the question. A third card reads “nothing relevant” and is empty. Chip: “Xu et al., 2024 (RECOMP); Jiang et al., 2024 (LongLLMLingua)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Extractive",
+        "Abstractive",
+        "nothing relevant",
+        "Xu et al., 2024 (RECOMP); Jiang et al., 2024 (LongLLMLingua)"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "When passages are long, you can also compress them. Extractive compression keeps only the sentences relevant to the question. Abstractive compression writes a short summary of the passages, focused on the question. RECOMP, from Fangyuan Xu and colleagues, trained small models for both, and taught them a useful trick: when nothing retrieved is relevant, output nothing at all. LongLLMLingua, from Huiqiang Jiang and colleagues, uses a small language model to drop low-information tokens with the question in mind, and the authors report better answers with far fewer tokens.",
+          "emphasis": [
+            "Extractive",
+            "Abstractive"
+          ]
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "Compression trades a little risk of losing a detail for lower cost and less noise, so test it on questions where details matter: numbers, conditions, exceptions. Abstractive summaries also weaken citations, because the summary's words aren't in the source."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: More context isn't always better.” A meter labeled “cost” and one labeled “accuracy” move in opposite directions as the Context Window overfills.",
+      "motifs": [],
+      "onscreen": [
+        "More context isn't always better."
+      ],
+      "labels": [
+        "cost",
+        "accuracy"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to fill the context window to its limit \"just in case\". Every extra passage costs money and time, and past a point it lowers accuracy, through noise and through the middle of the U. The best context is the smallest one that contains the answer."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. The answer card is inserted at slot 0, then slot 6, then slot 12 of a stack of filler cards; three answers appear one by one.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "gold = by_id[\"battery-safety\"][\"text\"]",
+          "filler = [d[\"text\"] for d in docs if d[\"id\"] != \"battery-safety\"][:12]",
+          "q = \"What is the lowest temperature at which a battery may be charged?\"",
+          "for pos in [0, 6, 12]:",
+          "    ctx = filler[:pos] + [gold] + filler[pos:]",
+          "    ans = llm(\"\\n\\n\".join(ctx) + f\"\\n\\nQuestion: {q}\\nAnswer briefly:\")",
+          "    print(pos, \"|\", ans[:60])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's run a tiny version of the position experiment. Twelve unrelated handbook documents as filler, and the battery safety guide inserted at the start, in the middle, or at the end. Same question each time. Will the middle position give a worse answer?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "With only thirteen short documents, a modern model may get all three right. The effect grows with longer contexts and smaller models. The notebook's longer version uses thirty HotpotQA paragraphs, where the dip is much easier to see. Run it, and trust your measurement over my prediction."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Six reranked cards enter an assembler with a token meter; they are arranged so card 1 is on top and card 2 at the bottom.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def assemble(ids, budget=600):",
+          "    picked, used = [], 0",
+          "    for i in ids:                               # best first",
+          "        n = len(by_id[i][\"text\"].split())",
+          "        if used + n > budget: continue",
+          "        picked.append(i); used += n",
+          "    return picked[0::2] + picked[1::2][::-1], used  # best at both ends",
+          "ids = rerank(q, hybrid(q, k=10), k=6)",
+          "print(ids); print(assemble(ids))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now a context assembler. It walks through the reranked passages, best first, adds each one that fits within a budget of six hundred words, and then orders them: the best at the top, the second best at the bottom, the weakest in the middle. In the printed order, which passage comes last?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The second best. The best opens the context, the runner-up closes it, and the rest sit in the middle, where a lapse of attention costs least. And because the budget is a number, you can tune it per model: a larger context window buys room, not necessarily accuracy."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. Models read long contexts unevenly, with the beginning and end favored over the middle. Distractors hurt, and plausible near misses hurt most, so more retrieval can mean worse answers. And good assembly means fewer, deduplicated passages within a budget, ordered deliberately, and compressed when passages are long."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Liu, N. F. et al. (2024). Lost in the Middle: How Language Models Use Long Contexts. *TACL* 12. [arXiv:2307.03172](https://arxiv.org/abs/2307.03172)",
+    "Hsieh, C.-Y. et al. (2024). Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization. *Findings of ACL 2024*. [arXiv:2406.16008](https://arxiv.org/abs/2406.16008)",
+    "Shi, F. et al. (2023). Large Language Models Can Be Easily Distracted by Irrelevant Context. *ICML 2023*. [arXiv:2302.00093](https://arxiv.org/abs/2302.00093)",
+    "Cuconasu, F. et al. (2024). The Power of Noise: Redefining Retrieval for RAG Systems. *SIGIR 2024*. [arXiv:2401.14887](https://arxiv.org/abs/2401.14887)",
+    "Jin, B. et al. (2025). Long-Context LLMs Meet RAG: Overcoming Challenges for Long Inputs in RAG. *ICLR 2025*. [arXiv:2410.05983](https://arxiv.org/abs/2410.05983)",
+    "Xu, F., Shi, W. & Choi, E. (2024). RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation. *ICLR 2024*. [arXiv:2310.04408](https://arxiv.org/abs/2310.04408)",
+    "Jiang, H. et al. (2024). LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression. *ACL 2024*. [arXiv:2310.06839](https://arxiv.org/abs/2310.06839)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2307.03172",
+    "https://arxiv.org/abs/2406.16008",
+    "https://arxiv.org/abs/2302.00093",
+    "https://arxiv.org/abs/2401.14887",
+    "https://arxiv.org/abs/2410.05983",
+    "https://arxiv.org/abs/2310.04408",
+    "https://arxiv.org/abs/2310.06839"
+  ],
+  "related": [],
+  "practice": "on the HotpotQA slice, put the gold paragraph at positions 0, 10, 20 and 29 among 29 distractors, run 50 questions per position with your local model, and plot accuracy by position.",
+  "short": "\"Your AI reads the middle of the page the least.\"",
+  "check_yourself": [
+    {
+      "q": "What is the \"lost in the middle\" effect?",
+      "a": "Models use information at the beginning and end of a long context better than information in the middle, giving a U-shaped accuracy curve by position."
+    },
+    {
+      "q": "Which distractors hurt most?",
+      "a": "Related but wrong passages (hard negatives), such as the wrong product's manual or an outdated policy, because they look relevant."
+    },
+    {
+      "q": "Why order the best passage first and the second best last?",
+      "a": "Attention is strongest at the two ends of the context, so the most useful evidence goes where the model is least likely to miss it."
+    }
+  ],
+  "word_count": 877,
+  "word_count_handson": 190
+}

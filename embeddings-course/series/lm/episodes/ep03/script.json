@@ -1,0 +1,412 @@
+{
+  "episode": 3,
+  "title": "N-gram Models, Smoothing and Infini-gram",
+  "module": 1,
+  "module_title": "Prediction is the game",
+  "target": "7–8 min",
+  "goals": "explain the Markov assumption behind n-gram models, describe why unseen n-grams break them, compare add-one smoothing, interpolation, backoff and Kneser-Ney, and explain how Stupid Backoff and infini-gram scaled counting to web-sized data.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A bigram model, built from Shakespeare, reads a modern sentence: “good grief, the internet is down”. Probabilities appear over each pair; over “good internet” the probability reads 0, and the overall perplexity counter jumps to “∞”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "good grief, the internet is down",
+        "good internet",
+        "∞"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Our Shakespeare bigram model from Episode one reads a modern sentence, and meets a pair of words it has never seen. Probability zero. Multiply by zero anywhere in a sentence, and the whole sentence gets probability zero, and perplexity goes to infinity."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "One unseen pair breaks the entire model. Fixing that problem kept researchers busy for decades."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 3”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 3"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time we learned to measure models. Today, the models that ruled language technology from the nineteen-eighties until the early twenty-tens: n-grams, built purely from counts, and the clever ways people taught them to handle what they'd never seen."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Window motif slides over a sentence, covering 1, then 2, then 3 words before the cursor, labeled “unigram”, “bigram”, “trigram”. A counter of possible n-grams grows explosively: “V”, “V²”, “V³”. Evidence badge: established. Chip: “SLP3, Ch. 3”.",
+      "motifs": [
+        "Window"
+      ],
+      "onscreen": [],
+      "labels": [
+        "unigram",
+        "bigram",
+        "trigram",
+        "V",
+        "V²",
+        "V³",
+        "SLP3, Ch. 3"
+      ],
+      "evidence": "established",
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "An n-gram model makes one simplifying bet, the Markov assumption: the next word depends only on the previous n minus one words. A bigram looks back one word; a trigram, two. Probabilities come straight from counts: how often did these three words appear together, divided by how often the first two appeared."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "Longer windows predict better, as Shannon saw. But the number of possible n-grams grows explosively with n. With a vocabulary of fifty thousand words, there are over a hundred trillion possible trigrams. Most will never appear in any corpus, so most counts are zero. That's the sparsity problem."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Add-one smoothing: every count bar gets a small block added; frequent bars shrink noticeably as probability mass flows to a long tail of unseen words.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "The first fix is add-one, or Laplace, smoothing: pretend you saw every possible pair one extra time. No more zeros. But it's far too generous to the unseen. With a large vocabulary, those tens of thousands of extra ones steal a big chunk of probability from the pairs you actually observed. It's a fine teaching tool and a poor language model.",
+          "emphasis": [
+            "add-one"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Two strategies as two diagrams. “Interpolation”: trigram, bigram and unigram estimates combine with weights λ₁, λ₂, λ₃ into one bar. “Backoff”: when a trigram count is zero, an arrow steps down to the bigram, then to the unigram.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Interpolation",
+        "Backoff"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Better ideas share one principle: borrow strength from shorter contexts. Interpolation always mixes the trigram, bigram and unigram estimates, with weights tuned on held-out text. Backoff uses the longest context that has reliable counts, and falls back to shorter ones only when needed, after discounting the observed counts a little to make room for the unseen.",
+          "emphasis": [
+            "Interpolation",
+            "Backoff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Two words with similar frequency bars: “Francisco” and “glasses”. Arrows show the words that precede each: “Francisco” has only one incoming arrow, from “San”; “glasses” has many, from “reading”, “wine”, “sun”, “my”. Chip: “Kneser & Ney, 1995; Chen & Goodman, 1999”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Francisco",
+        "glasses",
+        "Francisco",
+        "San",
+        "glasses",
+        "reading",
+        "wine",
+        "sun",
+        "my",
+        "Kneser & Ney, 1995; Chen & Goodman, 1999"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "The champion of this era was Kneser-Ney smoothing, and its key idea is lovely. When backing off to a unigram, don't ask how frequent a word is. Ask how many different words it follows. \"Francisco\" may be frequent, but it almost always comes after \"San\", so it's a poor guess in a new context. \"Glasses\" follows many different words, so it's a good guess wherever it hasn't been seen before. That's the continuation probability.",
+          "emphasis": [
+            "Kneser-Ney",
+            "frequent",
+            "different",
+            "continuation"
+          ]
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "In a careful study, Stanley Chen and Joshua Goodman compared smoothing methods across many conditions and found that a modified version of Kneser-Ney consistently performed best. It became the standard for speech recognition and machine translation for years."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A data counter rolls past “billions” to “trillions of tokens”. Two quality lines converge as data grows: “Kneser-Ney” and “Stupid Backoff”. Chip: “Brants et al., 2007”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "billions",
+        "trillions of tokens",
+        "Kneser-Ney",
+        "Stupid Backoff",
+        "Brants et al., 2007"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Then data got big. In two thousand seven, Thorsten Brants and colleagues at Google trained n-gram models on up to two trillion words of web text, for machine translation. Proper smoothing was expensive at that scale, so they used a deliberately crude method they called Stupid Backoff: if a long n-gram is unseen, use the shorter one's relative frequency times a fixed factor, without even producing real probabilities. As the data grew, it approached the quality of Kneser-Ney. With enough data, a simple method can be enough."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A giant text index visualized as a sorted list of suffixes; a query “… the keys to the” finds the longest matching suffix in the corpus instantly, and its next-word counts appear as a Dice. Chip: “Liu et al., 2024 (infini-gram)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "… the keys to the",
+        "Liu et al., 2024 (infini-gram)"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Counting models had one more revival, in twenty twenty-four. Jiacheng Liu and colleagues built infini-gram, using a data structure called a suffix array over trillions of tokens of training data. It can count any n-gram, of any length, in milliseconds. So instead of fixing n, it uses the longest suffix of the context that appears anywhere in the corpus: an \"infinity-gram\". The authors report that combining it with neural language models lowered their perplexity, and it has become a tool for studying what's in training data, which we'll need for memorization and contamination later in the series."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "“On-screen: N-grams aren't just history.” A museum display case labeled “n-grams” opens, and the model steps out holding a magnifying glass labeled “data analysis”.",
+      "motifs": [],
+      "onscreen": [
+        "N-grams aren't just history."
+      ],
+      "labels": [
+        "n-grams",
+        "data analysis"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A common mistake is to treat n-gram models as obsolete history. They're still the strongest simple baseline, the clearest way to understand smoothing and sparsity, and, at trillion-token scale, a powerful instrument for inspecting the data that neural models learn from."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Two pairs, “good lord” and “good internet”, show their raw probabilities and their add-one probabilities side by side.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "good lord",
+        "good internet"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "V = len(set(words))",
+          "def total(a): return sum(counts[a].values())",
+          "def p_mle(a, b): return counts[a][b] / max(total(a), 1)",
+          "def p_add1(a, b): return (counts[a][b] + 1) / (total(a) + V)",
+          "for pair in [(\"good\", \"lord\"), (\"good\", \"internet\")]:",
+          "    print(pair, round(p_mle(*pair), 5), round(p_add1(*pair), 5))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's see sparsity and add-one smoothing with Episode one's Shakespeare counts. The raw estimate is the pair count over the first word's count. The add-one estimate adds one to every pair, and the vocabulary size to the denominator. We compare a frequent pair, \"good lord\", with one Shakespeare never wrote, \"good internet\". What happens to each?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "\"Good internet\" goes from zero to a tiny but positive number. But look at \"good lord\": add-one cuts its probability dramatically, because tens of thousands of imaginary pairs each took a share. That's why add-one is too generous."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Two words, “lord” and “york”, each show two bars: “frequency” and “distinct words before it”.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "lord",
+        "york",
+        "frequency",
+        "distinct words before it"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "cont = Counter(b for a in counts for b in counts[a])  # contexts",
+          "for w in [\"lord\", \"york\"]:",
+          "    freq = sum(c[w] for c in counts.values())",
+          "    print(w, \"| frequency:\", freq, \"| distinct contexts:\", cont[w])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Now Kneser-Ney's key idea in four lines. For each word, we count how many different words appear right before it: its continuation count. Then we compare that with its plain frequency, for \"lord\" and for \"york\". Which word follows a wider variety of words, relative to how often it appears?",
+          "emphasis": [
+            "different"
+          ]
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "\"Lord\" follows a huge variety of words: \"my lord\", \"good lord\", \"dear lord\" and many more. \"York\" is frequent in the history plays, but it mostly follows \"of\", as in \"Duke of York\". So Kneser-Ney would rank \"york\" much lower as a guess in a brand-new context."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. N-gram models assume the next word depends only on a short window, and they suffer from sparsity: most possible n-grams are never seen. Smoothing borrows strength from shorter contexts, and Kneser-Ney's continuation counts made it the long-time champion. And at web scale, crude methods like Stupid Backoff caught up, while infini-gram turned counting into a tool for studying training data."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 3 \"N-gram Language Models\" and Appendix C (Kneser-Ney smoothing). [Book site](https://web.stanford.edu/~jurafsky/slp3/)",
+    "Kneser, R. & Ney, H. (1995). Improved Backing-off for M-gram Language Modeling. *ICASSP 1995*. [doi.org/10.1109/ICASSP.1995.479394](https://doi.org/10.1109/ICASSP.1995.479394)",
+    "Chen, S. F. & Goodman, J. (1999). An Empirical Study of Smoothing Techniques for Language Modeling. *Computer Speech & Language* 13(4). [doi.org/10.1006/csla.1999.0128](https://doi.org/10.1006/csla.1999.0128)",
+    "Brants, T. et al. (2007). Large Language Models in Machine Translation (Stupid Backoff). *EMNLP-CoNLL 2007*. [aclanthology.org/D07-1090](https://aclanthology.org/D07-1090/)",
+    "Liu, J. et al. (2024). Infini-gram: Scaling Unbounded n-gram Language Models to a Trillion Tokens. *COLM 2024*. [arXiv:2401.17377](https://arxiv.org/abs/2401.17377)"
+  ],
+  "source_links": [
+    "https://web.stanford.edu/~jurafsky/slp3/",
+    "https://doi.org/10.1109/ICASSP.1995.479394",
+    "https://doi.org/10.1006/csla.1999.0128",
+    "https://aclanthology.org/D07-1090/",
+    "https://arxiv.org/abs/2401.17377"
+  ],
+  "related": [],
+  "practice": "implement an interpolated trigram model on Shakespeare, tune its three weights on a held-out play, and compare its bits per byte with the add-one bigram model; report both on a modern text as well.",
+  "short": "\"One unseen word pair can break a language model.\"",
+  "check_yourself": [
+    {
+      "q": "What is the Markov assumption in an n-gram model?",
+      "a": "That the next word depends only on the previous n−1 words."
+    },
+    {
+      "q": "Why is add-one smoothing a poor choice for large vocabularies?",
+      "a": "It adds a count to every possible pair, so the many unseen pairs steal too much probability from the observed ones."
+    },
+    {
+      "q": "What does Kneser-Ney's continuation probability measure?",
+      "a": "How many different words a word follows, rather than how frequent it is, which predicts how likely it is to appear in a new context."
+    }
+  ],
+  "word_count": 903,
+  "word_count_handson": 191
+}

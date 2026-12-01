@@ -1,0 +1,392 @@
+{
+  "episode": 6,
+  "title": "Metadata, Filters, Access Control and Hierarchies",
+  "module": 2,
+  "module_title": "Ingestion: getting documents ready",
+  "target": "7–8 min",
+  "goals": "attach useful metadata to chunks, choose between pre-filtering and post-filtering, explain why access control must happen at retrieval time rather than in the prompt, handle outdated versions, and describe parent-child retrieval and RAPTOR's summary tree.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A chat window. A staff member types: “What are the salary bands?” The assistant replies with a neat summary of every level's pay range. A red alarm light pulses over the HR-only document card in the Library.",
+      "motifs": [
+        "Library"
+      ],
+      "onscreen": [],
+      "labels": [
+        "What are the salary bands?"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "A staff member asks the company assistant about salary bands. It answers, helpfully, in detail... from a document only HR was supposed to see. Nothing was hacked. The retriever simply found the most relevant document, and nobody told it who was asking."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 6”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 6"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Today we finish the offline track. Metadata turns a pile of chunks into something you can filter, secure and keep current. And hierarchies let you retrieve at more than one level of detail."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "An Evidence Card flips over to reveal a metadata panel: “source”, “product”, “date”, “version”, “status”, “access”, “section”. The Pipeline's “Index” station lights up.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "source",
+        "product",
+        "date",
+        "version",
+        "status",
+        "access",
+        "section",
+        "Index"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Metadata is everything you know about a chunk besides its text: which document it came from, which product it covers, its date and version, whether it's current or superseded, which section it sits in, and who may read it. Classic information retrieval calls these fields and zones, and search engines have filtered on them for decades."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "Where does metadata come from? The best source is the system the document lives in: the file store, the wiki, the ticket system. Structure gives more: headings, tables and dates. And a language model can extract fields like product names, as long as you validate what it writes."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Two funnels side by side. “Pre-filter”: the Library first narrows to cards with “product: X3”, then the similarity search runs. “Post-filter”: the search returns the top 5 cards, then the filter removes 4 of them, leaving 1. Chip: “top-5 → 1 left”.",
+      "motifs": [
+        "Library"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Pre-filter",
+        "product: X3",
+        "Post-filter",
+        "top-5 → 1 left"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Filters let you say \"only the X3\", or \"only current policies\". There are two ways to apply them. Pre-filtering restricts the candidates first, then searches among them. Post-filtering searches everything, then drops the results that fail the filter.",
+          "emphasis": [
+            "Pre-filtering",
+            "Post-filtering"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "Post-filtering is simple, but when the filter is selective, it can leave you with almost nothing: ask for the top five, discard four, and you've retrieved one chunk. Vector databases now support filtering inside the search itself, and for selective filters you should use it."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "The Gate motif: an arch labeled “allowed for this user?”. Cards stream toward it; the HR-only card bounces off with a ✗ and the label “hr-only”. A prompt bubble that says “Please don't reveal HR documents” is crossed out. Evidence badge: strong evidence. Chip: “Zeng et al., 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "allowed for this user?",
+        "hr-only",
+        "Please don't reveal HR documents",
+        "Zeng et al., 2024"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Now, access control. The tempting shortcut is to retrieve everything and instruct the model: \"don't reveal confidential documents.\" That doesn't work. Anything you place in the model's context can come back out, through a clever question, a jailbreak or an injected instruction, as we'll see in Episode twenty-four. Shenglai Zeng and colleagues showed that RAG systems can be prompted to leak passages from their retrieval database, sometimes word for word."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "The rule is simple: the retriever only ever searches what the user is allowed to read. Mirror each document's permissions from its source system into metadata, and apply them as a mandatory filter on every query. For separate customers, use separate indexes, or a tenant filter that the code always adds and no prompt can remove. And log which documents each answer used, so an audit can show who saw what."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Two versions of the travel policy, 2024 and 2026, stand side by side. A “status: superseded” stamp lands on the 2024 card, and it fades back on the shelf. A small clock icon shows “effective 1 March 2026”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "status: superseded",
+        "effective 1 March 2026"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Metadata also solves freshness. Your knowledge base will hold outdated versions: last year's policy, an old manual. Mark versions and status at ingestion, filter or down-rank superseded documents, and for news-like content, boost recent dates. Store an effective date as well as a creation date: a policy written in January may only apply from March. And make deletions propagate everywhere, including caches. If a document is withdrawn, it must disappear from the index too."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A tree assembles from the bottom: leaf chunks at the base, clustered into groups; each group gets a summary card one level up; summaries cluster again into a single root summary. A question about the “big picture” lights up a high-level node; a detail question lights up a leaf. Chip: “Sarthi et al., 2024 (RAPTOR)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "big picture",
+        "Sarthi et al., 2024 (RAPTOR)"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Finally, hierarchies. Some questions need a precise sentence. Others need a whole section, or a summary of an entire document. One trick is parent-child retrieval: search over small chunks, which match precisely, but return their parent section, which carries the context.",
+          "emphasis": [
+            "parent-child"
+          ]
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "RAPTOR, from Parth Sarthi and colleagues, goes further. It clusters chunks by similarity, has a model summarize each cluster, then clusters and summarizes the summaries, recursively, building a tree from details up to an overview. At question time, it searches all levels at once, so a broad question can match a summary while a detailed one matches a leaf. On a long-document question-answering benchmark, the authors report that RAPTOR with GPT-4 improved the best previous result by twenty points of absolute accuracy. The price is indexing cost: every summary is a model call, and the tree must be updated as documents change."
+        },
+        {
+          "id": "s07_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: Prompts are not access control.” The crossed-out prompt bubble returns, next to the Gate, which glows.",
+      "motifs": [],
+      "onscreen": [
+        "Prompts are not access control."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to enforce permissions with instructions in the prompt. Instructions are requests, not locks. Filter before retrieval, so restricted text never reaches the model at all."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. The Library's cards show small metadata tags; a filter chip “status = current” slides in and dims the superseded card.",
+      "motifs": [
+        "Library",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "status = current"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def search(q, k=3, **filters):",
+          "    ok = [i for i, d in enumerate(docs)",
+          "          if all(d.get(f) == v for f, v in filters.items())]",
+          "    s = E[ok] @ emb.encode(q, normalize_embeddings=True)",
+          "    return [docs[ok[j]][\"id\"] for j in s.argsort()[::-1][:k]]",
+          "q = \"What is the meal allowance on business trips?\"",
+          "print(search(q, k=2))",
+          "print(search(q, k=2, status=\"current\"))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's add pre-filtering to dense search. The function keeps only documents whose metadata matches every filter, then ranks those by cosine similarity with the query. We ask about the meal allowance twice: without a filter, and with status equals current. What changes between the two lists?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Without the filter, both travel policies come back, old and new. With it, the outdated policy can't appear at all, and the second slot goes to the next most similar current document."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Two user badges, “Sam (staff)” and “Ana (HR)”, each send the same query through the Gate; Sam's results don't include the salary card, Ana's do.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Sam (staff)",
+        "Ana (HR)"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def search_as(groups, q, k=3):",
+          "    ok = [i for i, d in enumerate(docs) if d[\"access\"] in groups]",
+          "    s = E[ok] @ emb.encode(q, normalize_embeddings=True)",
+          "    return [docs[ok[j]][\"id\"] for j in s.argsort()[::-1][:k]]",
+          "sam = {\"public\", \"staff\"}",
+          "ana = sam | {\"hr-only\"}",
+          "print(search_as(sam, \"What are the salary bands?\"))",
+          "print(search_as(ana, \"What are the salary bands?\"))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now access control. Each user has a set of groups. Sam is staff; Ana is in HR. The search only considers documents whose access level is one of the user's groups. Same question from both. Will Sam see the salary document?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "No. For Sam, the salary bands document isn't hidden by an instruction; it simply doesn't exist in his search space. Ana, in HR, gets it first. That's access control the model can't be talked out of."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. Metadata lets you filter by product, version and status, and selective filters belong inside the search, not after it. Access control is a retrieval filter mirrored from the source system, never a request in the prompt. And hierarchies, from parent-child retrieval to RAPTOR's summary tree, let one index answer both detailed and big-picture questions."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Manning, Raghavan & Schütze (2008). *Introduction to Information Retrieval*, Ch. 6.1 \"Parametric and zone indexes\". [nlp.stanford.edu/IR-book](https://nlp.stanford.edu/IR-book/)",
+    "Zeng, S. et al. (2024). The Good and The Bad: Exploring Privacy Issues in Retrieval-Augmented Generation (RAG). *Findings of ACL 2024*. [arXiv:2402.16893](https://arxiv.org/abs/2402.16893)",
+    "Sarthi, P. et al. (2024). RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval. *ICLR 2024*. [arXiv:2401.18059](https://arxiv.org/abs/2401.18059)",
+    "Gao, Y. et al. (2023). Retrieval-Augmented Generation for Large Language Models: A Survey (sections on indexing and metadata). Preprint. [arXiv:2312.10997](https://arxiv.org/abs/2312.10997)",
+    "Wampler, D., Nielson, D. & Seddighi, A. (2026). Engineering the RAG Stack (sections on governance and trust). Preprint. [arXiv:2601.05264](https://arxiv.org/abs/2601.05264)"
+  ],
+  "source_links": [
+    "https://nlp.stanford.edu/IR-book/",
+    "https://arxiv.org/abs/2402.16893",
+    "https://arxiv.org/abs/2401.18059",
+    "https://arxiv.org/abs/2312.10997",
+    "https://arxiv.org/abs/2601.05264"
+  ],
+  "related": [
+    "EMB 25 · Vector Search at Scale: ANN, HNSW and Product Quantization"
+  ],
+  "practice": "add a `product` filter to `search()` and compare answers to \"What does E-217 mean?\" for the X2 and the X3; then implement post-filtering and find a query for which it returns fewer than k results.",
+  "short": "\"Why 'don't reveal secrets' in a prompt is not security.\"",
+  "check_yourself": [
+    {
+      "q": "When does post-filtering fail?",
+      "a": "When the filter is selective: most of the top-k results are discarded and too few, or none, remain."
+    },
+    {
+      "q": "Why must access control be applied at retrieval time?",
+      "a": "Anything placed in the model's context can leak through clever questions or injected instructions; restricted text must never reach the model."
+    },
+    {
+      "q": "What does RAPTOR build, and why?",
+      "a": "A tree of recursive cluster summaries from chunks up to an overview, so both detailed and high-level questions can match a node at the right level."
+    }
+  ],
+  "word_count": 860,
+  "word_count_handson": 155
+}

@@ -23,7 +23,7 @@ import argparse
 import re
 import sys
 
-from common import OUT, ep_dir, episode_numbers, fmt_ts, load_config, load_json, save_json
+from common import SERIES, OUT, ep_dir, episode_numbers, fmt_ts, load_config, load_json, n_episodes, out_name, save_json
 
 MISTAKE = re.compile(r"common (mistake|misunderstanding|misconception|trap)|a mistake people", re.I)
 
@@ -143,12 +143,14 @@ def build_description(script: dict, timing: dict, chapters: list[dict], channel:
     mod = script["module"]
     links = channel.get("episodes", {})
     prev_url = links.get(str(n - 1), "<previous episode link>") if n > 1 else None
-    next_url = links.get(str(n + 1), "<next episode link>") if n < 32 else None
+    next_url = links.get(str(n + 1), "<next episode link>") if n < n_episodes() else None
     lines = [promise(script["goals"]), "", "Chapters"]
     lines += [f"{fmt_ts(start[c['scene']])} {c['title']}" for c in chapters]
     lines += ["", "Sources (textbooks and papers)"]
     lines += [f"- {plain_source(s)}" for s in script["sources"]]
     nb = channel.get("notebook_url_template", "<GitHub link to the module notebook>")
+    if SERIES != "emb" and script.get("related"):
+        lines += ["", "Related episodes: " + " · ".join(script["related"])]
     lines += ["", f"Practice notebook: {nb.format(module=mod)}",
               f"Series playlist: {channel.get('series_playlist', '<link>')}"]
     pn = []
@@ -158,7 +160,10 @@ def build_description(script: dict, timing: dict, chapters: list[dict], channel:
         pn.append(f"Next: {next_url}")
     if pn:
         lines.append(" · ".join(pn))
-    if channel.get("synthetic_voice_note") and channel.get("voice") == "tts":
+    if SERIES != "emb":   # bible 3.7 template v2: corrections and a truthful transparency line (3.11 item 10)
+        lines += ["", f"Corrections: {channel.get('corrections', {}).get(str(n), 'none yet')}",
+                  "How this video was made: " + channel.get("transparency", "")]
+    elif channel.get("synthetic_voice_note") and channel.get("voice") == "tts":
         lines += ["", channel["synthetic_voice_note"]]
     lines += ["", " ".join(channel.get("hashtags", ["#NLP", "#Embeddings", "#MachineLearning"]))]
     return "\n".join(lines) + "\n"
@@ -194,8 +199,8 @@ def main(argv=None) -> int:
             print(f"ep{n:02d}: chapters not approved by the owner yet (chapters.json)", file=sys.stderr)
             rc = 1
             continue
-        OUT.mkdir(exist_ok=True)
-        path = OUT / f"ep{n:02d}_description.txt"
+        OUT.mkdir(parents=True, exist_ok=True)
+        path = OUT / out_name(n, "_description.txt")
         path.write_text(build_description(script, timing, ch["chapters"], channel), encoding="utf-8")
         print(f"wrote {path.relative_to(OUT.parent)}")
     return rc

@@ -1,0 +1,454 @@
+{
+  "episode": 17,
+  "title": "Agentic RAG: Tools, Loops and the Agent Harness",
+  "module": 5,
+  "module_title": "Advanced and agentic RAG",
+  "target": "8–9 min",
+  "goals": "explain what makes RAG \"agentic\", describe the ReAct loop, list the parts of an agent harness (loop, tools, MCP, memory, context engineering, budgets, permissions and tracing), explain the main context-engineering strategies, and decide when a fixed workflow is the better choice.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A question card: “Is the customer from ticket 1182 still under warranty?” Three separate resources glow in different places: the ticket shelf, a small database labeled “customers”, and the warranty policy card. A calendar icon shows today's date.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Is the customer from ticket 1182 still under warranty?",
+        "customers"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "\"Is the customer from ticket eleven-eighty-two still under warranty?\" To answer, you need the ticket, a purchase date from a customer database, the warranty policy, and today's date. No single search does that, and no fixed pipeline knows which of these to do first."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Something has to plan, act, look at the result, and decide what's next."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 17”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 17"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last time we added graphs. Today, the biggest step in this module: agentic RAG, where the model chooses its own actions, and the harness that keeps it useful, safe and bounded."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Pipeline bends into a circle. The Loop motif appears with three steps relabeled “think → act → observe”. Tool icons orbit it: search, read, database, calculator. Chip: “Yao et al., 2023 (ReAct)”.",
+      "motifs": [
+        "Loop"
+      ],
+      "onscreen": [],
+      "labels": [
+        "think → act → observe",
+        "Yao et al., 2023 (ReAct)"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "In a pipeline, the code decides every step. In an agentic system, the model decides: which tool to call, with what arguments, and when it has enough to answer.",
+          "emphasis": [
+            "agentic"
+          ]
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "The classic pattern is ReAct, from Shunyu Yao and colleagues: the model alternates between a thought, an action, such as a search, and an observation, the tool's result, until it answers. On question answering and fact checking with a simple Wikipedia tool, interleaving reasoning with actions made answers more grounded than reasoning alone. And the thoughts make the agent readable: you can see why it chose each action. Today's models are trained to call tools natively, by emitting structured requests that match each tool's schema."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "The model shrinks to an engine at the center; the agent harness assembles around it, part by part, each part labeled: “loop”, “tools”, “MCP”, “memory”, “context”, “budgets”, “permissions”, “tracing”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "loop",
+        "tools",
+        "MCP",
+        "memory",
+        "context",
+        "budgets",
+        "permissions",
+        "tracing"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Episode three promised an agent harness. Here are its parts."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "The loop calls the model, runs the tools it requests, appends the results, and repeats until a final answer or a limit.",
+          "emphasis": [
+            "loop"
+          ]
+        },
+        {
+          "id": "s04_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k05",
+          "type": "speech",
+          "text": "The tools each have a name, a description and a schema for their arguments. Tool design matters more than people expect: clear descriptions, few overlapping tools, and compact results. A tool that returns ten thousand tokens of raw text is a tool that floods the context.",
+          "emphasis": [
+            "tools"
+          ]
+        },
+        {
+          "id": "s04_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k07",
+          "type": "speech",
+          "text": "Memory comes in two kinds: short-term, the working transcript, and long-term, notes and facts stored outside the model and retrieved later, which is RAG over the agent's own history.",
+          "emphasis": [
+            "Memory"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A plug-and-socket diagram. Several applications (“chat app”, “IDE”, “agent”) on one side; several MCP servers (“handbook search”, “ticket system”, “database”) on the other; a single standard connector between them. Date stamp. Chip: “Model Context Protocol, 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "chat app",
+        "IDE",
+        "agent",
+        "handbook search",
+        "ticket system",
+        "database",
+        "Model Context Protocol, 2024"
+      ],
+      "datestamp": true,
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "How do tools connect to the model? The Model Context Protocol, or M-C-P, is an open standard introduced by Anthropic in late twenty twenty-four. A data source or tool is wrapped once as an MCP server, which exposes tools, resources and prompts, and any MCP-capable application can use it. For RAG, that means your handbook search, your ticket system and your database can each become a server, reusable across assistants, instead of custom glue code in every app. Treat third-party servers like any dependency, and review what they can access, because a tool's description and its outputs flow straight into the model's context."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "The Context Window fills with tool outputs; a meter labeled “context budget” climbs toward red. Four tactics appear in turn: a long tool result shrinks to a summary (“compact results”), a stack of old turns collapses into one note (“compaction”), a notepad outside the window fills up (“notes”), and two child agents with fresh windows return short reports (“sub-agents”). Evidence badge: strong evidence. Chip: “Anthropic, 2025”.",
+      "motifs": [
+        "Window"
+      ],
+      "onscreen": [],
+      "labels": [
+        "context budget",
+        "compact results",
+        "compaction",
+        "notes",
+        "sub-agents",
+        "Anthropic, 2025"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "The next part is context engineering: managing what goes into the model's limited context at each step. Anthropic's engineering team describes context as a finite resource with diminishing returns: as it fills, the model's recall of details degrades, which echoes the long-context research of Episode eleven.",
+          "emphasis": [
+            "context engineering"
+          ]
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "Their main tactics: keep tool results compact. Load information just in time, keeping references like file paths or document ids and fetching content only when needed. Compact the history when it grows long, replacing old turns with a summary. Let the agent take structured notes outside its context. And hand sub-tasks to sub-agents with clean context windows, which return only condensed findings."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A step counter, a token-cost meter and a timer frame the Loop. A tool labeled “send email” is behind a padlock with a “needs human approval” tag. A trace waterfall records every step.",
+      "motifs": [
+        "Loop"
+      ],
+      "onscreen": [],
+      "labels": [
+        "send email",
+        "needs human approval"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "The last parts keep agents safe and affordable. Budgets: a maximum number of steps, tokens and seconds, plus loop detection. Permissions: read-only tools by default, and human approval for anything with side effects, like sending an email or changing a record. Tool outputs are untrusted data, so treat them as you treat retrieved text. And tracing: record every thought, call and result, because when an agent goes wrong, the trace is the only way to see where.",
+          "emphasis": [
+            "Budgets",
+            "Permissions",
+            "tracing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "Two paths side by side: “workflow” (a fixed sequence of boxes) and “agent” (a loop with branches). A slider labeled “task predictability” moves; the recommended path switches accordingly. Chip: “Anthropic, 2024 (Building effective agents)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "workflow",
+        "agent",
+        "task predictability",
+        "Anthropic, 2024 (Building effective agents)"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Do you always need an agent? No. Anthropic's guide to building agents draws a useful line: workflows, where code orchestrates model calls along predefined paths, and agents, where the model directs its own process. Their advice is to use the simplest design that works. Agents trade latency, cost and predictability for flexibility, which pays off when the steps can't be known in advance.",
+          "emphasis": [
+            "workflows",
+            "agents"
+          ]
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "“On-screen: Start read-only, bounded and traced.” A sprawling agent with twenty tools and no limits spins in a loop until a red “budget exhausted” stamp lands on it.",
+      "motifs": [],
+      "onscreen": [
+        "Start read-only, bounded and traced."
+      ],
+      "labels": [
+        "budget exhausted"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A common mistake is to give an agent many overlapping tools, no step limit and write access from day one. It wanders, repeats searches, runs up costs, and occasionally does something you can't undo. Start with a few read-only tools, a strict budget and full tracing, then widen its powers as your evaluations justify it."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Three tool cards appear in a registry: “search”, “read” and “purchase_date”, each with a one-line description.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "search",
+        "read",
+        "purchase_date"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def read(a): return by_id.get(a.strip(), {}).get(\"text\", \"no doc\")[:400]",
+          "def nope(a): return \"unknown tool\"",
+          "TOOLS = {\"search\": lambda a: str(hybrid(a, k=3)), \"read\": read,",
+          "         \"purchase_date\": lambda a: customers.get(a.strip(), \"unknown\")}",
+          "SPEC = (\"Tools: search <query>; read <doc id>; purchase_date <ticket>.\"",
+          "        \" Reply one line: TOOL <name> <arg>, or FINAL <answer>.\"",
+          "        f\" Cite doc ids in the final answer. Today is {TODAY}.\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's build a minimal agent harness, without any framework. First, the tools: search the handbook, read a document by id, and look up a customer's purchase date by ticket number, from a tiny table that stands in for a database. Then a short specification telling the model how to call a tool, how to finish, and today's date, because \"still under warranty\" depends on it. Notice how small each tool's output is: three ids, or four hundred characters of text, never a whole document dump."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. The Loop spins; each step prints as a line: TOOL calls, observations as small cards, then FINAL. A step counter ticks up to its limit.",
+      "motifs": [
+        "Loop",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def agent(q, max_steps=6):",
+          "    log = f\"{SPEC}\\nQuestion: {q}\"",
+          "    for step in range(max_steps):",
+          "        reply = llm(log).strip().splitlines()[0]",
+          "        print(step, reply[:70])",
+          "        if reply.startswith(\"FINAL\"): return reply",
+          "        name, _, arg = reply.removeprefix(\"TOOL \").partition(\" \")",
+          "        log += f\"\\n{reply}\\nObservation: {TOOLS.get(name, nope)(arg)}\"",
+          "    return \"Stopped: step budget reached.\"",
+          "agent(\"Is the customer from ticket 1182 still under warranty?\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "And the loop. Each step, the model sees the transcript and replies with one tool call or a final answer. We run the tool, append the observation, and go again, at most six times. Every step is printed: that's our trace. How many tool calls will it make before answering?"
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Usually three or four: look up the purchase date, search for the warranty policy, read it, and then answer. Bought in March twenty twenty-five, with twenty-four months of cover for robots: still under warranty, citing the policy. If it runs out of steps, it says so instead of inventing an answer. Eight lines of loop, and every part of the harness is visible."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. In agentic RAG the model chooses its own actions in a think, act, observe loop, as in ReAct. The agent harness around it supplies tools, standard connections through MCP, memory, careful context engineering, budgets, permissions and tracing. And agents are worth their cost only when the steps can't be fixed in advance, so start with a workflow, and when you do build an agent, keep it read-only, bounded and traced."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Yao, S. et al. (2023). ReAct: Synergizing Reasoning and Acting in Language Models. *ICLR 2023*. [arXiv:2210.03629](https://arxiv.org/abs/2210.03629)",
+    "Singh, A. et al. (2025). Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG. Preprint. [arXiv:2501.09136](https://arxiv.org/abs/2501.09136)",
+    "Li, Y. et al. (2025). Towards Agentic RAG with Deep Reasoning: A Survey of RAG-Reasoning Systems in LLMs. Preprint. [arXiv:2507.09477](https://arxiv.org/abs/2507.09477)",
+    "Anthropic (2025). Effective Context Engineering for AI Agents. Engineering blog post. [anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+    "Anthropic (2024). Building Effective Agents. Engineering blog post. [anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)",
+    "Model Context Protocol, official specification and documentation. [modelcontextprotocol.io](https://modelcontextprotocol.io)",
+    "Schick, T. et al. (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. *NeurIPS 2023*. [arXiv:2302.04761](https://arxiv.org/abs/2302.04761)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2210.03629",
+    "https://arxiv.org/abs/2501.09136",
+    "https://arxiv.org/abs/2507.09477",
+    "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+    "https://www.anthropic.com/engineering/building-effective-agents",
+    "https://modelcontextprotocol.io",
+    "https://arxiv.org/abs/2302.04761"
+  ],
+  "related": [
+    "LM 19 · Reasoning Models and Test-Time Compute"
+  ],
+  "practice": "add a `days_between` tool and a hard budget of 2,000 tokens to the agent; log every run as JSON (step, tool, argument, observation length) and inspect three runs where the agent took more than four steps.",
+  "short": "\"Eight lines of code that turn a chatbot into an agent.\"",
+  "check_yourself": [
+    {
+      "q": "What makes a RAG system agentic?",
+      "a": "The model, not fixed code, decides which tools to call, with what arguments, and when to stop."
+    },
+    {
+      "q": "Name three context-engineering tactics.",
+      "a": "Any three of: compact tool results, just-in-time loading of content by reference, compaction of history, structured notes outside the context, sub-agents with clean contexts."
+    },
+    {
+      "q": "When is a fixed workflow better than an agent?",
+      "a": "When the steps are predictable: workflows are cheaper, faster and easier to test; agents pay off only when steps can't be known in advance."
+    }
+  ],
+  "word_count": 985,
+  "word_count_handson": 198
+}

@@ -1,0 +1,168 @@
+{
+  "title": "RAG, Explained",
+  "code": "rag",
+  "episodes": [
+    {
+      "episode": 1,
+      "title": "Why Language Models Need Retrieval",
+      "module": 1,
+      "module_title": "Why retrieval"
+    },
+    {
+      "episode": 2,
+      "title": "The Research Lineage: REALM, RAG, FiD, RETRO and Atlas",
+      "module": 1,
+      "module_title": "Why retrieval"
+    },
+    {
+      "episode": 3,
+      "title": "Anatomy of a RAG System: Pipelines and Harnesses",
+      "module": 1,
+      "module_title": "Why retrieval"
+    },
+    {
+      "episode": 4,
+      "title": "Parsing Real Documents: PDFs, Tables and Layout",
+      "module": 2,
+      "module_title": "Ingestion: getting documents ready"
+    },
+    {
+      "episode": 5,
+      "title": "Chunking: Size, Overlap and Context",
+      "module": 2,
+      "module_title": "Ingestion: getting documents ready"
+    },
+    {
+      "episode": 6,
+      "title": "Metadata, Filters, Access Control and Hierarchies",
+      "module": 2,
+      "module_title": "Ingestion: getting documents ready"
+    },
+    {
+      "episode": 7,
+      "title": "Hybrid Retrieval: BM25, Dense Vectors and Fusion",
+      "module": 3,
+      "module_title": "Retrieval that finds the right evidence"
+    },
+    {
+      "episode": 8,
+      "title": "Query Understanding: Rewriting, HyDE, Step-Back and Routing",
+      "module": 3,
+      "module_title": "Retrieval that finds the right evidence"
+    },
+    {
+      "episode": 9,
+      "title": "Reranking: Cross-Encoders and LLM Rerankers",
+      "module": 3,
+      "module_title": "Retrieval that finds the right evidence"
+    },
+    {
+      "episode": 10,
+      "title": "Multi-Hop Questions: Iterative Retrieval with Self-Ask and IRCoT",
+      "module": 3,
+      "module_title": "Retrieval that finds the right evidence"
+    },
+    {
+      "episode": 11,
+      "title": "Building the Context: Lost in the Middle, Noise and Compression",
+      "module": 4,
+      "module_title": "Generating with evidence"
+    },
+    {
+      "episode": 12,
+      "title": "Grounded Answers: Prompting, Abstention and Sufficient Context",
+      "module": 4,
+      "module_title": "Generating with evidence"
+    },
+    {
+      "episode": 13,
+      "title": "Citations and Attribution: Making Every Claim Checkable",
+      "module": 4,
+      "module_title": "Generating with evidence"
+    },
+    {
+      "episode": 14,
+      "title": "Training for RAG: RA-DIT, Self-RAG, RAFT and Fine-Tuning",
+      "module": 4,
+      "module_title": "Generating with evidence"
+    },
+    {
+      "episode": 15,
+      "title": "Adaptive Retrieval: When and How Much to Retrieve",
+      "module": 5,
+      "module_title": "Advanced and agentic RAG"
+    },
+    {
+      "episode": 16,
+      "title": "GraphRAG and Structured Knowledge",
+      "module": 5,
+      "module_title": "Advanced and agentic RAG"
+    },
+    {
+      "episode": 17,
+      "title": "Agentic RAG: Tools, Loops and the Agent Harness",
+      "module": 5,
+      "module_title": "Advanced and agentic RAG"
+    },
+    {
+      "episode": 18,
+      "title": "Deep Research Agents and Search-Trained Models",
+      "module": 5,
+      "module_title": "Advanced and agentic RAG"
+    },
+    {
+      "episode": 19,
+      "title": "Long Context versus RAG",
+      "module": 5,
+      "module_title": "Advanced and agentic RAG"
+    },
+    {
+      "episode": 20,
+      "title": "What to Measure: A Map of RAG Evaluation",
+      "module": 6,
+      "module_title": "The evaluation harness"
+    },
+    {
+      "episode": 21,
+      "title": "Building an Evaluation Set: Benchmarks and Golden Data",
+      "module": 6,
+      "module_title": "The evaluation harness"
+    },
+    {
+      "episode": 22,
+      "title": "LLM-as-a-Judge: RAGAS, ARES and Their Biases",
+      "module": 6,
+      "module_title": "The evaluation harness"
+    },
+    {
+      "episode": 23,
+      "title": "The Evaluation Harness in Practice: CI, Tracing and Monitoring",
+      "module": 6,
+      "module_title": "The evaluation harness"
+    },
+    {
+      "episode": 24,
+      "title": "Security and Privacy: Prompt Injection, Poisoning and Leakage",
+      "module": 7,
+      "module_title": "Production and frontier"
+    },
+    {
+      "episode": 25,
+      "title": "Production Engineering: Latency, Cost, Caching and Freshness",
+      "module": 7,
+      "module_title": "Production and frontier"
+    },
+    {
+      "episode": 26,
+      "title": "Capstone: Designing, Evaluating and Shipping a RAG System",
+      "module": 7,
+      "module_title": "Production and frontier"
+    },
+    {
+      "episode": 27,
+      "title": "What the Surveys Say: Open Problems and the Road Ahead",
+      "module": 7,
+      "module_title": "Production and frontier"
+    }
+  ]
+}

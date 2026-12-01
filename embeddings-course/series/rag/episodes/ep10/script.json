@@ -1,0 +1,395 @@
+{
+  "episode": 10,
+  "title": "Multi-Hop Questions: Iterative Retrieval with Self-Ask and IRCoT",
+  "module": 3,
+  "module_title": "Retrieval that finds the right evidence",
+  "target": "7–8 min",
+  "goals": "define a multi-hop question and its bridge entity, explain why one round of retrieval often fails on it, describe Self-Ask, IRCoT and Iter-RetGen, and build a bounded search-and-reason loop.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A question card: “My X3 shows E-217. What should I install?” One search returns the X3 manual: “E-217: lidar firmware mismatch”. The release-notes card, “Firmware 4.2 resolves lidar firmware mismatch on the X3”, sits unlit at the far end of the shelf. A dotted line labeled “second search” connects them.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "My X3 shows E-217. What should I install?",
+        "E-217: lidar firmware mismatch",
+        "Firmware 4.2 resolves lidar firmware mismatch on the X3",
+        "second search"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "A customer writes: \"My X3 shows E two-seventeen. What should I install?\" One search finds the manual: E two-seventeen means a lidar firmware mismatch. But which update fixes that? That's in the release notes, and the release notes never mention the error code.",
+          "emphasis": [
+            "which"
+          ]
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "To find them, you first need the answer to the first question."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 10”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 10"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "We've built a strong retriever and reranker. Today, the questions that defeat any single search: multi-hop questions, which need retrieval in steps."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Two cards linked by a glowing middle term. Card A: “X3 manual: E-217 = lidar firmware mismatch”. Card B: “Release notes: firmware 4.2 resolves lidar firmware mismatch”. The shared phrase pulses and is labeled “bridge”. Chip: “Yang et al., 2018 (HotpotQA)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "X3 manual: E-217 = lidar firmware mismatch",
+        "Release notes: firmware 4.2 resolves lidar firmware mismatch",
+        "bridge",
+        "Yang et al., 2018 (HotpotQA)"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "A multi-hop question needs facts from two or more documents, chained together. The link between them is the bridge: a fact you learn in the first document and need for the second search. Here, the bridge is \"lidar firmware mismatch\".",
+          "emphasis": [
+            "bridge"
+          ]
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "The best-known benchmark is HotpotQA, from Zhilin Yang and colleagues: over a hundred thousand questions written over pairs of Wikipedia paragraphs, each with labeled supporting facts. It comes in two settings. In the distractor setting, the two supporting paragraphs arrive mixed with eight distractors. In the full-wiki setting, the system must find them itself in all of Wikipedia, and that's the one that tests retrieval. Later datasets, like 2WikiMultiHopQA and MuSiQue, were designed to block shortcuts, so a model can't answer from one paragraph by luck."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "The original question's vector on the Meaning Map: close to the manual, far from the release notes. An arrow from the manual, labeled with the bridge phrase, points straight at the release notes.",
+      "motifs": [
+        "MeaningMap",
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Why does one search fail? Because the second document is similar to the bridge, not to the question. The release notes talk about lidar firmware; the question talks about an error code and installing something. Retrieving more documents in one go rarely fixes this. It mostly adds noise. You need the first answer to write the second query.",
+          "emphasis": [
+            "bridge"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "There's a second shape, too: comparison questions, like \"which robot has the longer battery life?\", need two parallel searches, one per robot, rather than a chain. Decomposition handles both shapes."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A model writes a transcript: “Follow-up: What does E-217 mean on the X3? → Intermediate answer: lidar firmware mismatch. Follow-up: Which update fixes a lidar firmware mismatch? → …”. Each follow-up line sends a search arrow to the Library. Chip: “Press et al., 2023 (Self-Ask)”.",
+      "motifs": [
+        "Arrow",
+        "Library"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Follow-up: What does E-217 mean on the X3? → Intermediate answer: lidar firmware mismatch. Follow-up: Which update fixes a lidar firmware mismatch? → …",
+        "Press et al., 2023 (Self-Ask)"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Ofir Press and colleagues measured something they called the compositionality gap: how often a model answers every sub-question correctly, yet still gets the combined question wrong. The gap stayed large as models grew.",
+          "emphasis": [
+            "compositionality gap"
+          ]
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Their fix, Self-Ask, makes the decomposition explicit. The model writes \"follow-up question\", answers it, writes the next follow-up, and only then the final answer. Because each follow-up is a clean, standalone question, a search engine can answer it. And you get an inspectable trail: every follow-up and every intermediate answer is written down."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A chain of reasoning sentences, each one becoming a search query; retrieved cards slot in between the sentences; the chain grows step by step. Evidence badge: strong evidence. Chip: “Trivedi et al., 2023 (IRCoT)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Trivedi et al., 2023 (IRCoT)"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "IRCoT, from Harsh Trivedi and colleagues, interleaves retrieval with chain-of-thought reasoning. The model writes one reasoning sentence; that sentence becomes the next search query; the new passages join the context; and the model writes the next sentence. On four multi-hop benchmarks, the authors report gains of up to twenty-one points in retrieval and up to fifteen points in answer quality. Each search is small and targeted, so even a modest retriever can follow the chain."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "Iter-RetGen, from Zhihong Shao and colleagues, uses a simpler loop: generate a full draft answer, use the draft as the next query, and repeat. Different designs, one shared lesson, supported by several studies: for multi-hop questions, what the model has already learned should shape the next search."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A loop counter, a budget meter, and a red branch where a wrong first hop leads the whole chain astray.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Iteration has costs. Every hop is another retrieval and another model call, so latency grows. A wrong first hop can derail every later step. And the loop needs a stopping rule: a maximum number of hops, and a clear way for the model to say \"I can answer now\", or \"I can't\". And log every hop: when a multi-hop answer is wrong, the trace shows which step broke."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: More documents won't fix a missing hop.” A Context Window stuffed with twenty cards; the release notes are still not among them.",
+      "motifs": [],
+      "onscreen": [
+        "More documents won't fix a missing hop."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to answer multi-hop failures by raising k: retrieve twenty passages instead of five. If the second-hop document doesn't resemble the question, it won't be in the top twenty either, and the extra passages bury the useful ones. Retrieve in steps instead."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A one-shot search returns two cards without the release notes; then hop 1 produces the bridge phrase; hop 2 retrieves the release notes.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "q = \"My X3 shows E-217. What should I install?\"",
+          "print(\"one shot:\", hybrid(q, k=2))",
+          "ctx = by_id[hybrid(q, k=1)[0]][\"text\"]",
+          "hop1 = llm(f\"From the text, what does E-217 mean on the X3?\\n{ctx}\")",
+          "print(\"hop 1:\", hop1)",
+          "print(\"hop 2:\", hybrid(f\"fix for {hop1}\", k=2))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's see the gap in code. First, one search with the customer's question. Then two hops: read the best document and ask the model what E two-seventeen means on the X3, and use that answer to write the next query. Will the one-shot search find the firmware release notes?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "It shouldn't. The one-shot list holds the manual and the support ticket, which mention the error code. Hop one returns the bridge, \"lidar firmware mismatch\", and hop two finds the firmware 4.2 release notes. Notice who wrote the winning query: not the customer, but the model's answer to hop one."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. The Loop motif with steps “think → search → read” spins; a hop counter ticks; notes accumulate as small cards beside the panel.",
+      "motifs": [
+        "Loop",
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "think → search → read"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def self_ask(q, max_hops=3):",
+          "    notes = \"\"",
+          "    for _ in range(max_hops):",
+          "        step = llm(f\"Question: {q}\\nKnown: {notes}\\nIf you can answer, \"",
+          "                   \"reply 'ANSWER: ...'. Else reply 'SEARCH: <query>'.\")",
+          "        if step.startswith(\"ANSWER:\"): return step, notes",
+          "        hit = hybrid(step.removeprefix(\"SEARCH:\").strip(), k=1)[0]",
+          "        notes += f\"\\n[{hit}] {by_id[hit]['text'][:300]}\"",
+          "    return \"No answer within the hop budget.\", notes",
+          "print(self_ask(q)[0])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now let the model drive. In each round, it sees the question and its notes, and either answers or asks for a search. We run the search, add the best passage to its notes, and loop, at most three times. This is a tiny agent harness, and Episode seventeen builds a real one. How many searches will it need?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "Typically two: one for the error, one for the fix. Then it answers: install firmware 4.2. And if it runs out of hops, it says so, instead of guessing."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. Multi-hop questions chain facts across documents through a bridge, and the second document often resembles the bridge, not the question. Self-Ask makes the sub-questions explicit, and IRCoT and Iter-RetGen let each reasoning step or draft shape the next search. And iteration needs budgets and stopping rules, because every hop adds cost and a wrong first hop can derail the rest."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Yang, Z. et al. (2018). HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering. *EMNLP 2018*. [arXiv:1809.09600](https://arxiv.org/abs/1809.09600)",
+    "Ho, X. et al. (2020). Constructing a Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps (2WikiMultiHopQA). *COLING 2020*. [arXiv:2011.01060](https://arxiv.org/abs/2011.01060)",
+    "Trivedi, H. et al. (2022). MuSiQue: Multihop Questions via Single-hop Question Composition. *TACL*. [arXiv:2108.00573](https://arxiv.org/abs/2108.00573)",
+    "Press, O. et al. (2023). Measuring and Narrowing the Compositionality Gap in Language Models (Self-Ask). *Findings of EMNLP 2023*. [arXiv:2210.03350](https://arxiv.org/abs/2210.03350)",
+    "Trivedi, H. et al. (2023). Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions (IRCoT). *ACL 2023*. [arXiv:2212.10509](https://arxiv.org/abs/2212.10509)",
+    "Shao, Z. et al. (2023). Enhancing Retrieval-Augmented Large Language Models with Iterative Retrieval-Generation Synergy (Iter-RetGen). *Findings of EMNLP 2023*. [arXiv:2305.15294](https://arxiv.org/abs/2305.15294)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/1809.09600",
+    "https://arxiv.org/abs/2011.01060",
+    "https://arxiv.org/abs/2108.00573",
+    "https://arxiv.org/abs/2210.03350",
+    "https://arxiv.org/abs/2212.10509",
+    "https://arxiv.org/abs/2305.15294"
+  ],
+  "related": [],
+  "practice": "run `self_ask` on 30 questions from the HotpotQA slice (using its paragraphs as the corpus) and compare exact-match accuracy with one-shot `rag()`; log the number of hops per question and the questions where the first hop went wrong.",
+  "short": "\"Why one search can't answer this question.\"",
+  "check_yourself": [
+    {
+      "q": "What is a bridge in a multi-hop question?",
+      "a": "A fact found in the first document that is needed to form the query for the second document."
+    },
+    {
+      "q": "Why doesn't raising k usually fix multi-hop failures?",
+      "a": "The second-hop document resembles the bridge, not the question, so it often isn't in the top results at any reasonable k; extra passages mainly add noise."
+    },
+    {
+      "q": "What does IRCoT do at each step?",
+      "a": "It uses the latest chain-of-thought sentence as the next retrieval query and adds the retrieved passages before generating the next sentence."
+    }
+  ],
+  "word_count": 863,
+  "word_count_handson": 189
+}

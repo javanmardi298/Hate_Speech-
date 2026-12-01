@@ -27,7 +27,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from common import CONFIG, GUIDE, OUT, ROOT, ep_dir, episode_numbers, fmt_ts, load_json, save_json
+from common import CODE, SERIES, CONFIG, GUIDE, OUT, REQUIREMENTS, ROOT, ep_dir, episode_numbers, fmt_ts, load_json, out_name, save_json
 
 RUNTIME = (7 * 60, 10 * 60 + 30)
 MAX_WORDS = 8
@@ -70,6 +70,26 @@ def check_script(r: Report, script: dict):
         diff = [i for i, (x, y) in enumerate(zip(a, b)) if x != y][:5]
         r.add("Script", "FAIL", "script.json differs from the guide; re-run parse_guide.py "
               "(the narration is only changed in the guide, by the owner)", diff)
+
+
+def check_v2_blocks(r: Report, script: dict):
+    """Bible 3.10 Step 7 (v2.0): evidence values, Check yourself, cross-series references."""
+    bad = [f"{sc['id']}: {sc['evidence']}" for sc in script["scenes"] if str(sc.get("evidence", "")).startswith("INVALID")]
+    r.add("Evidence", "FAIL" if bad else "PASS", "invalid badge values" if bad else
+          f"{sum(1 for sc in script['scenes'] if sc.get('evidence'))} badge(s), all valid", bad)
+    cy = script.get("check_yourself", [])
+    ok = 2 <= len(cy) <= 3 and all(x.get("q") and x.get("a") for x in cy)
+    r.add("Check yourself", "PASS" if ok else "FAIL", f"{len(cy)} item(s)")
+    other = {"lm": ("RAG", "Interpretability", "INT"), "rag": ("Language Model", "Interpretability", "INT", "LM ")}.get(SERIES, ())
+    pat = re.compile(r"\bour (" + "|".join(re.escape(o.strip()) for o in other) + r")\w* series", re.I) if other else None
+    hits = []
+    if pat:
+        for sc in script["scenes"]:
+            for seg in sc["segments"]:
+                if seg["type"] == "speech" and pat.search(seg["text"]):
+                    hits.append(f"{sc['id']}: {seg['text'][:80]}")
+    r.add("Cross-series", "FAIL" if hits else "PASS", "narration names another series" if hits else
+          "narration refers only to this series or to EMB", hits)
 
 
 def check_runtime(r: Report, timing: dict, mp4: Path | None):
@@ -133,7 +153,7 @@ def check_onscreen(r: Report, script: dict):
 
 
 def requirements_hash() -> str:
-    p = ROOT / "requirements.txt"
+    p = REQUIREMENTS
     return hashlib.sha256(p.read_bytes()).hexdigest()[:12] if p.exists() else ""
 
 
@@ -194,6 +214,16 @@ def check_silence(r: Report, timing: dict):
           "no unmarked gap over 3 s" if not bad else f"{len(bad)} long gap(s)", bad)
 
 
+def tsx_path(n: int):
+    d = ROOT / "remotion" / "src" / "episodes"
+    return d / f"Ep{n:02d}.tsx" if SERIES == "emb" else d / SERIES / f"{CODE}Ep{n:02d}.tsx"
+
+
+def registry_key(n: int):
+    d = ROOT / "remotion" / "src" / "episodes"
+    return (d / "registry.ts", f"{n}: ep{n:02d}") if SERIES == "emb" else (d / SERIES / "registry.ts", f"{n}: {SERIES}Ep{n:02d}")
+
+
 def check_sync(r: Report, timing: dict, n: int):
     """Animations are keyed to segment starts. Verified structurally (no hard-coded frames)
     and, when the render exported its cue list, numerically."""
@@ -201,12 +231,12 @@ def check_sync(r: Report, timing: dict, n: int):
     for s in timing["scenes"]:
         if s["kind"] != "end_screen" and not 1.0 <= s["lead_in"] <= 1.5:
             problems.append(f"{s['id']} lead-in {s['lead_in']} s (allowed 1.0–1.5)")
-    tsx = ROOT / "remotion" / "src" / "episodes" / f"Ep{n:02d}.tsx"
+    tsx = tsx_path(n)
     if tsx.exists():
         for i, line in enumerate(tsx.read_text(encoding="utf-8").splitlines(), 1):
             if re.search(r"\b(from|durationInFrames|delay)=\{\s*\d", line):
                 problems.append(f"Ep{n:02d}.tsx:{i} hard-coded frame number; use cue()/sceneFrames()")
-    cues = OUT / f"ep{n:02d}_cues.json"
+    cues = OUT / out_name(n, "_cues.json")
     if cues.exists():
         seg_start = {s["id"]: s["start"] for s in timing["segments"]}
         for c in load_json(cues):
@@ -247,7 +277,7 @@ def measure_loudness(path: Path) -> tuple[float, float] | None:
 
 
 def check_loudness(r: Report, n: int, d: Path):
-    mp4 = OUT / f"ep{n:02d}.mp4"
+    mp4 = OUT / out_name(n, ".mp4")
     target = mp4 if mp4.exists() else d / "narration_mix_norm.wav"
     if not target.exists():
         r.add("Loudness", "SKIP" if r.stage == "plan" else "FAIL", "no rendered audio yet")
@@ -316,7 +346,7 @@ def norm(text: str) -> str:
 
 
 def check_captions(r: Report, timing: dict, n: int):
-    srt = OUT / f"ep{n:02d}.srt"
+    srt = OUT / out_name(n, ".srt")
     if not srt.exists():
         r.add("Captions", "SKIP" if r.stage == "plan" else "FAIL", "out/epNN.srt missing")
         return
@@ -359,10 +389,10 @@ def check_chapters(r: Report, script: dict, timing: dict, d: Path):
 
 def check_scenes_built(r: Report, script: dict, n: int):
     """Every scene of kind 'scene' needs its own component in EpNN.tsx (no animatic placeholders)."""
-    tsx = ROOT / "remotion" / "src" / "episodes" / f"Ep{n:02d}.tsx"
-    reg = ROOT / "remotion" / "src" / "episodes" / "registry.ts"
-    if not tsx.exists() or f"{n}: ep{n:02d}" not in reg.read_text(encoding="utf-8"):
-        r.add("Scenes", "FAIL", f"Ep{n:02d}.tsx missing or not registered in registry.ts")
+    tsx = tsx_path(n)
+    reg, key = registry_key(n)
+    if not tsx.exists() or not reg.exists() or key not in reg.read_text(encoding="utf-8"):
+        r.add("Scenes", "FAIL", f"{tsx.name} missing or not registered in {reg.name}")
         return
     src = tsx.read_text(encoding="utf-8")
     m = re.search(r"scenes:\s*\{([^}]*)\}", src)
@@ -373,7 +403,7 @@ def check_scenes_built(r: Report, script: dict, n: int):
 
 
 def check_files(r: Report, n: int):
-    want = [OUT / f"ep{n:02d}{x}" for x in (".mp4", ".srt", "_description.txt", "_thumbnail.png")]
+    want = [OUT / out_name(n, x) for x in (".mp4", ".srt", "_description.txt", "_thumbnail.png")]
     missing = [p.name for p in want if not p.exists()]
     r.add("Deliverables", "FAIL" if missing else "PASS",
           "missing: " + ", ".join(missing) if missing else "mp4, srt, description, thumbnail")
@@ -387,7 +417,9 @@ def run(n: int, stage: str, offline: bool) -> Report:
     if stage == "final" and timing.get("estimated"):
         r.add("Timing", "FAIL", "timing.json is an estimate; generate or record the voice first")
     check_script(r, script)
-    check_runtime(r, timing, OUT / f"ep{n:02d}.mp4" if stage == "final" else None)
+    if SERIES != "emb":
+        check_v2_blocks(r, script)
+    check_runtime(r, timing, OUT / out_name(n, ".mp4") if stage == "final" else None)
     check_onscreen(r, script)
     check_code(r, script, d)
     check_silence(r, timing)
@@ -409,11 +441,11 @@ def main(argv=None) -> int:
     ap.add_argument("--offline", action="store_true", help="skip the link check")
     ap.add_argument("--quiet", action="store_true", help="one line per episode")
     args = ap.parse_args(argv)
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     all_ok = True
     for n in episode_numbers(args.episodes):
         r = run(n, args.stage, args.offline)
-        save_json(OUT / f"ep{n:02d}_check.json", {"episode": n, "stage": r.stage, "ok": r.ok, "checks": r.rows})
+        save_json(OUT / out_name(n, "_check.json"), {"episode": n, "stage": r.stage, "ok": r.ok, "checks": r.rows})
         all_ok &= r.ok
         if args.quiet:
             summary = " ".join(f"{x['check']}:{x['status']}" for x in r.rows)

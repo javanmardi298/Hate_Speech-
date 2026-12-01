@@ -1,0 +1,413 @@
+{
+  "episode": 15,
+  "title": "Adaptive Retrieval: When and How Much to Retrieve",
+  "module": 5,
+  "module_title": "Advanced and agentic RAG",
+  "target": "7–8 min",
+  "goals": "explain why retrieving for every query wastes time and can hurt answers, name the signals that tell a system when to retrieve, describe FLARE, Adaptive-RAG and Corrective RAG, and build a small router with an escalation path.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Three questions enter the same fixed pipeline: “Thanks, that helped!”, “What is the X2's payload?”, and the two-hop E-217 question. Each triggers the identical sequence of search, rerank and three passages. A stopwatch runs the same for all three; the “thanks” answer comes back cluttered with manual excerpts; the two-hop question fails.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Thanks, that helped!",
+        "What is the X2's payload?",
+        "thanks"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "\"Thanks, that helped!\" triggers a vector search, a reranker and three passages of robot manual. A simple lookup gets exactly the same treatment. And the hard, two-step question gets only one search, and fails."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "One fixed recipe for every question: too much for the easy ones, too little for the hard ones."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 15”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 15"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Module five is about systems that make decisions. We start with the first decision of all: should we retrieve for this question, and if so, how much?"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Pipeline; a decision diamond appears in front of “Retrieve”. Four signal gauges light up around it: “rare or popular?”, “model confident?”, “question complex?”, “results any good?”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Retrieve",
+        "rare or popular?",
+        "model confident?",
+        "question complex?",
+        "results any good?"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "There are four useful signals. First, how rare the knowledge is. Remember Mallen and colleagues from Episode one: models answer questions about popular entities well from memory, so retrieving only for rare ones improved accuracy and cut cost.",
+          "emphasis": [
+            "and"
+          ]
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "Second, the model's own uncertainty, visible in low probabilities on the words it generates."
+        },
+        {
+          "id": "s03_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k05",
+          "type": "speech",
+          "text": "Third, the question's complexity: chit-chat, a single lookup, or several hops."
+        },
+        {
+          "id": "s03_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k07",
+          "type": "speech",
+          "text": "And fourth, the quality of what retrieval returns. If the best passage is weak, more of the same won't help."
+        },
+        {
+          "id": "s03_k08",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k09",
+          "type": "speech",
+          "text": "All four are cheap to compute. Popularity can be estimated from how often an entity appears in your logs or on the web. Uncertainty comes free with the model's output probabilities. Complexity can be judged by a small classifier. And quality comes from reranker scores you already compute."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A sentence being generated word by word. Most words are teal; two words glow amber with low probabilities. The sentence pauses, the amber words become a search query, new passages arrive, and the sentence is rewritten. Chip: “Jiang et al., 2023 (FLARE)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Jiang et al., 2023 (FLARE)"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "FLARE, from Zhengbao Jiang and colleagues, uses the uncertainty signal during long answers. The model drafts its next sentence. If any word in the draft has low probability, that's a sign the model is guessing. So the system turns the draft into a search query, retrieves, and regenerates the sentence with the new evidence. Retrieval happens only where the model is unsure, at the moment it's unsure. It suits long answers, like reports, where different sentences need different evidence."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A small classifier sorts incoming questions into three bins labeled A, B and C: “no retrieval”, “one retrieval”, “multi-step”. Each bin leads to a different path; a cost meter shows small, medium, large. Chip: “Jeong et al., 2024 (Adaptive-RAG)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "no retrieval",
+        "one retrieval",
+        "multi-step",
+        "Jeong et al., 2024 (Adaptive-RAG)"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Adaptive-RAG, from Soyeong Jeong and colleagues, uses the complexity signal. A small classifier predicts, for each incoming question, whether it needs no retrieval, a single retrieval, or an iterative multi-step strategy like Episode ten's. The training labels come from simply observing which strategy answered each training question correctly. The result is a system that spends heavily only on the questions that need it, and the classifier is tiny next to the generator, so routing costs almost nothing."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Retrieved cards pass a grader. Three outcomes branch: “correct” (cards are trimmed to their useful strips), “incorrect” (cards discarded, a web-search icon lights), “ambiguous” (both). Chip: “Yan et al., 2024 (Corrective RAG)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "correct",
+        "incorrect",
+        "ambiguous",
+        "Yan et al., 2024 (Corrective RAG)"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Corrective RAG, from Shi-Qi Yan and colleagues, uses the fourth signal: retrieval quality. A lightweight evaluator scores the retrieved documents. If they look correct, the system refines them, keeping only the relevant strips of text. If they look wrong, it discards them and falls back to another source, such as web search. If it's unsure, it does both."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "And Self-RAG, from Episode fourteen, learned a version of the first decision directly: its \"retrieve\" token lets the model ask for evidence only when it needs it."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A cascade of gates: “router” → “single-step hybrid + rerank” → “score below threshold?” → “escalate: rewrite, multi-hop, other source, or abstain”. Evidence badge: strong evidence.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "router",
+        "single-step hybrid + rerank",
+        "score below threshold?",
+        "escalate: rewrite, multi-hop, other source, or abstain"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Put together, these ideas give a practical design: a cascade. A cheap router sends chit-chat straight to the model, simple questions to one round of hybrid search and reranking, and complex ones to a multi-step loop. Then a quality gate checks the evidence, using the reranker's top score or a sufficiency check. If the evidence is weak, escalate: rewrite and retry, try another source, or abstain honestly. Log every routing decision and every escalation: their rates are health signals for the whole system."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "Across several studies, this kind of adaptivity has saved substantial cost without lowering accuracy, and sometimes raised it, by keeping irrelevant passages out of easy questions."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: 'Are you sure?' is a weak signal.” A model's speech bubble says “I'm 95% confident” beside a ✗. Chip: “Xiong et al., 2024”.",
+      "motifs": [],
+      "onscreen": [
+        "'Are you sure?' is a weak signal."
+      ],
+      "labels": [
+        "I'm 95% confident",
+        "Xiong et al., 2024"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to let the model's stated confidence decide everything: \"are you sure you know this?\" Models asked to state their confidence in words tend to be overconfident, as Miao Xiong and colleagues found. Prefer signals you can measure, like retrieval scores, sufficiency checks and token probabilities, and tune every threshold on your evaluation set."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Three question cards drop into a router; labels CHAT, SIMPLE and COMPLEX appear beside them.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def route(q):",
+          "    label = llm(\"Classify the question as CHAT (no facts needed), \"",
+          "                \"SIMPLE (one lookup) or COMPLEX (several lookups).\\n\"",
+          "                f\"Question: {q}\\nLabel:\").strip().upper()",
+          "    hit = [c for c in (\"CHAT\", \"SIMPLE\", \"COMPLEX\") if c in label]",
+          "    return hit[0] if hit else \"SIMPLE\"",
+          "for q in [\"Thanks, that helped!\", \"What is the X2's payload?\",",
+          "          \"My X3 shows E-217. What should I install?\"]:",
+          "    print(route(q), \"|\", q)"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's build the cascade. First, a router: one short model call that labels a question as chat, a simple lookup, or a complex one. If the reply is malformed, we default to simple, the safe middle. Which label will each of our three questions get?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Chat for the thanks, simple for the payload, complex for the two-step error question. A small model is a decent router; a fine-tuned classifier, as in Adaptive-RAG, would be cheaper and steadier. Watch the borderline cases, like \"what's new in firmware 4.2?\", which could be simple or complex: send those down the cheaper path first, and escalate if the evidence is weak."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. The cascade animates: the payload question flows through hybrid search, a reranker gauge reads high, and a grounded answer appears. The World Cup question's gauge stays below the threshold line, and an “escalate” label appears.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "escalate"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def adaptive_answer(q, threshold=0.3):",
+          "    kind = route(q)",
+          "    if kind == \"CHAT\": return llm(q)",
+          "    if kind == \"COMPLEX\": return self_ask(q)[0]",
+          "    ids = hybrid(q, k=10)",
+          "    scores = ce.predict([(q, by_id[i][\"text\"]) for i in ids])",
+          "    if scores.max() < threshold: return \"NOT IN SOURCES (escalate)\"",
+          "    return grounded(q, rerank(q, ids))",
+          "print(adaptive_answer(\"What is the X2's payload?\"))",
+          "print(adaptive_answer(\"Who won the 1998 World Cup?\"))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now the whole cascade. Chat goes straight to the model. Complex questions go to Episode ten's search loop. Simple ones get hybrid search, and then a quality gate: if the reranker's best score is below a threshold, we don't pretend; we escalate. What happens to a question about the nineteen ninety-eight World Cup?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The handbook has nothing on football, so the best reranker score stays low, and the system escalates instead of answering from weak evidence. The payload question passes the gate and gets a grounded answer: one hundred twenty kilograms, with its source. The threshold is the knob: set it too high, and answerable questions get escalated; too low, and the system answers from weak evidence."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. Retrieving the same way for every question wastes money on easy ones and shortchanges hard ones. Rarity, uncertainty, complexity and retrieval quality are the signals, and FLARE, Adaptive-RAG and Corrective RAG each turn one of them into a decision. And a practical system is a cascade with a quality gate and an honest escalation path, with thresholds tuned on your evaluation set."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Jiang, Z. et al. (2023). Active Retrieval Augmented Generation (FLARE). *EMNLP 2023*. [arXiv:2305.06983](https://arxiv.org/abs/2305.06983)",
+    "Jeong, S. et al. (2024). Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity. *NAACL 2024*. [arXiv:2403.14403](https://arxiv.org/abs/2403.14403)",
+    "Yan, S.-Q. et al. (2024). Corrective Retrieval Augmented Generation. Preprint. [arXiv:2401.15884](https://arxiv.org/abs/2401.15884)",
+    "Mallen, A. et al. (2023). When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories. *ACL 2023*. [arXiv:2212.10511](https://arxiv.org/abs/2212.10511)",
+    "Asai, A. et al. (2024). Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection. *ICLR 2024*. [arXiv:2310.11511](https://arxiv.org/abs/2310.11511)",
+    "Xiong, M. et al. (2024). Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs. *ICLR 2024*. [arXiv:2306.13063](https://arxiv.org/abs/2306.13063)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2305.06983",
+    "https://arxiv.org/abs/2403.14403",
+    "https://arxiv.org/abs/2401.15884",
+    "https://arxiv.org/abs/2212.10511",
+    "https://arxiv.org/abs/2310.11511",
+    "https://arxiv.org/abs/2306.13063"
+  ],
+  "related": [],
+  "practice": "label 30 Lumen questions by hand as chat, simple or complex, measure the router's agreement with you, then tune the reranker threshold on your gold set so that no answerable question is escalated and as many unanswerable ones as possible are.",
+  "short": "\"Why your chatbot searches the manual when you say thanks.\"",
+  "check_yourself": [
+    {
+      "q": "What signal does FLARE use to decide when to retrieve?",
+      "a": "Low-probability words in the model's draft of its next sentence; the draft becomes a query and the sentence is regenerated with retrieved evidence."
+    },
+    {
+      "q": "How does Adaptive-RAG choose a strategy?",
+      "a": "A small classifier predicts whether a question needs no retrieval, one retrieval or a multi-step strategy."
+    },
+    {
+      "q": "Why is the model's stated confidence a weak routing signal?",
+      "a": "Verbalized confidence tends to be overconfident; measurable signals such as retrieval scores and sufficiency checks are more reliable."
+    }
+  ],
+  "word_count": 906,
+  "word_count_handson": 225
+}

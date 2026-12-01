@@ -1,0 +1,419 @@
+{
+  "episode": 3,
+  "title": "Anatomy of a RAG System: Pipelines and Harnesses",
+  "module": 1,
+  "module_title": "Why retrieval",
+  "target": "7–8 min",
+  "goals": "name the offline and online stages of a RAG system, place Naive, Advanced and Modular RAG on that map, list the seven common failure points, and explain what the application, agent and evaluation harnesses each do.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Two teams at two desks, each building a chatbot. Team A ships on day 7; a calendar flips to day 30 and their dashboard fills with red ✗ marks. Team B spends the first days writing twenty test questions, ships on day 10, and their dashboard stays mostly teal ✓.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Two teams build the same document chatbot. The first ships in a week, and a month later nobody trusts it. The second spends its first days writing twenty test questions, ships a little later, and keeps improving. Which team was faster?"
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Today: the anatomy of a RAG system, and the part most tutorials skip."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 3”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 3"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "We've seen why retrieval matters and where the idea came from. Now let's take a working system apart: every station, how each one fails, and the three harnesses that hold it together."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Pipeline splits into two tracks. Top track, labeled “offline (indexing)”: Load → Parse → Chunk → Embed → Index. Bottom track, labeled “online (per question)”: Query → Retrieve → Assemble → Generate → Verify → Log. The notation card slides in at the side: q, C, R_k(q), c, y.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "offline (indexing)",
+        "online (per question)"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "A RAG system runs on two tracks. The offline track prepares the knowledge, ahead of time. Load the documents, parse them into clean text, cut them into chunks, turn each chunk into a vector, and store everything in an index, with metadata like dates and permissions."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "The online track runs for every question. The query arrives. Retrieval fetches the top k chunks from the corpus; we write that R k of q. Assembly orders and trims them into a context, c. The model generates an answer, y. A verification step checks the answer against the evidence and attaches citations. And everything is logged, so we can measure and debug later."
+        },
+        {
+          "id": "s03_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k05",
+          "type": "speech",
+          "text": "Here's our notation card for the series. Keep it in mind; we'll extend it when we get to evaluation."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "Three versions of the online track stack vertically. “Naive”: Retrieve → Generate. “Advanced”: a rewrite box before Retrieve, a rerank and a compress box after it. “Modular”: the boxes detach into swappable blocks with a router and a loop arrow. Chip: “Gao et al., 2023”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Naive",
+        "Advanced",
+        "Modular",
+        "Gao et al., 2023"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "The most cited survey of the field, by Yunfan Gao and colleagues, sorts RAG systems into three stages of maturity. Naive RAG is the simplest: index, retrieve, generate. Advanced RAG adds steps before retrieval, like rewriting the query, and after it, like reranking and compressing the results. Modular RAG breaks the pipeline into swappable modules, with routing between sources and loops that retrieve more than once.",
+          "emphasis": [
+            "Naive",
+            "Advanced",
+            "Modular"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "This series follows the same path: naive today, advanced in Modules two to four, modular and agentic in Module five."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Seven red cracks appear along both tracks, numbered 1 to 7, with short labels: “missing content”, “missed top-ranked”, “not in context”, “not extracted”, “wrong format”, “wrong specificity”, “incomplete”. Chip: “Barnett et al., 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "missing content",
+        "missed top-ranked",
+        "not in context",
+        "not extracted",
+        "wrong format",
+        "wrong specificity",
+        "incomplete",
+        "Barnett et al., 2024"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "And every station can fail. Scott Barnett and colleagues studied three real RAG deployments and catalogued seven failure points. One: the answer isn't in the documents at all. Two: it is, but retrieval ranked it too low. Three: it was retrieved, but cut when the context was assembled. Four: it reached the model, but the model didn't extract it. Five: the answer came out in the wrong format. Six: it was too vague, or too specific. Seven: it was incomplete."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Notice that only some of these are the model's fault. Most live in the pipeline around it."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "The model shrinks to a small engine block in the center. Around it, three frames assemble like scaffolding, labeled “application harness”, “agent harness” and “evaluation harness”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "application harness",
+        "agent harness",
+        "evaluation harness"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "That's why this series talks about harnesses. In software, a test harness is the frame that runs code under controlled conditions. Here the model is the engine, and the harnesses are everything around it that makes it useful, safe and measurable.",
+          "emphasis": [
+            "harnesses"
+          ]
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "The application harness is the code path from question to answer: retrieval calls, the prompt template, the citation format, guardrails, timeouts and logging.",
+          "emphasis": [
+            "application harness"
+          ]
+        },
+        {
+          "id": "s06_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k05",
+          "type": "speech",
+          "text": "The agent harness appears when the model decides its own next step: the loop, the tools it may call, its memory, and how its context is managed and trimmed. That's Module five.",
+          "emphasis": [
+            "agent harness"
+          ]
+        },
+        {
+          "id": "s06_k06",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k07",
+          "type": "speech",
+          "text": "And the evaluation harness is how you know any of it works: a set of test questions with known answers, metrics for each station, automated judges checked against humans, traces of every run, and gates that block a change that makes things worse. That's Module six.",
+          "emphasis": [
+            "evaluation harness"
+          ]
+        },
+        {
+          "id": "s06_k08",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "“On-screen: Five demo questions are not an evaluation.” A developer tweaks a prompt; three demo answers turn ✓ while, out of view, a hidden row of ten other questions flips from ✓ to ✗.",
+      "motifs": [],
+      "onscreen": [
+        "Five demo questions are not an evaluation."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "A common mistake is to tune the prompt until a few demo questions look good, and call it done. Every change helps some questions and hurts others, and without a fixed test set you can't see the ones it hurt. That's what happened to the first team. Start the evaluation harness on day one, even if it's tiny."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. The online track lights station by station as each line types: Retrieve, Assemble, Generate.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def rag(q, k=3):",
+          "    hits = retrieve(q, k)                 # Episode 1's toy retriever",
+          "    ctx = \"\\n\\n\".join(f\"[{i}] {by_id[i]['text']}\" for _, i in hits)",
+          "    prompt = (f\"Answer using only the sources below. Cite [id].\\n\\n\"",
+          "              f\"{ctx}\\n\\nQuestion: {q}\\nAnswer:\")",
+          "    return llm(prompt), [i for _, i in hits]",
+          "answer, used = rag(\"How long does EU shipping take?\")",
+          "print(answer); print(used)"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Let's build the naive pipeline in eight lines. Retrieve the top three documents with last episode's word-overlap retriever. Assemble them into a context, each labeled with its id in square brackets, so the model can cite it. Then a prompt that says: answer using only these sources, and cite them. The function returns the answer and the ids it used."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "We ask how long shipping to the EU takes. Which source should the answer cite?"
+        },
+        {
+          "id": "s08_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s08_k05",
+          "type": "speech",
+          "text": "The shipping FAQ: ten to fifteen business days, with its id in brackets. This function, `rag`, is our baseline. Every later episode improves one of its stations and measures the difference."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Three test questions appear as cards with their expected source ids; each lights ✓ or ✗ as it runs, and a small Scoreboard shows the hit rate.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "gold = [(\"How long does EU shipping take?\", \"shipping-faq\"),",
+          "        (\"What does E-217 mean on the X3?\", \"rover-x3-manual\"),",
+          "        (\"Is two-factor login required?\", \"it-onboarding\")]",
+          "hits = [g in rag(q)[1] for q, g in gold]",
+          "print(f\"retrieval hit rate: {sum(hits)}/{len(gold)}\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "And here is the smallest possible evaluation harness: three questions, each with the document that should be retrieved. For each one, we check whether the right document made it into the top three. How many of the three will our toy retriever find?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Probably all three, or two. The likely miss is the last one. The question says \"login\" and \"required\", while the handbook says \"authentication\" and \"mandatory\". Same meaning, different words, so word overlap struggles. That's a failure point you can now see, and a number you can now improve.",
+          "emphasis": [
+            "see"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's recap. A RAG system has an offline track that prepares the knowledge and an online track that answers each question, and failures can hide at every station. Naive, Advanced and Modular RAG describe increasing sophistication, and this series climbs that ladder. And three harnesses make it real: the application harness runs it, the agent harness lets the model act, and the evaluation harness tells you whether any change helped."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Gao, Y. et al. (2023). Retrieval-Augmented Generation for Large Language Models: A Survey. Preprint. [arXiv:2312.10997](https://arxiv.org/abs/2312.10997)",
+    "Barnett, S. et al. (2024). Seven Failure Points When Engineering a Retrieval Augmented Generation System. *CAIN 2024*. [arXiv:2401.05856](https://arxiv.org/abs/2401.05856)",
+    "Fan, W. et al. (2024). A Survey on RAG Meeting LLMs: Towards Retrieval-Augmented Large Language Models. *KDD 2024*. [arXiv:2405.06211](https://arxiv.org/abs/2405.06211)",
+    "Ram, O. et al. (2023). In-Context Retrieval-Augmented Language Models. *TACL*. [arXiv:2302.00083](https://arxiv.org/abs/2302.00083)",
+    "Wampler, D., Nielson, D. & Seddighi, A. (2026). Engineering the RAG Stack: A Comprehensive Review of the Architecture and Trust Frameworks for Retrieval-Augmented Generation Systems. Preprint. [arXiv:2601.05264](https://arxiv.org/abs/2601.05264)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2312.10997",
+    "https://arxiv.org/abs/2401.05856",
+    "https://arxiv.org/abs/2405.06211",
+    "https://arxiv.org/abs/2302.00083",
+    "https://arxiv.org/abs/2601.05264"
+  ],
+  "related": [],
+  "practice": "add five more questions to the notebook's gold list, including one whose answer is not in the handbook. Record the retrieval hit rate of the baseline `rag()` and keep the file: it is the first version of your evaluation set.",
+  "short": "\"Why the team that wrote tests first shipped the better chatbot.\"",
+  "check_yourself": [
+    {
+      "q": "Which stages belong to the offline track, and which to the online track?",
+      "a": "Offline: load, parse, chunk, embed, index. Online: query, retrieve, assemble, generate, verify, log."
+    },
+    {
+      "q": "What does Advanced RAG add to Naive RAG?",
+      "a": "Pre-retrieval steps such as query rewriting and post-retrieval steps such as reranking and compression."
+    },
+    {
+      "q": "What is the evaluation harness?",
+      "a": "The test questions with known answers, per-station metrics, automated judges checked against humans, traces and regression gates that tell you whether a change helped."
+    }
+  ],
+  "word_count": 865,
+  "word_count_handson": 197
+}

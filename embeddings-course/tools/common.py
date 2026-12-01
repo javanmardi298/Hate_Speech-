@@ -6,18 +6,53 @@ parser, timing estimate, captions, description and checks run anywhere.
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GUIDE = ROOT / "guide" / "embeddings-course-guide.md"
-EPISODES = ROOT / "episodes"
-CONFIG = ROOT / "config"
-OUT = ROOT / "out"
+
+# One channel, several series (bible 3.12). SERIES=emb keeps the original layout;
+# SERIES=lm or rag works in series/<code>/ and writes out/<code>/<code>-epNN.*
+SERIES = os.environ.get("SERIES", "emb").lower()
+SERIES_GUIDES = {"lm": "language-modeling-course-guide.md", "rag": "rag-course-guide.md"}
+if SERIES == "emb":
+    BASE = ROOT
+    GUIDE = ROOT / "guide" / "embeddings-course-guide.md"
+    OUT = ROOT / "out"
+else:
+    if SERIES not in SERIES_GUIDES:
+        raise SystemExit(f"unknown SERIES={SERIES!r} (emb, lm, rag)")
+    BASE = ROOT / "series" / SERIES
+    GUIDE = BASE / "guide" / SERIES_GUIDES[SERIES]
+    OUT = ROOT / "out" / SERIES
+EPISODES = BASE / "episodes"
+CONFIG = BASE / "config"
+NOTEBOOKS = BASE / "notebooks"
+REQUIREMENTS = BASE / "requirements.txt"
+BIBLE = ROOT / "bible" / "channel-production-bible.md"
+CODE = SERIES.upper()
 
 
 def ep_dir(n: int) -> Path:
     return EPISODES / f"ep{n:02d}"
+
+
+def out_name(n: int, suffix: str = "") -> str:
+    """Output file name: epNN.mp4 for EMB, <code>-epNN.mp4 for the other series (bible 3.10)."""
+    return f"ep{n:02d}{suffix}" if SERIES == "emb" else f"{SERIES}-ep{n:02d}{suffix}"
+
+
+def comp_id(n: int) -> str:
+    """Remotion composition id: Ep07 for EMB, LMEp07 / RAGEp07 for the other series."""
+    return f"Ep{n:02d}" if SERIES == "emb" else f"{CODE}Ep{n:02d}"
+
+
+def n_episodes() -> int:
+    p = CONFIG / "series.json"
+    if p.exists():
+        return len(json.loads(p.read_text(encoding="utf-8"))["episodes"])
+    return 32
 
 
 def load_json(path: Path):
@@ -60,8 +95,10 @@ def fmt_srt(sec: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-def episode_numbers(arg: str | None, available=range(1, 33)) -> list[int]:
+def episode_numbers(arg: str | None, available=None) -> list[int]:
     """Parse '1', '1-4', '1,3,7' or 'all'."""
+    if available is None:
+        available = range(1, n_episodes() + 1)
     if not arg or arg == "all":
         return list(available)
     out: list[int] = []

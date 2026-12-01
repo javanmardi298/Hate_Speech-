@@ -1,0 +1,144 @@
+{
+  "title": "Language Models, Explained",
+  "code": "lm",
+  "episodes": [
+    {
+      "episode": 1,
+      "title": "What Is a Language Model?",
+      "module": 1,
+      "module_title": "Prediction is the game"
+    },
+    {
+      "episode": 2,
+      "title": "Information Theory, Entropy and Perplexity",
+      "module": 1,
+      "module_title": "Prediction is the game"
+    },
+    {
+      "episode": 3,
+      "title": "N-gram Models, Smoothing and Infini-gram",
+      "module": 1,
+      "module_title": "Prediction is the game"
+    },
+    {
+      "episode": 4,
+      "title": "Tokenization for Language Models",
+      "module": 1,
+      "module_title": "Prediction is the game"
+    },
+    {
+      "episode": 5,
+      "title": "From Feedforward to Recurrent: Bengio, RNNs and LSTMs",
+      "module": 2,
+      "module_title": "Neural language models"
+    },
+    {
+      "episode": 6,
+      "title": "The Transformer Language Model, Layer by Layer",
+      "module": 2,
+      "module_title": "Neural language models"
+    },
+    {
+      "episode": 7,
+      "title": "The Modern Recipe: RoPE, RMSNorm, SwiGLU and GQA",
+      "module": 2,
+      "module_title": "Neural language models"
+    },
+    {
+      "episode": 8,
+      "title": "Training Large Models: Optimizers, Schedules and Stability",
+      "module": 3,
+      "module_title": "Training at scale"
+    },
+    {
+      "episode": 9,
+      "title": "Pretraining Data: Web Crawls, Filtering and Deduplication",
+      "module": 3,
+      "module_title": "Training at scale"
+    },
+    {
+      "episode": 10,
+      "title": "Scaling Laws: Kaplan, Chinchilla and Beyond",
+      "module": 3,
+      "module_title": "Training at scale"
+    },
+    {
+      "episode": 11,
+      "title": "In-Context Learning",
+      "module": 4,
+      "module_title": "What scale brings"
+    },
+    {
+      "episode": 12,
+      "title": "Emergent Abilities: Real or Mirage?",
+      "module": 4,
+      "module_title": "What scale brings"
+    },
+    {
+      "episode": 13,
+      "title": "What Language Models Know About Language",
+      "module": 4,
+      "module_title": "What scale brings"
+    },
+    {
+      "episode": 14,
+      "title": "Decoding: Greedy, Beam, Sampling and Min-p",
+      "module": 5,
+      "module_title": "Generation and efficiency"
+    },
+    {
+      "episode": 15,
+      "title": "Fast Inference: KV Cache, Quantization and Speculative Decoding",
+      "module": 5,
+      "module_title": "Generation and efficiency"
+    },
+    {
+      "episode": 16,
+      "title": "Long Context: Positions, Extrapolation and Memory",
+      "module": 5,
+      "module_title": "Generation and efficiency"
+    },
+    {
+      "episode": 17,
+      "title": "Beyond Dense Transformers: Mixture of Experts and State-Space Models",
+      "module": 5,
+      "module_title": "Generation and efficiency"
+    },
+    {
+      "episode": 18,
+      "title": "Instruction Tuning and RLHF",
+      "module": 6,
+      "module_title": "From predictor to assistant"
+    },
+    {
+      "episode": 19,
+      "title": "Reasoning Models and Test-Time Compute",
+      "module": 6,
+      "module_title": "From predictor to assistant"
+    },
+    {
+      "episode": 20,
+      "title": "Alignment and Safety: Red Teaming, Constitutional AI and Their Limits",
+      "module": 6,
+      "module_title": "From predictor to assistant"
+    },
+    {
+      "episode": 21,
+      "title": "Evaluating Language Models: Benchmarks and Contamination",
+      "module": 7,
+      "module_title": "Measuring and understanding LMs"
+    },
+    {
+      "episode": 22,
+      "title": "Memorization, Privacy and Copyright",
+      "module": 7,
+      "module_title": "Measuring and understanding LMs"
+    },
+    {
+      "episode": 23,
+      "title": "What the Surveys Say: Open Problems in Language Modeling",
+      "module": 7,
+      "module_title": "Measuring and understanding LMs"
+    }
+  ]
+}

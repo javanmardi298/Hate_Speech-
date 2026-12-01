@@ -1,0 +1,423 @@
+{
+  "episode": 1,
+  "title": "What Is a Language Model?",
+  "module": 1,
+  "module_title": "Prediction is the game",
+  "target": "7–8 min",
+  "goals": "define a language model as a probability distribution over sequences, use the chain rule to turn it into next-token prediction, describe Shannon's guessing game, and build a bigram model from counts and read a neural model's next-token distribution.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Black screen. Words type in one by one: “The capital of France is …”. A blank pulses. Then a second line: “The keys to the cabinet …”, with two candidate words hovering: “is” and “are”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "The capital of France is …",
+        "The keys to the cabinet …",
+        "is",
+        "are"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "The capital of France is..."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "You didn't need to think. \"Paris\" arrived on its own. Now: \"The keys to the cabinet...\" is? or are? You know it's \"are\", because the thing that's plural is the keys, not the cabinet."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k05",
+          "type": "speech",
+          "text": "You just did, twice, the one thing every language model does."
+        },
+        {
+          "id": "s01_k06",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 1”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 1"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Welcome to this series on language models. Over twenty-three episodes we'll go from a mathematician's guessing game in the nineteen-forties to the reasoning models of today. And we start with the definition everything else builds on."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Dice appears for the first time: a horizontal bar chart of next-word candidates for “The capital of France is”: “Paris” tall, “a”, “the”, “located”, “known” much shorter.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "The capital of France is",
+        "Paris",
+        "a",
+        "the",
+        "located",
+        "known"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Here's the central picture of this series. We call it the Dice. Give a model some text, and it returns a probability for every possible next word: \"Paris\" very likely, \"a\" or \"the\" less so, \"banana\" almost never. Every model we'll meet, from a table of counts to a reasoning model, is a way of shaping this distribution."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A 1940s typewriter page. Lines of generated text appear one under another, labeled “random letters”, “letter pairs”, “letter triples”, “word pairs”; each line looks more like English. Chip: “Shannon, 1948”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "random letters",
+        "letter pairs",
+        "letter triples",
+        "word pairs",
+        "Shannon, 1948"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "The idea is older than computers. In nineteen forty-eight, Claude Shannon, founding information theory, built approximations of English by hand. Random letters gave gibberish. Choosing each letter based on the previous one looked a little better. Using the previous two letters, better still. And choosing each word based on the previous word produced strings that almost read like English.",
+          "emphasis": [
+            "word"
+          ]
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "More context, better predictions. That's the whole field in one experiment."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A person guesses the next letter of a hidden sentence; each wrong guess adds a tick mark under the letter. Most letters need one guess; a few need many. A small gauge reads “about 1 bit per letter”. Chip: “Shannon, 1951”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "about 1 bit per letter",
+        "Shannon, 1951"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "In nineteen fifty-one, Shannon turned it into a game. He showed people a text one letter at a time and asked them to guess the next letter, counting how many guesses each one took. People are extraordinarily good at this, because they know the language and the world. From the guesses, Shannon estimated that printed English carries only about one bit of information per letter, far less than the nearly five bits you'd need to pick among twenty-six letters and a space at random."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Keep that number in mind. Next episode, we'll see that a language model's quality is measured in exactly these units."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A sentence “the cat sat” splits into a product of three factors: “P(the) × P(cat | the) × P(sat | the cat)”. Each factor lights up as the Token Tape's cursor moves one step. Evidence badge: established. Chip: “SLP3, Ch. 3”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "the cat sat",
+        "P(the) × P(cat | the) × P(sat | the cat)",
+        "SLP3, Ch. 3"
+      ],
+      "evidence": "established",
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Now the definition. A language model assigns a probability to any sequence of words. That sounds impossible: there are infinitely many sentences. But the chain rule of probability breaks the problem down. The probability of \"the cat sat\" equals the probability of \"the\", times the probability of \"cat\" given \"the\", times the probability of \"sat\" given \"the cat\"."
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "So a language model is, equivalently, a next-word predictor. If you can predict the next word given everything before it, you can score any sentence, and you can generate new ones, one word at a time."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "Three uses as three icons: “score” (two candidate transcriptions of speech, the more probable one glows), “generate” (words appear one by one, each drawn from the Dice), “compress” (a long text shrinks into a short code).",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "score",
+        "generate",
+        "compress"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "For decades, language models were mostly used to score: choosing between candidate outputs in speech recognition, translation or spelling correction, by asking which candidate sounds most like real language. Today we mostly use them to generate: sample a word from the Dice, add it to the text, and repeat. And, as Shannon understood, a good predictor is also a good compressor, which is next episode's surprise.",
+          "emphasis": [
+            "score",
+            "generate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A row of raw scores, labeled “logits”, passes through a box labeled “softmax”; out come positive bars that add up to one, feeding the Dice.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "logits",
+        "softmax"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "How does a model produce the Dice? The simplest way is counting: how often did \"cat\" follow \"the\" in a big pile of text? Neural models instead compute a score for every word in the vocabulary, called a logit, and a function called softmax turns those scores into probabilities: it makes every score positive and rescales them so they add up to one."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "From a table of counts to a model with hundreds of billions of parameters, the interface is the same: text in, a distribution over the next token out."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "“On-screen: A language model doesn't look up sentences.” A filing cabinet of stored sentences gets crossed out; the Dice remains.",
+      "motifs": [],
+      "onscreen": [
+        "A language model doesn't look up sentences."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A common mistake is to imagine a language model as a database that looks up stored sentences. It doesn't store a list of sentences to retrieve; it computes a distribution from learned parameters, and samples. Models can sometimes reproduce training text word for word, and Episode twenty-two measures how often. But that's a side effect, not the mechanism."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. A stream of Shakespeare's words flows past; pairs of neighboring words drop into labeled bins; the bin for “good” opens to show its most common followers.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "good"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "from collections import Counter, defaultdict",
+          "words = shakespeare.lower().split()",
+          "counts = defaultdict(Counter)",
+          "for a, b in zip(words, words[1:]):",
+          "    counts[a][b] += 1",
+          "def p_next(w, k=5):",
+          "    total = sum(counts[w].values())",
+          "    top = counts[w].most_common(k)",
+          "    return [(b, round(c / total, 3)) for b, c in top]",
+          "print(p_next(\"good\"))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's build the simplest language model there is, from the complete plays of Shakespeare, which are in the public domain. Split the text into words, and count every pair of neighboring words. The probability of a word given the previous one is its count divided by the total count of that previous word. That's a bigram model. What does Shakespeare most often write after \"good\"?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "Something like \"lord\", \"my\" or \"night\". \"Good my lord\" and \"good night\" are everywhere in the plays. Our five-line model has learned a little of Shakespeare's style, and nothing else."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. The fixed prompt “The capital of France is” enters GPT-2; a column of logits passes through softmax; the Dice shows the top five tokens.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "The capital of France is"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import torch",
+          "ids = tok(\"The capital of France is\", return_tensors=\"pt\").input_ids",
+          "with torch.no_grad():",
+          "    logits = gpt2(ids).logits[0, -1]",
+          "probs = torch.softmax(logits, dim=-1)",
+          "top = torch.topk(probs, 5)",
+          "print([(tok.decode(int(i)), round(float(p), 3)) for p, i in zip(*top)])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Now a neural language model: GPT-2 small, released by OpenAI in twenty nineteen, with a hundred and twenty-four million parameters. We give it our prompt, take its scores for the next token, apply softmax, and print the five most likely continuations. How sure is GPT-2 that the next word is Paris?"
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "Paris should be among the top candidates, but GPT-2 small spreads its bets across words like \"the\" and \"a\" as well. A small model from twenty nineteen is far less sure than you are. Over the coming episodes, we'll see what it takes to sharpen that Dice."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. A language model assigns probabilities to sequences, and by the chain rule that's the same as predicting the next token given all the previous ones. Shannon showed that more context gives better predictions, and that English carries only about one bit per letter for a good predictor. And every model, from counts to giant networks, has the same interface: text in, a distribution over the next token out, the Dice."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Shannon, C. E. (1948). A Mathematical Theory of Communication. *Bell System Technical Journal* 27(3). [doi.org/10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x)",
+    "Shannon, C. E. (1951). Prediction and Entropy of Printed English. *Bell System Technical Journal* 30(1). [doi.org/10.1002/j.1538-7305.1951.tb01366.x](https://doi.org/10.1002/j.1538-7305.1951.tb01366.x)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 3 \"N-gram Language Models\". [Book site](https://web.stanford.edu/~jurafsky/slp3/)",
+    "Radford, A. et al. (2019). Language Models are Unsupervised Multitask Learners (GPT-2). OpenAI technical report. [cdn.openai.com](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)",
+    "Zhao, W. X. et al. (2023–2026). A Survey of Large Language Models (Section 1, the four generations of language models). Preprint, v19. [arXiv:2303.18223](https://arxiv.org/abs/2303.18223)"
+  ],
+  "source_links": [
+    "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+    "https://doi.org/10.1002/j.1538-7305.1951.tb01366.x",
+    "https://web.stanford.edu/~jurafsky/slp3/",
+    "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+    "https://arxiv.org/abs/2303.18223"
+  ],
+  "related": [
+    "EMB 5 · Neural Language Models: Embeddings as Learned Parameters"
+  ],
+  "practice": "build bigram and trigram models from the Shakespeare corpus, generate 20 words from each by sampling, and compare how English-like they look; then play Shannon's game with a friend on five sentences and count the guesses.",
+  "short": "\"You just did what ChatGPT does, twice.\"",
+  "check_yourself": [
+    {
+      "q": "How does the chain rule turn sentence probability into next-word prediction?",
+      "a": "P(x₁…x_T) = P(x₁)·P(x₂|x₁)·…·P(x_T|x₁…x_{T−1}), so scoring a sentence only requires predicting each word given the previous ones."
+    },
+    {
+      "q": "What did Shannon's guessing game estimate?",
+      "a": "That printed English carries only about one bit of information per letter for a skilled predictor."
+    },
+    {
+      "q": "What does softmax do?",
+      "a": "It turns a vector of real-valued scores (logits) into positive probabilities that sum to one."
+    }
+  ],
+  "word_count": 892,
+  "word_count_handson": 193
+}

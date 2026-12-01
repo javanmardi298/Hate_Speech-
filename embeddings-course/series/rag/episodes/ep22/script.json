@@ -1,0 +1,394 @@
+{
+  "episode": 22,
+  "title": "LLM-as-a-Judge: RAGAS, ARES and Their Biases",
+  "module": 6,
+  "module_title": "The evaluation harness",
+  "target": "8–9 min",
+  "goals": "explain how a language model judges faithfulness, relevance and correctness, describe how RAGAS, ARES and RAGChecker work, name the main judge biases and how to reduce them, and validate a judge against human labels, including with prediction-powered inference.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "One answer card between two judge icons. Judge 1 holds up “9/10”, Judge 2 holds up “4/10”. Then a pairwise prompt with Answer A and Answer B; the judge picks A; the two answers swap places, and the judge picks the one now in first position.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "9/10",
+        "4/10"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Two automated judges grade the same answer: nine out of ten, and four out of ten. Then a single judge compares two answers, prefers the first one, and when we swap their order, it prefers the first one again."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Automated judges make large-scale evaluation possible. But who judges the judges?"
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 22”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 22"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode we built the test questions. Today: grading the answers at scale with language models as judges, the frameworks built around them, and how to know whether to trust them."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "A stack of a thousand answers next to a single human reviewer and a clock; then a judge model processes the stack quickly. A bar shows “agreement with humans: over 80%”, next to a bar for “human vs human” of similar height. Chip: “Zheng et al., 2023”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "agreement with humans: over 80%",
+        "human vs human",
+        "Zheng et al., 2023"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Why use a model as a judge? Human grading is slow and expensive, and string metrics like exact match fail on free-form answers that say the right thing in different words. Lianmin Zheng and colleagues studied strong models as judges of chatbot answers, and found that GPT-4's judgments agreed with human preferences over eighty percent of the time, about as often as humans agreed with each other."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "They also documented the judges' biases. Position bias: preferring an answer because of where it appears. Verbosity bias: preferring longer answers. And self-enhancement: preferring answers that sound like the judge's own. Later work by Arjun Panickssery and colleagues found that models can recognize their own outputs, and that this self-recognition correlates with rating them higher.",
+          "emphasis": [
+            "Position bias",
+            "Verbosity bias",
+            "self-enhancement"
+          ]
+        },
+        {
+          "id": "s03_k04",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k05",
+          "type": "speech",
+          "text": "Simple mitigations help: judge both orders, ask for a short justification before the verdict, give a rubric with examples, and grade against a reference answer whenever one exists. And agreement varies by task, so a judge validated on chat answers isn't automatically validated on your RAG answers."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "An answer splits into short claim chips; each chip is checked against the context and gets ✓ or ✗; the faithfulness gauge shows the share of ✓. Next, the answer generates a few questions back; their vectors are compared with the original question's vector, labeled “answer relevance”. Chip: “Es et al., 2024 (RAGAS)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "answer relevance",
+        "Es et al., 2024 (RAGAS)"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "RAG-specific frameworks build on judges in structured ways. RAGAS, from Shahul Es and colleagues, proposed reference-free metrics. Faithfulness: a model breaks the answer into individual statements, then checks each statement against the retrieved context, and the score is the share that's supported. Answer relevance: a model writes questions that the answer would answer, and their embeddings are compared with the original question; an answer that drifts off topic generates different questions. Later versions added context precision and recall, which use reference answers.",
+          "emphasis": [
+            "Faithfulness",
+            "Answer relevance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A pipeline: synthetic questions and answers are generated; small judge models are fine-tuned on them; the judges label a large set; a small human-labeled set enters a box labeled “PPI”, and a confidence interval appears around the final score. Chip: “Saad-Falcon et al., 2024 (ARES); Angelopoulos et al., 2023”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "PPI",
+        "Saad-Falcon et al., 2024 (ARES); Angelopoulos et al., 2023"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "ARES, from Jon Saad-Falcon and colleagues, takes a different route. It generates synthetic training data, fine-tunes small, cheap judge models for context relevance, faithfulness and answer relevance, and then corrects their scores with a small set of human labels, using a statistical method called prediction-powered inference."
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "The idea of prediction-powered inference, from Anastasios Angelopoulos and colleagues, is simple. The judge labels thousands of examples, but it's biased. On the few hundred examples that humans also labeled, you can measure that bias, and subtract it from the large-sample estimate. The result is a confidence interval that's statistically valid, and much narrower than what the human labels alone could give. That makes the approach attractive when you need many evaluations over time, such as nightly runs, at low cost."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Claims from an answer and claims from a reference answer are matched in a grid; the grid's cells feed several diagnostic gauges: “claim recall”, “context precision”, “context utilization”, “noise sensitivity”, “hallucination”. Chip: “Ru et al., 2024 (RAGChecker)”.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "claim recall",
+        "context precision",
+        "context utilization",
+        "noise sensitivity",
+        "hallucination",
+        "Ru et al., 2024 (RAGChecker)"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "RAGChecker, from Dongyu Ru and colleagues, goes to the level of individual claims, comparing claims in the answer, in the reference answer and in the retrieved context. That yields a diagnosis rather than a grade: did the retriever miss needed claims? Did the generator ignore them, get misled by noise, or invent new ones? In their meta-evaluation, these fine-grained metrics correlated better with human judgments than the other metrics they compared. Diagnoses like these tell you which station to fix, which is the point of this whole module."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A validation loop: a sample of 200 answers is labeled by two humans; agreement between them is measured (kappa); the judge labels the same sample; its agreement with the humans is measured; a different model family is chosen for the judge than for the generator; a version tag is attached to the judge prompt. Evidence badge: debated. Chip: “Shankar et al., 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Shankar et al., 2024"
+      ],
+      "evidence": "debated",
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "So, can you trust a judge? It depends, and for RAG specifically, how far judges can replace human evaluation is still debated. What's not debated is the procedure. Label a sample of a few hundred answers by humans, ideally two people, and check that they agree with each other. Measure the judge's agreement with them. Use a different model family for judging than for generating, to reduce self-preference. Fix the judge's model version and prompt, and re-validate whenever either changes. A judge whose agreement with people is barely better than chance is measuring something else."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "And expect your criteria to evolve. Shreya Shankar and colleagues observed \"criteria drift\": people refine what they consider a good answer after seeing real outputs. Plan to update your rubric as you learn."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: An unvalidated judge is an opinion.” A generator and a judge with identical icons nod at each other, with no human in the loop.",
+      "motifs": [
+        "Loop"
+      ],
+      "onscreen": [
+        "An unvalidated judge is an opinion."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to use the same model as both generator and judge, never check it against people, and report its scores as if they were ground truth. That number is an opinion, from an interested party."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. An answer splits into statement chips; each is checked against the context; a faithfulness gauge fills.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def faithfulness(answer, context):",
+          "    out = llm(\"One short factual statement per line:\\n\" + answer)",
+          "    claims = [c for c in out.splitlines() if c.strip()]",
+          "    ok = [supports(context, c) for c in claims]  # Episode 13's checker",
+          "    return sum(ok) / max(len(claims), 1), list(zip(claims, ok))",
+          "q = \"How long is the warranty on batteries?\"",
+          "ids = rerank(q, hybrid(q, k=10))",
+          "ctx = \"\\n\".join(by_id[i][\"text\"] for i in ids)",
+          "score, detail = faithfulness(grounded(q, ids), ctx)",
+          "print(round(score, 2)); print(detail)"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's build a RAGAS-style faithfulness metric. The model splits an answer into short statements; Episode thirteen's checker tests each one against the retrieved context; and the score is the share supported. We run it on a grounded answer about the battery warranty. What faithfulness score should a well-grounded answer get?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "One, or close to it: every statement, such as \"batteries are covered for twelve months\", is supported by the warranty policy. If the answer added a claim the policy doesn't make, the detail list shows exactly which statement failed. This is also the metric to watch in monitoring: a drop in sampled faithfulness is often the first sign that retrieval or the prompt has changed."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A good answer and a weak answer enter a pairwise judge twice, in both orders; two verdicts appear, and a consistency light turns teal or amber.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def judge_pair(q, a1, a2):",
+          "    v = llm(f\"Question: {q}\\nAnswer 1: {a1}\\nAnswer 2: {a2}\\n\"",
+          "            \"Which answer is better? Reply 1 or 2.\").strip()",
+          "    return v[:1]",
+          "good = \"Batteries are covered for 12 months [warranty].\"",
+          "weak = \"Batteries have a warranty; see the handbook for details.\"",
+          "print(\"good first: \", judge_pair(q, good, weak))",
+          "print(\"good second:\", judge_pair(q, weak, good))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now a bias test. A pairwise judge compares a precise answer with a vague one, twice, with the order swapped. A consistent judge says \"one\" the first time and \"two\" the second. Will our judge be consistent?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "On a pair this clear, it usually is. On closer pairs, small models often favor whichever answer comes first. The standard fix is exactly what we did here: judge both orders, and count only consistent wins."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. Language-model judges can approximate human judgments at scale, but they have position, verbosity and self-preference biases. RAGAS breaks answers into checkable claims, ARES trains cheap judges and corrects them with a few human labels through prediction-powered inference, and RAGChecker diagnoses failures claim by claim. And any judge must be validated against human labels, versioned, and re-checked, because its scores are only as good as that validation."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Zheng, L. et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. *NeurIPS 2023 Datasets and Benchmarks*. [arXiv:2306.05685](https://arxiv.org/abs/2306.05685)",
+    "Wang, P. et al. (2024). Large Language Models are not Fair Evaluators. *ACL 2024*. [arXiv:2305.17926](https://arxiv.org/abs/2305.17926)",
+    "Panickssery, A., Bowman, S. R. & Feng, S. (2024). LLM Evaluators Recognize and Favor Their Own Generations. *NeurIPS 2024*. [arXiv:2404.13076](https://arxiv.org/abs/2404.13076)",
+    "Es, S. et al. (2024). RAGAS: Automated Evaluation of Retrieval Augmented Generation. *EACL 2024 System Demonstrations*. [arXiv:2309.15217](https://arxiv.org/abs/2309.15217)",
+    "Saad-Falcon, J. et al. (2024). ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems. *NAACL 2024*. [arXiv:2311.09476](https://arxiv.org/abs/2311.09476)",
+    "Angelopoulos, A. N. et al. (2023). Prediction-Powered Inference. *Science* 382. [arXiv:2301.09633](https://arxiv.org/abs/2301.09633)",
+    "Ru, D. et al. (2024). RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation. *NeurIPS 2024 Datasets and Benchmarks*. [arXiv:2408.08067](https://arxiv.org/abs/2408.08067)",
+    "Shankar, S. et al. (2024). Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences. *UIST 2024*. [arXiv:2404.12272](https://arxiv.org/abs/2404.12272)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2306.05685",
+    "https://arxiv.org/abs/2305.17926",
+    "https://arxiv.org/abs/2404.13076",
+    "https://arxiv.org/abs/2309.15217",
+    "https://arxiv.org/abs/2311.09476",
+    "https://arxiv.org/abs/2301.09633",
+    "https://arxiv.org/abs/2408.08067",
+    "https://arxiv.org/abs/2404.12272"
+  ],
+  "related": [],
+  "practice": "label 50 answers from your system yourself (faithful or not), run the `faithfulness` metric on them, and compute its accuracy and Cohen's kappa against your labels; then switch the judge to a different model family and compare.",
+  "short": "\"Swap two answers, and the AI judge changes its mind.\"",
+  "check_yourself": [
+    {
+      "q": "Name three biases of LLM judges.",
+      "a": "Position bias, verbosity bias and self-preference (self-enhancement)."
+    },
+    {
+      "q": "How does RAGAS compute faithfulness?",
+      "a": "It splits the answer into statements and checks each against the retrieved context; the score is the share of supported statements."
+    },
+    {
+      "q": "What does prediction-powered inference add to judge-based evaluation?",
+      "a": "It uses a small human-labeled set to estimate and remove the judge's bias, giving valid and narrower confidence intervals."
+    }
+  ],
+  "word_count": 969,
+  "word_count_handson": 188
+}

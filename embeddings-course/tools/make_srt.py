@@ -16,7 +16,7 @@ import argparse
 import re
 import sys
 
-from common import OUT, ep_dir, episode_numbers, fmt_srt, load_json
+from common import OUT, ep_dir, episode_numbers, fmt_srt, load_json, out_name
 
 MAX_LINE = 42
 MAX_LINES = 2
@@ -93,14 +93,14 @@ def main(argv=None) -> int:
     ap.add_argument("--allow-estimate", action="store_true",
                     help="write captions from an estimated timing (animatic only)")
     args = ap.parse_args(argv)
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     for n in episode_numbers(args.episodes):
         timing = load_json(ep_dir(n) / "timing.json")
         if timing.get("estimated") and not args.allow_estimate:
             print(f"ep{n:02d}: timing.json is an estimate; run tts.py first "
                   "(or pass --allow-estimate for an animatic)", file=sys.stderr)
             return 1
-        path = OUT / f"ep{n:02d}.srt"
+        path = OUT / out_name(n, ".srt")
         path.write_text(build_srt(timing), encoding="utf-8")
         print(f"wrote {path.relative_to(OUT.parent)}")
     return 0

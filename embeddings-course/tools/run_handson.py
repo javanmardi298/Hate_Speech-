@@ -32,9 +32,9 @@ import time
 import traceback
 from importlib import metadata
 
-from common import ROOT, ep_dir, episode_numbers, load_json, save_json
+from common import CONFIG, NOTEBOOKS, REQUIREMENTS, ROOT, ep_dir, episode_numbers, load_json, save_json
 
-SETUP_DIR = ROOT / "notebooks" / "setup"
+SETUP_DIR = NOTEBOOKS / "setup"
 MAX_LINES, MAX_CHARS = 6, 72
 # progress and trainer logs are not program output
 NOISE = re.compile(r"^\{'(loss|train_|eval_|epoch|grad_norm|learning_rate)|^\s*$|^\[setup\]|^\[[-=> ]*\]\s+[\d.]+%")
@@ -62,7 +62,7 @@ def device() -> str:
 
 
 def requirements_sha() -> str:
-    p = ROOT / "requirements.txt"
+    p = REQUIREMENTS
     return hashlib.sha256(p.read_bytes()).hexdigest()[:12] if p.exists() else ""
 
 
@@ -138,7 +138,7 @@ def main(argv=None) -> int:
     sys.path.insert(0, str(SETUP_DIR))
     import helpers  # noqa
     os.chdir(helpers.WORK)
-    series = load_json(ROOT / "config" / "series.json")
+    series = load_json(CONFIG / "series.json")
     module_of = {e["episode"]: e["module"] for e in series["episodes"]}
     namespaces: dict[int, dict] = {}
     rc = 0

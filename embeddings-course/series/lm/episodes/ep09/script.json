@@ -1,0 +1,412 @@
+{
+  "episode": 9,
+  "title": "Pretraining Data: Web Crawls, Filtering and Deduplication",
+  "module": 3,
+  "module_title": "Training at scale",
+  "target": "7–8 min",
+  "goals": "describe the pipeline from a web crawl to training tokens, explain heuristic and model-based quality filtering, explain why and how near-duplicates are removed, summarize what data-constrained scaling says about repeating data, and discuss consent and synthetic data as open problems.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A torrent of raw web pages pours in: cookie banners, navigation menus, keyword spam, duplicated boilerplate, and, here and there, a clean article. A funnel narrows the torrent; at the bottom, a thin, clear stream labeled “training tokens”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "training tokens"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "The web is enormous, and most of it is not good training text. Navigation menus, cookie banners, spam, the same template copied a million times."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Today's open datasets start from petabytes of crawled pages and keep only a fraction. What you keep, and what you throw away, shapes the model as much as its architecture does."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 9”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 9"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode we trained models stably. Today: what we train them on. The data pipeline, step by step, and the open questions about where data comes from.",
+          "emphasis": [
+            "on"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The funnel expands into labeled stages: “crawl snapshots” → “extract text” → “keep the target language” → “heuristic filters” → “quality classifier” → “deduplicate” → “remove benchmark leaks”. Beside it, a card: “96 snapshots → 15 trillion tokens”. Evidence badge: established. Chip: “Penedo et al., 2024 (FineWeb)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "crawl snapshots",
+        "extract text",
+        "keep the target language",
+        "heuristic filters",
+        "quality classifier",
+        "deduplicate",
+        "remove benchmark leaks",
+        "96 snapshots → 15 trillion tokens",
+        "Penedo et al., 2024 (FineWeb)"
+      ],
+      "evidence": "established",
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Most open datasets start from Common Crawl, a public archive of the web collected every few months since two thousand seven. The FineWeb project, from Guilherme Penedo and colleagues at Hugging Face, documented a full pipeline over ninety-six crawl snapshots, ending with about fifteen trillion tokens."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "First, extract the main text from raw HTML, dropping menus and boilerplate. Keep documents in the target language. Then apply heuristic filters: rules about length, repetition and odd characters. Then deduplicate. And crucially, they tested every step by training small models on the result and checking benchmark scores, instead of trusting intuition."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A row of rule cards from the Gopher paper: “50–100,000 words”, “mean word length 3–10”, “few symbols like # or …”, “80% of words contain letters”. Documents pass or bounce off. Chip: “Rae et al., 2021”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "50–100,000 words",
+        "mean word length 3–10",
+        "few symbols like # or …",
+        "80% of words contain letters",
+        "Rae et al., 2021"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Heuristic filters are simple rules that catch obvious junk. DeepMind's Gopher project published a well-known set: documents should have between fifty and a hundred thousand words, an average word length between three and ten characters, few symbols like hash marks or ellipses, and most words containing at least one letter. Rules like these remove keyword lists, tables of numbers and broken pages cheaply."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A small classifier icon labeled “educational?” scores documents from 0 to 5; only high scorers flow on. Two bar charts show benchmark gains for “FineWeb-Edu” and “DCLM-Baseline” over unfiltered data. Evidence badge: strong evidence. Chip: “Penedo et al., 2024; Li et al., 2024 (DCLM)”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "educational?",
+        "FineWeb-Edu",
+        "DCLM-Baseline",
+        "Penedo et al., 2024; Li et al., 2024 (DCLM)"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Rules can't judge quality, so the most effective recent step is model-based filtering. For FineWeb-Edu, a large model rated a sample of pages for educational value, and those ratings trained a small, fast classifier that scored every page. Keeping only high-scoring pages gave models that did markedly better on knowledge and reasoning benchmarks.",
+          "emphasis": [
+            "model-based"
+          ]
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "DataComp-LM, from Jeffrey Li and colleagues, turned data curation into a controlled competition: a fixed model and training recipe, with only the data allowed to vary. A simple quality classifier was among the most effective tools, and their filtered baseline trained a seven-billion-parameter model that reached about sixty-four percent on the MMLU benchmark with two point six trillion tokens. Two independent efforts, one conclusion: a learned notion of quality beats raw volume."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Two near-identical pages, differing only in a header and footer, collide; their overlapping word sequences light up; one is removed. A meter labeled “memorized text emitted” drops sharply. Chip: “Lee et al., 2022”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "memorized text emitted",
+        "Lee et al., 2022"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Then deduplication. The web is full of near-copies: syndicated news, templates, mirrored sites. Katherine Lee and colleagues found that common datasets contained many near-duplicate documents and long repeated passages, and that removing them made training more efficient and cut how often models emitted memorized training text by about ten times. Exact duplicates are easy to find with hashes; near-duplicates are found with MinHash, which compares fingerprints of overlapping word sequences, as we'll do in code."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A data meter that runs low, then loops back to the start of the same data: “epoch 1, 2, 3, 4”; a value curve stays nearly flat through four repeats, then bends down. Chip: “Muennighoff et al., 2023”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "epoch 1, 2, 3, 4",
+        "Muennighoff et al., 2023"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "What if you run out of unique data? Niklas Muennighoff and colleagues studied training on repeated data. Repeating the same data for up to about four epochs was almost as good as having fresh data; beyond that, each extra repeat was worth less and less. That matters, because high-quality text is finite."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A grid of website icons; over a year, many of the most important ones raise a “no AI crawlers” sign. Then a loop of a model training on its own outputs; with each generation, the tails of a distribution curve shrink. Evidence badge: debated. Chip: “Longpre et al., 2024; Shumailov et al., 2024”.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "no AI crawlers",
+        "Longpre et al., 2024; Shumailov et al., 2024"
+      ],
+      "evidence": "debated",
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "And the sources themselves are changing. Shayne Longpre and colleagues audited the websites behind popular datasets and found that within about a year, a substantial share of the most important sources had restricted AI crawlers through their robots files or terms of service. Consent and licensing for training data are now active legal and ethical questions."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "Synthetic data, text written by models, is one response. But Ilia Shumailov and colleagues showed that training models recursively on their own outputs, generation after generation, makes them lose the rare tails of the original distribution, which they called model collapse. Mixing in real data mitigates it. How far synthetic data can substitute for human text is still debated."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "“On-screen: More data isn't always better data.” Two stacks of tokens: a tall, cloudy one and a shorter, clear one; the model trained on the clear one scores higher.",
+      "motifs": [],
+      "onscreen": [
+        "More data isn't always better data."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "A common mistake is to treat data as a quantity to maximize. Within a fixed compute budget, cleaner, deduplicated, well-filtered data often beats more data. And every pipeline needs one more step we'll return to in Episode twenty-one: removing copies of evaluation benchmarks, so test scores mean something."
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Five sample documents (“article”, “article copy”, “recipe”, “keyword spam”, “menu”) pass through the Gopher rules; each gets ✓ or ✗.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "article",
+        "article copy",
+        "recipe",
+        "keyword spam",
+        "menu"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def gopher_ok(text):",
+          "    words = text.split()",
+          "    if not 50 <= len(words) <= 100_000: return False",
+          "    mean_len = sum(map(len, words)) / len(words)",
+          "    if not 3 <= mean_len <= 10: return False",
+          "    if text.count(\"#\") / len(words) > 0.1: return False",
+          "    alpha = sum(any(c.isalpha() for c in w) for w in words) / len(words)",
+          "    return alpha >= 0.8",
+          "print([gopher_ok(d) for d in web_samples])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Let's implement a few of Gopher's rules: length, average word length, too many hash symbols, and the share of words containing letters. We run them on five sample pages from the notebook: a news article, a copy of it with a different header, a recipe, a page of keyword spam, and a navigation menu. Which pages pass?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The article, its copy and the recipe should pass. The navigation menu is too short, and the keyword spam fails on its hash tags or symbols. Notice that the copy passes: quality rules can't catch duplicates. That needs a different tool."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Each page becomes a set of five-word shingles, then 64 fingerprint numbers; the article and its copy share most fingerprints, the recipe shares almost none.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import hashlib",
+          "def shingles(t, n=5):",
+          "    w = t.lower().split()",
+          "    return {\" \".join(w[i:i + n]) for i in range(len(w) - n + 1)}",
+          "def minhash(t, k=64):",
+          "    return [min(int(hashlib.md5(f\"{i}{x}\".encode()).hexdigest(), 16)",
+          "                for x in shingles(t)) for i in range(k)]",
+          "def similarity(a, b): return sum(x == y for x, y in zip(a, b)) / len(a)",
+          "a, b, c = (minhash(x) for x in web_samples[:3])",
+          "print(round(similarity(a, b), 2), round(similarity(a, c), 2))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Now near-duplicate detection with MinHash. Each page becomes a set of overlapping five-word sequences, called shingles. For each of sixty-four different hash functions, we keep the smallest hash value over all the shingles. The share of matching minimums estimates how much two pages overlap. How similar will the article and its copy be, compared with the recipe?"
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s11_k03",
+          "type": "speech",
+          "text": "The article and its copy match on most of their sixty-four fingerprints, well above any sensible threshold; the recipe matches on almost none. At web scale, these fingerprints are grouped with a technique called locality-sensitive hashing, so you never compare every pair of pages."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's recap. Pretraining data flows from web crawls through text extraction, language filtering, heuristic rules and deduplication, with each step tested by training small models. Model-based quality classifiers, as in FineWeb-Edu and DCLM, beat raw volume, and deduplication improves efficiency and reduces memorization. And repeating data is fine up to a few epochs, while consent, licensing and synthetic data remain open problems."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Penedo, G. et al. (2024). The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale. *NeurIPS 2024 Datasets and Benchmarks*. [arXiv:2406.17557](https://arxiv.org/abs/2406.17557)",
+    "Li, J. et al. (2024). DataComp-LM: In Search of the Next Generation of Training Sets for Language Models. *NeurIPS 2024 Datasets and Benchmarks*. [arXiv:2406.11794](https://arxiv.org/abs/2406.11794)",
+    "Rae, J. W. et al. (2021). Scaling Language Models: Methods, Analysis & Insights from Training Gopher (quality filters in the appendix). Preprint. [arXiv:2112.11446](https://arxiv.org/abs/2112.11446)",
+    "Lee, K. et al. (2022). Deduplicating Training Data Makes Language Models Better. *ACL 2022*. [arXiv:2107.06499](https://arxiv.org/abs/2107.06499)",
+    "Broder, A. Z. (1997). On the Resemblance and Containment of Documents (MinHash). *Compression and Complexity of Sequences 1997*. [doi.org/10.1109/SEQUEN.1997.666900](https://doi.org/10.1109/SEQUEN.1997.666900)",
+    "Muennighoff, N. et al. (2023). Scaling Data-Constrained Language Models. *NeurIPS 2023*. [arXiv:2305.16264](https://arxiv.org/abs/2305.16264)",
+    "Longpre, S. et al. (2024). Consent in Crisis: The Rapid Decline of the AI Data Commons. *NeurIPS 2024 Datasets and Benchmarks*. [arXiv:2407.14933](https://arxiv.org/abs/2407.14933)",
+    "Shumailov, I. et al. (2024). AI Models Collapse When Trained on Recursively Generated Data. *Nature* 631. [doi.org/10.1038/s41586-024-07566-y](https://doi.org/10.1038/s41586-024-07566-y)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2406.17557",
+    "https://arxiv.org/abs/2406.11794",
+    "https://arxiv.org/abs/2112.11446",
+    "https://arxiv.org/abs/2107.06499",
+    "https://doi.org/10.1109/SEQUEN.1997.666900",
+    "https://arxiv.org/abs/2305.16264",
+    "https://arxiv.org/abs/2407.14933",
+    "https://doi.org/10.1038/s41586-024-07566-y"
+  ],
+  "related": [],
+  "practice": "download one small slice of a public web dataset, apply the Gopher rules and MinHash deduplication, and report what fraction of documents each step removes; read twenty removed documents and judge whether the filter was right.",
+  "short": "\"What AI companies throw away from the internet.\"",
+  "check_yourself": [
+    {
+      "q": "What did FineWeb-Edu and DCLM show about data quality?",
+      "a": "Filtering web data with a learned quality classifier gave markedly better downstream results than simply using more unfiltered data."
+    },
+    {
+      "q": "Why deduplicate pretraining data?",
+      "a": "Near-duplicates waste compute and increase memorization; deduplication made training more efficient and cut emitted memorized text about tenfold."
+    },
+    {
+      "q": "How many times can data be repeated before its value drops sharply?",
+      "a": "About four epochs were almost as good as fresh data; beyond that, returns diminish quickly."
+    }
+  ],
+  "word_count": 920,
+  "word_count_handson": 199
+}
