@@ -13,6 +13,16 @@
       "date": "2026-12-01",
       "prompt_chars": 135,
       "reply": "The warranty on batteries for Lumen robots is 12 months."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1065,
+      "reply": "**YES**\n\nThe claim is fully supported by the passage. The passage explicitly states: \"Batteries are covered for 12 months.\" Therefore, the claim that \"The warranty on batteries for Lumen robots is 12 months\" is fully supported."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 211,
+      "reply": "**Answer 1** is better.\n\n**Reasoning:**  \nAnswer 1 provides a clear, specific, and direct answer: \"Batteries are covered for 12 months [warranty].\" This is concise, factual, and directly answers the question without requiring additional information (like a handbook).  \n\nAnswer 2 is more general and suggests consulting the handbook for details, which may not be helpful if the user doesn't have acce"
     }
   ]
 }
