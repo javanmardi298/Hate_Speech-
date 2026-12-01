@@ -15,8 +15,8 @@ const S01 = custom((f, at) => (
     <div style={{ position: "absolute", left: 160, top: 320, width: 820, padding: "20px 26px", borderRadius: 18, border: `3px solid ${C.panelBorder}`, background: C.panel, opacity: fade(f, at("helpfully"), 12) }}>
       {["Level 1", "Level 2", "Level 3", "Level 4"].map((l) => <div key={l} style={{ display: "flex", gap: 20, fontSize: 30, color: C.text, marginBottom: 10 }}>{l}<span style={{ flex: 1, height: 26, marginTop: 6, borderRadius: 6, background: C.muted, filter: "blur(4px)" }} /></div>)}
     </div>
-    <div style={{ position: "absolute", left: 1150, top: 260, transform: "scale(0.55)", transformOrigin: "0 0" }}><Library cards={Array.from({ length: 12 }, (_, i) => `doc ${i + 1}`)} at={0} perShelf={4} /></div>
-    <div style={{ position: "absolute", left: 1350, top: 640, width: 300, padding: "16px 0", textAlign: "center", borderRadius: 12, border: `4px solid ${C.negative}`, background: `${C.negative}22`, fontSize: 30, color: C.text, boxShadow: `0 0 ${30 + 20 * Math.sin(f / 5)}px ${C.negative}`, opacity: fade(f, at("only HR"), 10) }}>salary-bands · hr-only</div>
+    <div style={{ position: "absolute", left: 1080, top: 260, transform: "scale(0.45)", transformOrigin: "0 0" }}><Library cards={Array.from({ length: 12 }, (_, i) => `doc ${i + 1}`)} at={0} perShelf={4} /></div>
+    <div style={{ position: "absolute", left: 1240, top: 640, width: 300, padding: "16px 0", textAlign: "center", borderRadius: 12, border: `4px solid ${C.negative}`, background: `${C.negative}22`, fontSize: 30, color: C.text, boxShadow: `0 0 ${30 + 20 * Math.sin(f / 5)}px ${C.negative}`, opacity: fade(f, at("only HR"), 10) }}>salary-bands · hr-only</div>
     <div style={{ position: "absolute", left: 160, top: 820, fontSize: 36, color: C.secondary, opacity: fade(f, at("nobody told it"), 12) }}>nobody told the retriever who was asking</div>
   </div>
 ));
@@ -59,7 +59,7 @@ const S05 = custom((f, at) => {
   const g = at("only ever searches");
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
-      <Gate rule="allowed for this user?" at={0} top={160} items={[{ label: "travel-policy-2026", at: g }, { label: "salary-bands · hr-only", at: g + 10, blocked: "hr-only" }, { label: "warranty", at: g + 20 }, { label: "it-onboarding", at: g + 30 }]} />
+      <Gate rule="allowed for this user?" at={0} top={160} items={[{ label: "travel-policy-2026", at: g }, { label: "salary-bands", at: g + 10, blocked: "hr-only" }, { label: "warranty", at: g + 20 }, { label: "it-onboarding", at: g + 30 }]} />
       <div style={{ position: "absolute", left: 160, top: 860, padding: "14px 22px", borderRadius: 16, border: `2px solid ${C.panelBorder}`, background: C.panel, fontSize: 30, color: C.muted, opacity: fade(f, at("tempting shortcut"), 12) }}>
         “Please don't reveal HR documents”
         <div style={{ position: "absolute", left: 10, right: 10, top: "50%", height: 5, background: C.negative, transform: `scaleX(${progress(f, at("doesn't work"), 10)})`, transformOrigin: "0 50%" }} />

@@ -1,0 +1,362 @@
+{
+  "episode": 6,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1006,
+  "total_sec": 506.267,
+  "speech_sec": 438.941,
+  "words": 860,
+  "wpm": 117.6,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 27.264,
+      "lead_in": 1.173
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 27.264,
+      "end": 44.318,
+      "lead_in": 1.006
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 46.818,
+      "end": 97.603,
+      "lead_in": 1.465
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 97.603,
+      "end": 142.146,
+      "lead_in": 1.0
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 144.646,
+      "end": 214.743,
+      "lead_in": 1.259
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 214.743,
+      "end": 254.81,
+      "lead_in": 1.154
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 254.81,
+      "end": 336.347,
+      "lead_in": 1.076
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 336.347,
+      "end": 354.94,
+      "lead_in": 1.154
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 357.44,
+      "end": 401.657,
+      "lead_in": 1.492
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 401.657,
+      "end": 444.168,
+      "lead_in": 1.385
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 444.168,
+      "end": 476.267,
+      "lead_in": 1.02
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 486.267,
+      "end": 506.267,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.673,
+      "end": 26.045,
+      "text": "A staff member asks the company assistant about salary bands. It answers, helpfully, in detail... from a document only HR was supposed to see. Nothing was hacked. The retriever simply found the most relevant document, and nobody told it who was asking."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 26.045,
+      "end": 26.964
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 28.27,
+      "end": 44.018,
+      "text": "Today we finish the offline track. Metadata turns a pile of chunks into something you can filter, secure and keep current. And hierarchies let you retrieve at more than one level of detail."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 48.283,
+      "end": 74.481,
+      "text": "Metadata is everything you know about a chunk besides its text: which document it came from, which product it covers, its date and version, whether it's current or superseded, which section it sits in, and who may read it. Classic information retrieval calls these fields and zones, and search engines have filtered on them for decades."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 74.481,
+      "end": 74.86
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 74.86,
+      "end": 97.303,
+      "text": "Where does metadata come from? The best source is the system the document lives in: the file store, the wiki, the ticket system. Structure gives more: headings, tables and dates. And a language model can extract fields like product names, as long as you validate what it writes."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 98.603,
+      "end": 119.139,
+      "text": "Filters let you say \"only the X3\", or \"only current policies\". There are two ways to apply them. Pre-filtering restricts the candidates first, then searches among them. Post-filtering searches everything, then drops the results that fail the filter."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 119.139,
+      "end": 119.504
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 119.504,
+      "end": 141.846,
+      "text": "Post-filtering is simple, but when the filter is selective, it can leave you with almost nothing: ask for the top five, discard four, and you've retrieved one chunk. Vector databases now support filtering inside the search itself, and for selective filters you should use it."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 145.905,
+      "end": 181.147,
+      "text": "Now, access control. The tempting shortcut is to retrieve everything and instruct the model: \"don't reveal confidential documents.\" That doesn't work. Anything you place in the model's context can come back out, through a clever question, a jailbreak or an injected instruction, as we'll see in Episode twenty-four. Shenglai Zeng and colleagues showed that RAG systems can be prompted to leak passages from their retrieval database, sometimes word for word."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 181.147,
+      "end": 181.579
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 181.579,
+      "end": 214.443,
+      "text": "The rule is simple: the retriever only ever searches what the user is allowed to read. Mirror each document's permissions from its source system into metadata, and apply them as a mandatory filter on every query. For separate customers, use separate indexes, or a tenant filter that the code always adds and no prompt can remove. And log which documents each answer used, so an audit can show who saw what."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 215.897,
+      "end": 254.51,
+      "text": "Metadata also solves freshness. Your knowledge base will hold outdated versions: last year's policy, an old manual. Mark versions and status at ingestion, filter or down-rank superseded documents, and for news-like content, boost recent dates. Store an effective date as well as a creation date: a policy written in January may only apply from March. And make deletions propagate everywhere, including caches. If a document is withdrawn, it must disappear from the index too."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 255.886,
+      "end": 278.748,
+      "text": "Finally, hierarchies. Some questions need a precise sentence. Others need a whole section, or a summary of an entire document. One trick is parent-child retrieval: search over small chunks, which match precisely, but return their parent section, which carries the context."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 278.748,
+      "end": 279.096
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 279.096,
+      "end": 334.935,
+      "text": "RAPTOR, from Parth Sarthi and colleagues, goes further. It clusters chunks by similarity, has a model summarize each cluster, then clusters and summarizes the summaries, recursively, building a tree from details up to an overview. At question time, it searches all levels at once, so a broad question can match a summary while a detailed one matches a leaf. On a long-document question-answering benchmark, the authors report that RAPTOR with GPT-4 improved the best previous result by twenty points of absolute accuracy. The price is indexing cost: every summary is a model call, and the tree must be updated as documents change."
+    },
+    {
+      "id": "s07_k04",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 334.935,
+      "end": 336.047
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 337.501,
+      "end": 353.708,
+      "text": "A common mistake is to enforce permissions with instructions in the prompt. Instructions are requests, not locks. Filter before retrieval, so restricted text never reaches the model at all."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 353.708,
+      "end": 354.64
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 358.932,
+      "end": 383.319,
+      "text": "Let's add pre-filtering to dense search. The function keeps only documents whose metadata matches every filter, then ranks those by cosine similarity with the query. We ask about the meal allowance twice: without a filter, and with status equals current. What changes between the two lists?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 383.319,
+      "end": 385.998
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 385.998,
+      "end": 401.357,
+      "text": "Without the filter, both travel policies come back, old and new. With it, the outdated policy can't appear at all, and the second slot goes to the next most similar current document."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 403.042,
+      "end": 423.6,
+      "text": "Now access control. Each user has a set of groups. Sam is staff; Ana is in HR. The search only considers documents whose access level is one of the user's groups. Same question from both. Will Sam see the salary document?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 423.6,
+      "end": 426.276
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 426.276,
+      "end": 443.868,
+      "text": "No. For Sam, the salary bands document isn't hidden by an instruction; it simply doesn't exist in his search space. Ana, in HR, gets it first. That's access control the model can't be talked out of."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 445.188,
+      "end": 475.967,
+      "text": "Let's recap. Metadata lets you filter by product, version and status, and selective filters belong inside the search, not after it. Access control is a retrieval filter mirrored from the source system, never a request in the prompt. And hierarchies, from parent-child retrieval to RAPTOR's summary tree, let one index answer both detailed and big-picture questions."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 44.318,
+      "end": 46.818,
+      "title": "Metadata and filters",
+      "subtitle": "Pre-filter versus post-filter",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 142.146,
+      "end": 144.646,
+      "title": "Access control and freshness",
+      "subtitle": "Filters, not prompts",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 354.94,
+      "end": 357.44,
+      "title": "Hands-on",
+      "subtitle": "Filters and user groups",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 476.267,
+      "end": 486.267
+    }
+  ]
+}
