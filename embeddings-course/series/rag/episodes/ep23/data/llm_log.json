@@ -1,0 +1,23 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 627,
+      "reply": "The EU shipping delivery time is stated as 10–15 business days from order confirmation. This is specified in the source [shipping-faq]."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 955,
+      "reply": "E-217 means lidar firmware mismatch: the lidar module and the main controller run incompatible firmware versions. [x3-quickstart-copy]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 818,
+      "reply": "Yes, two-factor authentication is mandatory for all accounts. [it-onboarding]"
+    }
+  ]
+}

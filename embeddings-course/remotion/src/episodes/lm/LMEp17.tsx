@@ -110,11 +110,11 @@ const SideRoute: React.FC = () => {
   const out = usePanelOutput();
   const idx: number[][] = (() => { try { return JSON.parse(out.join("")); } catch { return []; } })();
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1240, top: 230, fontFamily: font.sans, opacity: fade(f, at("Probably not"), 12) }}>
+    <div style={{ position: "absolute", left: 1400, top: 300, fontFamily: font.sans, opacity: fade(f, at("Probably not"), 12) }}>
       {idx.map((pair, t) => (
         <div key={t} style={{ display: "flex", gap: 8, marginBottom: 16, alignItems: "center" }}>
-          <div style={{ width: 110, fontSize: 30, color: C.text }}>token {t + 1}</div>
-          {Array.from({ length: 8 }).map((_, e) => <div key={e} style={{ width: 52, height: 52, borderRadius: 8, background: pair.includes(e) ? C.secondary : C.panel, border: `2px solid ${C.panelBorder}` }} />)}
+          <div style={{ width: 100, fontSize: 26, color: C.text }}>token {t + 1}</div>
+          {Array.from({ length: 8 }).map((_, e) => <div key={e} style={{ width: 44, height: 44, borderRadius: 8, background: pair.includes(e) ? C.secondary : C.panel, border: `2px solid ${C.panelBorder}` }} />)}
         </div>
       ))}
       <div style={{ fontSize: 28, color: C.muted }}>top-2 of 8 experts per token</div>
@@ -126,11 +126,11 @@ const SideCounts: React.FC = () => {
   const out = usePanelOutput();
   const m = (out[0] ?? "").match(/total (\d+)B, active per token (\d+)B/);
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1260, top: 260, fontFamily: font.sans, opacity: fade(f, at("About forty-six billion"), 12) }}>
+    <div style={{ position: "absolute", left: 1420, top: 360, fontFamily: font.sans, opacity: fade(f, at("About forty-six billion"), 12) }}>
       {[["total", Number(m![1]), C.muted], ["active per token", Number(m![2]), C.secondary]].map(([l, v, c], i) => (
         <div key={l as string} style={{ marginBottom: 36 }}>
           <div style={{ fontSize: 34, color: C.text }}>{l} · {v}B</div>
-          <div style={{ marginTop: 8, height: 40, width: lerp(0, 12 * (v as number), progress(f, at("About forty-six billion") + i * 10, 18)), borderRadius: 8, background: c as string }} />
+          <div style={{ marginTop: 8, height: 40, width: lerp(0, 9 * (v as number), progress(f, at("About forty-six billion") + i * 10, 18)), borderRadius: 8, background: c as string }} />
         </div>
       ))}
     </div>

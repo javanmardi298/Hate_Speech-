@@ -1,0 +1,81 @@
+{
+  "episode": 22,
+  "date": "2026-12-01T14:47:12",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "def faithfulness(answer, context):",
+        "    out = llm(\"One short factual statement per line:\\n\" + answer)",
+        "    claims = [c for c in out.splitlines() if c.strip()]",
+        "    ok = [supports(context, c) for c in claims]  # Episode 13's checker",
+        "    return sum(ok) / max(len(claims), 1), list(zip(claims, ok))",
+        "q = \"How long is the warranty on batteries?\"",
+        "ids = rerank(q, hybrid(q, k=10))",
+        "ctx = \"\\n\".join(by_id[i][\"text\"] for i in ids)",
+        "score, detail = faithfulness(grounded(q, ids), ctx)",
+        "print(round(score, 2)); print(detail)"
+      ],
+      "status": "ok",
+      "seconds": 635.25,
+      "output": [
+        "0.0",
+        "[('The warranty on batteries for Lumen robots is 12 months.', False)]"
+      ],
+      "output_trimmed": false,
+      "output_full": "0.0\n[('The warranty on batteries for Lumen robots is 12 months.', False)]\n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "def judge_pair(q, a1, a2):",
+        "    v = llm(f\"Question: {q}\\nAnswer 1: {a1}\\nAnswer 2: {a2}\\n\"",
+        "            \"Which answer is better? Reply 1 or 2.\").strip()",
+        "    return v[:1]",
+        "good = \"Batteries are covered for 12 months [warranty].\"",
+        "weak = \"Batteries have a warranty; see the handbook for details.\"",
+        "print(\"good first: \", judge_pair(q, good, weak))",
+        "print(\"good second:\", judge_pair(q, weak, good))"
+      ],
+      "status": "ok",
+      "seconds": 817.65,
+      "output": [
+        "good first:  *",
+        "good second: *"
+      ],
+      "output_trimmed": false,
+      "output_full": "good first:  *\ngood second: *\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 17.6,
+    "log": "",
+    "error": null
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "episode": 17,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1017,
+  "total_sec": 581.872,
+  "speech_sec": 507.92,
+  "words": 943,
+  "wpm": 111.4,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 30.225,
+      "lead_in": 1.241
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 30.225,
+      "end": 46.978,
+      "lead_in": 1.047
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 49.478,
+      "end": 114.421,
+      "lead_in": 1.156
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 114.421,
+      "end": 183.759,
+      "lead_in": 1.488
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 183.759,
+      "end": 214.078,
+      "lead_in": 1.239
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 216.578,
+      "end": 269.984,
+      "lead_in": 1.434
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 269.984,
+      "end": 318.472,
+      "lead_in": 1.315
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 318.472,
+      "end": 371.803,
+      "lead_in": 1.312
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 371.803,
+      "end": 402.369,
+      "lead_in": 1.289
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 404.869,
+      "end": 453.662,
+      "lead_in": 1.365
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 453.662,
+      "end": 509.131,
+      "lead_in": 1.037
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 509.131,
+      "end": 546.872,
+      "lead_in": 1.319
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 561.872,
+      "end": 581.872,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.741,
+      "end": 18.01,
+      "text": "Here's a language model with six hundred seventy-one billion parameters. And yet, for each token it processes, it uses only about thirty-seven billion of them."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 18.01,
+      "end": 18.426
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 18.426,
+      "end": 29.018,
+      "text": "How can a model be enormous and relatively cheap to run at the same time? And can we avoid attention's growing costs altogether?"
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 29.018,
+      "end": 29.925
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 31.272,
+      "end": 46.678,
+      "text": "Last episode we fought the costs of long context within the transformer. Today, two architectural ideas that change the economics: mixture of experts, and state-space models."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 50.634,
+      "end": 74.587,
+      "text": "A mixture of experts replaces the single MLP in a block with many parallel MLPs, the experts, plus a small router. For each token, the router scores all the experts and sends the token to only the top few, often two; their outputs are combined using the router's weights."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 74.587,
+      "end": 74.962
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 74.962,
+      "end": 97.805,
+      "text": "The idea was scaled up by Noam Shazeer and colleagues in twenty seventeen. The Switch Transformer, from William Fedus and colleagues, simplified it by routing each token to a single expert, and reported pretraining several times faster than a dense model with the same compute per token."
+    },
+    {
+      "id": "s03_k04",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 97.805,
+      "end": 98.237
+    },
+    {
+      "id": "s03_k05",
+      "scene": "s03",
+      "type": "speech",
+      "start": 98.237,
+      "end": 114.121,
+      "text": "One practical problem: routers like to send most tokens to a few favorite experts, leaving the rest idle. Training adds a load-balancing term that encourages tokens to spread evenly."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 115.909,
+      "end": 146.031,
+      "text": "The key distinction is between total and active parameters. Mixtral eight by seven B, from Mistral AI, has eight experts per layer and routes each token to two: about forty-seven billion parameters in total, but only about thirteen billion active per token. Its authors report that it matched or beat much larger dense models on most benchmarks they tested."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 146.031,
+      "end": 146.372
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 146.372,
+      "end": 167.022,
+      "text": "DeepSeek's models pushed the design further, with many small, fine-grained experts plus \"shared\" experts that every token uses, and DeepSeek-V3 reached six hundred seventy-one billion total parameters with thirty-seven billion active."
+    },
+    {
+      "id": "s04_k04",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 167.022,
+      "end": 167.396
+    },
+    {
+      "id": "s04_k05",
+      "scene": "s04",
+      "type": "speech",
+      "start": 167.396,
+      "end": 183.459,
+      "text": "The trade-offs: all experts must sit in memory, even though few are used per token; experts spread across many GPUs mean heavy communication; and routing can be unstable to train."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 184.998,
+      "end": 213.778,
+      "text": "And despite the name, experts don't become subject specialists. When Mistral AI's team analyzed Mixtral's routing, they found no obvious assignment of experts by topic, whether biology or philosophy. Routing followed syntax and token-level patterns instead: in code, for example, indentation tokens kept going to the same experts."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 218.012,
+      "end": 269.684,
+      "text": "Now the second idea. Attention's cost grows with the square of the length, and its cache grows with every token. State-space models go back to the idea of a fixed-size state carried through the sequence, like a recurrent network, with a twist: their linear structure means training can be done in parallel, as one long convolution, while generation needs only constant memory per token. S4, from Albert Gu and colleagues, showed that well-designed state-space layers could model very long sequences. Linear attention and RWKV are close relatives: both rewrite an attention-like computation as a recurrence with a fixed-size state."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 271.299,
+      "end": 318.172,
+      "text": "Early state-space models struggled with language, because their dynamics were the same for every token. Mamba, from Albert Gu and Tri Dao, made them selective: the parameters that decide what to keep and what to forget depend on the current input, so the model can choose to remember a name and ignore filler. With a hardware-aware implementation, Mamba models matched transformers of similar size in their experiments, and the authors report about five times higher generation throughput. Mamba-2 later showed a mathematical connection between selective state-space models and a form of attention."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 319.784,
+      "end": 371.503,
+      "text": "So will state-space models replace transformers? The evidence so far points to a split decision. A fixed-size state must compress the past, and Samy Jelassi and colleagues showed that transformers are much better at tasks that require exact copying or retrieval from long contexts, both in theory and in experiments. Many recent designs are therefore hybrids. Jamba, from AI21 Labs, interleaves Mamba layers with occasional attention layers and adds mixture-of-experts layers, aiming for long contexts at lower memory cost. Which mix is best is an open research question."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 373.092,
+      "end": 401.141,
+      "text": "A common mistake is to compare mixture-of-experts models by a single parameter count. Total parameters tell you how much memory you need; active parameters tell you the compute per token. A forty-seven-billion-parameter MoE needs the memory of a forty-seven-billion model, and runs at roughly the speed of a thirteen-billion one."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 401.141,
+      "end": 402.069
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 406.234,
+      "end": 433.692,
+      "text": "Let's build a toy mixture-of-experts layer: eight small experts, a router, and five token vectors. The router turns each token into probabilities over experts, keeps the top two, and the output is their weighted sum. Each token uses only a quarter of the expert parameters. Will all five tokens pick the same experts?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 433.692,
+      "end": 436.166
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 436.166,
+      "end": 453.362,
+      "text": "Probably not: even with random weights, choices spread across the experts. In real training, the load-balancing term keeps them spread, so that every expert learns something and no GPU sits idle."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 454.699,
+      "end": 489.436,
+      "text": "Now real numbers. Using Mixtral's published shape, a width of four thousand ninety-six, an expert width of fourteen thousand three hundred thirty-six, thirty-two layers, eight experts with two active, we count parameters: three matrices per SwiGLU expert, full-size query and output matrices, and smaller key and value matrices for the eight shared key-value heads. How many parameters in total, and how many active per token?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 489.436,
+      "end": 492.299
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 492.299,
+      "end": 508.831,
+      "text": "About forty-six billion in total and about thirteen billion active, within rounding of the published figures once you add the embeddings. Same model, two honest numbers, for two different questions."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 510.45,
+      "end": 546.572,
+      "text": "Let's recap. Mixture-of-experts layers route each token to a few experts, so total parameters can grow far beyond the compute spent per token, at the cost of memory, communication and balancing. State-space models like Mamba carry a selective, fixed-size state, giving linear-time training and constant-memory generation. And because fixed states struggle with exact copying, many new designs are hybrids, and the best mix is still an open question."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 46.978,
+      "end": 49.478,
+      "title": "Mixture of experts",
+      "subtitle": "Huge in total, small per token",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 214.078,
+      "end": 216.578,
+      "title": "State-space models",
+      "subtitle": "A fixed-size state instead of attention",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 402.369,
+      "end": 404.869,
+      "title": "Hands-on",
+      "subtitle": "A toy router and Mixtral's numbers",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 546.872,
+      "end": 561.872
+    }
+  ]
+}
