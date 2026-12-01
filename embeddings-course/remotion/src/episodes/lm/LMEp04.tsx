@@ -1,7 +1,7 @@
 // LM 4 · Tokenization for Language Models
 // Token splits are real GPT-2 tokenizer output (checked 1 Dec 2026): "strawberry" -> st|raw|berry,
 // "123456789" -> 123|45|67|89, "987654321" -> 98|765|43|21. s07's language bars are schematic
-// (the "up to 15×" figure is Petrov et al., 2023).
+// (the "up to 15×" figure is Petrov et al., 2023; languages anonymised so no invented per-language numbers).
 import React from "react";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, progress } from "../../templates";
@@ -43,7 +43,7 @@ const S03 = custom((f, at) => {
         <div style={{ position: "absolute", left: 20, top: 20, fontSize: 32, color: C.muted }}>vocabulary: 1,000,000+</div>
         <div style={{ position: "absolute", left: 20, bottom: 20, padding: "8px 14px", borderRadius: 10, background: `${C.negative}33`, fontSize: 32, color: C.negative }}>[unknown word] ✗</div>
       </div>
-      <TokenTape tokens={"t o k e n i z a t i o n".split(" ")} top={420} left={1220} width={560} tile={46} at={at("Why not characters")} />
+      <TokenTape tokens={"t o k e n i z a t i o n".split(" ")} top={420} left={1180} width={720} tile={40} stagger={2} at={at("Why not characters")} />
       <Tiles toks={["token", "ization"]} f={f} at={at("Subwords sit")} colors={[C.primary, C.secondary]} top={470} center />
       <div style={{ position: "absolute", left: 0, right: 0, top: 760, textAlign: "center", fontSize: 40, color: C.primary, opacity: fade(f, at("Common words stay whole"), 12) }}>common words whole · rare words in pieces</div>
     </div>
@@ -106,12 +106,12 @@ const S06 = custom((f, at) => (
   </div>
 ));
 
-const LANGS: [string, number][] = [["English", 1], ["German", 1.5], ["Persian", 3.2], ["Burmese", 9], ["Shan", 15]];
+const LANGS: [string, number][] = [["English", 1], ["language B", 1.5], ["language C", 3], ["language D", 8], ["language E", 15]];
 const S07 = custom((f, at) => {
   const a = at("measured the same content");
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
-      <div style={{ position: "absolute", left: 160, top: 170, fontSize: 38, color: C.muted, opacity: fade(f, a, 12) }}>tokens for the same message (schematic; up to 15× in Petrov et al.)</div>
+      <div style={{ position: "absolute", left: 160, top: 170, fontSize: 38, color: C.muted, opacity: fade(f, a, 12) }}>same message, token counts (schematic; up to 15×, Petrov et al.)</div>
       {LANGS.map(([l, v], i) => (
         <div key={l} style={{ position: "absolute", left: 160, top: 260 + i * 110, display: "flex", alignItems: "center", gap: 20, opacity: fade(f, a + i * 6, 10) }}>
           <div style={{ width: 200, fontSize: 38, color: C.text }}>{l}</div>
