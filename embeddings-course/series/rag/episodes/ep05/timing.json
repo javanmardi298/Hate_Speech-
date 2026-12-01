@@ -1,0 +1,378 @@
+{
+  "episode": 5,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1005,
+  "total_sec": 508.465,
+  "speech_sec": 440.478,
+  "words": 889,
+  "wpm": 121.1,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 30.626,
+      "lead_in": 1.242
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 30.626,
+      "end": 47.248,
+      "lead_in": 1.269
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 49.748,
+      "end": 82.274,
+      "lead_in": 1.438
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 82.274,
+      "end": 130.297,
+      "lead_in": 1.287
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 130.297,
+      "end": 216.625,
+      "lead_in": 1.179
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 219.125,
+      "end": 286.826,
+      "lead_in": 1.162
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 286.826,
+      "end": 325.629,
+      "lead_in": 1.404
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 325.629,
+      "end": 360.074,
+      "lead_in": 1.29
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 362.574,
+      "end": 400.461,
+      "lead_in": 1.386
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 400.461,
+      "end": 448.847,
+      "lead_in": 1.048
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 448.847,
+      "end": 478.465,
+      "lead_in": 1.148
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 488.465,
+      "end": 508.465,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.742,
+      "end": 29.205,
+      "text": "Here's a page from a robot manual, split into two chunks. The first chunk ends with \"Error E two-seventeen means...\" and the second begins with the answer. Ask what E two-seventeen means on the X3, and neither chunk answers it alone. Worse: the second chunk never says which robot it's about."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 29.205,
+      "end": 30.326
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 31.895,
+      "end": 46.948,
+      "text": "Last episode we turned messy files into clean text. Today we cut that text into pieces for retrieval: how big, where to cut, and how to keep each piece from losing its meaning."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 51.186,
+      "end": 81.974,
+      "text": "Why chunk at all? Three reasons. Embedding models accept a limited number of tokens. A single vector for a long document blurs many topics together, so it matches nothing precisely. And the generator's context has a budget: we want to send the paragraph that answers the question, not the whole manual. Chunks are also what we cite, so they set how precise a citation can be."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 83.561,
+      "end": 100.919,
+      "text": "Chunk size is a trade-off. Small chunks match precisely, but they lose their surroundings. Large chunks keep context, but their vectors average many ideas, and they bring more irrelevant text into the prompt."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 100.919,
+      "end": 101.378
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 101.378,
+      "end": 129.997,
+      "text": "Tong Chen and colleagues tested the extreme: retrieving propositions, short self-contained facts written out by a model, instead of passages. In their experiments, propositions improved dense retrieval, especially for models used outside their training domain. The general lesson holds widely: the unit you retrieve changes what you find."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 131.476,
+      "end": 162.371,
+      "text": "There are four main ways to cut. Fixed-size chunking counts tokens, say three hundred, with some overlap between neighbors so a fact on a boundary appears whole in at least one chunk. Overlap costs storage and creates near-duplicates, so keep it modest. And count tokens with the embedder's own tokenizer, not words, so no chunk is silently cut off at the model's input limit."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 162.371,
+      "end": 162.79
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 162.79,
+      "end": 181.657,
+      "text": "Structure-aware chunking cuts at the document's own boundaries: headings, sections, paragraphs, list items, falling back to sentences only when a section is too long. It's usually the best first choice for manuals and policies."
+    },
+    {
+      "id": "s05_k04",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 181.657,
+      "end": 182.056
+    },
+    {
+      "id": "s05_k05",
+      "scene": "s05",
+      "type": "speech",
+      "start": 182.056,
+      "end": 206.312,
+      "text": "Semantic chunking embeds every sentence and cuts where the topic seems to shift, where the similarity between neighbors drops. It sounds smarter, but evidence is mixed. Renyi Qu and colleagues found that its extra computation was not justified by consistent gains over simple fixed-size chunks."
+    },
+    {
+      "id": "s05_k06",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 206.312,
+      "end": 206.721
+    },
+    {
+      "id": "s05_k07",
+      "scene": "s05",
+      "type": "speech",
+      "start": 206.721,
+      "end": 216.325,
+      "text": "And proposition chunking, as we saw, rewrites text into atomic facts, at the cost of a model call per passage."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 220.287,
+      "end": 237.978,
+      "text": "Even a perfect cut leaves a deeper problem: chunks lose their context. \"It must not be charged below zero degrees.\" What is \"it\"? Which product? Which document? The embedder can only encode what's in the chunk."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 237.978,
+      "end": 238.415
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 238.415,
+      "end": 286.526,
+      "text": "The cheapest fix is to prepend the document's title and section headings to every chunk. A stronger fix is contextual retrieval, described by Anthropic in twenty twenty-four: a language model reads the whole document and writes a short note for each chunk that situates it, and the note is prepended before the chunk is embedded and indexed for keyword search. The authors report that this cut failed retrievals among the top twenty chunks by thirty-five percent with contextual embeddings, forty-nine percent when keyword search used the notes too, and sixty-seven percent with reranking added."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 288.23,
+      "end": 324.281,
+      "text": "A third fix changes the order of operations. Late chunking, from Michael Günther and colleagues at Jina AI, runs a long-context embedding model over the whole document first, and only then pools the token vectors inside each chunk's boundaries. Every chunk vector was computed while seeing the full document, so \"it\" already knows it's a battery. It needs an embedder with a long input window, and it helps only within a document, not across documents."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 324.281,
+      "end": 325.329
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 326.919,
+      "end": 358.911,
+      "text": "A common mistake is to copy a chunk size from a tutorial and never test it. The right size depends on your documents, your embedder and your questions. Pick two or three candidates and measure recall on your own test set. That takes an afternoon, and it's one of the highest-value experiments in RAG. And repeat it whenever you change the embedder, because a size that suited one model may not suit the next."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 358.911,
+      "end": 359.774
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 363.96,
+      "end": 387.522,
+      "text": "Here's a fixed-size chunker in four lines: split into words, step forward by size minus overlap, and join each window. We cut the X3 manual into windows of forty words with ten words of overlap, and print the second chunk. Does the second chunk say which robot it's about?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 387.522,
+      "end": 389.902
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 389.902,
+      "end": 400.161,
+      "text": "Most likely not. In this manual, the product name appears only in the first sentence, so every later chunk is anonymous."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 401.509,
+      "end": 426.148,
+      "text": "Now both manuals: the X2 and the X3 each use error code E two-seventeen, with different meanings. We chunk both, once plain and once with the document title prepended to every chunk, and we ask the embedder which chunk best matches our question. Which manual wins in each round?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 426.148,
+      "end": 428.447
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 428.447,
+      "end": 448.547,
+      "text": "Without headers, nothing in either error chunk says which robot it describes, so the choice between the manuals is close to a coin flip. With the title in front, the X3 chunk wins. One line of code, and the chunk carries its context with it."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 449.995,
+      "end": 478.165,
+      "text": "Let's recap. Chunking trades precision against context, and the unit you retrieve changes what you find. Structure-aware chunking is a strong default, semantic chunking's benefits are inconsistent, and the best size is something you measure, not copy. And chunks lose context, which you can restore with titles, contextual notes or late chunking."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 47.248,
+      "end": 49.748,
+      "title": "Why and how to chunk",
+      "subtitle": "Size, overlap, structure",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 216.625,
+      "end": 219.125,
+      "title": "Chunks lose context",
+      "subtitle": "Titles, contextual notes, late chunking",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 360.074,
+      "end": 362.574,
+      "title": "Hands-on",
+      "subtitle": "A chunker and a header test",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 478.465,
+      "end": 488.465
+    }
+  ]
+}
