@@ -46,7 +46,7 @@ const S04 = custom((f, at) => (
   </div>
 ));
 
-const Rule = custom((f, at) => <div style={{ position: "absolute", left: 1400, top: 160, padding: "14px 24px", borderRadius: 14, border: `3px solid ${C.secondary}`, fontFamily: font.sans, fontSize: 38, color: C.secondary, opacity: fade(f, at("about twenty"), 12) }}>≈ 20 tokens per parameter</div>);
+const Rule = custom((f, at) => <div style={{ position: "absolute", left: 1300, top: 110, whiteSpace: "nowrap", padding: "14px 24px", borderRadius: 14, border: `3px solid ${C.secondary}`, fontFamily: font.sans, fontSize: 34, color: C.secondary, opacity: fade(f, at("about twenty"), 12) }}>≈ 20 tokens per parameter</div>);
 const S05 = custom((f, at) => {
   const a = at("fixed the compute");
   const budgets = [1e20, 1e21, 1e22, 1e23];
@@ -103,7 +103,7 @@ const S09 = custom((f, at) => (
   <>
     <ScalingPlot axes={{ x: "compute", y: "loss", xMin: 1e18, xMax: 1e28, yMin: 1, yMax: 5 }} at={6} points={Array.from({ length: 8 }, (_, i) => ({ x: Math.pow(10, 18.5 + i * 0.6), y: 4 * Math.pow(10, -(i * 0.6) * 0.05) }))}
       lines={[{ pts: [[Math.pow(10, 22.7), 4 * Math.pow(10, -4.2 * 0.05)], [1e28, 4 * Math.pow(10, -9.5 * 0.05)]], dashed: true, color: C.muted, at: 10 }]} />
-    <div style={{ position: "absolute", left: 0, right: 0, top: 60, textAlign: "center", fontFamily: font.sans, fontSize: size.heading - 4, fontWeight: 700, color: C.text, opacity: fade(f, 6, 15) }}>Scaling laws describe loss, not destiny.</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 24, textAlign: "center", fontFamily: font.sans, fontSize: size.heading - 4, fontWeight: 700, color: C.text, opacity: fade(f, 6, 15) }}>Scaling laws describe loss, not destiny.</div>
   </>
 ));
 
@@ -120,7 +120,7 @@ const SideFlat: React.FC = () => {
         </svg>
         {pts.map(([t, l], i) => <div key={i} style={{ position: "absolute", left: X(t) - 40, width: 80, textAlign: "center", top: 790, fontSize: 28, color: C.text }}>{t}</div>)}
         <div style={{ position: "absolute", left: 1280, top: 840, fontSize: 28, color: C.muted }}>tokens per parameter · same budget</div>
-        <div style={{ position: "absolute", left: 1280, top: 300, fontSize: 30, color: C.muted }}>predicted loss: a very flat optimum</div>
+        <div style={{ position: "absolute", left: 1300, top: 480, fontSize: 28, color: C.muted }}>predicted loss: a very flat optimum</div>
       </div>
     );
   });

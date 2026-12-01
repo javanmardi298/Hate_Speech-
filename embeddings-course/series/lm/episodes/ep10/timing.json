@@ -1,0 +1,393 @@
+{
+  "episode": 10,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1010,
+  "total_sec": 559.512,
+  "speech_sec": 487.898,
+  "words": 966,
+  "wpm": 118.8,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 34.154,
+      "lead_in": 1.336
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 34.154,
+      "end": 50.149,
+      "lead_in": 1.042
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 52.649,
+      "end": 106.386,
+      "lead_in": 1.217
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 106.386,
+      "end": 138.441,
+      "lead_in": 1.218
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 140.941,
+      "end": 200.674,
+      "lead_in": 1.364
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 200.674,
+      "end": 255.663,
+      "lead_in": 1.417
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 255.663,
+      "end": 317.189,
+      "lead_in": 1.253
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 317.189,
+      "end": 354.922,
+      "lead_in": 1.288
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 354.922,
+      "end": 377.755,
+      "lead_in": 1.239
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 380.255,
+      "end": 427.309,
+      "lead_in": 1.184
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 427.309,
+      "end": 488.238,
+      "lead_in": 1.264
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 488.238,
+      "end": 527.112,
+      "lead_in": 1.143
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 539.512,
+      "end": 559.512,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.836,
+      "end": 21.734,
+      "text": "In twenty twenty-two, DeepMind trained a seventy-billion-parameter model that beat their own two-hundred-eighty-billion-parameter model, on the same compute budget. The smaller model simply saw far more data."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 21.734,
+      "end": 22.177
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 22.177,
+      "end": 32.93,
+      "text": "The bigger model had been undertrained, and so had most large models of the time. How do you know the right balance before spending millions?"
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 32.93,
+      "end": 33.854
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 35.196,
+      "end": 49.849,
+      "text": "We've covered optimization and data. Today, the empirical laws that connect model size, data and compute, and that turned training large models from guesswork into planning."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 53.866,
+      "end": 86.433,
+      "text": "In twenty twenty, Jared Kaplan and colleagues at OpenAI trained many language models of different sizes on different amounts of data, and plotted the final loss. On log-log axes, the points fell on straight lines. That means power laws: each time you multiply model size, data or compute by a constant factor, the loss falls by a predictable fraction, over many orders of magnitude."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 86.433,
+      "end": 86.793
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 86.793,
+      "end": 106.086,
+      "text": "They also found that details like the ratio of depth to width mattered surprisingly little, and that larger models were more sample-efficient: they reached a given loss with fewer tokens. Their advice was to grow the model faster than the data."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 107.604,
+      "end": 138.141,
+      "text": "To plan with these laws, you need one formula. Training compute is about six times the number of parameters times the number of training tokens, in floating-point operations: roughly two operations per parameter per token for the forward pass and four for the backward pass. For a fixed compute budget, a bigger model means fewer tokens, and the question is how to split the budget."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 142.305,
+      "end": 176.698,
+      "text": "Jordan Hoffmann and colleagues at DeepMind revisited the question with three different methods. One method fixed the compute and varied the model size: for each budget, loss traced a U-shaped curve, and the bottom of the U marked the best model size. All three methods pointed the same way: model size and training tokens should grow in roughly equal proportion. That gave a famous rule of thumb, about twenty training tokens per parameter."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 176.698,
+      "end": 177.063
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 177.063,
+      "end": 200.374,
+      "text": "They tested it by training Chinchilla, seventy billion parameters on one point four trillion tokens, with the same compute as their two-hundred-eighty-billion-parameter Gopher. Chinchilla won across a wide range of benchmarks, and was cheaper to use, being four times smaller."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 202.091,
+      "end": 246.945,
+      "text": "Why did the two studies disagree? Later work traced it to methodology. Tomer Porian and colleagues reproduced both results and showed the gap came from details like how the last layer's compute and parameters were counted, the length of warmup, and whether optimizer settings were tuned for each scale. And Tamay Besiroglu and colleagues attempted to replicate Chinchilla's third method from the published data, found that the reported fit was inconsistent with the other two methods, and that a corrected fit agreed with roughly twenty tokens per parameter."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 246.945,
+      "end": 247.346
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 247.346,
+      "end": 255.363,
+      "text": "That's how a scientific result should be treated: checked, debated, and refined, not quoted forever."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 256.916,
+      "end": 304.773,
+      "text": "But Chinchilla optimizes only training compute. A model is trained once and then used billions of times, and a smaller model is cheaper every time it answers. Nikhil Sardana and colleagues added inference costs to the scaling laws and found that, for models that will be heavily used, it pays to train a smaller model on far more tokens than Chinchilla's rule suggests. Practice moved that way: Meta's Llama 3 models, for instance, were trained on about fifteen trillion tokens, which for the eight-billion-parameter version is close to two thousand tokens per parameter."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 304.773,
+      "end": 305.233
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 305.233,
+      "end": 316.889,
+      "text": "Meanwhile, data limits from last episode push the other way: when unique high-quality data runs out, repeating it helps only up to a point."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 318.477,
+      "end": 353.728,
+      "text": "What do scaling laws not tell you? They predict loss on a data distribution, under one training recipe, within the range tested. Predicting specific abilities is much harder: some benchmark scores rise smoothly, others seem to jump, which is the debate of Episode twelve. And whether simply scaling up will keep paying off is genuinely contested; one new axis, spending more compute when the model answers, is the subject of Episode nineteen."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 353.728,
+      "end": 354.622
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 356.161,
+      "end": 376.374,
+      "text": "A common mistake is to treat scaling laws like laws of physics for capabilities. They're empirical fits: excellent for planning a training run near the tested range, unreliable for predicting what a model a hundred times larger will be able to do."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 376.374,
+      "end": 377.455
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 381.439,
+      "end": 412.253,
+      "text": "Let's use the rule of thumb. Combining \"compute equals six N D\" with \"D equals twenty N\" gives the compute-optimal model size: the square root of the compute divided by a hundred and twenty. We try three budgets, the last one being Chinchilla's own, about five point eight times ten to the twenty-three operations. What model size and data does the rule give for Chinchilla's budget?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 412.253,
+      "end": 414.435
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 414.435,
+      "end": 427.009,
+      "text": "About sixty-nine billion parameters and one point four trillion tokens: Chinchilla, almost exactly. The rule of thumb reproduces the design."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 428.573,
+      "end": 453.525,
+      "text": "Now the parametric law that Chinchilla's third method fitted: an irreducible loss, plus a term that shrinks with model size, plus a term that shrinks with data. We plug in Gopher and Chinchilla, then try three splits of the same budget. Which has the lower predicted loss, Gopher or Chinchilla?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 453.525,
+      "end": 456.064
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 456.064,
+      "end": 487.938,
+      "text": "Chinchilla, clearly. But look at the three splits: the differences are in the third decimal place. The optimum is very flat, so a factor of four either way costs little. And this particular fit even nudges the minimum above twenty tokens per parameter: exactly the inconsistency that the twenty twenty-four replication traced to an error in the fit. Real science, visible in seven lines."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 489.381,
+      "end": 526.812,
+      "text": "Let's recap. Language-model loss falls as a power law in parameters, data and compute, and training compute is about six times parameters times tokens. Chinchilla showed that parameters and data should grow together, about twenty tokens per parameter, and later replications refined, rather than overturned, that result. And practice now trains smaller models far longer to cut inference costs, while scaling laws predict loss much better than they predict specific abilities."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 50.149,
+      "end": 52.649,
+      "title": "Power laws",
+      "subtitle": "Loss falls predictably with scale",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 138.441,
+      "end": 140.941,
+      "title": "Compute-optimal training",
+      "subtitle": "Chinchilla, replications and inference costs",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 377.755,
+      "end": 380.255,
+      "title": "Hands-on",
+      "subtitle": "The rule of thumb and the fitted law",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 527.112,
+      "end": 539.512
+    }
+  ]
+}
