@@ -1,0 +1,338 @@
+{
+  "episode": 5,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1005,
+  "total_sec": 507.58,
+  "speech_sec": 439.246,
+  "words": 882,
+  "wpm": 120.5,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 32.532,
+      "lead_in": 1.242
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 32.532,
+      "end": 51.462,
+      "lead_in": 1.438
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 53.962,
+      "end": 118.454,
+      "lead_in": 1.287
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 120.954,
+      "end": 166.564,
+      "lead_in": 1.179
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 166.564,
+      "end": 214.279,
+      "lead_in": 1.244
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 214.279,
+      "end": 278.634,
+      "lead_in": 1.286
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 278.634,
+      "end": 317.081,
+      "lead_in": 1.404
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 317.081,
+      "end": 344.655,
+      "lead_in": 1.404
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 347.155,
+      "end": 375.68,
+      "lead_in": 1.29
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 375.68,
+      "end": 437.556,
+      "lead_in": 1.022
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 437.556,
+      "end": 473.98,
+      "lead_in": 1.17
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 487.58,
+      "end": 507.58,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.742,
+      "end": 19.871,
+      "text": "An n-gram model that has seen \"the cat sat on the mat\" a dozen times knows nothing at all about \"the dog sat on the rug\". To a table of counts, \"cat\" and \"dog\" are just different strings."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 19.871,
+      "end": 20.319
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 20.319,
+      "end": 31.221,
+      "text": "You know they're similar, so what you learned about one carries over to the other. In two thousand three, a neural network learned to do the same."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 31.221,
+      "end": 32.232
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 33.97,
+      "end": 51.162,
+      "text": "Module two is about neural language models. Today: the first neural language model, the recurrent networks that followed it, and the LSTM, which dominated language modeling until transformers arrived."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 55.249,
+      "end": 86.814,
+      "text": "Yoshua Bengio and colleagues proposed a simple, powerful idea. Map each word to a learned vector of numbers: an embedding. To predict the next word, look up the vectors of the previous few words, concatenate them, pass them through a hidden layer, and finish with a softmax over the vocabulary. Train everything together, by gradient descent, to lower the cross-entropy from Episode two."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 86.814,
+      "end": 87.273
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 87.273,
+      "end": 118.154,
+      "text": "The magic is in the vectors. Words used in similar contexts end up with similar vectors, so evidence about \"the cat sat\" automatically raises the probability of \"the dog sat\". The model beat strong smoothed n-gram models in perplexity. Its weakness was cost: a softmax over a large vocabulary was expensive to compute, and the window was still fixed."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 122.133,
+      "end": 145.263,
+      "text": "Why a fixed window at all? A recurrent neural network keeps a running summary, the hidden state, and updates it at every word: the new state is a function of the current word and the previous state. In principle, information from the very first word can flow all the way to the end."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 145.263,
+      "end": 145.682
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 145.682,
+      "end": 166.264,
+      "text": "In twenty ten, Tomáš Mikolov and colleagues showed that recurrent language models cut perplexity dramatically compared with the best backoff n-gram models of the time, and improved speech recognition. Neural language modeling had arrived in practice."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 167.808,
+      "end": 213.979,
+      "text": "Training a recurrent network means unrolling it across the sequence and sending the error backward through every step, which is called backpropagation through time. And there's a catch, analyzed in the early nineteen-nineties: the error signal is multiplied by a similar factor at every step. If that factor is a little less than one, the signal vanishes over long distances, and the network can't learn long-range dependencies. If it's a little more than one, it explodes. Exploding gradients have a simple fix, clipping the gradient's size. Vanishing gradients needed a new design."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 215.565,
+      "end": 243.398,
+      "text": "That design was the long short-term memory network, the LSTM, from Sepp Hochreiter and Jürgen Schmidhuber. Its core is a cell state that runs through time with mostly additive updates, so information and gradients can travel far without fading. Learned gates decide what to forget, what to write, and what to expose at each step."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 243.398,
+      "end": 243.777
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 243.777,
+      "end": 278.334,
+      "text": "From about twenty fourteen, LSTMs powered state-of-the-art language models and machine translation. Sequence-to-sequence models encoded a sentence with one LSTM and generated its translation with another. And in twenty fifteen, Dzmitry Bahdanau and colleagues let the decoder attend back to every encoder state, instead of squeezing the whole sentence into one vector. Remember that word, attention. It's next episode's star."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 280.038,
+      "end": 316.781,
+      "text": "How far back did LSTM language models really look? Urvashi Khandelwal and colleagues tested it by shuffling or deleting distant words. They found that LSTM language models used about two hundred tokens of context on average, and were sensitive to word order only within roughly the last fifty. Sharp nearby, fuzzy far away. And because each step depends on the previous one, training can't be parallelized across a sequence, which made scaling slow on modern hardware."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 318.485,
+      "end": 343.307,
+      "text": "A common mistake is to assume that because a recurrent network can carry information forever, it does. In theory the context is unbounded; in practice, as Khandelwal's study shows, it's short and fuzzy. That gap between theory and practice is a theme we'll meet again with long-context transformers."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 343.307,
+      "end": 344.355
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 348.445,
+      "end": 375.38,
+      "text": "Let's build a small recurrent language model ourselves, at the level of characters, on Shakespeare. Each character gets an id. The model has three parts: an embedding table for characters, an LSTM with a hidden state of a hundred and twenty-eight numbers, and a linear layer that turns each hidden state into scores for the next character."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 376.702,
+      "end": 406.358,
+      "text": "Now training. Each step samples thirty-two random windows of sixty-four characters; the target is the same window shifted by one character. We compute the cross-entropy, backpropagate through time, and update the weights. We print the loss in bits per character, dividing by the natural log of two. Where will the loss start, and where will it be after three hundred steps?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 406.358,
+      "end": 409.062
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 409.062,
+      "end": 437.256,
+      "text": "It starts near six bits, which is what you get by guessing uniformly among about sixty-five characters. After three hundred quick steps on a laptop, it falls to around two or three bits. The model has learned spelling, spaces and common words. It's still far from Shannon's one bit, and that gap is what bigger models and more data will close."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 438.726,
+      "end": 473.68,
+      "text": "Let's recap. Bengio's neural language model replaced counts with learned word vectors, so similar words share evidence. Recurrent networks carry a hidden state through the whole sequence, but gradients vanish or explode over long distances. And LSTMs' gated, additive memory made recurrent models practical, yet they still used only a few hundred tokens of context and couldn't be trained in parallel, which set the stage for transformers."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 51.462,
+      "end": 53.962,
+      "title": "Neural language models",
+      "subtitle": "Learned vectors instead of counts",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s04",
+      "start": 118.454,
+      "end": 120.954,
+      "title": "Recurrence and LSTMs",
+      "subtitle": "Memory through time, and its limits",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 344.655,
+      "end": 347.155,
+      "title": "Hands-on",
+      "subtitle": "A character LSTM on Shakespeare",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 473.98,
+      "end": 487.58
+    }
+  ]
+}

@@ -149,7 +149,7 @@ const S08 = custom((f, at) => (
 const S09 = notebookWith(custom((f, at) => {
   const steps = ["characters → ids", "embedding", "LSTM · 128", "linear", "logits"];
   return (
-    <div style={{ position: "absolute", left: 1240, top: 200, width: 620 }}>
+    <div style={{ position: "absolute", left: 1310, top: 200, width: 570 }}>
       {steps.map((s, i) => (
         <React.Fragment key={s}>
           <div style={{ padding: "16px 0", textAlign: "center", borderRadius: 12, border: `3px solid ${[C.muted, C.primary, C.secondary, C.tertiary, C.text][i]}`, fontFamily: font.sans, fontSize: 36, color: C.text, opacity: fade(f, at(["Each character", "embedding table", "an LSTM", "linear layer", "scores for the next"][i]), 12) }}>{s}</div>
@@ -158,7 +158,7 @@ const S09 = notebookWith(custom((f, at) => {
       ))}
     </div>
   );
-}), { width: 1150 });
+}), { width: 1230 });
 
 const LossCurve: React.FC = () => {
   const out = usePanelOutput();
@@ -168,22 +168,22 @@ const LossCurve: React.FC = () => {
   const predict = c.silences.find((s) => s.kind === "predict");
   const a = (predict?.to ?? c.firstSpeech) + 10;
   if (!pts.length) return null;
-  const X = (s: number) => 1280 + (s / 300) * 540, Y = (b: number) => 820 - (b / 7) * 520;
+  const X = (s: number) => 1330 + (s / 300) * 500, Y = (b: number) => 820 - (b / 7) * 520;
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
       <svg width={1920} height={1080} style={{ position: "absolute" }}>
-        <line x1={1280} y1={820} x2={1840} y2={820} stroke={C.muted} strokeWidth={3} /><line x1={1280} y1={820} x2={1280} y2={280} stroke={C.muted} strokeWidth={3} />
-        <line x1={1280} y1={Y(1)} x2={1840} y2={Y(1)} stroke={C.tertiary} strokeWidth={3} strokeDasharray="10 8" />
+        <line x1={1330} y1={820} x2={1840} y2={820} stroke={C.muted} strokeWidth={3} /><line x1={1330} y1={820} x2={1330} y2={280} stroke={C.muted} strokeWidth={3} />
+        <line x1={1330} y1={Y(1)} x2={1840} y2={Y(1)} stroke={C.tertiary} strokeWidth={3} strokeDasharray="10 8" />
         <polyline points={pts.map(([s, b]) => `${X(s)},${Y(b)}`).join(" ")} fill="none" stroke={C.secondary} strokeWidth={5} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - progress(f, a, 30)} />
         {pts.map(([s, b], i) => <circle key={i} cx={X(s)} cy={Y(b)} r={9} fill={C.secondary} opacity={fade(f, a + i * 8, 8)} />)}
       </svg>
-      <div style={{ position: "absolute", left: 1280, top: 230, fontSize: 30, color: C.muted }}>bits per character</div>
+      <div style={{ position: "absolute", left: 1330, top: 230, fontSize: 30, color: C.muted }}>bits per character</div>
       <div style={{ position: "absolute", left: 1640, top: Y(1) - 44, fontSize: 28, color: C.tertiary }}>Shannon ≈ 1</div>
       <div style={{ position: "absolute", left: 1640, top: 830, fontSize: 28, color: C.muted }}>step 300</div>
     </div>
   );
 };
-const S10 = notebookWith(LossCurve, { width: 1150 });
+const S10 = notebookWith(LossCurve, { width: 1230 });
 
 export const lmEp05: EpisodeDefinition = {
   scenes: { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06, s07: S07, s08: S08, s09: S09, s10: S10 },

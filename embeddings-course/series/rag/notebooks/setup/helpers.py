@@ -213,3 +213,175 @@ def load_scifact():
         qrels.setdefault(str(row["query-id"]), {})[str(row["corpus-id"])] = int(row["score"])
     qtext = {q: t for q, t in zip(queries["_id"], queries["text"]) if q in qrels}
     return doc_ids, texts, qtext, qrels
+
+
+# ---------------------------------------------------------------- RAG series objects (guide 3.E–3.F)
+# Notebook-only definitions: the module notebooks define these in hidden setup cells; the code on screen
+# uses them. Functions that a panel also shows on screen (hybrid, rerank, grounded, …) are defined here
+# exactly as in their episode, so later episodes can reuse them (guide 3.F, "re-defines the objects").
+import datetime as _dt
+import re as _re
+
+LUMEN = SERIES_BASE / "data" / "lumen"
+GEN_MODEL = os.environ.get("RAG_GEN_MODEL", "Qwen/Qwen3-1.7B")
+EMB_MODEL = "BAAI/bge-small-en-v1.5"
+RERANK_MODEL = "BAAI/bge-reranker-base"
+TODAY = "1 December 2026"          # the recording date
+CURRENT_EP = {"n": None}
+_LLM = {}
+
+
+def load_docs():
+    return json.loads((LUMEN / "lumen.json").read_text(encoding="utf-8"))
+
+
+def _llm_model():
+    if "m" not in _LLM:
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        tok = AutoTokenizer.from_pretrained(GEN_MODEL)
+        model = AutoModelForCausalLM.from_pretrained(GEN_MODEL, torch_dtype=torch.bfloat16).eval()
+        _LLM["m"], _LLM["t"] = model, tok
+    return _LLM["m"], _LLM["t"]
+
+
+def llm(prompt, model=GEN_MODEL, temperature=0.0, seed=7, max_new_tokens=320, **kw):
+    """Same signature as the notebook's OpenAI-compatible helper (guide 3.F). In this build it runs the
+    generator locally with transformers: greedy decoding (temperature 0), Qwen3 thinking switched off.
+    Every call is logged to data/llm_log.json (model, temperature, seed, date; bible 3.9 item 16)."""
+    import torch
+    m, tok = _llm_model()
+    torch.manual_seed(seed)
+    text = tok.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False,
+                                   add_generation_prompt=True, enable_thinking=False)
+    enc = tok(text, return_tensors="pt")
+    ids = enc.input_ids
+    with torch.no_grad():
+        out = m.generate(ids, attention_mask=enc.attention_mask, max_new_tokens=max_new_tokens, do_sample=temperature > 0,
+                         temperature=temperature or None, top_p=None, top_k=None, pad_token_id=tok.eos_token_id)
+    reply = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True).strip()
+    n = CURRENT_EP["n"]
+    if n is not None:
+        p = EPISODES / f"ep{n:02d}" / "data" / "llm_log.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        log = json.loads(p.read_text()) if p.exists() else {"model": model, "temperature": temperature, "seed": seed,
+                                                            "decoding": "greedy, thinking off", "calls": []}
+        log["calls"].append({"date": _dt.date.today().isoformat(), "prompt_chars": len(prompt), "reply": reply[:400]})
+        p.write_text(json.dumps(log, indent=2, ensure_ascii=False))
+    return reply
+
+
+def rag_objects(ns: dict, n: int, emb_model: bool = True, bm25: bool = True, reranker: bool = False) -> None:
+    """Define the shared notebook objects of guide 3.F in namespace ns."""
+    import numpy as np
+    CURRENT_EP["n"] = n
+    llm_log = EPISODES / f"ep{n:02d}" / "data" / "llm_log.json"
+    if llm_log.exists() and not ns.get("_llm_log_reset"):
+        llm_log.unlink()
+    ns["_llm_log_reset"] = True
+    docs = load_docs()
+    ns.update(docs=docs, by_id={d["id"]: d for d in docs}, texts=[d["text"] for d in docs], llm=llm,
+              customers={"1182": "14 March 2025"}, TODAY=TODAY, np=np)
+    ns["words"] = lambda t: set(_re.findall(r"\w+", t.lower()))
+    def retrieve(q, k=2):
+        scored = [(len(ns["words"](q) & ns["words"](d["text"])), d["id"]) for d in docs]
+        return sorted(scored, reverse=True)[:k]
+    ns["retrieve"] = retrieve
+    if emb_model:
+        from sentence_transformers import SentenceTransformer
+        if "emb" not in _LLM:
+            _LLM["emb"] = SentenceTransformer(EMB_MODEL)
+        ns["emb"] = _LLM["emb"]
+        ns["E"] = ns["emb"].encode(ns["texts"], normalize_embeddings=True)
+    if bm25:
+        import bm25s
+        index = bm25s.BM25(); index.index(bm25s.tokenize(ns["texts"], stopwords="en", show_progress=False), show_progress=False)
+        ns["bm25"] = index
+        def bm25_ids(q, k=5):
+            hits, _ = index.retrieve(bm25s.tokenize([q], stopwords="en", show_progress=False), k=k, show_progress=False)
+            return [docs[i]["id"] for i in hits[0]]
+        def dense_ids(q, k=5):
+            s = ns["E"] @ ns["emb"].encode(q, normalize_embeddings=True)
+            return [docs[i]["id"] for i in s.argsort()[::-1][:k]]
+        def rrf(*lists, k=60):
+            score = {}
+            for lst in lists:
+                for r, d in enumerate(lst, start=1):
+                    score[d] = score.get(d, 0) + 1 / (k + r)
+            return sorted(score, key=score.get, reverse=True)
+        def hybrid(q, k=3, n=10):
+            return rrf(bm25_ids(q, n), dense_ids(q, n))[:k]
+        def hybrid_as(groups, q, k=3, n=20):
+            ok = [d["id"] for d in docs if d["access"] in groups]
+            return [i for i in hybrid(q, k=len(docs), n=len(docs)) if i in ok][:k]
+        ns.update(bm25_ids=bm25_ids, dense_ids=dense_ids, rrf=rrf, hybrid=hybrid, hybrid_as=hybrid_as)
+    if reranker:
+        from sentence_transformers import CrossEncoder
+        if "ce" not in _LLM:
+            _LLM["ce"] = CrossEncoder(RERANK_MODEL)
+        ce = _LLM["ce"]
+        by_id = ns["by_id"]
+        def rerank(q, ids, k=3):
+            s = ce.predict([(q, by_id[i]["text"]) for i in ids])
+            return [ids[j] for j in s.argsort()[::-1][:k]]
+        ns.update(ce=ce, rerank=rerank)
+
+
+TEMPLATE = """Answer the question using only the sources.
+- Quote numbers and conditions exactly. Cite sources like [id].
+- If the sources do not contain the answer, reply exactly:
+  NOT IN SOURCES
+Sources:
+{ctx}
+Question: {q}"""
+
+
+def rag_answering(ns: dict) -> None:
+    """Episodes 12–13 and 15's functions (grounded, sufficient, supports, route, self_ask), as on screen."""
+    by_id, llm_, hybrid = ns["by_id"], ns["llm"], ns["hybrid"]
+    ns["TEMPLATE"] = TEMPLATE
+    def grounded(q, ids):
+        ctx = "\n".join(f"[{i}] {by_id[i]['text']}" for i in ids)
+        return llm_(TEMPLATE.format(ctx=ctx, q=q))
+    def sufficient(q, ids):
+        ctx = "\n".join(by_id[i]["text"] for i in ids)
+        v = llm_(f"Do the sources contain enough to answer the question?\n{ctx}\nQuestion: {q}\nReply YES or NO.")
+        return v.strip().upper().startswith("YES")
+    def supports(passage, claim):
+        v = llm_(f"Passage: {passage}\nClaim: {claim}\nIs the claim fully supported by the passage? YES or NO.")
+        return v.strip().upper().startswith("YES")
+    def route(q):
+        label = llm_("Classify the question as CHAT (no facts needed), SIMPLE (one lookup) or COMPLEX (several lookups).\n"
+                     f"Question: {q}\nLabel:").strip().upper()
+        hit = [c for c in ("CHAT", "SIMPLE", "COMPLEX") if c in label]
+        return hit[0] if hit else "SIMPLE"
+    def self_ask(q, max_hops=3):
+        notes = ""
+        for _ in range(max_hops):
+            step = llm_(f"Question: {q}\nKnown: {notes}\nIf you can answer, reply 'ANSWER: ...'. Else reply 'SEARCH: <query>'.")
+            if step.startswith("ANSWER:"):
+                return step, notes
+            hit = hybrid(step.removeprefix("SEARCH:").strip(), k=1)[0]
+            notes += f"\n[{hit}] {by_id[hit]['text'][:300]}"
+        return "No answer within the hop budget.", notes
+    def split_cited(ans):
+        return [(s, _re.findall(r"\[([\w-]+)\]", s)) for s in _re.split(r"(?<=[.!?])\s+", ans) if s.strip()]
+    def verified(s, cites):
+        return any(supports(by_id[c]["text"], s) for c in cites if c in by_id)
+    ns.update(grounded=grounded, sufficient=sufficient, supports=supports, route=route, self_ask=self_ask,
+              split_cited=split_cited, verified=verified)
+
+
+# Small evaluation sets written for the notebook (guide 3.F: the agent's own golden data, reviewed by the owner).
+GOLD = [("How long does EU shipping take?", {"shipping-faq"}),
+        ("What does E-217 mean on the X3?", {"rover-x3-manual", "x3-quickstart-copy"}),
+        ("Is two-factor login required?", {"it-onboarding"}),
+        ("What is the meal allowance per day on business trips?", {"travel-policy-2026"}),
+        ("How long is the warranty on batteries?", {"warranty"}),
+        ("Where do I charge the robot at night?", {"glossary"})]
+GOLD_HELDOUT = [("What is the payload of the X3?", {"rover-x3-manual"}),
+                ("How often should the lidar be cleaned?", {"maintenance-table"}),
+                ("How many days a year can I work from abroad?", {"remote-work"}),
+                ("Where should I report a security vulnerability?", {"security-contact"}),
+                ("Does Lumen offer a dental plan?", set()),
+                ("What is the lowest temperature for charging a battery?", {"battery-safety"})]
