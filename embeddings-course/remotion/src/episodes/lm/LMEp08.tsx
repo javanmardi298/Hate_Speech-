@@ -102,9 +102,9 @@ const S06 = custom((f, at) => {
           </svg>
         </React.Fragment>
       ))}
-      <div style={{ position: "absolute", left: 180, top: 900, fontSize: 32, color: C.secondary }}>small model</div>
-      <div style={{ position: "absolute", left: 420, top: 900, fontSize: 32, color: C.tertiary }}>large model</div>
-      <div style={{ position: "absolute", left: 1000, top: 900, fontSize: 32, color: C.muted, opacity: fade(f, mu, 12) }}>loss vs learning rate (schematic): minima line up</div>
+      <div style={{ position: "absolute", left: 180, top: 830, fontSize: 32, color: C.secondary }}>small model</div>
+      <div style={{ position: "absolute", left: 420, top: 830, fontSize: 32, color: C.tertiary }}>large model</div>
+      <div style={{ position: "absolute", left: 1000, top: 830, fontSize: 32, color: C.muted, opacity: fade(f, mu, 12) }}>loss vs learning rate (schematic): minima line up</div>
     </div>
   );
 });
@@ -163,7 +163,7 @@ const S09 = custom((f, at) => (
 
 const S10 = statement([{ text: "A small model's learning rate won't transfer.", at: 0 }, { text: "retune · μP · scale it down", at: "Retune", color: "primary", size: size.label + 4 }]);
 
-const S12 = notebookWith(custom((f, at) => <div style={{ position: "absolute", left: 1136, top: 120, width: 1920, height: 1080, transform: "scale(0.4)", transformOrigin: "0px 0px", opacity: fade(f, at("Warmup-stable-decay, still"), 12) }}><Sched f={f + 1000} at={() => 0} /></div>), { width: 1150 });
+const S12 = notebookWith(custom((f, at) => <div style={{ position: "absolute", left: 1136, top: 420, width: 1920, height: 1080, transform: "scale(0.4)", transformOrigin: "0px 0px", opacity: fade(f, at("Warmup-stable-decay, still"), 12) }}><Sched f={f + 1000} at={() => 0} /></div>), { width: 1150 });
 
 export const lmEp08: EpisodeDefinition = {
   scenes: { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06, s07: S07, s08: S08, s09: S09, s10: S10, s12: S12 },
