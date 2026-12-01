@@ -126,7 +126,8 @@ const S08 = custom((f, at) => (
 ));
 
 const Disagree: React.FC = () => {
-  const out = usePanelOutput().filter((l) => l.includes("|"));
+  const text = usePanelOutput().join(" ").replace(/\s+/g, " ");
+  const out = text.split(/(?=ticket 1182 \||Where do I)/).filter((l) => l.includes("|"));
   const f = useCurrentFrame();
   const a = useReveal();
   return (

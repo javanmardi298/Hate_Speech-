@@ -4,9 +4,19 @@ import { useCurrentFrame } from "remotion";
 import { useCues } from "../../lib/episode";
 import { color, font } from "../../style";
 import { fade } from "../../lib/anim";
-import { usePanelOutput, usePanelFull } from "../lm/util";
+import { usePanelOutput as useRawOutput, usePanelFull } from "../lm/util";
 import { Pipeline } from "../../motifs/rag";
-export { usePanelOutput, usePanelFull };
+export { usePanelFull };
+
+/** The panel's printed lines, with the runner's wrapped continuation lines ("  ...") joined back on. */
+export const usePanelOutput = (): string[] => {
+  const out: string[] = [];
+  for (const l of useRawOutput()) {
+    if (l.startsWith("  ") && out.length) out[out.length - 1] += (/[,(\[]$/.test(out[out.length - 1]) ? " " : " ") + l.trim();
+    else out.push(l);
+  }
+  return out;
+};
 
 /** Frame after the scene's predict pause (or first speech): when real results may appear. */
 export const useReveal = (): number => {

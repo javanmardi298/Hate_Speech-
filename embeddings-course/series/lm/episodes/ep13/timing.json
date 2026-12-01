@@ -1,0 +1,370 @@
+{
+  "episode": 13,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1013,
+  "total_sec": 541.569,
+  "speech_sec": 469.74,
+  "words": 892,
+  "wpm": 113.9,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 37.46,
+      "lead_in": 1.453
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 37.46,
+      "end": 54.154,
+      "lead_in": 1.363
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 56.654,
+      "end": 108.699,
+      "lead_in": 1.417
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 108.699,
+      "end": 163.655,
+      "lead_in": 1.284
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 166.155,
+      "end": 201.505,
+      "lead_in": 1.433
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 201.505,
+      "end": 239.781,
+      "lead_in": 1.028
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 239.781,
+      "end": 338.103,
+      "lead_in": 1.123
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 338.103,
+      "end": 366.131,
+      "lead_in": 1.037
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 368.631,
+      "end": 423.224,
+      "lead_in": 1.165
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 423.224,
+      "end": 468.078,
+      "lead_in": 1.148
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 468.078,
+      "end": 506.569,
+      "lead_in": 1.081
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 521.569,
+      "end": 541.569,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.953,
+      "end": 33.174,
+      "text": "Here's a question a linguist can ask a language model without asking it anything. Take two sentences that differ in a single word, \"are\" or \"is\", and compare the probabilities the model assigns. If it reliably prefers the grammatical one, even when a distracting noun sits in between, it has learned something about the structure of English."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 33.174,
+      "end": 33.606
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 33.606,
+      "end": 36.104,
+      "text": "That's an experiment, not a demo."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 36.104,
+      "end": 37.16
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 38.823,
+      "end": 53.854,
+      "text": "We've seen what scale buys in tasks. Today we ask a scientific question: what do language models know about language itself, and what does that mean for the study of human language?"
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 58.071,
+      "end": 82.865,
+      "text": "In twenty sixteen, Tal Linzen, Emmanuel Dupoux and Yoav Goldberg tested whether LSTM networks could learn subject-verb agreement. They could, mostly, but errors rose with the number of \"attractors\", nouns of the opposite number between the subject and the verb, just as human errors do."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 82.865,
+      "end": 83.289
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 83.289,
+      "end": 108.399,
+      "text": "Kristina Gulordava and colleagues then removed meaning from the equation. They built nonsense sentences in the spirit of \"colorless green ideas sleep furiously\", grammatical but meaningless, and the networks still predicted agreement well above chance. They weren't only tracking meaning; they were tracking syntax."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 109.983,
+      "end": 140.1,
+      "text": "To test many phenomena systematically, Alex Warstadt and colleagues built BLiMP: sixty-seven sets of a thousand minimal pairs each, covering twelve areas of English grammar, from agreement and argument structure to \"island\" constraints, which forbid certain long-distance dependencies. The model passes a pair if it gives the grammatical sentence the higher probability."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 140.1,
+      "end": 140.443
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 140.443,
+      "end": 163.355,
+      "text": "Models did very well on morphology and agreement, and noticeably worse on some phenomena such as islands and certain uses of quantifiers and negative polarity items, while human agreement with the labels was high throughout. Language models' grammar is substantial, and uneven."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 167.588,
+      "end": 201.205,
+      "text": "Language models also became instruments for psycholinguistics. Surprisal theory, developed by John Hale and Roger Levy, proposes that the effort of reading a word is related to how unexpected it is: its surprisal, in exactly the sense of Episode two. In garden-path sentences like \"the horse raced past the barn fell\", people slow down sharply at \"fell\", and a language model's surprisal spikes there too."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 202.533,
+      "end": 239.481,
+      "text": "Ethan Wilcox and colleagues showed that surprisal from neural language models predicts human reading times well, generally better than older models. But Byung-Doh Oh and William Schuler found a twist: beyond a point, larger and better models fit human reading times worse. These models predict some words far better than people do, especially rare names and memorized phrases, so their surprisal stops matching human effort. Better prediction is not the same as more humanlike prediction."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 240.904,
+      "end": 272.676,
+      "text": "What does all this mean? Kyle Mahowald, Anna Ivanova and colleagues proposed a useful distinction. Formal competence is knowing the rules and patterns of a language, where models are strong. Functional competence is using language to reason, to track the world and to communicate, where models are more uneven, and where, in the human brain, other networks besides the language network do much of the work."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 272.676,
+      "end": 273.047
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 273.047,
+      "end": 320.063,
+      "text": "A sharper question came from Julie Kallini and colleagues. Some linguists argued that language models would learn \"impossible\" human languages as easily as real ones, so they could tell us nothing about human language. Kallini's team trained GPT-2 on synthetic impossible languages, such as English with words reversed or with rules based on counting word positions, and found that these were learned less efficiently than natural English. The paper won a best paper award at ACL twenty twenty-four, and the debate about what models can teach linguistics continues."
+    },
+    {
+      "id": "s07_k04",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 320.063,
+      "end": 320.479
+    },
+    {
+      "id": "s07_k05",
+      "scene": "s07",
+      "type": "speech",
+      "start": 320.479,
+      "end": 337.803,
+      "text": "One gap is undisputed: data. Children acquire language from tens of millions of words; today's models see trillions. The BabyLM challenge asks how far models can get with a child-sized budget."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 339.14,
+      "end": 364.847,
+      "text": "A common mistake is to reason from fluency alone, in either direction: \"it writes perfectly, so it understands\", or \"it's just autocomplete, so it knows no grammar\". Careful minimal-pair tests show something in between: substantial, uneven knowledge of linguistic structure, measured one phenomenon at a time."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 364.847,
+      "end": 365.831
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 369.796,
+      "end": 401.238,
+      "text": "Let's run targeted syntactic evaluation on GPT-2. The function computes a sentence's total log-probability. Then two minimal pairs: our agreement sentence with an attractor, and a harder one, where a relative clause with a plural noun, \"the guards\", sits between the singular subject, \"the author\", and its verb. Does GPT-2 prefer the grammatical sentence in both pairs?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 401.238,
+      "end": 403.521
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 403.521,
+      "end": 422.924,
+      "text": "Very likely in the first. The second is harder: object relative clauses with an attractor trip up small models much more often. Whatever your run shows, it's a measurement on one item; real studies use thousands of pairs, like BLiMP."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 424.372,
+      "end": 442.159,
+      "text": "Now surprisal and the garden path. We measure GPT-2's surprisal for the word \"fell\" in the classic garden-path sentence, and in a version made unambiguous by \"that was\". Where will \"fell\" be more surprising?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 442.159,
+      "end": 444.847
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 444.847,
+      "end": 467.778,
+      "text": "In the garden-path version, by several bits. The model, like a human reader, expects \"raced\" to be the main verb, so \"fell\" comes as a shock. In the unambiguous version, \"fell\" is expected. That parallel with human reading is exactly what surprisal theory predicts."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 469.159,
+      "end": 506.269,
+      "text": "Let's recap. Minimal-pair tests like agreement studies and BLiMP show that language models learn substantial, uneven knowledge of grammar, including in meaningless sentences. Model surprisal predicts human reading effort, though the largest models fit humans worse, because they predict better than people. And models show strong formal competence and patchier functional competence, learn impossible languages less efficiently than real ones, and still need vastly more data than children."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 54.154,
+      "end": 56.654,
+      "title": "Testing grammar",
+      "subtitle": "Agreement and minimal pairs",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 163.655,
+      "end": 166.155,
+      "title": "Models and human reading",
+      "subtitle": "Surprisal, competence and impossible languages",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 366.131,
+      "end": 368.631,
+      "title": "Hands-on",
+      "subtitle": "Minimal pairs and a garden path",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 506.569,
+      "end": 521.569
+    }
+  ]
+}
