@@ -13,6 +13,16 @@
       "date": "2026-12-01",
       "prompt_chars": 783,
       "reply": "The sources do not provide specific information about Lumen's rules for charging batteries. Therefore, the answer is:\n\nNOT IN SOURCES"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 843,
+      "reply": "Lumen's rules for storing batteries include storing them at 15–25 °C and avoiding temperatures above 45 °C. [battery-safety]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1036,
+      "reply": "Lumen's warranty policy for batteries is covered for 12 months. The warranty covers manufacturing defects in materials and workmanship but does not cover damage from misuse, accidents, or unauthorized repairs. [warranty]"
     }
   ]
 }
