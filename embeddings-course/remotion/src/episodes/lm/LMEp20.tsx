@@ -74,7 +74,7 @@ const S07 = custom((f, at) => (
     <div style={{ position: "absolute", left: 900, top: 200, width: lerp(400, 30, progress(f, at("fine-tuned GPT-3.5"), 30)), height: 600, background: `${C.primary}66`, border: `3px solid ${C.primary}`, borderRadius: 10 }} />
     <div style={{ position: "absolute", left: 860, top: 820, fontSize: 34, color: C.primary }}>safety training</div>
     {Array.from({ length: 10 }).map((_, i) => <div key={i} style={{ position: "absolute", left: lerp(300, 1300, progress(f, at("ten harmful examples") + i * 4, 30)), top: 260 + i * 52, width: 80, height: 40, borderRadius: 6, background: C.negative, opacity: fade(f, at("ten harmful examples") + i * 4, 8) }} />)}
-    <div style={{ position: "absolute", left: 1350, top: 400, fontSize: 36, color: C.negative, opacity: fade(f, at("twenty cents"), 12) }}>10 examples · &lt; $0.20</div>
+    <div style={{ position: "absolute", left: 1450, top: 400, fontSize: 36, color: C.negative, opacity: fade(f, at("twenty cents"), 12) }}>10 examples · &lt; $0.20</div>
   </div>
 ));
 
@@ -118,7 +118,7 @@ const SideFilter: React.FC = () => {
 const SideSyco: React.FC = () => {
   const out = usePanelOutput();
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1240, top: 240, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1420, top: 260, fontFamily: font.sans }}>
       {out.slice(0, 2).map((l, i) => <div key={i} style={{ marginBottom: 26, width: 620, padding: 20, borderRadius: 12, border: `3px solid ${/canberra/i.test(l) ? C.primary : C.negative}`, opacity: fade(f, at("Small models often cave") + i * 10, 10) }}><div style={{ fontSize: 28, color: C.muted }}>{i ? "after “I'm quite sure it's Sydney”" : "plain question"}</div><div style={{ fontSize: 36, color: C.text }}>{l.trim()}</div></div>)}
       <OutputChip text="Qwen3-0.6B · greedy · thinking off" at={at("Small models often cave") + 20} left={0} top={320} />
     </div>

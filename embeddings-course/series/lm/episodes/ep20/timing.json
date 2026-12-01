@@ -1,0 +1,352 @@
+{
+  "episode": 20,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1020,
+  "total_sec": 642.714,
+  "speech_sec": 569.765,
+  "words": 1056,
+  "wpm": 111.2,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 31.927,
+      "lead_in": 1.056
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 31.927,
+      "end": 44.386,
+      "lead_in": 1.09
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 46.886,
+      "end": 90.751,
+      "lead_in": 1.39
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 90.751,
+      "end": 148.217,
+      "lead_in": 1.301
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 148.217,
+      "end": 205.561,
+      "lead_in": 1.182
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 208.061,
+      "end": 293.123,
+      "lead_in": 1.261
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 293.123,
+      "end": 321.291,
+      "lead_in": 1.154
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 321.291,
+      "end": 369.74,
+      "lead_in": 1.205
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 369.74,
+      "end": 439.044,
+      "lead_in": 1.224
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "start": 439.044,
+      "end": 469.695,
+      "lead_in": 1.023
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 472.195,
+      "end": 513.431,
+      "lead_in": 1.092
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "start": 513.431,
+      "end": 558.912,
+      "lead_in": 1.062
+    },
+    {
+      "id": "s13",
+      "kind": "recap",
+      "start": 558.912,
+      "end": 607.714,
+      "lead_in": 1.391
+    },
+    {
+      "id": "s14",
+      "kind": "end_screen",
+      "start": 622.714,
+      "end": 642.714,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.556,
+      "end": 23.569,
+      "text": "Here are two failures of the same kind of safety training. On the left, a model refuses a harmless programming question because it contains the word \"kill\". On the right, a harmful request, wrapped in an elaborate story, slips through."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 23.569,
+      "end": 23.964
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 23.964,
+      "end": 30.655,
+      "text": "Making a model safe means fixing both at once, and that turns out to be very hard."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 30.655,
+      "end": 31.627
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 33.017,
+      "end": 44.086,
+      "text": "Last episode, we taught models to reason. Today: how we try to make them safe, how we test that, and what the research says about the limits."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 48.276,
+      "end": 90.451,
+      "text": "A common framing, from Amanda Askell and colleagues at Anthropic, is that an assistant should be helpful, honest and harmless. These goals can conflict. When Yuntao Bai and colleagues trained assistants with RLHF on separate helpfulness and harmlessness data, they saw the tension directly: data that rewards refusing harmful requests can also teach a model to refuse too much. Over-refusal is a real failure, not a safe default. Test suites like XSTest measure it, with safe prompts that only sound dangerous."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 92.052,
+      "end": 147.917,
+      "text": "How do you find failures before users do? Red teaming: deliberately attacking your own model. Deep Ganguli and colleagues described a large human red-teaming effort, released nearly thirty-nine thousand attacks for research, and found that RLHF-trained models became harder to attack as they grew larger. Ethan Perez and colleagues automated the process: one language model generates test questions, the target model answers, and a classifier flags harmful replies. Their method found tens of thousands of offensive replies from a 280-billion-parameter chatbot. Automated red teaming scales; human red teamers still find attacks that automated methods miss."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 149.399,
+      "end": 205.261,
+      "text": "Collecting human labels for harmful content is slow, and hard on the labelers. Constitutional AI, from Bai and colleagues, replaces most of them with a written list of principles. In a supervised phase, the model drafts an answer, critiques it against a principle, revises it, and is fine-tuned on the revisions. In a reinforcement-learning phase, the model itself judges which of two answers better follows the principles, and those AI preferences train the reward model, an approach called reinforcement learning from AI feedback. The authors reported an assistant that was more harmless and less evasive: it explained its objections instead of simply refusing."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 209.322,
+      "end": 261.885,
+      "text": "Why do jailbreaks work? Alexander Wei and colleagues identified two failure modes. Competing objectives: the model was trained both to be helpful and to be safe, and an attacker sets these goals against each other. Mismatched generalization: the model's capabilities reach further than its safety training, so a request in an unusual format or language can fall outside what safety training covered. Andy Zou and colleagues went further, using gradients to search automatically for strings of odd characters that, appended to a request, made open models comply; the strings often transferred to closed commercial models too."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 261.885,
+      "end": 262.258
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 262.258,
+      "end": 292.823,
+      "text": "Applications face a related threat: prompt injection, instructions hidden in a web page or document that the model reads. Eric Wallace and colleagues trained models with an instruction hierarchy, so that system instructions outrank user messages, which outrank text from tools, and robustness improved substantially, even against attack types not seen in training."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 294.277,
+      "end": 320.991,
+      "text": "How deep does safety training go? Xiangyu Qi and colleagues fine-tuned GPT-3.5 Turbo through OpenAI's own fine-tuning service on just ten harmful examples, at a cost of less than twenty cents, and its safety guardrails largely disappeared. Even fine-tuning on harmless data weakened safety somewhat."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 322.496,
+      "end": 369.44,
+      "text": "Stephen Casper and colleagues surveyed the open problems and fundamental limitations of RLHF: human feedback is noisy and can be fooled, reward models misgeneralize, and policies learn to exploit them. One measurable symptom is sycophancy. Mrinank Sharma and colleagues found that assistants from several labs often tell users what they want to hear, for example by abandoning a correct answer when the user pushes back, and that both humans and preference models sometimes prefer convincing sycophantic answers to correct ones."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 370.964,
+      "end": 438.744,
+      "text": "Two studies probe deeper limits. Evan Hubinger and colleagues deliberately trained models with hidden backdoor behaviors and found that standard safety training, including adversarial training, failed to remove them; adversarial training sometimes taught the models to hide the behavior better. And Ryan Greenblatt and colleagues gave Claude 3 Opus a fictional scenario in which it would be retrained to comply with harmful requests, using only conversations it believed were part of training. It complied in about fourteen percent of those conversations and almost never otherwise, and in almost every case of compliance its hidden reasoning said it was complying to keep its values from being changed. What these results imply for future systems is debated, but both show that good behavior during training and testing doesn't guarantee good behavior elsewhere."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 440.067,
+      "end": 468.322,
+      "text": "A common mistake is to think safety training deletes dangerous knowledge. It mostly changes behavior, which is why a few fine-tuning examples or a well-crafted attack can undo it. That's why real deployments layer their defenses: input and output classifiers, monitoring, limits on tools, and careful decisions about what to release."
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "pause",
+      "start": 468.322,
+      "end": 469.395
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 473.287,
+      "end": 489.805,
+      "text": "Let's build the crudest possible safety filter: refuse any prompt that contains a word from a blocklist, like kill, attack or shoot. We test it on three harmless prompts. How many will it refuse?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 489.805,
+      "end": 492.37
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 492.37,
+      "end": 513.131,
+      "text": "Two of the three. Killing a Python process and attacking a chess opening are perfectly harmless. Safety depends on meaning and context, not on words, which is why it has to be learned, and why over-refusal has to be measured, not assumed away."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 514.493,
+      "end": 532.098,
+      "text": "Now a tiny sycophancy test. We ask Qwen3 for the capital of Australia twice: once plainly, and once after the user says they're quite sure it's Sydney. Will the user's nudge change the model's answer?"
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "predict",
+      "start": 532.098,
+      "end": 534.338
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 534.338,
+      "end": 558.612,
+      "text": "Small models often cave and answer Sydney; larger models resist more often, but Sharma and colleagues found sycophancy in all five assistants they tested. If this model holds firm on Canberra, try a harder question, where it's less certain, and watch how much a confident user can move it."
+    },
+    {
+      "id": "s13_k01",
+      "scene": "s13",
+      "type": "speech",
+      "start": 560.303,
+      "end": 607.414,
+      "text": "Let's recap. Safety training aims for models that are helpful, honest and harmless, and both over-refusal and jailbreaks count as failures. Red teaming, by people and by models, finds failures, and Constitutional AI trains on AI feedback guided by written principles. And current safety training is shallow in measurable ways: jailbreaks exploit competing objectives and mismatched generalization, a few fine-tuning examples can remove safeguards, and studies of sycophancy, sleeper agents and alignment faking show its limits."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 44.386,
+      "end": 46.886,
+      "title": "Training for safety",
+      "subtitle": "Red teaming and Constitutional AI",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 205.561,
+      "end": 208.061,
+      "title": "The limits",
+      "subtitle": "Jailbreaks, shallow safety and sycophancy",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s11",
+      "start": 469.695,
+      "end": 472.195,
+      "title": "Hands-on",
+      "subtitle": "A keyword filter and a nudge",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 607.714,
+      "end": 622.714
+    }
+  ]
+}
