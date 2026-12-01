@@ -68,6 +68,11 @@
       "date": "2026-12-01",
       "prompt_chars": 1068,
       "reply": "The payload of the Lumen Rover X3 is 150 kg. This is specified in the [rover-x3-manual] source. \n\n[id]rover-x3-manual"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1228,
+      "reply": "The lidar should be cleaned monthly. [x3-quickstart-copy]"
     }
   ]
 }
