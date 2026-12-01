@@ -6,7 +6,7 @@ import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
 import { DateStamp } from "../../motifs";
 import { font } from "../../style";
-import { idsIn, usePanelOutput, useReveal, OnScreenText } from "./util";
+import { idsIn, usePanelOutput, usePanelFull, useReveal, OnScreenText } from "./util";
 
 const S01 = custom((f, at) => {
   const p = progress(f, at("runs dozens of searches"), 120);
@@ -143,7 +143,7 @@ const Plan: React.FC = () => {
 const S09 = notebookWith(Plan, { width: 1130 });
 
 const Report: React.FC = () => {
-  const out = usePanelOutput();
+  const out = usePanelFull("s10").split("\n").filter((l) => l.trim());
   const f = useCurrentFrame();
   const a = useReveal();
   const g = out.findIndex((l) => l.startsWith("GAPS"));
