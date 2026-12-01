@@ -148,6 +148,11 @@
       "date": "2026-12-01",
       "prompt_chars": 162,
       "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 692,
+      "reply": "NO"
     }
   ]
 }
