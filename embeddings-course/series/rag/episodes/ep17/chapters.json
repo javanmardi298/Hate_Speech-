@@ -1,0 +1,35 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Introduction",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "The agent loop",
+      "role": "beat1"
+    },
+    {
+      "scene": "s06",
+      "title": "Context, budgets, permissions",
+      "role": "beat2"
+    },
+    {
+      "scene": "s09",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s10",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s12",
+      "title": "Recap",
+      "role": "recap"
+    }
+  ]
+}

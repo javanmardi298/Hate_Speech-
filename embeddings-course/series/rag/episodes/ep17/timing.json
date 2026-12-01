@@ -1,0 +1,393 @@
+{
+  "episode": 17,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1017,
+  "total_sec": 549.249,
+  "speech_sec": 479.322,
+  "words": 985,
+  "wpm": 123.3,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 33.082,
+      "lead_in": 1.241
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 33.082,
+      "end": 48.766,
+      "lead_in": 1.047
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 51.266,
+      "end": 108.06,
+      "lead_in": 1.156
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 108.06,
+      "end": 164.214,
+      "lead_in": 1.382
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 164.214,
+      "end": 218.853,
+      "lead_in": 1.239
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 221.353,
+      "end": 284.801,
+      "lead_in": 1.434
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 284.801,
+      "end": 322.052,
+      "lead_in": 1.312
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 322.052,
+      "end": 356.389,
+      "lead_in": 1.289
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 356.389,
+      "end": 386.764,
+      "lead_in": 1.365
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 389.264,
+      "end": 426.577,
+      "lead_in": 1.037
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 426.577,
+      "end": 481.333,
+      "lead_in": 1.492
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 481.333,
+      "end": 516.849,
+      "lead_in": 1.126
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 529.249,
+      "end": 549.249,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.741,
+      "end": 26.255,
+      "text": "\"Is the customer from ticket eleven-eighty-two still under warranty?\" To answer, you need the ticket, a purchase date from a customer database, the warranty policy, and today's date. No single search does that, and no fixed pipeline knows which of these to do first."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 26.255,
+      "end": 26.671
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 26.671,
+      "end": 31.875,
+      "text": "Something has to plan, act, look at the result, and decide what's next."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 31.875,
+      "end": 32.782
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 34.129,
+      "end": 48.466,
+      "text": "Last time we added graphs. Today, the biggest step in this module: agentic RAG, where the model chooses its own actions, and the harness that keeps it useful, safe and bounded."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 52.422,
+      "end": 65.116,
+      "text": "In a pipeline, the code decides every step. In an agentic system, the model decides: which tool to call, with what arguments, and when it has enough to answer."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 65.116,
+      "end": 65.491
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 65.491,
+      "end": 107.76,
+      "text": "The classic pattern is ReAct, from Shunyu Yao and colleagues: the model alternates between a thought, an action, such as a search, and an observation, the tool's result, until it answers. On question answering and fact checking with a simple Wikipedia tool, interleaving reasoning with actions made answers more grounded than reasoning alone. And the thoughts make the agent readable: you can see why it chose each action. Today's models are trained to call tools natively, by emitting structured requests that match each tool's schema."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 109.442,
+      "end": 114.355,
+      "text": "Episode three promised an agent harness. Here are its parts."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 114.355,
+      "end": 114.812
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 114.812,
+      "end": 124.538,
+      "text": "The loop calls the model, runs the tools it requests, appends the results, and repeats until a final answer or a limit."
+    },
+    {
+      "id": "s04_k04",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 124.538,
+      "end": 124.879
+    },
+    {
+      "id": "s04_k05",
+      "scene": "s04",
+      "type": "speech",
+      "start": 124.879,
+      "end": 148.558,
+      "text": "The tools each have a name, a description and a schema for their arguments. Tool design matters more than people expect: clear descriptions, few overlapping tools, and compact results. A tool that returns ten thousand tokens of raw text is a tool that floods the context."
+    },
+    {
+      "id": "s04_k06",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 148.558,
+      "end": 148.932
+    },
+    {
+      "id": "s04_k07",
+      "scene": "s04",
+      "type": "speech",
+      "start": 148.932,
+      "end": 163.914,
+      "text": "Memory comes in two kinds: short-term, the working transcript, and long-term, notes and facts stored outside the model and retrieved later, which is RAG over the agent's own history."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 165.453,
+      "end": 218.553,
+      "text": "How do tools connect to the model? The Model Context Protocol, or M-C-P, is an open standard introduced by Anthropic in late twenty twenty-four. A data source or tool is wrapped once as an MCP server, which exposes tools, resources and prompts, and any MCP-capable application can use it. For RAG, that means your handbook search, your ticket system and your database can each become a server, reusable across assistants, instead of custom glue code in every app. Treat third-party servers like any dependency, and review what they can access, because a tool's description and its outputs flow straight into the model's context."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 222.787,
+      "end": 250.284,
+      "text": "The next part is context engineering: managing what goes into the model's limited context at each step. Anthropic's engineering team describes context as a finite resource with diminishing returns: as it fills, the model's recall of details degrades, which echoes the long-context research of Episode eleven."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 250.284,
+      "end": 250.7
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 250.7,
+      "end": 284.501,
+      "text": "Their main tactics: keep tool results compact. Load information just in time, keeping references like file paths or document ids and fetching content only when needed. Compact the history when it grows long, replacing old turns with a summary. Let the agent take structured notes outside its context. And hand sub-tasks to sub-agents with clean context windows, which return only condensed findings."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 286.113,
+      "end": 321.752,
+      "text": "The last parts keep agents safe and affordable. Budgets: a maximum number of steps, tokens and seconds, plus loop detection. Permissions: read-only tools by default, and human approval for anything with side effects, like sending an email or changing a record. Tool outputs are untrusted data, so treat them as you treat retrieved text. And tracing: record every thought, call and result, because when an agent goes wrong, the trace is the only way to see where."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 323.341,
+      "end": 355.161,
+      "text": "Do you always need an agent? No. Anthropic's guide to building agents draws a useful line: workflows, where code orchestrates model calls along predefined paths, and agents, where the model directs its own process. Their advice is to use the simplest design that works. Agents trade latency, cost and predictability for flexibility, which pays off when the steps can't be known in advance."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 355.161,
+      "end": 356.089
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 357.754,
+      "end": 385.474,
+      "text": "A common mistake is to give an agent many overlapping tools, no step limit and write access from day one. It wanders, repeats searches, runs up costs, and occasionally does something you can't undo. Start with a few read-only tools, a strict budget and full tracing, then widen its powers as your evaluations justify it."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 385.474,
+      "end": 386.464
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 390.301,
+      "end": 426.277,
+      "text": "Let's build a minimal agent harness, without any framework. First, the tools: search the handbook, read a document by id, and look up a customer's purchase date by ticket number, from a tiny table that stands in for a database. Then a short specification telling the model how to call a tool, how to finish, and today's date, because \"still under warranty\" depends on it. Notice how small each tool's output is: three ids, or four hundred characters of text, never a whole document dump."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 428.069,
+      "end": 450.417,
+      "text": "And the loop. Each step, the model sees the transcript and replies with one tool call or a final answer. We run the tool, append the observation, and go again, at most six times. Every step is printed: that's our trace. How many tool calls will it make before answering?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 450.417,
+      "end": 453.02
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 453.02,
+      "end": 481.033,
+      "text": "Usually three or four: look up the purchase date, search for the warranty policy, read it, and then answer. Bought in March twenty twenty-five, with twenty-four months of cover for robots: still under warranty, citing the policy. If it runs out of steps, it says so instead of inventing an answer. Eight lines of loop, and every part of the harness is visible."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 482.459,
+      "end": 516.549,
+      "text": "Let's recap. In agentic RAG the model chooses its own actions in a think, act, observe loop, as in ReAct. The agent harness around it supplies tools, standard connections through MCP, memory, careful context engineering, budgets, permissions and tracing. And agents are worth their cost only when the steps can't be fixed in advance, so start with a workflow, and when you do build an agent, keep it read-only, bounded and traced."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 48.766,
+      "end": 51.266,
+      "title": "The agent loop",
+      "subtitle": "Think, act, observe",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 218.853,
+      "end": 221.353,
+      "title": "Context, budgets, permissions",
+      "subtitle": "Keeping agents bounded",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 386.764,
+      "end": 389.264,
+      "title": "Hands-on",
+      "subtitle": "A minimal agent harness",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 516.849,
+      "end": 529.249
+    }
+  ]
+}

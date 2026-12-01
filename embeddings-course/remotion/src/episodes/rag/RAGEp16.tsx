@@ -146,7 +146,7 @@ const Paths: React.FC = () => {
   const full = usePanelFull("s11");
   const f = useCurrentFrame();
   const a = useReveal();
-  const paths = full.split("\n").filter((l) => l.includes("->")).slice(0, 5);
+  const paths = full.split("\n").filter((l) => l.includes("->")).slice(0, 3).map((p) => (p.length > 110 ? p.slice(0, 110) + " …" : p));
   return (
     <div style={{ position: "absolute", left: 1400, top: 220, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 28, color: C.muted, marginBottom: 16 }}>two-step paths from E-217</div>
