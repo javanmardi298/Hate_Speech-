@@ -131,10 +131,10 @@ const S09 = statement([{ text: "A context window isn't a memory.", at: 0 }, { te
 const S10 = notebookWith(custom((f, at) => {
   const a = at("No: it's about four times");
   return (
-    <div style={{ position: "absolute", left: 1240, top: 240, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
+    <div style={{ position: "absolute", left: 1400, top: 300, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
       {[["trained max", 4096 * SLOW, C.primary], ["16,000 as is", 16000 * SLOW, C.negative], ["16,000 interpolated", 4096 * SLOW, C.secondary]].map(([l, v, c], i) => (
         <div key={l as string} style={{ marginBottom: 30 }}>
-          <div style={{ fontSize: 32, color: C.text }}>{l} · {(v as number).toFixed(2)} rad</div>
+          <div style={{ fontSize: 28, color: C.text }}>{l} · {(v as number).toFixed(2)} rad</div>
           <div style={{ marginTop: 8, height: 34, width: lerp(0, 120 * (v as number), progress(f, a + i * 8, 18)), borderRadius: 8, background: c as string }} />
         </div>
       ))}
@@ -146,9 +146,9 @@ const SideNeedle: React.FC = () => {
   const out = usePanelOutput();
   const rows = out.map((l) => l.match(/^([\d.]+)\s+(\d+)\s+(.*)$/)).filter(Boolean) as RegExpMatchArray[];
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1240, top: 240, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1420, top: 240, fontFamily: font.sans }}>
       {rows.map((m, i) => (
-        <div key={i} style={{ marginBottom: 26, width: 620, padding: 20, borderRadius: 12, border: `3px solid ${m[3].includes("7419") ? C.primary : C.negative}`, opacity: fade(f, at("Almost certainly") + i * 8, 10) }}>
+        <div key={i} style={{ marginBottom: 26, width: 460, padding: 20, borderRadius: 12, border: `3px solid ${m[3].includes("7419") ? C.primary : C.negative}`, opacity: fade(f, at("Almost certainly") + i * 8, 10) }}>
           <div style={{ fontSize: 30, color: C.muted }}>depth {Math.round(Number(m[1]) * 100)}% · {m[2]} tokens</div>
           <div style={{ fontFamily: font.mono, fontSize: 34, color: C.text }}>{m[3].trim()} {m[3].includes("7419") ? "✓" : "✗"}</div>
         </div>

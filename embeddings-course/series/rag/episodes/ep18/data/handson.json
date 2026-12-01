@@ -1,0 +1,84 @@
+{
+  "episode": 18,
+  "date": "2026-12-01T14:13:01",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "plan = llm(\"Split this task into 3 search questions, one per line:\\n\"",
+        "           \"Summarize Lumen's rules for batteries: charging, storage, \"",
+        "           \"warranty.\").strip().splitlines()[:3]",
+        "notes = {}",
+        "for sq in plan:",
+        "    ids = rerank(sq, hybrid(sq, k=10), k=2)",
+        "    notes[sq] = grounded(sq, ids)",
+        "    print(\"-\", sq, \"->\", ids)"
+      ],
+      "status": "ok",
+      "seconds": 1061.03,
+      "output": [
+        "- 1. What are Lumen's rules for charging batteries?   ->",
+        "  ['battery-safety', 'glossary']",
+        "- 2. What are Lumen's rules for storing batteries?   ->",
+        "  ['battery-safety', 'warranty']",
+        "- 3. What is Lumen's warranty policy for batteries? -> ['warranty',",
+        "  'rover-x2-manual']"
+      ],
+      "output_trimmed": false,
+      "output_full": "- 1. What are Lumen's rules for charging batteries?   -> ['battery-safety', 'glossary']\n- 2. What are Lumen's rules for storing batteries?   -> ['battery-safety', 'warranty']\n- 3. What is Lumen's warranty policy for batteries? -> ['warranty', 'rover-x2-manual']\n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "report = llm(\"Write a 5-sentence report from the notes. Keep each [id].\"",
+        "             \"\\n\" + \"\\n\".join(f\"{k}: {v}\" for k, v in notes.items()))",
+        "gaps = llm(\"List any part of the task the report does not cover, or \"",
+        "           \"reply NONE.\\nTask: charging, storage, warranty.\\n\" + report)",
+        "print(report); print(\"GAPS:\", gaps)"
+      ],
+      "status": "ok",
+      "seconds": 406.01,
+      "output": [
+        "1. Lumen does not provide specific rules for charging batteries,",
+        "  so the information is not available in the sources.",
+        "2. Lumen's battery storage guidelines recommend keeping them at 15–25",
+        "  °C and avoiding temperatures above 45 °C.",
+        "3. Lumen's warranty covers manufacturing defects for 12 months but",
+        "  excludes damage from misuse, accidents, or unauthorized repairs."
+      ],
+      "output_trimmed": true,
+      "output_full": "1. Lumen does not provide specific rules for charging batteries, so the information is not available in the sources.  \n2. Lumen's battery storage guidelines recommend keeping them at 15–25 °C and avoiding temperatures above 45 °C.  \n3. Lumen's warranty covers manufacturing defects for 12 months but excludes damage from misuse, accidents, or unauthorized repairs.  \n4. The sources do not mention any additional battery-related policies or procedures.  \n5. Lumen's battery policies are primarily outlined in the warranty and storage guidelines provided.\nGAPS: NONE\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 17.89,
+    "log": "",
+    "error": null
+  }
+}

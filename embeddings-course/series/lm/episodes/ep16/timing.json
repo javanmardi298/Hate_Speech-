@@ -1,0 +1,361 @@
+{
+  "episode": 16,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1016,
+  "total_sec": 548.945,
+  "speech_sec": 474.902,
+  "words": 914,
+  "wpm": 115.5,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 32.513,
+      "lead_in": 1.182
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 32.513,
+      "end": 52.259,
+      "lead_in": 1.28
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 54.759,
+      "end": 91.181,
+      "lead_in": 1.322
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 93.681,
+      "end": 146.567,
+      "lead_in": 1.327
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 146.567,
+      "end": 211.759,
+      "lead_in": 1.246
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 211.759,
+      "end": 256.601,
+      "lead_in": 1.454
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 256.601,
+      "end": 312.333,
+      "lead_in": 1.239
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 312.333,
+      "end": 350.125,
+      "lead_in": 1.254
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 350.125,
+      "end": 374.103,
+      "lead_in": 1.288
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 376.603,
+      "end": 431.275,
+      "lead_in": 1.293
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 431.275,
+      "end": 476.389,
+      "lead_in": 1.181
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 476.389,
+      "end": 513.945,
+      "lead_in": 1.166
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 528.945,
+      "end": 548.945,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.682,
+      "end": 23.039,
+      "text": "Train a model on documents of four thousand tokens, then hand it one of sixteen thousand. For the first four thousand tokens, all is well. Beyond that, its predictions fall apart, and the text turns to nonsense."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 23.039,
+      "end": 23.426
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 23.426,
+      "end": 31.258,
+      "text": "Reading further than you were trained to read turns out to be one of the hardest problems in language modeling."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 31.258,
+      "end": 32.213
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 33.793,
+      "end": 51.959,
+      "text": "Last episode, we saw the KV cache grow with every token. Today, the whole long-context problem: why it's hard, how today's models stretch to hundreds of thousands of tokens, and how well they really read them."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 56.081,
+      "end": 90.881,
+      "text": "There are three obstacles. First, cost: in standard attention, every token looks at every earlier token, so the work grows with the square of the length, and the KV cache grows with it too. Second, positions: a model trained up to four thousand has never seen position ten thousand, and position encodings don't automatically generalize. Third, data: genuinely long documents, where the end depends on the beginning, are a small share of the web."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 95.008,
+      "end": 114.266,
+      "text": "Start with positions. Remember rotary embeddings: each pair of dimensions rotates with position, some quickly, some slowly. At positions beyond the training length, the slowly rotating pairs reach angles the model has never seen."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 114.266,
+      "end": 114.648
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 114.648,
+      "end": 146.267,
+      "text": "Shouyuan Chen and colleagues proposed a simple fix: position interpolation. Instead of extrapolating to new angles, squeeze the positions, dividing them by the extension factor, so that sixteen thousand tokens map onto the range the model knows. With a short round of fine-tuning, they extended LLaMA models to thirty-two thousand tokens in under a thousand training steps."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 147.813,
+      "end": 194.946,
+      "text": "But squeezing every frequency equally blurs fine-grained, local position information. YaRN, from Bowen Peng and colleagues, treats frequencies differently: it leaves the fast-rotating pairs alone, so nearby tokens stay precisely ordered, interpolates the slow ones, blends the ones in between, and slightly adjusts the sharpness of attention. It extended models further with less fine-tuning data, and variants of it are used in many open models today. ALiBi, from Episode seven, took a different route from the start, with a distance penalty that extrapolates naturally."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 194.946,
+      "end": 195.342
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 195.342,
+      "end": 211.459,
+      "text": "Data matters as much as the math. Yao Fu and colleagues found that continued pretraining on a modest amount of well-chosen long documents was key to making long contexts actually useful."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 213.213,
+      "end": 256.301,
+      "text": "Then cost. One family of methods restricts which tokens attend to which. Sliding-window attention lets each token see only a fixed window of recent tokens, as in Mistral 7B, while stacked layers still pass information further. Sparse patterns, as in Longformer, add a few global tokens that see everything. And for exact full attention over very long sequences, ring attention splits the sequence across many GPUs, which pass blocks of keys and values around a ring. FlashAttention from last episode makes each block cheap."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 257.84,
+      "end": 312.033,
+      "text": "So how well do long-context models read? The popular needle-in-a-haystack test, finding one planted sentence in a long text, is passed by almost every modern model. Harder tests tell a different story. RULER, from Cheng-Ping Hsieh and colleagues, adds multiple needles, variable tracking and aggregation: performance dropped as length grew, and only about half of the models that claimed at least thirty-two thousand tokens performed satisfactorily at that length. Add the \"lost in the middle\" effect, where information in the middle of a long context is used less well, and the lesson is clear: a model's effective context is often much shorter than its advertised one."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 313.587,
+      "end": 348.792,
+      "text": "Long context isn't the only way to give a model memory. Retrieval fetches only the relevant pieces, as in retrieval-augmented generation. Recurrent memory carries a fixed-size state forward, like the state-space models of next episode. And compression summarizes old context into a shorter form. Each trades off cost, fidelity and simplicity differently; the long-context survey by Jiaheng Liu and colleagues maps them all."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 348.792,
+      "end": 349.825
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 351.413,
+      "end": 372.899,
+      "text": "A common mistake is to treat a model's context window as if it were reliable memory. Fitting a document in the window doesn't mean the model will use all of it. Test long-context behavior with tasks like yours, at the lengths you need, not with a needle test."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 372.899,
+      "end": 373.803
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 377.896,
+      "end": 408.628,
+      "text": "Let's see the extrapolation problem in numbers. We compute the frequencies of rotary embeddings and take the slowest one. For positions four thousand and sixteen thousand, we print its angle as is, and after interpolating sixteen thousand tokens into the trained range of about four thousand. Is the slowest pair's angle at position sixteen thousand inside the range seen in training?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 408.628,
+      "end": 410.997
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 410.997,
+      "end": 430.975,
+      "text": "No: it's about four times larger than anything the model saw. After interpolation, it lands exactly at the edge of the trained range. That's position interpolation in one line: never ask the model to read an angle it hasn't seen."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 432.456,
+      "end": 454.077,
+      "text": "Now a tiny needle-in-a-haystack test. We plant a secret code in about four thousand tokens of repetitive filler, at ten, fifty and ninety percent depth, and ask Qwen3 to complete \"the secret code is\". Will it find the code at all three depths?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 454.077,
+      "end": 456.862
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 456.862,
+      "end": 476.089,
+      "text": "Almost certainly. A single, distinctive needle in repetitive filler is easy, which is exactly why benchmarks like RULER exist. The practice task makes it harder: several needles, distractor codes and real text as filler."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 477.555,
+      "end": 513.645,
+      "text": "Let's recap. Long context is hard because attention cost grows with the square of length, positions beyond training are unseen, and long training documents are scarce. Position interpolation and YaRN stretch rotary embeddings into new ranges, and sliding-window, sparse and ring attention control cost. And effective context is often far shorter than claimed, so retrieval, recurrent memory and compression remain important alternatives."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 52.259,
+      "end": 54.759,
+      "title": "Why long context is hard",
+      "subtitle": "Cost, positions and data",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s04",
+      "start": 91.181,
+      "end": 93.681,
+      "title": "Stretching the window",
+      "subtitle": "Interpolation, YaRN and efficient attention",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 374.103,
+      "end": 376.603,
+      "title": "Hands-on",
+      "subtitle": "Angles and a needle in a haystack",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 513.945,
+      "end": 528.945
+    }
+  ]
+}

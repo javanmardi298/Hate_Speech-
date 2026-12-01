@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1156,
+      "reply": "The X3 payload is 150 kg. This is specified in the source [rover-x3-manual]."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1129,
+      "reply": "NOT IN SOURCES"
+    }
+  ]
+}
