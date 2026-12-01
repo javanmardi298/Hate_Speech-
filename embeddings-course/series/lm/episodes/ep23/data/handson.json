@@ -1,0 +1,84 @@
+{
+  "episode": 23,
+  "date": "2026-12-01T11:34:37",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "94b22e4e8bc7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s12",
+      "panel": 1,
+      "code": [
+        "stock = 300e12                      # effective public text, tokens",
+        "for name, n, d in [(\"Chinchilla 70B\", 70e9, 1.4e12),",
+        "                   (\"Llama 3 8B\", 8e9, 15e12),",
+        "                   (\"Llama 3.1 405B\", 405e9, 15.6e12)]:",
+        "    print(f\"{name:15} {d / n:5.0f} tokens/param, \"",
+        "          f\"{d / stock:.1%} of the stock\")",
+        "print(f\"params for 20 tokens/param on all of it: {stock / 20:.1e}\")"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "Chinchilla 70B     20 tokens/param, 0.5% of the stock",
+        "Llama 3 8B       1875 tokens/param, 5.0% of the stock",
+        "Llama 3.1 405B     39 tokens/param, 5.2% of the stock",
+        "params for 20 tokens/param on all of it: 1.5e+13"
+      ],
+      "output_trimmed": false,
+      "output_full": "Chinchilla 70B     20 tokens/param, 0.5% of the stock\nLlama 3 8B       1875 tokens/param, 5.0% of the stock\nLlama 3.1 405B     39 tokens/param, 5.2% of the stock\nparams for 20 tokens/param on all of it: 1.5e+13\n",
+      "error": null
+    },
+    {
+      "scene": "s13",
+      "panel": 2,
+      "code": [
+        "def expected(p, wrong_penalty):",
+        "    guess = p - (1 - p) * wrong_penalty    # right: +1, wrong: -penalty",
+        "    return guess, 0.0                       # \"I don't know\" scores 0",
+        "for penalty in [0, 1]:",
+        "    for p in [0.2, 0.5, 0.8]:",
+        "        guess, idk = expected(p, penalty)",
+        "        best = \"guess\" if guess > idk else \"say I don't know\"",
+        "        print(f\"penalty {penalty}, confidence {p:.0%}: {best}\")"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "penalty 0, confidence 20%: guess",
+        "penalty 0, confidence 50%: guess",
+        "penalty 0, confidence 80%: guess",
+        "penalty 1, confidence 20%: say I don't know",
+        "penalty 1, confidence 50%: say I don't know",
+        "penalty 1, confidence 80%: guess"
+      ],
+      "output_trimmed": false,
+      "output_full": "penalty 0, confidence 20%: guess\npenalty 0, confidence 50%: guess\npenalty 0, confidence 80%: guess\npenalty 1, confidence 20%: say I don't know\npenalty 1, confidence 50%: say I don't know\npenalty 1, confidence 80%: guess\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

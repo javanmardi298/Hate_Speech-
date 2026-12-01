@@ -1,0 +1,354 @@
+{
+  "episode": 11,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1011,
+  "total_sec": 531.4,
+  "speech_sec": 460.36,
+  "words": 899,
+  "wpm": 117.2,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 30.824,
+      "lead_in": 1.183
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 30.824,
+      "end": 42.104,
+      "lead_in": 1.221
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 44.604,
+      "end": 103.282,
+      "lead_in": 1.392
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 103.282,
+      "end": 159.517,
+      "lead_in": 1.253
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 159.517,
+      "end": 205.938,
+      "lead_in": 1.233
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 208.438,
+      "end": 254.017,
+      "lead_in": 1.148
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 254.017,
+      "end": 320.668,
+      "lead_in": 1.398
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 320.668,
+      "end": 346.902,
+      "lead_in": 1.309
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 349.402,
+      "end": 413.315,
+      "lead_in": 1.106
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 413.315,
+      "end": 458.271,
+      "lead_in": 1.285
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 458.271,
+      "end": 496.4,
+      "lead_in": 1.01
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 511.4,
+      "end": 531.4,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.683,
+      "end": 20.955,
+      "text": "Show a language model two English words with their French translations, then a third English word, and it continues with the French. Nobody trained it on this task. Its weights didn't change at all."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 20.955,
+      "end": 21.299
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 21.299,
+      "end": 29.621,
+      "text": "It learned the task from the prompt itself, in the moment. That ability surprised even the people who built it."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 29.621,
+      "end": 30.524
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 32.045,
+      "end": 41.804,
+      "text": "Module four asks what scale buys. We start with the ability that made GPT-3 famous: in-context learning."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 45.996,
+      "end": 77.368,
+      "text": "In twenty twenty, the GPT-3 paper tested a hundred-seventy-five-billion-parameter model in three ways. Zero-shot: just an instruction. One-shot: one example. Few-shot: a handful of examples, all in the prompt. On many tasks, few-shot performance came close to systems fine-tuned specifically for them, and the gap between few-shot and zero-shot grew with model size."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 77.368,
+      "end": 77.761
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 77.761,
+      "end": 102.982,
+      "text": "The key point: the weights are frozen. Whatever \"learning\" happens lives entirely in the activations, as the model reads the examples. We call it in-context learning. It also meant one model could switch between tasks just by changing its prompt, which is how most people use language models today."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 104.535,
+      "end": 132.555,
+      "text": "What do the examples actually teach? Sewon Min and colleagues ran a revealing test: replace the correct labels in the demonstrations with random ones. On many classification tasks, accuracy barely dropped. The demonstrations mainly conveyed the format, the space of labels, and the kind of inputs, rather than the input-to-label mapping."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 132.555,
+      "end": 132.916
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 132.916,
+      "end": 159.217,
+      "text": "But scale changes the story. Jerry Wei and colleagues flipped the labels consistently, calling positive reviews negative. Small models ignored the flip and kept answering by their prior knowledge. Large models followed the flipped labels, overriding what they knew. Larger models do in-context learning differently."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 160.75,
+      "end": 205.638,
+      "text": "In-context learning is also fragile. Tony Zhao and colleagues found that models are biased toward labels that appear often in the prompt, toward the most recent label, and toward common tokens, and proposed calibrating the outputs to correct this. Yao Lu and colleagues showed that just changing the order of the same examples could swing accuracy from near state-of-the-art to near chance on some tasks. Same information, different order, very different result. Instruction tuning, which we'll meet in Episode eighteen, reduces some of this fragility, but doesn't remove it."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 209.586,
+      "end": 253.717,
+      "text": "How does it work? There are three complementary accounts. The first is mechanistic. Catherine Olsson and colleagues at Anthropic identified induction heads: attention circuits that find an earlier occurrence of the current token and copy what came after it. If \"Harry Potter\" appeared before, then on seeing \"Harry\" again, predict \"Potter\". These heads form suddenly during training, in a phase change that coincides with a jump in the model's in-context learning ability, visible as a bump in the loss curve. Copying patterns from context is a basic form of learning from the prompt."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 255.415,
+      "end": 284.777,
+      "text": "The second account is statistical. Sang Michael Xie and colleagues modeled pretraining text as generated from hidden concepts, such as a topic or a format. A model trained to predict such text implicitly learns to infer the concept from the context, so a few examples let it lock onto the task: in-context learning as implicit Bayesian inference."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 284.777,
+      "end": 285.163
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 285.163,
+      "end": 320.368,
+      "text": "The third comes from toy experiments. Shivam Garg and colleagues trained transformers to read input-output pairs from random linear functions, and they learned to predict new outputs about as well as least squares. Johannes von Oswald and colleagues showed that a transformer can implement steps of gradient descent in its forward pass. Each account explains something. Which, if any, describes what happens inside today's large models is still debated."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 321.977,
+      "end": 345.718,
+      "text": "A common mistake is to treat few-shot examples as if they were training data that permanently teaches the model. They don't change the model, they're sensitive to format and order, and they can teach the wrong thing. Test prompts the way you'd test any other component: on many inputs, with the order varied."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 345.718,
+      "end": 346.602
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 350.508,
+      "end": 379.822,
+      "text": "Let's test in-context learning on a small modern model, Qwen3 with six hundred million parameters. The task uses made-up labels: \"foo\" for positive reviews and \"bar\" for negative ones, so the model can't know them in advance. First, zero-shot: just \"boring plot\". Then the same query after three examples. Will the few-shot prompt produce \"bar\"?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 379.822,
+      "end": 382.27
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 382.27,
+      "end": 413.015,
+      "text": "It should. Zero-shot, the model has no idea what's expected and continues with something unrelated. With three examples, it infers both the format and the mapping, and answers \"bar\". That's learning from context, with no change to a single weight. And it also had to copy the format, an arrow followed by a label, which is exactly what induction-style copying is good at."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 414.6,
+      "end": 432.362,
+      "text": "Now the flipped-label test. With correct labels, positive reviews say \"positive\". With flipped labels, every example is labeled the opposite way. Does a small model follow the flipped mapping, or its prior knowledge?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 432.362,
+      "end": 434.845
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 434.845,
+      "end": 457.971,
+      "text": "A small model usually sticks with its prior and answers \"negative\" for \"boring plot\" either way, just as Wei and colleagues found for smaller models. Larger models are more willing to follow the flipped labels. Run the practice task with a bigger model and see where your models switch."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 459.281,
+      "end": 496.1,
+      "text": "Let's recap. Large language models can learn tasks from examples in the prompt, with frozen weights, and this ability grows with scale. Demonstrations mostly convey format and label space for smaller models, larger models can override their priors, and results are sensitive to order and wording. And induction heads, implicit Bayesian inference and gradient-descent-like computation each explain part of it, while the full mechanism in large models remains open."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 42.104,
+      "end": 44.604,
+      "title": "Learning from examples",
+      "subtitle": "Zero-shot, few-shot, and what demonstrations teach",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 205.938,
+      "end": 208.438,
+      "title": "How does it work?",
+      "subtitle": "Induction heads, Bayes and gradient descent",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 346.902,
+      "end": 349.402,
+      "title": "Hands-on",
+      "subtitle": "Made-up labels and flipped labels",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 496.4,
+      "end": 511.4
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "episode": 22,
+  "date": "2026-12-01T11:30:59",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "94b22e4e8bc7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s12",
+      "panel": 1,
+      "code": [
+        "def extractable(text, k=8, m=16):",
+        "    ids = tok(text, return_tensors=\"pt\").input_ids",
+        "    out = gpt2.generate(ids[:, :k], max_new_tokens=m, do_sample=False)",
+        "    return (out[0, k:k + m] == ids[0, k:k + m]).float().mean().item()",
+        "famous = (\"We hold these truths to be self-evident, that all men are \"",
+        "          \"created equal, that they are endowed by their Creator with \"",
+        "          \"certain unalienable Rights\")",
+        "plain = (\"We hold these meetings on Tuesdays, so that all members can \"",
+        "         \"bring questions about the garden, the compost and the tools.\")",
+        "print(extractable(famous), extractable(plain))"
+      ],
+      "status": "ok",
+      "seconds": 174.76,
+      "output": [
+        "0.25 0.0"
+      ],
+      "output_trimmed": false,
+      "output_full": "0.25 0.0\n",
+      "error": null
+    },
+    {
+      "scene": "s13",
+      "panel": 2,
+      "code": [
+        "def min_k(text, k=0.2):",
+        "    ids = tok(text, return_tensors=\"pt\").input_ids",
+        "    with torch.no_grad(): logp = gpt2(ids).logits.log_softmax(-1)",
+        "    lp = logp[0, :-1].gather(1, ids[0, 1:, None]).squeeze(1)",
+        "    low = lp.sort().values[: max(1, int(k * len(lp)))]",
+        "    return low.mean().item()",
+        "for name, t in [(\"famous\", famous), (\"plain\", plain)]:",
+        "    print(name, round(min_k(t), 2))"
+      ],
+      "status": "ok",
+      "seconds": 22.46,
+      "output": [
+        "famous -3.09",
+        "plain -8.3"
+      ],
+      "output_trimmed": false,
+      "output_full": "famous -3.09\nplain -8.3\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 13.22,
+    "log": "",
+    "error": null
+  }
+}

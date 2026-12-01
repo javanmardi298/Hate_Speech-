@@ -1,0 +1,83 @@
+{
+  "episode": 21,
+  "date": "2026-12-01T11:29:45",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "94b22e4e8bc7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s12",
+      "panel": 1,
+      "code": [
+        "q = \"Q: What is the largest planet in the Solar System?\\nA:\"",
+        "choices = [\" Jupiter\", \" Saturn\", \" the planet Jupiter\"]",
+        "for c in choices:",
+        "    ids = qtok(q + c, return_tensors=\"pt\").input_ids",
+        "    n = len(qtok(c).input_ids)",
+        "    with torch.no_grad(): logp = qwen(ids).logits.log_softmax(-1)",
+        "    tgt = ids[0, -n:]",
+        "    lp = logp[0, -n - 1:-1].gather(1, tgt[:, None]).sum().item()",
+        "    print(f\"{c!r:24} total {lp:6.2f}  per token {lp / n:6.2f}\")"
+      ],
+      "status": "ok",
+      "seconds": 45.38,
+      "output": [
+        "' Jupiter'               total  -5.39  per token  -5.39",
+        "' Saturn'                total  -7.70  per token  -7.70",
+        "' the planet Jupiter'    total  -7.52  per token  -2.51"
+      ],
+      "output_trimmed": false,
+      "output_full": "' Jupiter'               total  -5.39  per token  -5.39\n' Saturn'                total  -7.70  per token  -7.70\n' the planet Jupiter'    total  -7.52  per token  -2.51\n",
+      "error": null
+    },
+    {
+      "scene": "s13",
+      "panel": 2,
+      "code": [
+        "def ngrams(text, n=13):",
+        "    w = text.lower().split()",
+        "    return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}",
+        "train = ngrams(shakespeare)",
+        "leaked = \" \".join(shakespeare.split()[5000:5040])   # copied passage",
+        "fresh = (\"A new question written today, about a king who loses \"",
+        "         \"his crown and his daughters, and must learn humility.\")",
+        "for name, t in [(\"leaked\", leaked), (\"fresh\", fresh)]:",
+        "    g = ngrams(t)",
+        "    print(name, f\"{len(g & train)}/{len(g)} 13-grams seen in training\")"
+      ],
+      "status": "ok",
+      "seconds": 2.06,
+      "output": [
+        "leaked 28/28 13-grams seen in training",
+        "fresh 0/7 13-grams seen in training"
+      ],
+      "output_trimmed": false,
+      "output_full": "leaked 28/28 13-grams seen in training\nfresh 0/7 13-grams seen in training\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 16.6,
+    "log": "",
+    "error": null
+  }
+}
