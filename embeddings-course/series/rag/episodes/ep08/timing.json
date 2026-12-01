@@ -1,0 +1,394 @@
+{
+  "episode": 8,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1008,
+  "total_sec": 498.512,
+  "speech_sec": 430.772,
+  "words": 875,
+  "wpm": 121.9,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 32.017,
+      "lead_in": 1.26
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 32.017,
+      "end": 47.501,
+      "lead_in": 1.354
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 50.001,
+      "end": 91.687,
+      "lead_in": 1.463
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 91.687,
+      "end": 139.303,
+      "lead_in": 1.331
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 139.303,
+      "end": 224.842,
+      "lead_in": 1.437
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 227.342,
+      "end": 272.053,
+      "lead_in": 1.172
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 272.053,
+      "end": 307.982,
+      "lead_in": 1.395
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 307.982,
+      "end": 338.329,
+      "lead_in": 1.111
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 340.829,
+      "end": 381.235,
+      "lead_in": 1.02
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 381.235,
+      "end": 433.036,
+      "lead_in": 1.052
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 433.036,
+      "end": 468.512,
+      "lead_in": 1.175
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 478.512,
+      "end": 498.512,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.76,
+      "end": 24.775,
+      "text": "A user asks about the X3 robot, then follows up: \"and how long does its battery last?\" To a person, \"its\" is obvious. To a retriever, that follow-up mentions no robot at all, and it happily returns the battery life of the X2."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 24.775,
+      "end": 25.23
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 25.23,
+      "end": 30.765,
+      "text": "Rewrite the question so it stands alone, and the right manual comes back."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 30.765,
+      "end": 31.717
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 33.371,
+      "end": 47.201,
+      "text": "Last episode we built a strong retriever. Today we fix what goes into it: the query. Most retrieval failures that look like bad search are really bad queries."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 51.464,
+      "end": 68.109,
+      "text": "User questions are often poor search queries. They're short. They depend on the conversation. They use everyday words where documents use official ones. And sometimes they ask several things at once."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 68.109,
+      "end": 68.455
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 68.455,
+      "end": 91.387,
+      "text": "Information retrieval has worked on this for decades. Query expansion adds related terms; pseudo-relevance feedback runs a search, assumes the top results are relevant, and adds their words to the query. Language models give us new versions of the same old ideas."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 93.018,
+      "end": 115.132,
+      "text": "The first is rewriting. Give a model the conversation and the latest question, and ask for a standalone search query: resolve \"its\", restore the product name, drop the chit-chat. In a chat interface, nearly every follow-up needs this step, because people talk in context."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 115.132,
+      "end": 115.571
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 115.571,
+      "end": 139.003,
+      "text": "Xinbei Ma and colleagues framed this as rewrite, retrieve, then read, and went further: they trained a small rewriting model with reinforcement learning, rewarded when the frozen reader answered correctly. The rewriter learns what kind of query helps the reader, not just what sounds natural."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 140.74,
+      "end": 161.787,
+      "text": "The second idea is surprising. HyDE, from Luyu Gao and colleagues, asks a model to write a hypothetical answer document: a passage that would answer the question, true or not. Then it embeds that fake passage and retrieves real documents near it."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 161.787,
+      "end": 162.198
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 162.198,
+      "end": 198.573,
+      "text": "Why would that work? Because an answer looks more like other answers than a question does. The fake passage uses the vocabulary and shape of real documents, and details it gets wrong rarely matter for finding neighbors. HyDE worked with no relevance labels at all. It can mislead, though, when the model confidently invents the wrong framing, such as the wrong product. A related method, Query2doc, appends the generated passage to the original query instead of replacing it."
+    },
+    {
+      "id": "s05_k04",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 198.573,
+      "end": 198.927
+    },
+    {
+      "id": "s05_k05",
+      "scene": "s05",
+      "type": "speech",
+      "start": 198.927,
+      "end": 224.542,
+      "text": "A third, simpler trick is multi-query retrieval: ask a model for several paraphrases of the question, retrieve for each, and fuse the lists with reciprocal rank fusion. More views of the question, more chances to hit the right wording, at the cost of one extra model call and several searches per question."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 228.514,
+      "end": 256.589,
+      "text": "The fourth idea goes in the opposite direction from specifics. Step-back prompting, from Huaixiu Steven Zheng and colleagues at Google DeepMind, first asks a more general question, \"what principles apply here?\", retrieves or reasons about that, and then answers the specific question. The general rule is often what the documents actually state."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 256.589,
+      "end": 256.93
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 256.93,
+      "end": 271.753,
+      "text": "Related to it is decomposition: split a question that asks two things into two sub-questions and retrieve for each. We'll build on that in Episode ten for multi-hop questions."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 273.448,
+      "end": 306.734,
+      "text": "And the last tool is routing: deciding where a query should go. Manuals or HR policies? The vector index or a database query? Or no retrieval at all, because the question is \"thanks!\" Routers can be simple rules, a small classifier, or a model call. A good router saves money and keeps irrelevant sources out of the context. Log its decision with every query, so you can see when it sends questions to the wrong place."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 306.734,
+      "end": 307.682
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 309.093,
+      "end": 337.135,
+      "text": "A common mistake is to send every query through a model rewrite by default. It adds latency and cost, and rewrites can drift: drop a year, a product name, or a negation, and the search goes somewhere else. Measure rewriting on your test set, and keep the original query in the mix, for example by fusing the results of the original and the rewrite."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 337.135,
+      "end": 338.029
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 341.849,
+      "end": 362.18,
+      "text": "Let's rewrite the follow-up from the opening. We give the model the conversation and the new question, and ask for a version that stands alone. Then we search with both, using last episode's hybrid retriever. Which manual comes first after the rewrite?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 362.18,
+      "end": 364.412
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 364.412,
+      "end": 380.935,
+      "text": "The X3 manual. The rewrite should read something like \"How long does the battery of the Lumen Rover X3 last?\" Before it, the search had nothing to anchor on, and the two manuals were a toss-up."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 382.287,
+      "end": 403.254,
+      "text": "Now HyDE. The question uses everyday words: \"money back\" and \"taxi\". We ask the model to write two sentences of a policy that would answer it, and search with that fake passage instead of the question. Will HyDE's top results include the expenses policy?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 403.254,
+      "end": 405.552
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 405.552,
+      "end": 432.736,
+      "text": "They should. The hypothetical passage talks about \"expense claims\" and \"reimbursement\", the handbook's own vocabulary, so it lands close to the real policy, even though the model knows nothing about Lumen. When a question already uses the documents' words, HyDE adds little but cost, which is why you measure before adopting it."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 434.211,
+      "end": 468.212,
+      "text": "Let's recap. User questions are short, contextual and phrased in everyday words, so the query itself is often what fails. Rewriting, hypothetical documents, multiple paraphrases, step-back questions and decomposition each reshape the query toward how documents are written. And routing decides where a query goes, or whether to retrieve at all, but every transformation costs time and can drift, so measure it."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 47.501,
+      "end": 50.001,
+      "title": "Fixing the query",
+      "subtitle": "Rewriting and HyDE",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 224.842,
+      "end": 227.342,
+      "title": "Step-back and routing",
+      "subtitle": "Broader questions, right sources",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 338.329,
+      "end": 340.829,
+      "title": "Hands-on",
+      "subtitle": "A rewrite and a fake answer",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 468.512,
+      "end": 478.512
+    }
+  ]
+}
