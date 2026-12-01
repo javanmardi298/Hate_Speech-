@@ -1,0 +1,35 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Introduction",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "Two tracks",
+      "role": "beat1"
+    },
+    {
+      "scene": "s05",
+      "title": "Where systems break",
+      "role": "beat2"
+    },
+    {
+      "scene": "s07",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s08",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s10",
+      "title": "Recap",
+      "role": "recap"
+    }
+  ]
+}

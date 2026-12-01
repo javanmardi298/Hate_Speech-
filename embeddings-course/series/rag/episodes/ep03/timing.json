@@ -1,0 +1,419 @@
+{
+  "episode": 3,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1003,
+  "total_sec": 479.353,
+  "speech_sec": 412.711,
+  "words": 865,
+  "wpm": 125.8,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 31.211,
+      "lead_in": 1.249
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 31.211,
+      "end": 47.623,
+      "lead_in": 1.361
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 50.123,
+      "end": 113.894,
+      "lead_in": 1.223
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 113.894,
+      "end": 160.42,
+      "lead_in": 1.167
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 162.92,
+      "end": 206.034,
+      "lead_in": 1.226
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 206.034,
+      "end": 280.607,
+      "lead_in": 1.148
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 280.607,
+      "end": 307.182,
+      "lead_in": 1.016
+    },
+    {
+      "id": "s08",
+      "kind": "notebook",
+      "start": 309.682,
+      "end": 365.502,
+      "lead_in": 1.269
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 365.502,
+      "end": 412.737,
+      "lead_in": 1.28
+    },
+    {
+      "id": "s10",
+      "kind": "recap",
+      "start": 412.737,
+      "end": 449.353,
+      "lead_in": 1.196
+    },
+    {
+      "id": "s11",
+      "kind": "end_screen",
+      "start": 459.353,
+      "end": 479.353,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.749,
+      "end": 24.106,
+      "text": "Two teams build the same document chatbot. The first ships in a week, and a month later nobody trusts it. The second spends its first days writing twenty test questions, ships a little later, and keeps improving. Which team was faster?"
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 24.106,
+      "end": 25.064
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 25.064,
+      "end": 30.911,
+      "text": "Today: the anatomy of a RAG system, and the part most tutorials skip."
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 32.572,
+      "end": 47.323,
+      "text": "We've seen why retrieval matters and where the idea came from. Now let's take a working system apart: every station, how each one fails, and the three harnesses that hold it together."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 51.346,
+      "end": 73.724,
+      "text": "A RAG system runs on two tracks. The offline track prepares the knowledge, ahead of time. Load the documents, parse them into clean text, cut them into chunks, turn each chunk into a vector, and store everything in an index, with metadata like dates and permissions."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 73.724,
+      "end": 74.118
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 74.118,
+      "end": 105.071,
+      "text": "The online track runs for every question. The query arrives. Retrieval fetches the top k chunks from the corpus; we write that R k of q. Assembly orders and trims them into a context, c. The model generates an answer, y. A verification step checks the answer against the evidence and attaches citations. And everything is logged, so we can measure and debug later."
+    },
+    {
+      "id": "s03_k04",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 105.071,
+      "end": 105.414
+    },
+    {
+      "id": "s03_k05",
+      "scene": "s03",
+      "type": "speech",
+      "start": 105.414,
+      "end": 113.594,
+      "text": "Here's our notation card for the series. Keep it in mind; we'll extend it when we get to evaluation."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 115.061,
+      "end": 149.408,
+      "text": "The most cited survey of the field, by Yunfan Gao and colleagues, sorts RAG systems into three stages of maturity. Naive RAG is the simplest: index, retrieve, generate. Advanced RAG adds steps before retrieval, like rewriting the query, and after it, like reranking and compressing the results. Modular RAG breaks the pipeline into swappable modules, with routing between sources and loops that retrieve more than once."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 149.408,
+      "end": 149.805
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 149.805,
+      "end": 160.12,
+      "text": "This series follows the same path: naive today, advanced in Modules two to four, modular and agentic in Module five."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 164.146,
+      "end": 198.791,
+      "text": "And every station can fail. Scott Barnett and colleagues studied three real RAG deployments and catalogued seven failure points. One: the answer isn't in the documents at all. Two: it is, but retrieval ranked it too low. Three: it was retrieved, but cut when the context was assembled. Four: it reached the model, but the model didn't extract it. Five: the answer came out in the wrong format. Six: it was too vague, or too specific. Seven: it was incomplete."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 198.791,
+      "end": 199.142
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 199.142,
+      "end": 205.734,
+      "text": "Notice that only some of these are the model's fault. Most live in the pipeline around it."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 207.182,
+      "end": 227.5,
+      "text": "That's why this series talks about harnesses. In software, a test harness is the frame that runs code under controlled conditions. Here the model is the engine, and the harnesses are everything around it that makes it useful, safe and measurable."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 227.5,
+      "end": 227.881
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 227.881,
+      "end": 240.871,
+      "text": "The application harness is the code path from question to answer: retrieval calls, the prompt template, the citation format, guardrails, timeouts and logging."
+    },
+    {
+      "id": "s06_k04",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 240.871,
+      "end": 241.319
+    },
+    {
+      "id": "s06_k05",
+      "scene": "s06",
+      "type": "speech",
+      "start": 241.319,
+      "end": 256.227,
+      "text": "The agent harness appears when the model decides its own next step: the loop, the tools it may call, its memory, and how its context is managed and trimmed. That's Module five."
+    },
+    {
+      "id": "s06_k06",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 256.227,
+      "end": 256.653
+    },
+    {
+      "id": "s06_k07",
+      "scene": "s06",
+      "type": "speech",
+      "start": 256.653,
+      "end": 279.187,
+      "text": "And the evaluation harness is how you know any of it works: a set of test questions with known answers, metrics for each station, automated judges checked against humans, traces of every run, and gates that block a change that makes things worse. That's Module six."
+    },
+    {
+      "id": "s06_k08",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "pause",
+      "start": 279.187,
+      "end": 280.307
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 281.623,
+      "end": 305.963,
+      "text": "A common mistake is to tune the prompt until a few demo questions look good, and call it done. Every change helps some questions and hurts others, and without a fixed test set you can't see the ones it hurt. That's what happened to the first team. Start the evaluation harness on day one, even if it's tiny."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 305.963,
+      "end": 306.882
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 310.951,
+      "end": 340.547,
+      "text": "Let's build the naive pipeline in eight lines. Retrieve the top three documents with last episode's word-overlap retriever. Assemble them into a context, each labeled with its id in square brackets, so the model can cite it. Then a prompt that says: answer using only these sources, and cite them. The function returns the answer and the ids it used."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "beat",
+      "start": 340.547,
+      "end": 340.894
+    },
+    {
+      "id": "s08_k03",
+      "scene": "s08",
+      "type": "speech",
+      "start": 340.894,
+      "end": 346.386,
+      "text": "We ask how long shipping to the EU takes. Which source should the answer cite?"
+    },
+    {
+      "id": "s08_k04",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "predict",
+      "start": 346.386,
+      "end": 348.683
+    },
+    {
+      "id": "s08_k05",
+      "scene": "s08",
+      "type": "speech",
+      "start": 348.683,
+      "end": 365.202,
+      "text": "The shipping FAQ: ten to fifteen business days, with its id in brackets. This function, `rag`, is our baseline. Every later episode improves one of its stations and measures the difference."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 366.782,
+      "end": 386.849,
+      "text": "And here is the smallest possible evaluation harness: three questions, each with the document that should be retrieved. For each one, we check whether the right document made it into the top three. How many of the three will our toy retriever find?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 386.849,
+      "end": 388.975
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 388.975,
+      "end": 412.437,
+      "text": "Probably all three, or two. The likely miss is the last one. The question says \"login\" and \"required\", while the handbook says \"authentication\" and \"mandatory\". Same meaning, different words, so word overlap struggles. That's a failure point you can now see, and a number you can now improve."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 413.933,
+      "end": 449.053,
+      "text": "Let's recap. A RAG system has an offline track that prepares the knowledge and an online track that answers each question, and failures can hide at every station. Naive, Advanced and Modular RAG describe increasing sophistication, and this series climbs that ladder. And three harnesses make it real: the application harness runs it, the agent harness lets the model act, and the evaluation harness tells you whether any change helped."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 47.623,
+      "end": 50.123,
+      "title": "Two tracks",
+      "subtitle": "Offline indexing, online answering",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 160.42,
+      "end": 162.92,
+      "title": "Where systems break",
+      "subtitle": "Seven failure points and three harnesses",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s08",
+      "start": 307.182,
+      "end": 309.682,
+      "title": "Hands-on",
+      "subtitle": "A naive pipeline and a tiny eval",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 449.353,
+      "end": 459.353
+    }
+  ]
+}
