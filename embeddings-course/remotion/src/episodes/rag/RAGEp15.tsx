@@ -138,14 +138,14 @@ const Cascade: React.FC = () => {
   const out = usePanelOutput();
   const f = useCurrentFrame();
   const a = useReveal();
-  const esc = out.findIndex((l) => l.includes("escalate"));
-  const first = (esc > 0 ? out.slice(0, esc) : out.slice(0, 1)).join(" ").slice(0, 170);
+  const esc = out.length - 1;
+  const first = out.slice(0, Math.max(1, esc)).join(" ").slice(0, 170);
   return (
     <div style={{ position: "absolute", left: 1400, top: 200, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 26, color: C.muted }}>X2 payload</div>
       <div style={{ marginTop: 8, padding: "16px 20px", borderRadius: 12, border: `2px solid ${C.primary}`, background: C.panel, fontSize: 25, color: C.text, lineHeight: 1.35, opacity: fade(f, a + 20, 12) }}>{first}</div>
       <div style={{ marginTop: 36, fontSize: 26, color: C.muted }}>1998 World Cup</div>
-      <div style={{ marginTop: 8, padding: "16px 20px", borderRadius: 12, border: `2px solid ${C.secondary}`, background: C.panel, fontFamily: font.mono, fontSize: 25, color: C.secondary, opacity: fade(f, a, 12) }}>{esc >= 0 ? out[esc] : ""}</div>
+      <div style={{ marginTop: 8, padding: "16px 20px", borderRadius: 12, border: `2px solid ${C.secondary}`, background: C.panel, fontFamily: font.mono, fontSize: 22, color: out[esc]?.includes("escalate") ? C.secondary : C.text, opacity: fade(f, a, 12) }}>{esc > 0 ? out[esc].slice(0, 120) : ""}</div>
     </div>
   );
 };
