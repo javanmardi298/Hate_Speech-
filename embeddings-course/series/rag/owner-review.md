@@ -12,3 +12,7 @@ Corpus edits made so that the guide's stated traps hold (synthetic data, guide 3
 - Glossary: "where a Rover parks" → "in which a Rover parks" (the guide requires it to share no key word with the query).
 - Ticket text starts "Support ticket 1182." so BM25 can find the number.
 - Price list / shipping FAQ: "robot" → "Rover" / "your order" (wording only; facts unchanged).
+
+Other narration notes:
+- RAG 11 panel 1 mentions "the notebook's longer version uses thirty HotpotQA paragraphs". The HotpotQA slice is not part of this build (offline Lumen data only), so that longer version does not exist yet.
+- RAG notebooks use a local open model (Qwen3-1.7B, greedy, thinking off) through `llm()`, as the narration allows ("any model works").
