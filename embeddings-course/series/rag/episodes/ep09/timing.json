@@ -1,0 +1,379 @@
+{
+  "episode": 9,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1009,
+  "total_sec": 511.379,
+  "speech_sec": 443.669,
+  "words": 885,
+  "wpm": 119.7,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 28.195,
+      "lead_in": 1.09
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 28.195,
+      "end": 42.977,
+      "lead_in": 1.261
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 45.477,
+      "end": 88.649,
+      "lead_in": 1.46
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 88.649,
+      "end": 183.825,
+      "lead_in": 1.251
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 186.325,
+      "end": 268.131,
+      "lead_in": 1.107
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 268.131,
+      "end": 303.689,
+      "lead_in": 1.292
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 303.689,
+      "end": 331.312,
+      "lead_in": 1.08
+    },
+    {
+      "id": "s08",
+      "kind": "notebook",
+      "start": 333.812,
+      "end": 394.384,
+      "lead_in": 1.285
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 394.384,
+      "end": 445.318,
+      "lead_in": 1.255
+    },
+    {
+      "id": "s10",
+      "kind": "recap",
+      "start": 445.318,
+      "end": 480.179,
+      "lead_in": 1.298
+    },
+    {
+      "id": "s11",
+      "kind": "end_screen",
+      "start": 491.379,
+      "end": 511.379,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.59,
+      "end": 19.739,
+      "text": "Retrieval found the right passage. It's in the list, at position seven. But the context only has room for three passages, so the model never sees it, and answers from the wrong ones."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 19.739,
+      "end": 20.137
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 20.137,
+      "end": 27.022,
+      "text": "A reranker reads the ten candidates more carefully and moves position seven to the top."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 27.022,
+      "end": 27.895
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 29.456,
+      "end": 42.677,
+      "text": "Last time we improved the query. Today we improve the order of what comes back, with rerankers: the second stage that turns good recall into good precision."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 46.937,
+      "end": 69.391,
+      "text": "Search systems have long worked in stages. The first stage must be fast, because it scans the whole collection, so it uses cheap scoring: BM25 and vector similarity. Its job is recall, getting the right passage somewhere into the top fifty or a hundred."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 69.391,
+      "end": 69.836
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 69.836,
+      "end": 88.349,
+      "text": "The second stage only sees those candidates, so it can afford an expensive model that reads each one carefully. Its job is precision: putting the best passages at the very top, where the context window can use them."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 89.9,
+      "end": 110.769,
+      "text": "The difference is in how the model reads. A bi-encoder, the kind used for dense retrieval, encodes the query and the passage separately. That's why passages can be embedded in advance. But it also means the query and the passage never look at each other."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 110.769,
+      "end": 111.207
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 111.207,
+      "end": 153.694,
+      "text": "A cross-encoder reads the query and the passage together, in one input, so every query word can attend to every passage word. It notices that \"unheated warehouse in winter\" is about charging temperatures, or that a passage mentions the X2 when the question asked about the X3. The price is one full model pass for every pair, which is fine for fifty candidates and impossible for millions. The cross-encoder in our notebook has under three hundred million parameters and runs comfortably on one GPU."
+    },
+    {
+      "id": "s04_k04",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 153.694,
+      "end": 154.131
+    },
+    {
+      "id": "s04_k05",
+      "scene": "s04",
+      "type": "speech",
+      "start": 154.131,
+      "end": 183.525,
+      "text": "Rodrigo Nogueira and Kyunghyun Cho showed in twenty nineteen that a BERT cross-encoder reranking BM25's results gave large gains on the MS MARCO benchmark. Later, monoT5 recast reranking as generation: given a query and a passage, the model answers \"true\" or \"false\", and the probability of \"true\" becomes the score."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 187.432,
+      "end": 206.266,
+      "text": "Large language models can rerank too, in three styles. Pointwise: score each passage on its own. Pairwise: compare two passages at a time. Or listwise: show the model the whole numbered list and ask for the best order."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 206.266,
+      "end": 206.617
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 206.617,
+      "end": 234.012,
+      "text": "Weiwei Sun and colleagues showed with RankGPT that listwise reranking with GPT-4 could beat supervised rerankers on standard benchmarks, using a sliding window to handle lists longer than the context. They also distilled that skill into a much smaller model, and open listwise rerankers such as RankZephyr followed."
+    },
+    {
+      "id": "s05_k04",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 234.012,
+      "end": 234.376
+    },
+    {
+      "id": "s05_k05",
+      "scene": "s05",
+      "type": "speech",
+      "start": 234.376,
+      "end": 267.831,
+      "text": "Two cautions. Listwise prompts can be sensitive to the order you present the passages in, so the model may favor what comes first; one remedy is to rerank twice with the passages shuffled and combine the two orders. And a large model per query adds real latency and cost. For most RAG systems, a dedicated cross-encoder is the efficient default; LLM reranking is a tool for the hardest queries."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 269.423,
+      "end": 302.337,
+      "text": "Reranking also gives you a useful number: a relevance score per passage. Set a threshold, and you can drop candidates that are clearly irrelevant instead of always filling the context with exactly k passages. That helps when the honest answer is \"the documents don't say\", which is Episode twelve's topic. Calibrate that threshold on your test set, because raw reranker scores are not probabilities."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "pause",
+      "start": 302.337,
+      "end": 303.389
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 304.769,
+      "end": 329.938,
+      "text": "A common mistake is to rerank too few candidates. If the right passage isn't in the first stage's list, no reranker can bring it back. The opposite mistake is reranking hundreds and blowing the latency budget. Measure the first stage's recall at different depths, and rerank up to where recall stops climbing."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 329.938,
+      "end": 331.012
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 335.097,
+      "end": 365.079,
+      "text": "Let's add a reranker to our pipeline. We load an open cross-encoder, and write `rerank`: score every pair of query and candidate, and keep the best three. Our question asks about storing batteries in an unheated warehouse in winter. The handbook's answer is in the battery safety guide, which talks about temperatures, not warehouses. Will the reranker put battery safety first?"
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "predict",
+      "start": 365.079,
+      "end": 367.552
+    },
+    {
+      "id": "s08_k03",
+      "scene": "s08",
+      "type": "speech",
+      "start": 367.552,
+      "end": 394.084,
+      "text": "It should. The cross-encoder reads the question and each passage together, and connects \"unheated warehouse in winter\" with storage temperatures. If the first stage already had it on top, the reranker confirms it. What matters is how often it fixes the order across many questions, which our evaluation set will tell us."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 395.639,
+      "end": 419.995,
+      "text": "The second panel measures what reranking costs, then tries the listwise style. First, a stopwatch around the cross-encoder. Then we number the ten candidates, show them to our language model, and ask for the best order. Does the language model agree with the cross-encoder about which passage is best?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 419.995,
+      "end": 422.221
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 422.221,
+      "end": 445.018,
+      "text": "Usually, on a question this clear. But compare the costs: the cross-encoder is a small, dedicated model, and the listwise call sends all ten passages through a much larger one. On hard, ambiguous questions the larger model can be worth it. On most questions, it's not."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 446.616,
+      "end": 479.879,
+      "text": "Let's recap. Retrieval is staged: a fast first stage for recall, then a reranker for precision at the top. Cross-encoders read the query and passage together, which makes them far more precise than bi-encoders and far too slow for a whole collection. And language models can rerank listwise, but cost and order sensitivity make them a tool for hard cases, while the right candidate depth is set by measuring recall."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 42.977,
+      "end": 45.477,
+      "title": "Two-stage retrieval",
+      "subtitle": "Recall first, then precision",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 183.825,
+      "end": 186.325,
+      "title": "LLM rerankers",
+      "subtitle": "Pointwise, pairwise, listwise",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s08",
+      "start": 331.312,
+      "end": 333.812,
+      "title": "Hands-on",
+      "subtitle": "A cross-encoder and its cost",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 480.179,
+      "end": 491.379
+    }
+  ]
+}
