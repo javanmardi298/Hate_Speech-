@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 786,
+      "reply": "**YES**\n\n**Reason:**  \nYou have been employed for 3 months, which is more than 6 months, so you are eligible for paid parental leave. The leave can start up to four weeks before the expected birth or adoption date. You should inform your manager and HR at least eight weeks in advance."
+    }
+  ]
+}

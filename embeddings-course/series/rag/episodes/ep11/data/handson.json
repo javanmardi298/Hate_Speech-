@@ -1,0 +1,82 @@
+{
+  "episode": 11,
+  "date": "2026-12-01T13:08:56",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "gold = by_id[\"battery-safety\"][\"text\"]",
+        "filler = [d[\"text\"] for d in docs if d[\"id\"] != \"battery-safety\"][:12]",
+        "q = \"What is the lowest temperature at which a battery may be charged?\"",
+        "for pos in [0, 6, 12]:",
+        "    ctx = filler[:pos] + [gold] + filler[pos:]",
+        "    ans = llm(\"\\n\\n\".join(ctx) + f\"\\n\\nQuestion: {q}\\nAnswer briefly:\")",
+        "    print(pos, \"|\", ans[:60])"
+      ],
+      "status": "ok",
+      "seconds": 377.5,
+      "output": [
+        "0 | The lowest temperature at which a battery may be charged is",
+        "6 | The lowest temperature at which a battery may be charged is",
+        "12 | The lowest temperature at which a battery may be charged is"
+      ],
+      "output_trimmed": false,
+      "output_full": "0 | The lowest temperature at which a battery may be charged is \n6 | The lowest temperature at which a battery may be charged is \n12 | The lowest temperature at which a battery may be charged is \n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "def assemble(ids, budget=600):",
+        "    picked, used = [], 0",
+        "    for i in ids:                               # best first",
+        "        n = len(by_id[i][\"text\"].split())",
+        "        if used + n > budget: continue",
+        "        picked.append(i); used += n",
+        "    return picked[0::2] + picked[1::2][::-1], used  # best at both ends",
+        "ids = rerank(q, hybrid(q, k=10), k=6)",
+        "print(ids); print(assemble(ids))"
+      ],
+      "status": "ok",
+      "seconds": 65.48,
+      "output": [
+        "['battery-safety', 'rover-x2-manual', 'x3-quickstart-copy',",
+        "  'rover-x3-manual', 'maintenance-table', 'glossary']",
+        "(['battery-safety', 'x3-quickstart-copy', 'maintenance-table',",
+        "  'glossary', 'rover-x3-manual', 'rover-x2-manual'], 338)"
+      ],
+      "output_trimmed": false,
+      "output_full": "['battery-safety', 'rover-x2-manual', 'x3-quickstart-copy', 'rover-x3-manual', 'maintenance-table', 'glossary']\n(['battery-safety', 'x3-quickstart-copy', 'maintenance-table', 'glossary', 'rover-x3-manual', 'rover-x2-manual'], 338)\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 19.17,
+    "log": "",
+    "error": null
+  }
+}

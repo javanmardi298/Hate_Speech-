@@ -1,0 +1,87 @@
+{
+  "episode": 10,
+  "date": "2026-12-01T12:48:22",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "q = \"My X3 shows E-217. What should I install?\"",
+        "print(\"one shot:\", hybrid(q, k=2))",
+        "ctx = by_id[hybrid(q, k=1)[0]][\"text\"]",
+        "hop1 = llm(f\"From the text, what does E-217 mean on the X3?\\n{ctx}\")",
+        "print(\"hop 1:\", hop1)",
+        "print(\"hop 2:\", hybrid(f\"fix for {hop1}\", k=2))"
+      ],
+      "status": "ok",
+      "seconds": 721.73,
+      "output": [
+        "one shot: ['ticket-1182', 'rover-x3-manual']",
+        "hop 1: Based on the provided support ticket, **E-217** on the **X3**",
+        "  refers to a **firmware mismatch** between the **new lidar unit** and",
+        "  the **controller**.",
+        "### Explanation:",
+        "- **E-217** is an **error code** that indicates a **problem with the"
+      ],
+      "output_trimmed": true,
+      "output_full": "one shot: ['ticket-1182', 'rover-x3-manual']\nhop 1: Based on the provided support ticket, **E-217** on the **X3** refers to a **firmware mismatch** between the **new lidar unit** and the **controller**.\n\n### Explanation:\n- **E-217** is an **error code** that indicates a **problem with the lidar unit** or **controller**.\n- The **lidar unit** was **replaced** by a **local technician**, and this caused a **firmware mismatch**.\n- The **controller** (likely the central processing unit of the robot) was not updated to match the **firmware version** of the new lidar unit.\n- This mismatch caused the **error E-217**.\n- The **solution** was to **update the lidar firmware** to match the controller's firmware.\n- The **customer confirmed** that the robot is now working normally after the update.\n\n### Summary:\n- **E-217** on the **X3** indicates a **firmware mismatch** between the **new lidar unit** and the **controller**.\n- The issue was resolved by **updating the lidar firmware**.\n- The robot is now functioning normally.\nhop 2: ['ticket-1182', 'x3-quickstart-copy']\n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "def self_ask(q, max_hops=3):",
+        "    notes = \"\"",
+        "    for _ in range(max_hops):",
+        "        step = llm(f\"Question: {q}\\nKnown: {notes}\\nIf you can answer, \"",
+        "                   \"reply 'ANSWER: ...'. Else reply 'SEARCH: <query>'.\")",
+        "        if step.startswith(\"ANSWER:\"): return step, notes",
+        "        hit = hybrid(step.removeprefix(\"SEARCH:\").strip(), k=1)[0]",
+        "        notes += f\"\\n[{hit}] {by_id[hit]['text'][:300]}\"",
+        "    return \"No answer within the hop budget.\", notes",
+        "print(self_ask(q)[0])"
+      ],
+      "status": "ok",
+      "seconds": 498.2,
+      "output": [
+        "ANSWER: The E-217 error code on an X3 typically indicates a problem",
+        "  with the engine control module (ECM) or the fuel system. Common",
+        "  causes include a faulty fuel pump, clogged fuel filter, or a",
+        "  malfunctioning fuel injector. You should check the fuel system for",
+        "  leaks, ensure the fuel pump is functioning, and inspect the fuel",
+        "  filter. If the issue persists, consider replacing the fuel pump or"
+      ],
+      "output_trimmed": true,
+      "output_full": "ANSWER: The E-217 error code on an X3 typically indicates a problem with the engine control module (ECM) or the fuel system. Common causes include a faulty fuel pump, clogged fuel filter, or a malfunctioning fuel injector. You should check the fuel system for leaks, ensure the fuel pump is functioning, and inspect the fuel filter. If the issue persists, consider replacing the fuel pump or injector.\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 10.53,
+    "log": "",
+    "error": null
+  }
+}

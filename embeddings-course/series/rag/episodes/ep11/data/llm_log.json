@@ -1,0 +1,23 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 3829,
+      "reply": "The lowest temperature at which a battery may be charged is **0 °C**."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 3829,
+      "reply": "The lowest temperature at which a battery may be charged is **0 °C**."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 3829,
+      "reply": "The lowest temperature at which a battery may be charged is **0 °C**."
+    }
+  ]
+}
