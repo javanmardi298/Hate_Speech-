@@ -1,0 +1,26 @@
+By the end of this episode you can define emergent abilities as described by Wei et al., explain how discontinuous metrics can create apparent jumps from smooth progress, describe the evidence on both sides of the debate, and choose metrics that make capability trends forecastable.
+
+Chapters
+00:00 Introduction
+00:48 The emergence claim
+01:49 The mirage argument
+05:29 A common mistake
+05:57 Hands-on in Python
+07:49 Recap
+
+Sources (textbooks and papers)
+- Wei, J. et al. (2022). Emergent Abilities of Large Language Models. Transactions on Machine Learning Research. https://arxiv.org/abs/2206.07682
+- Schaeffer, R., Miranda, B. & Koyejo, S. (2023). Are Emergent Abilities of Large Language Models a Mirage? NeurIPS 2023. https://arxiv.org/abs/2304.15004
+- Srivastava, A. et al. (2023). Beyond the Imitation Game: Quantifying and Extrapolating the Capabilities of Language Models (BIG-bench). Transactions on Machine Learning Research. https://arxiv.org/abs/2206.04615
+- Du, Z. et al. (2024). Understanding Emergent Abilities of Language Models from the Loss Perspective. NeurIPS 2024. https://arxiv.org/abs/2403.15796
+- Ganguli, D. et al. (2022). Predictability and Surprise in Large Generative Models. FAccT 2022. https://arxiv.org/abs/2202.07785
+- Olsson, C. et al. (2022). In-context Learning and Induction Heads. Transformer Circuits Thread. https://arxiv.org/abs/2209.11895
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module4.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

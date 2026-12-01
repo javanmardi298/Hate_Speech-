@@ -1,0 +1,31 @@
+By the end of this episode you can explain prefill and decode and why decoding is limited by memory bandwidth, compute the size of a KV cache, describe paged attention, FlashAttention and batching, explain weight quantization with int8 and 4-bit methods, and explain why speculative decoding speeds up generation without changing its output distribution.
+
+Chapters
+00:00 Introduction
+00:48 Where the time goes
+02:13 Moving fewer bytes
+05:35 A common mistake
+05:57 Hands-on in Python
+07:50 Recap
+
+Sources (textbooks and papers)
+- Pope, R. et al. (2023). Efficiently Scaling Transformer Inference. MLSys 2023. https://arxiv.org/abs/2211.05102
+- Kwon, W. et al. (2023). Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM). SOSP 2023. https://arxiv.org/abs/2309.06180
+- Dao, T. et al. (2022). FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness. NeurIPS 2022. https://arxiv.org/abs/2205.14135
+- Dettmers, T. et al. (2022). LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale. NeurIPS 2022. https://arxiv.org/abs/2208.07339
+- Frantar, E. et al. (2023). GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers. ICLR 2023. https://arxiv.org/abs/2210.17323
+- Lin, J. et al. (2024). AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration. MLSys 2024. https://arxiv.org/abs/2306.00978
+- Leviathan, Y., Kalman, M. & Matias, Y. (2023). Fast Inference from Transformers via Speculative Decoding. ICML 2023. https://arxiv.org/abs/2211.17192
+- Chen, C. et al. (2023). Accelerating Large Language Model Decoding with Speculative Sampling. Preprint. https://arxiv.org/abs/2302.01318
+- Zhou, Z. et al. (2024). A Survey on Efficient Inference for Large Language Models. Preprint. https://arxiv.org/abs/2404.14294
+
+Related episodes: RAG 25 · Production Engineering: Latency, Cost, Caching and Freshness
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module5.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

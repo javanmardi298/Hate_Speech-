@@ -1,0 +1,29 @@
+By the end of this episode you can explain why maximizing probability produces dull, repetitive text, compare greedy decoding, beam search, temperature, top-k, top-p, typical and min-p sampling, choose a decoding method for a task, and explain constrained decoding for structured outputs.
+
+Chapters
+00:00 Introduction
+00:42 Maximizing probability
+02:25 Sampling with truncation
+06:15 A common mistake
+06:41 Hands-on in Python
+08:28 Recap
+
+Sources (textbooks and papers)
+- Holtzman, A. et al. (2020). The Curious Case of Neural Text Degeneration. ICLR 2020. https://arxiv.org/abs/1904.09751
+- Fan, A., Lewis, M. & Dauphin, Y. (2018). Hierarchical Neural Story Generation (top-k sampling). ACL 2018. https://arxiv.org/abs/1805.04833
+- Meister, C. et al. (2023). Locally Typical Sampling. TACL 11. https://arxiv.org/abs/2202.00666
+- Nguyen, M. N. et al. (2025). Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs. ICLR 2025. https://arxiv.org/abs/2407.01082
+- Schaeffer, R., Kazdan, J. & Denisov-Blanch, Y. (2026). Min-p, Max Exaggeration: A Critical Analysis of Min-p Sampling in Language Models. NeurIPS 2026. https://arxiv.org/abs/2506.13681
+- Stahlberg, F. & Byrne, B. (2019). On NMT Search Errors and Model Errors: Cat Got Your Tongue? EMNLP-IJCNLP 2019. https://arxiv.org/abs/1908.10090
+- Meister, C., Cotterell, R. & Vieira, T. (2020). If Beam Search is the Answer, What was the Question? EMNLP 2020. https://arxiv.org/abs/2010.02650
+- Willard, B. T. & Louf, R. (2023). Efficient Guided Generation for Large Language Models (constrained decoding). Preprint. https://arxiv.org/abs/2307.09702
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 7 (sampling and decoding). https://web.stanford.edu/~jurafsky/slp3/
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module5.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

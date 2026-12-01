@@ -1,0 +1,32 @@
+By the end of this episode you can define zero-shot and few-shot in-context learning, explain what demonstrations actually contribute and why prompts are sensitive to format and order, describe induction heads, the Bayesian view and the "implicit gradient descent" results, and explain why the mechanism in large models is still debated.
+
+Chapters
+00:00 Introduction
+00:42 Learning from examples
+03:26 How does it work?
+05:21 A common mistake
+05:47 Hands-on in Python
+07:38 Recap
+
+Sources (textbooks and papers)
+- Brown, T. et al. (2020). Language Models are Few-Shot Learners (GPT-3). NeurIPS 2020. https://arxiv.org/abs/2005.14165
+- Min, S. et al. (2022). Rethinking the Role of Demonstrations: What Makes In-Context Learning Work? EMNLP 2022. https://arxiv.org/abs/2202.12837
+- Wei, J. et al. (2023). Larger Language Models Do In-Context Learning Differently. Preprint. https://arxiv.org/abs/2303.03846
+- Zhao, T. Z. et al. (2021). Calibrate Before Use: Improving Few-Shot Performance of Language Models. ICML 2021. https://arxiv.org/abs/2102.09690
+- Lu, Y. et al. (2022). Fantastically Ordered Prompts and Where to Find Them: Overcoming Few-Shot Prompt Order Sensitivity. ACL 2022. https://arxiv.org/abs/2104.08786
+- Olsson, C. et al. (2022). In-context Learning and Induction Heads. Transformer Circuits Thread. https://arxiv.org/abs/2209.11895
+- Xie, S. M. et al. (2022). An Explanation of In-context Learning as Implicit Bayesian Inference. ICLR 2022. https://arxiv.org/abs/2111.02080
+- Garg, S. et al. (2022). What Can Transformers Learn In-Context? A Case Study of Simple Function Classes. NeurIPS 2022. https://arxiv.org/abs/2208.01066
+- von Oswald, J. et al. (2023). Transformers Learn In-Context by Gradient Descent. ICML 2023. https://arxiv.org/abs/2212.07677
+- Dong, Q. et al. (2024). A Survey on In-context Learning. EMNLP 2024. https://arxiv.org/abs/2301.00234
+
+Related episodes: INT 9 · Induction Heads: How Models Copy from Context
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module4.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

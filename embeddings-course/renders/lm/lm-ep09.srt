@@ -1,0 +1,481 @@
+1
+00:00:04,590 --> 00:00:11,764
+The web is enormous, and most of it is not
+good training text. Navigation menus,
+
+2
+00:00:11,764 --> 00:00:17,413
+cookie banners, spam, the same template
+copied a million times.
+
+3
+00:00:17,811 --> 00:00:24,953
+Today's open datasets start from petabytes
+of crawled pages and keep only a fraction.
+
+4
+00:00:24,953 --> 00:00:28,230
+What you keep, and what you throw away,
+
+5
+00:00:28,230 --> 00:00:32,431
+shapes the model as much as its
+architecture does.
+
+6
+00:00:34,865 --> 00:00:41,021
+Last episode we trained models stably.
+Today: what we train them on.
+
+7
+00:00:41,021 --> 00:00:43,918
+The data pipeline, step by step,
+
+8
+00:00:43,918 --> 00:00:48,535
+and the open questions about where data
+comes from.
+
+9
+00:00:52,795 --> 00:00:56,404
+Most open datasets start from Common
+Crawl,
+
+10
+00:00:56,404 --> 00:01:03,118
+a public archive of the web collected
+every few months since two thousand seven.
+
+11
+00:01:03,118 --> 00:01:09,328
+The FineWeb project, from Guilherme Penedo
+and colleagues at Hugging Face,
+
+12
+00:01:09,328 --> 00:01:14,279
+documented a full pipeline over ninety-six
+crawl snapshots,
+
+13
+00:01:14,279 --> 00:01:17,804
+ending with about fifteen trillion tokens.
+
+14
+00:01:18,249 --> 00:01:24,755
+First, extract the main text from raw
+HTML, dropping menus and boilerplate.
+
+15
+00:01:24,755 --> 00:01:30,653
+Keep documents in the target language.
+Then apply heuristic filters:
+
+16
+00:01:30,653 --> 00:01:36,551
+rules about length, repetition and odd
+characters. Then deduplicate.
+
+17
+00:01:36,551 --> 00:01:37,766
+And crucially,
+
+18
+00:01:37,766 --> 00:01:44,184
+they tested every step by training small
+models on the result and checking
+
+19
+00:01:44,184 --> 00:01:48,348
+benchmark scores, instead of trusting
+intuition.
+
+20
+00:01:49,899 --> 00:01:54,814
+Heuristic filters are simple rules that
+catch obvious junk.
+
+21
+00:01:54,814 --> 00:01:59,230
+DeepMind's Gopher project published a
+well-known set:
+
+22
+00:01:59,230 --> 00:02:04,645
+documents should have between fifty and a
+hundred thousand words,
+
+23
+00:02:04,645 --> 00:02:09,311
+an average word length between three and
+ten characters,
+
+24
+00:02:09,311 --> 00:02:12,643
+few symbols like hash marks or ellipses,
+
+25
+00:02:12,643 --> 00:02:16,476
+and most words containing at least one
+letter.
+
+26
+00:02:16,476 --> 00:02:19,642
+Rules like these remove keyword lists,
+
+27
+00:02:19,642 --> 00:02:23,224
+tables of numbers and broken pages
+cheaply.
+
+28
+00:02:24,932 --> 00:02:27,165
+Rules can't judge quality,
+
+29
+00:02:27,165 --> 00:02:33,694
+so the most effective recent step is
+model-based filtering. For FineWeb-Edu,
+
+30
+00:02:33,694 --> 00:02:38,847
+a large model rated a sample of pages for
+educational value,
+
+31
+00:02:38,847 --> 00:02:45,204
+and those ratings trained a small, fast
+classifier that scored every page.
+
+32
+00:02:45,204 --> 00:02:51,303
+Keeping only high-scoring pages gave
+models that did markedly better on
+
+33
+00:02:51,303 --> 00:02:54,309
+knowledge and reasoning benchmarks.
+
+34
+00:02:54,746 --> 00:02:58,270
+DataComp-LM, from Jeffrey Li and
+colleagues,
+
+35
+00:02:58,270 --> 00:03:02,355
+turned data curation into a controlled
+competition:
+
+36
+00:03:02,355 --> 00:03:07,961
+a fixed model and training recipe, with
+only the data allowed to vary.
+
+37
+00:03:07,961 --> 00:03:13,007
+A simple quality classifier was among the
+most effective tools,
+
+38
+00:03:13,007 --> 00:03:19,415
+and their filtered baseline trained a
+seven-billion-parameter model that reached
+
+39
+00:03:19,415 --> 00:03:25,341
+about sixty-four percent on the MMLU
+benchmark with two point six trillion
+
+40
+00:03:25,341 --> 00:03:29,186
+tokens. Two independent efforts, one
+conclusion:
+
+41
+00:03:29,186 --> 00:03:32,790
+a learned notion of quality beats raw
+volume.
+
+42
+00:03:36,697 --> 00:03:43,522
+Then deduplication. The web is full of
+near-copies: syndicated news, templates,
+
+43
+00:03:43,522 --> 00:03:44,817
+mirrored sites.
+
+44
+00:03:44,817 --> 00:03:50,864
+Katherine Lee and colleagues found that
+common datasets contained many
+
+45
+00:03:50,864 --> 00:03:55,357
+near-duplicate documents and long repeated
+passages,
+
+46
+00:03:55,357 --> 00:04:02,613
+and that removing them made training more
+efficient and cut how often models emitted
+
+47
+00:04:02,613 --> 00:04:06,328
+memorized training text by about ten
+times.
+
+48
+00:04:06,328 --> 00:04:10,301
+Exact duplicates are easy to find with
+hashes;
+
+49
+00:04:10,301 --> 00:04:13,670
+near-duplicates are found with MinHash,
+
+50
+00:04:13,670 --> 00:04:20,495
+which compares fingerprints of overlapping
+word sequences, as we'll do in code.
+
+51
+00:04:21,839 --> 00:04:24,753
+What if you run out of unique data?
+
+52
+00:04:24,753 --> 00:04:30,415
+Niklas Muennighoff and colleagues studied
+training on repeated data.
+
+53
+00:04:30,415 --> 00:04:37,077
+Repeating the same data for up to about
+four epochs was almost as good as having
+
+54
+00:04:37,077 --> 00:04:43,821
+fresh data; beyond that, each extra repeat
+was worth less and less. That matters,
+
+55
+00:04:43,821 --> 00:04:46,819
+because high-quality text is finite.
+
+56
+00:04:48,221 --> 00:04:51,562
+And the sources themselves are changing.
+
+57
+00:04:51,562 --> 00:04:58,579
+Shayne Longpre and colleagues audited the
+websites behind popular datasets and found
+
+58
+00:04:58,579 --> 00:05:00,668
+that within about a year,
+
+59
+00:05:00,668 --> 00:05:07,684
+a substantial share of the most important
+sources had restricted AI crawlers through
+
+60
+00:05:07,684 --> 00:05:10,942
+their robots files or terms of service.
+
+61
+00:05:10,942 --> 00:05:16,957
+Consent and licensing for training data
+are now active legal and ethical
+
+62
+00:05:16,957 --> 00:05:17,792
+questions.
+
+63
+00:05:18,202 --> 00:05:22,886
+Synthetic data, text written by models, is
+one response.
+
+64
+00:05:22,886 --> 00:05:29,745
+But Ilia Shumailov and colleagues showed
+that training models recursively on their
+
+65
+00:05:29,745 --> 00:05:33,175
+own outputs, generation after generation,
+
+66
+00:05:33,175 --> 00:05:38,193
+makes them lose the rare tails of the
+original distribution,
+
+67
+00:05:38,193 --> 00:05:43,798
+which they called model collapse. Mixing
+in real data mitigates it.
+
+68
+00:05:43,798 --> 00:05:49,653
+How far synthetic data can substitute for
+human text is still debated.
+
+69
+00:05:51,290 --> 00:05:56,649
+A common mistake is to treat data as a
+quantity to maximize.
+
+70
+00:05:56,649 --> 00:06:01,383
+Within a fixed compute budget, cleaner,
+deduplicated,
+
+71
+00:06:01,383 --> 00:06:05,045
+well-filtered data often beats more data.
+
+72
+00:06:05,045 --> 00:06:11,923
+And every pipeline needs one more step
+we'll return to in Episode twenty-one:
+
+73
+00:06:11,923 --> 00:06:18,354
+removing copies of evaluation benchmarks,
+so test scores mean something.
+
+74
+00:06:23,425 --> 00:06:29,138
+Let's implement a few of Gopher's rules:
+length, average word length,
+
+75
+00:06:29,138 --> 00:06:34,520
+too many hash symbols, and the share of
+words containing letters.
+
+76
+00:06:34,520 --> 00:06:40,068
+We run them on five sample pages from the
+notebook: a news article,
+
+77
+00:06:40,068 --> 00:06:45,947
+a copy of it with a different header, a
+recipe, a page of keyword spam,
+
+78
+00:06:45,947 --> 00:06:49,259
+and a navigation menu. Which pages pass?
+
+79
+00:06:51,812 --> 00:06:56,085
+The article, its copy and the recipe
+should pass.
+
+80
+00:06:56,085 --> 00:06:58,962
+The navigation menu is too short,
+
+81
+00:06:58,962 --> 00:07:03,758
+and the keyword spam fails on its hash
+tags or symbols.
+
+82
+00:07:03,758 --> 00:07:09,513
+Notice that the copy passes: quality rules
+can't catch duplicates.
+
+83
+00:07:09,513 --> 00:07:11,955
+That needs a different tool.
+
+84
+00:07:13,487 --> 00:07:17,014
+Now near-duplicate detection with MinHash.
+
+85
+00:07:17,014 --> 00:07:23,397
+Each page becomes a set of overlapping
+five-word sequences, called shingles.
+
+86
+00:07:23,397 --> 00:07:27,429
+For each of sixty-four different hash
+functions,
+
+87
+00:07:27,429 --> 00:07:31,964
+we keep the smallest hash value over all
+the shingles.
+
+88
+00:07:31,964 --> 00:07:37,675
+The share of matching minimums estimates
+how much two pages overlap.
+
+89
+00:07:37,675 --> 00:07:43,638
+How similar will the article and its copy
+be, compared with the recipe?
+
+90
+00:07:46,146 --> 00:07:52,185
+The article and its copy match on most of
+their sixty-four fingerprints,
+
+91
+00:07:52,185 --> 00:07:57,973
+well above any sensible threshold; the
+recipe matches on almost none.
+
+92
+00:07:57,973 --> 00:07:59,064
+At web scale,
+
+93
+00:07:59,064 --> 00:08:05,187
+these fingerprints are grouped with a
+technique called locality-sensitive
+
+94
+00:08:05,187 --> 00:08:09,381
+hashing, so you never compare every pair
+of pages.
+
+95
+00:08:10,748 --> 00:08:17,442
+Let's recap. Pretraining data flows from
+web crawls through text extraction,
+
+96
+00:08:17,442 --> 00:08:22,199
+language filtering, heuristic rules and
+deduplication,
+
+97
+00:08:22,199 --> 00:08:29,245
+with each step tested by training small
+models. Model-based quality classifiers,
+
+98
+00:08:29,245 --> 00:08:33,121
+as in FineWeb-Edu and DCLM, beat raw
+volume,
+
+99
+00:08:33,121 --> 00:08:38,670
+and deduplication improves efficiency and
+reduces memorization.
+
+100
+00:08:38,670 --> 00:08:44,043
+And repeating data is fine up to a few
+epochs, while consent,
+
+101
+00:08:44,043 --> 00:08:48,447
+licensing and synthetic data remain open
+problems.

@@ -1,0 +1,28 @@
+By the end of this episode you can describe the pipeline from a web crawl to training tokens, explain heuristic and model-based quality filtering, explain why and how near-duplicates are removed, summarize what data-constrained scaling says about repeating data, and discuss consent and synthetic data as open problems.
+
+Chapters
+00:00 Introduction
+00:49 The data pipeline
+03:33 Duplicates, repeats and consent
+05:50 A common mistake
+06:20 Hands-on in Python
+08:10 Recap
+
+Sources (textbooks and papers)
+- Penedo, G. et al. (2024). The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale. NeurIPS 2024 Datasets and Benchmarks. https://arxiv.org/abs/2406.17557
+- Li, J. et al. (2024). DataComp-LM: In Search of the Next Generation of Training Sets for Language Models. NeurIPS 2024 Datasets and Benchmarks. https://arxiv.org/abs/2406.11794
+- Rae, J. W. et al. (2021). Scaling Language Models: Methods, Analysis & Insights from Training Gopher (quality filters in the appendix). Preprint. https://arxiv.org/abs/2112.11446
+- Lee, K. et al. (2022). Deduplicating Training Data Makes Language Models Better. ACL 2022. https://arxiv.org/abs/2107.06499
+- Broder, A. Z. (1997). On the Resemblance and Containment of Documents (MinHash). Compression and Complexity of Sequences 1997. https://doi.org/10.1109/SEQUEN.1997.666900
+- Muennighoff, N. et al. (2023). Scaling Data-Constrained Language Models. NeurIPS 2023. https://arxiv.org/abs/2305.16264
+- Longpre, S. et al. (2024). Consent in Crisis: The Rapid Decline of the AI Data Commons. NeurIPS 2024 Datasets and Benchmarks. https://arxiv.org/abs/2407.14933
+- Shumailov, I. et al. (2024). AI Models Collapse When Trained on Recursively Generated Data. Nature 631. https://doi.org/10.1038/s41586-024-07566-y
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module3.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

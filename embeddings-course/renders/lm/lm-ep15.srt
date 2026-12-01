@@ -1,0 +1,459 @@
+1
+00:00:04,552 --> 00:00:11,062
+Watch a GPU while a language model writes
+an answer, one token at a time.
+
+2
+00:00:11,062 --> 00:00:18,552
+Its arithmetic units, built for trillions
+of operations per second, sit mostly idle.
+
+3
+00:00:18,552 --> 00:00:23,456
+What's maxed out is memory: for every
+single new token,
+
+4
+00:00:23,456 --> 00:00:28,450
+the model's weights are read from memory
+all over again.
+
+5
+00:00:28,826 --> 00:00:33,581
+Making inference fast is mostly about
+moving fewer bytes.
+
+6
+00:00:36,254 --> 00:00:42,555
+Last episode we chose tokens. Today we
+produce them quickly and cheaply:
+
+7
+00:00:42,555 --> 00:00:47,456
+the techniques behind every fast
+language-model service.
+
+8
+00:00:51,615 --> 00:00:53,837
+Generation has two phases,
+
+9
+00:00:53,837 --> 00:00:59,904
+analyzed in detail by Reiner Pope and
+colleagues at Google. In prefill,
+
+10
+00:00:59,904 --> 00:01:06,228
+the model reads the whole prompt in one
+parallel pass: lots of arithmetic,
+
+11
+00:01:06,228 --> 00:01:11,440
+used efficiently. In decode, it produces
+one token at a time,
+
+12
+00:01:11,440 --> 00:01:16,311
+and for each token it must read every
+weight from memory,
+
+13
+00:01:16,311 --> 00:01:21,695
+but does only a little arithmetic with
+them. For a single user,
+
+14
+00:01:21,695 --> 00:01:26,480
+decoding is limited by memory bandwidth,
+not by compute.
+
+15
+00:01:28,160 --> 00:01:33,512
+There's a second memory cost. To compute
+attention for a new token,
+
+16
+00:01:33,512 --> 00:01:39,582
+the model needs the keys and values of
+every previous token, in every layer.
+
+17
+00:01:39,582 --> 00:01:45,812
+Recomputing them each step would be
+wasteful, so they're stored: the KV cache.
+
+18
+00:01:45,812 --> 00:01:50,285
+It grows with every token: two tensors,
+keys and values,
+
+19
+00:01:50,285 --> 00:01:55,397
+times the number of layers, times the
+number of key-value heads,
+
+20
+00:01:55,397 --> 00:02:00,908
+times their size, times the number of
+tokens. For long conversations,
+
+21
+00:02:00,908 --> 00:02:04,742
+the cache can grow larger than the model
+itself.
+
+22
+00:02:04,742 --> 00:02:09,775
+That's exactly why grouped-query
+attention, from Episode seven,
+
+23
+00:02:09,775 --> 00:02:12,650
+shares keys and values across heads.
+
+24
+00:02:16,651 --> 00:02:20,364
+Serving systems attack these costs
+together.
+
+25
+00:02:20,364 --> 00:02:25,513
+Batching runs many users' requests through
+the model at once,
+
+26
+00:02:25,513 --> 00:02:31,674
+so each weight read from memory serves
+many tokens. To batch efficiently,
+
+27
+00:02:31,674 --> 00:02:34,543
+the KV cache must be managed well.
+
+28
+00:02:34,543 --> 00:02:39,692
+Woosuk Kwon and colleagues built vLLM
+around paged attention,
+
+29
+00:02:39,692 --> 00:02:43,321
+which stores the cache in fixed-size
+pages,
+
+30
+00:02:43,321 --> 00:02:49,229
+like an operating system's virtual memory:
+almost no memory is wasted,
+
+31
+00:02:49,229 --> 00:02:53,955
+and requests that share a prompt prefix
+can share pages.
+
+32
+00:02:53,955 --> 00:03:00,369
+The authors report two to four times
+higher throughput than earlier systems.
+
+33
+00:03:00,761 --> 00:03:05,805
+Inside the attention computation itself,
+FlashAttention,
+
+34
+00:03:05,805 --> 00:03:08,327
+from Tri Dao and colleagues,
+
+35
+00:03:08,327 --> 00:03:14,001
+computes exact attention in tiles that
+stay in the GPU's small,
+
+36
+00:03:14,001 --> 00:03:15,803
+fast on-chip memory,
+
+37
+00:03:15,803 --> 00:03:23,189
+instead of writing a full attention matrix
+out to slow memory and reading it back.
+
+38
+00:03:23,189 --> 00:03:26,341
+Same result, far fewer bytes moved.
+
+39
+00:03:27,972 --> 00:03:33,387
+If decoding is limited by bytes, store
+fewer bytes per weight.
+
+40
+00:03:33,387 --> 00:03:39,413
+Quantization stores weights in eight or
+four bits instead of sixteen.
+
+41
+00:03:39,413 --> 00:03:41,684
+The challenge is accuracy.
+
+42
+00:03:41,684 --> 00:03:48,235
+Tim Dettmers and colleagues found that
+large models develop a few "outlier"
+
+43
+00:03:48,235 --> 00:03:50,505
+features with huge values,
+
+44
+00:03:50,505 --> 00:03:57,405
+and handled them separately in sixteen
+bits while quantizing the rest to eight,
+
+45
+00:03:57,405 --> 00:04:04,130
+with essentially no loss in quality. GPTQ,
+from Elias Frantar and colleagues,
+
+46
+00:04:04,130 --> 00:04:08,672
+quantizes weights to three or four bits in
+one pass,
+
+47
+00:04:08,672 --> 00:04:14,786
+using second-order information to
+compensate for rounding errors. AWQ,
+
+48
+00:04:14,786 --> 00:04:17,144
+from Ji Lin and colleagues,
+
+49
+00:04:17,144 --> 00:04:22,035
+protects the small fraction of weights
+that matter most,
+
+50
+00:04:22,035 --> 00:04:26,576
+judged by the size of the activations they
+multiply.
+
+51
+00:04:26,576 --> 00:04:30,594
+Four-bit models now run on laptops and
+phones.
+
+52
+00:04:32,047 --> 00:04:36,693
+The last trick is the cleverest.
+Speculative decoding,
+
+53
+00:04:36,693 --> 00:04:42,887
+introduced independently by Yaniv
+Leviathan's team at Google and Charlie
+
+54
+00:04:42,887 --> 00:04:46,156
+Chen's team at DeepMind, uses a small,
+
+55
+00:04:46,156 --> 00:04:50,200
+fast draft model to guess several tokens
+ahead.
+
+56
+00:04:50,200 --> 00:04:55,792
+The large model then checks all the
+guesses in one parallel pass,
+
+57
+00:04:55,792 --> 00:05:00,179
+which costs about the same as generating
+one token.
+
+58
+00:05:00,179 --> 00:05:07,062
+An acceptance rule keeps each guessed
+token with a probability based on how much
+
+59
+00:05:07,062 --> 00:05:11,449
+the two models agree, and when a guess is
+rejected,
+
+60
+00:05:11,449 --> 00:05:16,181
+it samples a replacement from a corrected
+distribution.
+
+61
+00:05:16,609 --> 00:05:20,305
+The remarkable part, proved in both
+papers:
+
+62
+00:05:20,305 --> 00:05:25,290
+the output follows exactly the large
+model's distribution.
+
+63
+00:05:25,290 --> 00:05:31,478
+You get the same quality, with reported
+speed-ups of two to three times,
+
+64
+00:05:31,478 --> 00:05:34,744
+whenever the draft model guesses well.
+
+65
+00:05:36,356 --> 00:05:41,374
+A common mistake is to describe speed with
+a single number.
+
+66
+00:05:41,374 --> 00:05:44,861
+Time to first token is what a user feels;
+
+67
+00:05:44,861 --> 00:05:49,369
+total throughput across users is what pays
+the bills,
+
+68
+00:05:49,369 --> 00:05:55,918
+and batching trades one against the other.
+Always say which one you measured.
+
+69
+00:06:01,024 --> 00:06:07,144
+Let's compute Qwen3's KV cache. Per token:
+keys and values, times the layers,
+
+70
+00:06:07,144 --> 00:06:10,879
+times the key-value heads, times the head
+size,
+
+71
+00:06:10,879 --> 00:06:15,012
+times two bytes per number in sixteen-bit
+precision.
+
+72
+00:06:15,012 --> 00:06:20,177
+Then the cache for a thousand tokens and
+for thirty-two thousand,
+
+73
+00:06:20,177 --> 00:06:26,853
+and what it would be without grouped-query
+attention. At thirty-two thousand tokens,
+
+74
+00:06:26,853 --> 00:06:31,622
+is the cache bigger or smaller than the
+model's own weights,
+
+75
+00:06:31,622 --> 00:06:34,006
+about one point two gigabytes?
+
+76
+00:06:36,213 --> 00:06:41,294
+Bigger: about three and a half gigabytes,
+for one conversation.
+
+77
+00:06:41,294 --> 00:06:47,262
+Without grouped-query attention it would
+be twice that. For long contexts,
+
+78
+00:06:47,262 --> 00:06:52,021
+memory for the cache, not for the model,
+becomes the limit.
+
+79
+00:06:53,527 --> 00:06:58,387
+Now the guarantee behind speculative
+decoding, in miniature.
+
+80
+00:06:58,387 --> 00:07:04,138
+A big model's next-token distribution is
+sixty, thirty and ten percent;
+
+81
+00:07:04,138 --> 00:07:09,889
+a draft model's is forty, forty and
+twenty. The draft proposes a token;
+
+82
+00:07:09,889 --> 00:07:16,692
+the big model accepts it with probability
+equal to the ratio of their probabilities,
+
+83
+00:07:16,692 --> 00:07:22,038
+capped at one; otherwise we resample from
+the leftover difference.
+
+84
+00:07:22,038 --> 00:07:27,870
+After a hundred thousand steps, which
+distribution do the tokens follow:
+
+85
+00:07:27,870 --> 00:07:30,462
+the draft's, or the big model's?
+
+86
+00:07:32,959 --> 00:07:37,669
+The big model's: about sixty, thirty and
+ten percent,
+
+87
+00:07:37,669 --> 00:07:42,291
+even though every token started as a draft
+proposal.
+
+88
+00:07:42,291 --> 00:07:49,845
+That's why speculative decoding is safe to
+use: it changes the speed, not the answer.
+
+89
+00:07:51,351 --> 00:07:55,508
+Let's recap. Decoding is limited by memory
+traffic,
+
+90
+00:07:55,508 --> 00:07:58,768
+and the KV cache grows with every token,
+
+91
+00:07:58,768 --> 00:08:03,332
+sometimes beyond the size of the model
+itself. Batching,
+
+92
+00:08:03,332 --> 00:08:08,385
+paged attention and FlashAttention move
+fewer bytes per token,
+
+93
+00:08:08,385 --> 00:08:14,579
+and quantization to eight or four bits
+shrinks the weights with little loss.
+
+94
+00:08:14,579 --> 00:08:20,691
+And speculative decoding lets a small
+model draft and a large model verify,
+
+95
+00:08:20,691 --> 00:08:26,967
+speeding generation while provably
+preserving the large model's distribution.

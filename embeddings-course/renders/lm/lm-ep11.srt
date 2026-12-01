@@ -1,0 +1,438 @@
+1
+00:00:04,683 --> 00:00:10,577
+Show a language model two English words
+with their French translations,
+
+2
+00:00:10,577 --> 00:00:15,559
+then a third English word, and it
+continues with the French.
+
+3
+00:00:15,559 --> 00:00:20,955
+Nobody trained it on this task. Its
+weights didn't change at all.
+
+4
+00:00:21,299 --> 00:00:25,687
+It learned the task from the prompt
+itself, in the moment.
+
+5
+00:00:25,687 --> 00:00:29,621
+That ability surprised even the people who
+built it.
+
+6
+00:00:32,045 --> 00:00:39,909
+Module four asks what scale buys. We start
+with the ability that made GPT-3 famous:
+
+7
+00:00:39,909 --> 00:00:41,804
+in-context learning.
+
+8
+00:00:45,996 --> 00:00:47,473
+In twenty twenty,
+
+9
+00:00:47,473 --> 00:00:52,948
+the GPT-3 paper tested a
+hundred-seventy-five-billion-parameter
+
+10
+00:00:52,948 --> 00:00:59,466
+model in three ways. Zero-shot: just an
+instruction. One-shot: one example.
+
+11
+00:00:59,466 --> 00:01:05,202
+Few-shot: a handful of examples, all in
+the prompt. On many tasks,
+
+12
+00:01:05,202 --> 00:01:11,806
+few-shot performance came close to systems
+fine-tuned specifically for them,
+
+13
+00:01:11,806 --> 00:01:17,368
+and the gap between few-shot and zero-shot
+grew with model size.
+
+14
+00:01:17,761 --> 00:01:21,021
+The key point: the weights are frozen.
+
+15
+00:01:21,021 --> 00:01:26,340
+Whatever "learning" happens lives entirely
+in the activations,
+
+16
+00:01:26,340 --> 00:01:31,830
+as the model reads the examples. We call
+it in-context learning.
+
+17
+00:01:31,830 --> 00:01:38,607
+It also meant one model could switch
+between tasks just by changing its prompt,
+
+18
+00:01:38,607 --> 00:01:42,982
+which is how most people use language
+models today.
+
+19
+00:01:44,535 --> 00:01:51,519
+What do the examples actually teach? Sewon
+Min and colleagues ran a revealing test:
+
+20
+00:01:51,519 --> 00:01:57,072
+replace the correct labels in the
+demonstrations with random ones.
+
+21
+00:01:57,072 --> 00:02:01,616
+On many classification tasks, accuracy
+barely dropped.
+
+22
+00:02:01,616 --> 00:02:07,254
+The demonstrations mainly conveyed the
+format, the space of labels,
+
+23
+00:02:07,254 --> 00:02:12,555
+and the kind of inputs, rather than the
+input-to-label mapping.
+
+24
+00:02:12,916 --> 00:02:15,292
+But scale changes the story.
+
+25
+00:02:15,292 --> 00:02:20,128
+Jerry Wei and colleagues flipped the
+labels consistently,
+
+26
+00:02:20,128 --> 00:02:23,012
+calling positive reviews negative.
+
+27
+00:02:23,012 --> 00:02:29,290
+Small models ignored the flip and kept
+answering by their prior knowledge.
+
+28
+00:02:29,290 --> 00:02:35,060
+Large models followed the flipped labels,
+overriding what they knew.
+
+29
+00:02:35,060 --> 00:02:39,217
+Larger models do in-context learning
+differently.
+
+30
+00:02:40,750 --> 00:02:43,600
+In-context learning is also fragile.
+
+31
+00:02:43,600 --> 00:02:50,329
+Tony Zhao and colleagues found that models
+are biased toward labels that appear often
+
+32
+00:02:50,329 --> 00:02:55,871
+in the prompt, toward the most recent
+label, and toward common tokens,
+
+33
+00:02:55,871 --> 00:03:00,067
+and proposed calibrating the outputs to
+correct this.
+
+34
+00:03:00,067 --> 00:03:06,242
+Yao Lu and colleagues showed that just
+changing the order of the same examples
+
+35
+00:03:06,242 --> 00:03:11,784
+could swing accuracy from near
+state-of-the-art to near chance on some
+
+36
+00:03:11,784 --> 00:03:18,434
+tasks. Same information, different order,
+very different result. Instruction tuning,
+
+37
+00:03:18,434 --> 00:03:23,896
+which we'll meet in Episode eighteen,
+reduces some of this fragility,
+
+38
+00:03:23,896 --> 00:03:25,638
+but doesn't remove it.
+
+39
+00:03:29,586 --> 00:03:33,961
+How does it work? There are three
+complementary accounts.
+
+40
+00:03:33,961 --> 00:03:35,879
+The first is mechanistic.
+
+41
+00:03:35,879 --> 00:03:41,405
+Catherine Olsson and colleagues at
+Anthropic identified induction heads:
+
+42
+00:03:41,405 --> 00:03:47,545
+attention circuits that find an earlier
+occurrence of the current token and copy
+
+43
+00:03:47,545 --> 00:03:51,690
+what came after it. If "Harry Potter"
+appeared before,
+
+44
+00:03:51,690 --> 00:03:55,297
+then on seeing "Harry" again, predict
+"Potter".
+
+45
+00:03:55,297 --> 00:03:58,521
+These heads form suddenly during training,
+
+46
+00:03:58,521 --> 00:04:04,584
+in a phase change that coincides with a
+jump in the model's in-context learning
+
+47
+00:04:04,584 --> 00:04:08,038
+ability, visible as a bump in the loss
+curve.
+
+48
+00:04:08,038 --> 00:04:13,717
+Copying patterns from context is a basic
+form of learning from the prompt.
+
+49
+00:04:15,415 --> 00:04:18,343
+The second account is statistical.
+
+50
+00:04:18,343 --> 00:04:25,317
+Sang Michael Xie and colleagues modeled
+pretraining text as generated from hidden
+
+51
+00:04:25,317 --> 00:04:28,589
+concepts, such as a topic or a format.
+
+52
+00:04:28,589 --> 00:04:35,047
+A model trained to predict such text
+implicitly learns to infer the concept
+
+53
+00:04:35,047 --> 00:04:40,386
+from the context, so a few examples let it
+lock onto the task:
+
+54
+00:04:40,386 --> 00:04:44,777
+in-context learning as implicit Bayesian
+inference.
+
+55
+00:04:45,163 --> 00:04:48,077
+The third comes from toy experiments.
+
+56
+00:04:48,077 --> 00:04:53,905
+Shivam Garg and colleagues trained
+transformers to read input-output pairs
+
+57
+00:04:53,905 --> 00:04:56,189
+from random linear functions,
+
+58
+00:04:56,189 --> 00:05:01,781
+and they learned to predict new outputs
+about as well as least squares.
+
+59
+00:05:01,781 --> 00:05:08,318
+Johannes von Oswald and colleagues showed
+that a transformer can implement steps of
+
+60
+00:05:08,318 --> 00:05:15,012
+gradient descent in its forward pass. Each
+account explains something. Which, if any,
+
+61
+00:05:15,012 --> 00:05:20,368
+describes what happens inside today's
+large models is still debated.
+
+62
+00:05:21,977 --> 00:05:27,912
+A common mistake is to treat few-shot
+examples as if they were training data
+
+63
+00:05:27,912 --> 00:05:32,910
+that permanently teaches the model. They
+don't change the model,
+
+64
+00:05:32,910 --> 00:05:38,689
+they're sensitive to format and order, and
+they can teach the wrong thing.
+
+65
+00:05:38,689 --> 00:05:44,000
+Test prompts the way you'd test any other
+component: on many inputs,
+
+66
+00:05:44,000 --> 00:05:45,718
+with the order varied.
+
+67
+00:05:50,508 --> 00:05:55,236
+Let's test in-context learning on a small
+modern model,
+
+68
+00:05:55,236 --> 00:06:01,426
+Qwen3 with six hundred million parameters.
+The task uses made-up labels:
+
+69
+00:06:01,426 --> 00:06:06,154
+"foo" for positive reviews and "bar" for
+negative ones,
+
+70
+00:06:06,154 --> 00:06:12,859
+so the model can't know them in advance.
+First, zero-shot: just "boring plot".
+
+71
+00:06:12,859 --> 00:06:19,822
+Then the same query after three examples.
+Will the few-shot prompt produce "bar"?
+
+72
+00:06:22,270 --> 00:06:24,034
+It should. Zero-shot,
+
+73
+00:06:24,034 --> 00:06:30,502
+the model has no idea what's expected and
+continues with something unrelated.
+
+74
+00:06:30,502 --> 00:06:37,390
+With three examples, it infers both the
+format and the mapping, and answers "bar".
+
+75
+00:06:37,390 --> 00:06:42,767
+That's learning from context, with no
+change to a single weight.
+
+76
+00:06:42,767 --> 00:06:48,227
+And it also had to copy the format, an
+arrow followed by a label,
+
+77
+00:06:48,227 --> 00:06:53,015
+which is exactly what induction-style
+copying is good at.
+
+78
+00:06:54,600 --> 00:07:01,323
+Now the flipped-label test. With correct
+labels, positive reviews say "positive".
+
+79
+00:07:01,323 --> 00:07:06,552
+With flipped labels, every example is
+labeled the opposite way.
+
+80
+00:07:06,552 --> 00:07:12,362
+Does a small model follow the flipped
+mapping, or its prior knowledge?
+
+81
+00:07:14,845 --> 00:07:21,219
+A small model usually sticks with its
+prior and answers "negative" for "boring
+
+82
+00:07:21,219 --> 00:07:26,939
+plot" either way, just as Wei and
+colleagues found for smaller models.
+
+83
+00:07:26,939 --> 00:07:31,842
+Larger models are more willing to follow
+the flipped labels.
+
+84
+00:07:31,842 --> 00:07:37,971
+Run the practice task with a bigger model
+and see where your models switch.
+
+85
+00:07:39,281 --> 00:07:45,646
+Let's recap. Large language models can
+learn tasks from examples in the prompt,
+
+86
+00:07:45,646 --> 00:07:50,077
+with frozen weights, and this ability
+grows with scale.
+
+87
+00:07:50,077 --> 00:07:55,797
+Demonstrations mostly convey format and
+label space for smaller models,
+
+88
+00:07:55,797 --> 00:07:59,020
+larger models can override their priors,
+
+89
+00:07:59,020 --> 00:08:04,498
+and results are sensitive to order and
+wording. And induction heads,
+
+90
+00:08:04,498 --> 00:08:10,138
+implicit Bayesian inference and
+gradient-descent-like computation each
+
+91
+00:08:10,138 --> 00:08:16,100
+explain part of it, while the full
+mechanism in large models remains open.

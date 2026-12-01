@@ -1,0 +1,27 @@
+By the end of this episode you can state the power-law relation between loss and model size, data and compute, use C ≈ 6ND, explain the Chinchilla compute-optimal result and its rule of thumb, describe the replication debate, and explain why inference costs and limited data push practice beyond Chinchilla.
+
+Chapters
+00:00 Introduction
+00:50 Power laws
+02:18 Compute-optimal training
+05:55 A common mistake
+06:18 Hands-on in Python
+08:08 Recap
+
+Sources (textbooks and papers)
+- Kaplan, J. et al. (2020). Scaling Laws for Neural Language Models. Preprint. https://arxiv.org/abs/2001.08361
+- Hoffmann, J. et al. (2022). Training Compute-Optimal Large Language Models (Chinchilla). NeurIPS 2022. https://arxiv.org/abs/2203.15556
+- Porian, T. et al. (2024). Resolving Discrepancies in Compute-Optimal Scaling of Language Models. NeurIPS 2024. https://arxiv.org/abs/2406.19146
+- Besiroglu, T. et al. (2024). Chinchilla Scaling: A Replication Attempt. Preprint. https://arxiv.org/abs/2404.10102
+- Sardana, N. et al. (2024). Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws. ICML 2024. https://arxiv.org/abs/2401.00448
+- Grattafiori, A. et al. (2024). The Llama 3 Herd of Models. Preprint. https://arxiv.org/abs/2407.21783
+- Muennighoff, N. et al. (2023). Scaling Data-Constrained Language Models. NeurIPS 2023. https://arxiv.org/abs/2305.16264
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module3.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

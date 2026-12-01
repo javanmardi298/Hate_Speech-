@@ -1,0 +1,32 @@
+By the end of this episode you can explain targeted syntactic evaluation with minimal pairs, summarize what agreement studies and BLiMP show, describe surprisal theory and how language-model surprisal relates to human reading times, distinguish formal from functional linguistic competence, and describe the impossible-languages experiments and the data-efficiency gap.
+
+Chapters
+00:00 Introduction
+00:54 Testing grammar
+02:44 Models and human reading
+05:38 A common mistake
+06:06 Hands-on in Python
+07:48 Recap
+
+Sources (textbooks and papers)
+- Linzen, T., Dupoux, E. & Goldberg, Y. (2016). Assessing the Ability of LSTMs to Learn Syntax-Sensitive Dependencies. TACL 4. https://arxiv.org/abs/1611.01368
+- Gulordava, K. et al. (2018). Colorless Green Recurrent Networks Dream Hierarchically. NAACL 2018. https://arxiv.org/abs/1803.11138
+- Marvin, R. & Linzen, T. (2018). Targeted Syntactic Evaluation of Language Models. EMNLP 2018. https://arxiv.org/abs/1808.09031
+- Warstadt, A. et al. (2020). BLiMP: The Benchmark of Linguistic Minimal Pairs for English. TACL 8. https://arxiv.org/abs/1912.00582
+- Hale, J. (2001). A Probabilistic Earley Parser as a Psycholinguistic Model. NAACL 2001. https://aclanthology.org/N01-1021/
+- Levy, R. (2008). Expectation-Based Syntactic Comprehension. Cognition 106(3). https://doi.org/10.1016/j.cognition.2007.05.006
+- Wilcox, E. G. et al. (2020). On the Predictive Power of Neural Language Models for Human Real-Time Comprehension Behavior. CogSci 2020. https://arxiv.org/abs/2006.01912
+- Oh, B.-D. & Schuler, W. (2023). Why Does Surprisal From Larger Transformer-Based Language Models Provide a Poorer Fit to Human Reading Times? TACL 11. https://arxiv.org/abs/2212.12131
+- Mahowald, K. et al. (2024). Dissociating Language and Thought in Large Language Models. Trends in Cognitive Sciences. https://arxiv.org/abs/2301.06627
+- Kallini, J. et al. (2024). Mission: Impossible Language Models. ACL 2024. https://arxiv.org/abs/2401.06416
+
+Related episodes: INT 5 · Probing and Its Limits
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module4.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

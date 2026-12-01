@@ -1,0 +1,453 @@
+1
+00:00:04,669 --> 00:00:11,358
+Plot a model family's accuracy on
+multi-digit arithmetic against its size.
+
+2
+00:00:11,358 --> 00:00:18,138
+For small models: nothing, zero. Then,
+past some scale, the line shoots up.
+
+3
+00:00:18,495 --> 00:00:21,819
+It looks like a new ability switching on.
+
+4
+00:00:21,819 --> 00:00:26,845
+Is something qualitatively new happening
+inside larger models,
+
+5
+00:00:26,845 --> 00:00:31,060
+or are we fooling ourselves with the way
+we measure?
+
+6
+00:00:33,287 --> 00:00:38,768
+Last episode we saw in-context learning
+grow with scale. Today,
+
+7
+00:00:38,768 --> 00:00:44,163
+one of the liveliest debates in the field:
+emergent abilities,
+
+8
+00:00:44,163 --> 00:00:47,382
+and the claim that they are a mirage.
+
+9
+00:00:51,310 --> 00:00:52,930
+In twenty twenty-two,
+
+10
+00:00:52,930 --> 00:00:58,560
+Jason Wei and colleagues defined an
+ability as emergent if it's absent in
+
+11
+00:00:58,560 --> 00:01:01,800
+smaller models but present in larger ones,
+
+12
+00:01:01,800 --> 00:01:07,430
+so that it can't be predicted by
+extrapolating the performance of smaller
+
+13
+00:01:07,430 --> 00:01:12,907
+models. Looking across model families and
+benchmarks such as BIG-bench,
+
+14
+00:01:12,907 --> 00:01:19,000
+they collected dozens of tasks where
+few-shot performance stayed near random up
+
+15
+00:01:19,000 --> 00:01:25,402
+to some scale and then rose sharply. Their
+examples spanned several model families,
+
+16
+00:01:25,402 --> 00:01:30,801
+so this wasn't a quirk of one lab's
+models. Some prompting techniques,
+
+17
+00:01:30,801 --> 00:01:36,817
+like asking for step-by-step reasoning,
+helped only beyond a certain size too.
+
+18
+00:01:37,259 --> 00:01:43,668
+If abilities can appear unpredictably,
+that matters for planning, and for safety:
+
+19
+00:01:43,668 --> 00:01:48,811
+you might not know what a bigger model can
+do until you train it.
+
+20
+00:01:52,878 --> 00:01:56,151
+In twenty twenty-three, Rylan Schaeffer,
+
+21
+00:01:56,151 --> 00:02:01,389
+Brando Miranda and Sanmi Koyejo offered a
+different explanation.
+
+22
+00:02:01,389 --> 00:02:08,099
+Suppose a model's chance of getting each
+token right improves smoothly with scale.
+
+23
+00:02:08,099 --> 00:02:14,401
+Now score it with exact match on a
+five-token answer: all five must be right,
+
+24
+00:02:14,401 --> 00:02:20,866
+so the score is that chance to the fifth
+power. A smooth improvement from, say,
+
+25
+00:02:20,866 --> 00:02:27,821
+thirty percent to ninety percent per token
+becomes a near-zero exact-match score that
+
+26
+00:02:27,821 --> 00:02:29,049
+suddenly leaps.
+
+27
+00:02:29,413 --> 00:02:34,576
+The jump lives in the metric, not
+necessarily in the model.
+
+28
+00:02:34,576 --> 00:02:41,665
+They also noted that limited resolution,
+too few model sizes and small test sets,
+
+29
+00:02:41,665 --> 00:02:45,253
+can make a smooth trend look like a step.
+
+30
+00:02:46,629 --> 00:02:48,306
+They backed this up.
+
+31
+00:02:48,306 --> 00:02:53,338
+Analyzing the BIG-bench tasks that had
+been called emergent,
+
+32
+00:02:53,338 --> 00:02:59,712
+they found that the vast majority were
+scored with one of two all-or-nothing
+
+33
+00:02:59,712 --> 00:03:04,241
+metrics: exact string match, or
+multiple-choice grade.
+
+34
+00:03:04,241 --> 00:03:09,105
+When they re-scored model outputs with
+continuous metrics,
+
+35
+00:03:09,105 --> 00:03:13,130
+such as how many characters away the
+answer was,
+
+36
+00:03:13,130 --> 00:03:17,072
+or the probability given to the correct
+answer,
+
+37
+00:03:17,072 --> 00:03:22,356
+many of the sharp jumps turned into
+smooth, predictable curves.
+
+38
+00:03:22,356 --> 00:03:27,304
+They even produced "emergence" on purpose
+in vision models,
+
+39
+00:03:27,304 --> 00:03:29,987
+just by choosing a harsh metric.
+
+40
+00:03:29,987 --> 00:03:36,445
+The paper received an outstanding paper
+award at NeurIPS twenty twenty-three.
+
+41
+00:03:37,953 --> 00:03:41,208
+Is that the end of the story? Not quite.
+
+42
+00:03:41,208 --> 00:03:46,009
+Some researchers argue that genuine
+thresholds still exist.
+
+43
+00:03:46,009 --> 00:03:52,356
+Zhengxiao Du and colleagues found that
+certain abilities appear once a model's
+
+44
+00:03:52,356 --> 00:03:57,239
+pretraining loss falls below a threshold,
+whatever its size,
+
+45
+00:03:57,239 --> 00:04:02,935
+and that the jump persists even with
+continuous metrics on some tasks.
+
+46
+00:04:02,935 --> 00:04:07,411
+And inside training, we do see sudden
+internal changes,
+
+47
+00:04:07,411 --> 00:04:11,968
+like the formation of induction heads from
+last episode.
+
+48
+00:04:12,356 --> 00:04:15,742
+Part of the disagreement is about words.
+
+49
+00:04:15,742 --> 00:04:20,483
+"Emergent" can mean "unpredictable from
+smaller models",
+
+50
+00:04:20,483 --> 00:04:25,308
+or "a discontinuous change in the
+underlying capability".
+
+51
+00:04:25,308 --> 00:04:30,218
+The metric argument shows that many jumps
+are predictable,
+
+52
+00:04:30,218 --> 00:04:32,843
+if you measure the right thing.
+
+53
+00:04:32,843 --> 00:04:37,414
+It doesn't prove that no ability ever
+changes sharply.
+
+54
+00:04:39,174 --> 00:04:44,518
+The practical lesson is clear, whichever
+side you lean toward.
+
+55
+00:04:44,518 --> 00:04:51,758
+If you want to forecast what larger models
+will do, measure with continuous metrics,
+
+56
+00:04:51,758 --> 00:04:57,619
+like the probability of the correct
+answer, across many model sizes,
+
+57
+00:04:57,619 --> 00:05:04,342
+and fit trends. All-or-nothing scores hide
+progress until it suddenly appears.
+
+58
+00:05:04,342 --> 00:05:07,790
+And always report which metric you used,
+
+59
+00:05:07,790 --> 00:05:12,186
+because the same outputs can tell opposite
+stories.
+
+60
+00:05:12,186 --> 00:05:18,564
+Anthropic researchers made a related point
+in a twenty twenty-two paper on
+
+61
+00:05:18,564 --> 00:05:23,477
+predictability and surprise: overall loss
+is predictable,
+
+62
+00:05:23,477 --> 00:05:27,528
+while specific capabilities can still
+surprise.
+
+63
+00:05:30,267 --> 00:05:34,346
+A common mistake is to swing to either
+extreme:
+
+64
+00:05:34,346 --> 00:05:39,293
+treating emergence as proof of mysterious
+new properties,
+
+65
+00:05:39,293 --> 00:05:46,063
+or treating it as fully debunked. The
+evidence supports a narrower conclusion:
+
+66
+00:05:46,063 --> 00:05:50,056
+many apparent jumps are measurement
+artifacts,
+
+67
+00:05:50,056 --> 00:05:55,784
+some nonlinear changes may be real, and
+the question remains open.
+
+68
+00:06:00,963 --> 00:06:06,994
+Let's reproduce the mirage argument with
+made-up but simple numbers.
+
+69
+00:06:06,994 --> 00:06:13,734
+Per-token accuracy rises smoothly across
+six orders of magnitude of compute.
+
+70
+00:06:13,734 --> 00:06:20,031
+Exact match on a five-token answer is that
+accuracy to the fifth power.
+
+71
+00:06:20,031 --> 00:06:25,619
+At which compute level does exact match
+first pass ten percent?
+
+72
+00:06:28,014 --> 00:06:33,883
+At ten to the twenty-three. Below that,
+exact match looks like zero,
+
+73
+00:06:33,883 --> 00:06:40,270
+then it climbs fast, while per-token
+accuracy improved steadily all along.
+
+74
+00:06:40,270 --> 00:06:44,240
+Same model family, two very different
+stories.
+
+75
+00:06:44,240 --> 00:06:47,866
+If you only had the three smallest models,
+
+76
+00:06:47,866 --> 00:06:52,440
+you'd have predicted that this ability
+never appears.
+
+77
+00:06:53,823 --> 00:07:00,738
+Now real models. Three sizes of GPT-2,
+four small addition problems. For each,
+
+78
+00:07:00,738 --> 00:07:06,323
+we measure two things, with helper
+functions from the notebook:
+
+79
+00:07:06,323 --> 00:07:13,326
+the log-probability the model gives to the
+correct answer, a continuous metric,
+
+80
+00:07:13,326 --> 00:07:17,493
+and whether its greedy answer is exactly
+right.
+
+81
+00:07:17,493 --> 00:07:22,369
+Which metric will show progress across the
+three sizes?
+
+82
+00:07:24,954 --> 00:07:29,748
+The log-probability improves steadily as
+the models grow,
+
+83
+00:07:29,748 --> 00:07:34,710
+while exact matches stay at zero, or maybe
+one out of four.
+
+84
+00:07:34,710 --> 00:07:39,757
+Under an all-or-nothing metric, these
+models look identical.
+
+85
+00:07:39,757 --> 00:07:44,466
+Under a continuous one, you can see them
+getting better,
+
+86
+00:07:44,466 --> 00:07:48,924
+and you could fit a trend to forecast a
+bigger model.
+
+87
+00:07:50,666 --> 00:07:51,643
+Let's recap.
+
+88
+00:07:51,643 --> 00:07:57,424
+Emergent abilities were defined as
+abilities absent in small models and
+
+89
+00:07:57,424 --> 00:08:01,821
+present in large ones, unpredictable by
+extrapolation.
+
+90
+00:08:01,821 --> 00:08:08,416
+Schaeffer and colleagues showed that many
+apparent jumps come from all-or-nothing
+
+91
+00:08:08,416 --> 00:08:12,161
+metrics applied to smooth underlying
+progress,
+
+92
+00:08:12,161 --> 00:08:16,151
+while others argue that some thresholds
+are real.
+
+93
+00:08:16,151 --> 00:08:22,746
+And the practical rule is to forecast with
+continuous metrics across many scales,
+
+94
+00:08:22,746 --> 00:08:25,759
+treating the deeper question as open.

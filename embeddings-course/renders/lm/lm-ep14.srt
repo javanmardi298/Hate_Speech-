@@ -1,0 +1,482 @@
+1
+00:00:04,758 --> 00:00:11,171
+Ask a language model to continue a
+sentence by always choosing its single
+
+2
+00:00:11,171 --> 00:00:17,936
+most likely next token, and very often it
+falls into a loop: the same phrase,
+
+3
+00:00:17,936 --> 00:00:20,132
+again and again, forever.
+
+4
+00:00:20,501 --> 00:00:24,814
+The model isn't broken. Its probabilities
+are fine.
+
+5
+00:00:24,814 --> 00:00:29,635
+The problem is how we turn those
+probabilities into text.
+
+6
+00:00:32,010 --> 00:00:37,264
+Module five is about generation and
+efficiency. Today: decoding,
+
+7
+00:00:37,264 --> 00:00:41,780
+the step between the Dice and the words on
+your screen.
+
+8
+00:00:46,067 --> 00:00:53,071
+The simplest strategy is greedy decoding:
+at each step, take the most likely token.
+
+9
+00:00:53,071 --> 00:00:56,024
+Beam search is a smarter maximizer:
+
+10
+00:00:56,024 --> 00:01:03,028
+it keeps the best few partial sequences at
+every step and returns the most probable
+
+11
+00:01:03,028 --> 00:01:08,429
+complete one. For tasks with one right
+answer and short outputs,
+
+12
+00:01:08,429 --> 00:01:14,842
+like translation, beam search works well,
+and it was the standard for years.
+
+13
+00:01:16,453 --> 00:01:22,807
+Oddly, beam search works partly because it
+misses the most probable output.
+
+14
+00:01:22,807 --> 00:01:29,076
+Felix Stahlberg and Bill Byrne ran an
+exact search on a translation model:
+
+15
+00:01:29,076 --> 00:01:35,514
+for over half the sentences, the single
+most probable translation was empty.
+
+16
+00:01:35,514 --> 00:01:40,597
+Beam search's shortcuts, Clara Meister and
+colleagues argue,
+
+17
+00:01:40,597 --> 00:01:45,426
+favor text that spreads information
+evenly, as people do.
+
+18
+00:01:46,959 --> 00:01:50,956
+But for open-ended text, maximization
+backfires.
+
+19
+00:01:50,956 --> 00:01:57,369
+Ari Holtzman and colleagues compared human
+text with what maximizing decoders
+
+20
+00:01:57,369 --> 00:02:01,449
+produce. Human text isn't the most
+probable text:
+
+21
+00:02:01,449 --> 00:02:04,863
+people regularly choose surprising words.
+
+22
+00:02:04,863 --> 00:02:10,609
+Text chosen for maximum probability is
+bland, generic and repetitive.
+
+23
+00:02:10,609 --> 00:02:15,273
+And repetition feeds itself: each time a
+phrase repeats,
+
+24
+00:02:15,273 --> 00:02:20,852
+the model assigns it an even higher
+probability of repeating again.
+
+25
+00:02:20,852 --> 00:02:24,350
+They called this neural text degeneration.
+
+26
+00:02:28,406 --> 00:02:32,686
+So we sample instead: draw the next token
+at random,
+
+27
+00:02:32,686 --> 00:02:35,402
+in proportion to its probability.
+
+28
+00:02:35,402 --> 00:02:39,929
+A temperature setting reshapes the Dice
+before drawing:
+
+29
+00:02:39,929 --> 00:02:46,760
+dividing the scores by a temperature below
+one sharpens the distribution toward the
+
+30
+00:02:46,760 --> 00:02:49,476
+favorites; above one flattens it.
+
+31
+00:02:49,846 --> 00:02:52,913
+Pure sampling has its own problem.
+
+32
+00:02:52,913 --> 00:02:57,153
+The vocabulary has tens of thousands of
+tokens,
+
+33
+00:02:57,153 --> 00:03:02,385
+and each of the many unlikely ones has a
+tiny probability,
+
+34
+00:03:02,385 --> 00:03:08,159
+but together the long tail holds real
+mass. Sample often enough,
+
+35
+00:03:08,159 --> 00:03:12,038
+and you'll draw junk that derails the
+text.
+
+36
+00:03:13,688 --> 00:03:18,881
+The fix is to truncate the tail before
+sampling. Top-k sampling,
+
+37
+00:03:18,881 --> 00:03:24,642
+used by Angela Fan and colleagues, keeps
+only the k most likely tokens.
+
+38
+00:03:24,642 --> 00:03:29,997
+But a fixed k is wrong half the time: when
+the model is confident,
+
+39
+00:03:29,997 --> 00:03:36,082
+five options include junk; when it's
+uncertain, five options cut good ones.
+
+40
+00:03:36,082 --> 00:03:39,652
+Holtzman's nucleus or top-p sampling
+adapts:
+
+41
+00:03:39,652 --> 00:03:45,089
+keep the smallest set of tokens whose
+probabilities add up to, say,
+
+42
+00:03:45,089 --> 00:03:51,742
+ninety percent. A confident model keeps a
+few tokens; an uncertain one keeps many.
+
+43
+00:03:53,336 --> 00:03:57,331
+Two newer ideas refine this. Typical
+sampling,
+
+44
+00:03:57,331 --> 00:04:02,454
+from Clara Meister and colleagues, uses
+information theory:
+
+45
+00:04:02,454 --> 00:04:08,273
+keep tokens whose surprisal is close to
+the distribution's entropy,
+
+46
+00:04:08,273 --> 00:04:15,133
+the "typical" amount of information,
+rather than simply the most probable ones.
+
+47
+00:04:15,485 --> 00:04:19,660
+And min-p sampling, from Minh Nguyen and
+colleagues,
+
+48
+00:04:19,660 --> 00:04:23,273
+sets the threshold relative to the top
+token:
+
+49
+00:04:23,273 --> 00:04:29,456
+keep any token whose probability is at
+least, say, a tenth of the favorite's.
+
+50
+00:04:29,456 --> 00:04:35,799
+When the model is sure, that excludes
+almost everything else; when it's unsure,
+
+51
+00:04:35,799 --> 00:04:37,485
+many options survive.
+
+52
+00:04:37,485 --> 00:04:43,266
+The authors reported that min-p kept text
+coherent at high temperatures,
+
+53
+00:04:43,266 --> 00:04:49,127
+where top-p degrades, and it's available
+in common open-source libraries.
+
+54
+00:04:50,857 --> 00:04:57,693
+But a re-analysis by Rylan Schaeffer and
+colleagues concluded that the original
+
+55
+00:04:57,693 --> 00:05:04,182
+evidence doesn't show min-p improving
+quality or diversity over established
+
+56
+00:05:04,182 --> 00:05:09,547
+samplers. Treat it as a sensible option,
+not a proven upgrade.
+
+57
+00:05:11,223 --> 00:05:17,634
+Which should you use? For tasks with one
+right answer, such as extraction,
+
+58
+00:05:17,634 --> 00:05:22,399
+code or math, use greedy decoding or a low
+temperature.
+
+59
+00:05:22,399 --> 00:05:27,597
+For creative or conversational text,
+sample with truncation.
+
+60
+00:05:27,597 --> 00:05:34,008
+And when the output must follow a format,
+like JSON for a program to read,
+
+61
+00:05:34,008 --> 00:05:37,387
+use constrained decoding: at each step,
+
+62
+00:05:37,387 --> 00:05:42,585
+mask out every token that would break the
+grammar or schema,
+
+63
+00:05:42,585 --> 00:05:45,964
+so the output is valid by construction.
+
+64
+00:05:45,964 --> 00:05:50,036
+Many libraries also offer repetition
+penalties,
+
+65
+00:05:50,036 --> 00:05:55,668
+which lower the scores of tokens already
+used; apply them gently,
+
+66
+00:05:55,668 --> 00:05:59,133
+since names and key terms should repeat.
+
+67
+00:05:59,560 --> 00:06:03,562
+One practical note: even at temperature
+zero,
+
+68
+00:06:03,562 --> 00:06:09,698
+outputs can occasionally differ between
+runs on some serving systems,
+
+69
+00:06:09,698 --> 00:06:15,034
+because of how floating-point arithmetic
+is batched on GPUs.
+
+70
+00:06:16,458 --> 00:06:23,140
+A common mistake is to assume that the
+most probable output is the best one,
+
+71
+00:06:23,140 --> 00:06:30,526
+and to use beam search or greedy decoding
+for open-ended writing. For creative text,
+
+72
+00:06:30,526 --> 00:06:34,219
+maximizing probability gives degeneration;
+
+73
+00:06:34,219 --> 00:06:39,407
+good text needs a carefully truncated
+amount of randomness.
+
+74
+00:06:44,508 --> 00:06:50,047
+Let's compare the three truncation rules
+on a real distribution.
+
+75
+00:06:50,047 --> 00:06:53,769
+GPT-2 reads "Once upon a time, the
+dragon",
+
+76
+00:06:53,769 --> 00:07:00,260
+and we sort its next-token probabilities.
+Top-k keeps forty tokens, always.
+
+77
+00:07:00,260 --> 00:07:06,059
+Top-p keeps tokens until their
+probabilities sum to ninety percent.
+
+78
+00:07:06,059 --> 00:07:12,291
+Min-p keeps tokens with at least a tenth
+of the top token's probability.
+
+79
+00:07:12,291 --> 00:07:15,580
+Which rule keeps the most tokens here?
+
+80
+00:07:17,953 --> 00:07:24,073
+Top-p, probably by far: after "the
+dragon", many verbs are plausible,
+
+81
+00:07:24,073 --> 00:07:30,371
+so reaching ninety percent of the
+probability takes hundreds of tokens.
+
+82
+00:07:30,371 --> 00:07:36,403
+Min-p keeps only the handful within a
+factor of ten of the favorite.
+
+83
+00:07:36,403 --> 00:07:41,636
+The same distribution, three very
+different candidate sets.
+
+84
+00:07:43,324 --> 00:07:50,923
+Now generation. We continue the opening
+sentence twice with GPT-2: once greedily,
+
+85
+00:07:50,923 --> 00:07:55,333
+once by sampling with min-p at temperature
+one,
+
+86
+00:07:55,333 --> 00:08:00,492
+with a fixed random seed so the result is
+reproducible.
+
+87
+00:08:00,492 --> 00:08:04,808
+Will the greedy continuation fall into a
+loop?
+
+88
+00:08:07,117 --> 00:08:08,223
+Very likely:
+
+89
+00:08:08,223 --> 00:08:15,502
+a small model decoding greedily from a
+repetitive start tends to repeat itself.
+
+90
+00:08:15,502 --> 00:08:21,399
+The min-p sample takes the story somewhere
+new, sometimes oddly,
+
+91
+00:08:21,399 --> 00:08:27,296
+but rarely into junk. Decoding is a design
+choice, not a detail.
+
+92
+00:08:29,056 --> 00:08:35,221
+Let's recap. Maximizing probability, with
+greedy decoding or beam search,
+
+93
+00:08:35,221 --> 00:08:38,093
+suits short tasks with one answer,
+
+94
+00:08:38,093 --> 00:08:42,062
+but makes open-ended text bland and
+repetitive.
+
+95
+00:08:42,062 --> 00:08:48,397
+Sampling with temperature adds variety,
+and truncation rules, top-k, top-p,
+
+96
+00:08:48,397 --> 00:08:51,859
+typical and min-p, cut off the junk tail;
+
+97
+00:08:51,859 --> 00:08:55,913
+top-p and min-p adapt to the model's
+confidence,
+
+98
+00:08:55,913 --> 00:08:59,629
+though whether min-p beats top-p is
+debated.
+
+99
+00:08:59,629 --> 00:09:05,795
+And constrained decoding guarantees
+structured outputs by masking invalid
+
+100
+00:09:05,795 --> 00:09:06,595
+tokens.
