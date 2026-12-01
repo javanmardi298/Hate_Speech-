@@ -1,0 +1,377 @@
+{
+  "episode": 14,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1014,
+  "total_sec": 544.765,
+  "speech_sec": 474.002,
+  "words": 965,
+  "wpm": 122.2,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 26.238,
+      "lead_in": 1.258
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 26.238,
+      "end": 41.702,
+      "lead_in": 1.215
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 44.202,
+      "end": 71.912,
+      "lead_in": 1.487
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 71.912,
+      "end": 120.705,
+      "lead_in": 1.311
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 120.705,
+      "end": 175.395,
+      "lead_in": 1.233
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 175.395,
+      "end": 234.928,
+      "lead_in": 1.125
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 237.428,
+      "end": 299.452,
+      "lead_in": 1.294
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 299.452,
+      "end": 335.427,
+      "lead_in": 1.43
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 335.427,
+      "end": 366.459,
+      "lead_in": 1.362
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 368.959,
+      "end": 426.81,
+      "lead_in": 1.443
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 426.81,
+      "end": 478.144,
+      "lead_in": 1.166
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 478.144,
+      "end": 513.565,
+      "lead_in": 1.123
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 524.765,
+      "end": 544.765,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.758,
+      "end": 17.644,
+      "text": "It's the question every team asks sooner or later: why not just fine-tune the model on our documents, so it knows them? No retrieval, no index, no chunks."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 17.644,
+      "end": 18.013
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 18.013,
+      "end": 25.078,
+      "text": "Researchers have tested this directly, and the answer is more interesting than yes or no."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 25.078,
+      "end": 25.938
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 27.453,
+      "end": 41.402,
+      "text": "So far we've used models as they come. Today: training models to be better at retrieval-augmented generation, and the evidence on when fine-tuning helps and when it hurts."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 45.689,
+      "end": 71.612,
+      "text": "Start with why training might help. A general model learned from web text and then from instructions and conversations. Very little of that taught it to read five retrieved passages, three of them misleading, find the one that matters, ignore the rest, and cite it. RAG asks for a skill the model was never directly trained for."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 73.223,
+      "end": 120.405,
+      "text": "RA-DIT, from Xi Victoria Lin and colleagues at Meta, trains both sides, in two separate steps. First, fine-tune the language model on instruction data with retrieved passages in front, so it learns to use relevant evidence and to ignore irrelevant evidence. Second, fine-tune the retriever to return the passages that the language model finds most helpful, measured by how much each passage raises the probability of the correct answer, the same idea REALM and REPLUG used. The authors report that each step helps on knowledge-intensive tasks, and that the two together help more."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 121.938,
+      "end": 152.281,
+      "text": "Self-RAG, from Akari Asai and colleagues, teaches the model to critique itself. During training, the model learns to emit special reflection tokens. One says whether to retrieve at all. Others say whether a retrieved passage is relevant, whether the generated sentence is supported by it, and whether the response is useful. The training labels come from a critic model, offline."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 152.281,
+      "end": 152.683
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 152.683,
+      "end": 175.095,
+      "text": "At inference time, those tokens become controls: retrieve only when needed, and prefer continuations that the model itself rates as supported. The cost: you must train a model with a new vocabulary of tokens, which prompting alone can't add to a closed model."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 176.52,
+      "end": 214.335,
+      "text": "RAFT, from Tianjun Zhang and colleagues at Berkeley, is a recipe for adapting a model to your domain, framed as an open-book exam. Each training example has a question, the golden document that answers it, and several distractor documents. In a fraction of examples, the golden document is removed, so the model must also learn the domain itself, and can't rely on always finding the answer. And the target answers are chains of reasoning that quote the golden document word for word."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 214.335,
+      "end": 214.759
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 214.759,
+      "end": 234.628,
+      "text": "The result is a model that's better at finding the right passage among distractors, in the domain it was trained on. And it's a reminder that training can teach a model to quote, which makes its answers easier to verify, as we saw last episode."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 238.722,
+      "end": 268.145,
+      "text": "Now, the fork in the road. Oded Ovadia and colleagues compared injecting knowledge by unsupervised fine-tuning on documents with simply retrieving them. Retrieval consistently won, for knowledge the model had seen before and for genuinely new facts. Models struggled to absorb new facts through fine-tuning, though seeing many rephrasings of each fact helped."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 268.145,
+      "end": 268.497
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 268.497,
+      "end": 299.152,
+      "text": "Zorik Gekhman and colleagues found something more worrying. When fine-tuning data contains facts the model didn't already know, the model learns those examples slowly, and as it does learn them, its tendency to hallucinate increases. Fine-tuning seems better at teaching a model how to use what it already knows than at adding new facts. Two independent studies, one consistent picture."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 300.882,
+      "end": 334.051,
+      "text": "So here's a practical rule. Retrieve facts, especially facts that change, need citations, or have permissions attached. Fine-tune skills: an output format, a writing style, domain vocabulary, tool use, and, as RAFT and RA-DIT show, the skill of reading retrieved context well. The strongest systems often do both. A quick test: if a fact may change in the next six months, it doesn't belong in the weights."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 334.051,
+      "end": 335.127
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 336.789,
+      "end": 365.235,
+      "text": "A common mistake is to fine-tune on the handbook so the model \"knows the company\". It's slow to update, can't enforce who sees what, can't cite a source, and, per Gekhman's results, may make the model hallucinate more. If the goal is knowledge, start with retrieval. And if you do fine-tune, evaluate the fine-tuned model with retrieval, since that's how it will be used."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 365.235,
+      "end": 366.159
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 370.402,
+      "end": 398.136,
+      "text": "We won't train a model on screen, but we can build RAFT-style training data. For each question, we sample three distractor documents, add the golden document eighty percent of the time, shuffle, and write a target that quotes the golden document between markers, as the RAFT paper does. Will the golden document always be in the context?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 398.136,
+      "end": 400.538
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 400.538,
+      "end": 426.51,
+      "text": "No, and that's deliberate. About one example in five has no golden document, which pushes the model to learn the domain and not just to copy. Run the cell a few times, and you'll see both kinds. That fraction is a setting to tune: too high, and the model leans entirely on context; too low, and it learns to guess."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 427.976,
+      "end": 455.085,
+      "text": "And here's the idea behind Self-RAG's reflection tokens, in a simplified form. Imagine the model's raw output, with tags saying whether each retrieved passage was relevant and whether each sentence was supported. A few lines of parsing let us keep only sentences marked relevant and fully supported. Which sentence survives?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 455.085,
+      "end": 457.792
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 457.792,
+      "end": 477.844,
+      "text": "The warranty sentence. The shipping claim came from an irrelevant passage and isn't supported, so it's dropped. In the real Self-RAG, the model learns to produce these judgments itself, and decoding uses them to choose among continuations."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 479.267,
+      "end": 513.265,
+      "text": "Let's recap. General models were never directly trained to read noisy retrieved context, and methods like RA-DIT, Self-RAG and RAFT train exactly that skill, on the model, the retriever, or both. Studies of knowledge injection found that retrieval beats fine-tuning on documents, and that fine-tuning on new facts can increase hallucination. So fine-tune for skills and retrieve for facts, and combine the two when it pays."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 41.702,
+      "end": 44.202,
+      "title": "Training for RAG",
+      "subtitle": "RA-DIT, Self-RAG, RAFT",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s07",
+      "start": 234.928,
+      "end": 237.428,
+      "title": "Fine-tune or retrieve?",
+      "subtitle": "Skills versus facts",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 366.459,
+      "end": 368.959,
+      "title": "Hands-on",
+      "subtitle": "RAFT data and reflection tags",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 513.565,
+      "end": 524.765
+    }
+  ]
+}
