@@ -44,7 +44,7 @@ const S03 = custom((f, at) => {
 
 const S04 = custom((f, at) => (
   <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
-    <Cache tokens={["The", "keys", "to", "the", "cabinet", "are", "on", "the"]} at={at("they're stored")} stagger={14} layers={2} top={250} />
+    <Cache tokens={["The", "keys", "to", "the", "cabinet", "are", "on", "the"]} at={at("they're stored")} stagger={14} layers={2} top={250} cell={110} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 760, textAlign: "center", fontFamily: font.mono, fontSize: 38, color: C.secondary, opacity: fade(f, at("two tensors"), 12) }}>2 × layers × KV heads × head size × bytes × tokens</div>
     <div style={{ position: "absolute", left: 0, right: 0, top: 860, textAlign: "center", fontSize: 38, color: C.text, opacity: fade(f, at("larger than the model"), 12) }}>can outgrow the model itself</div>
   </div>
@@ -115,11 +115,11 @@ const SideKV: React.FC = () => {
     const a = at("Bigger: about three");
     const rows: [string, number, string][] = [["1k tokens", nums[0], C.primary], ["32k tokens", nums[1], C.secondary], ["32k, no GQA", nums[2], C.negative], ["model weights (bf16)", 1150, C.muted]];
     return (
-      <div style={{ position: "absolute", left: 1250, top: 230, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
+      <div style={{ position: "absolute", left: 1380, top: 260, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
         {rows.map(([l, v, c], i) => (
           <div key={l} style={{ marginBottom: 26 }}>
             <div style={{ fontSize: 32, color: C.text }}>{l} · {v} MiB</div>
-            <div style={{ marginTop: 6, height: 32, width: lerp(0, 600 * (v / 7000) + 6, progress(f, a + i * 6, 18)), borderRadius: 8, background: c }} />
+            <div style={{ marginTop: 6, height: 32, width: lerp(0, 460 * (v / 7000) + 6, progress(f, a + i * 6, 18)), borderRadius: 8, background: c }} />
           </div>
         ))}
         <div style={{ fontSize: 26, color: C.muted }}>model weights ≈ 0.6B × 2 bytes (estimate)</div>
@@ -134,9 +134,9 @@ const SideSpec: React.FC = () => {
   const Inner = custom((f, at) => {
     const a = at("The big model's");
     return (
-      <div style={{ position: "absolute", left: 1220, top: 180, width: 660, opacity: fade(f, a, 12) }}>
-        <Dice tokens={[{ text: "A", p: 0.4 }, { text: "B", p: 0.4 }, { text: "C", p: 0.2 }]} left={0} top={0} width={640} barH={40} labelW={80} at={a} title="draft" />
-        <Dice tokens={v.map((p, i) => ({ text: "ABC"[i], p }))} left={0} top={300} width={640} barH={40} labelW={80} at={a + 15} title="accepted tokens (real run)" />
+      <div style={{ position: "absolute", left: 1380, top: 180, width: 500, opacity: fade(f, a, 12) }}>
+        <Dice tokens={[{ text: "A", p: 0.4 }, { text: "B", p: 0.4 }, { text: "C", p: 0.2 }]} left={0} top={0} width={500} barH={40} labelW={80} at={a} title="draft" />
+        <Dice tokens={v.map((p, i) => ({ text: "ABC"[i], p }))} left={0} top={300} width={500} barH={40} labelW={80} at={a + 15} title="accepted tokens (real run)" />
       </div>
     );
   });

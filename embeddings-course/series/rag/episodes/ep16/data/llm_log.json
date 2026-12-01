@@ -8,6 +8,11 @@
       "date": "2026-12-01",
       "prompt_chars": 600,
       "reply": "[\n  [\"Lumen Rover X3\", \"SPECIFICATION\", \"payload 150 kg\"],\n  [\"Lumen Rover X3\", \"SPECIFICATION\", \"battery life 9 hours on a full charge\"],\n  [\"Lumen Rover X3\", \"SPECIFICATION\", \"top speed 2.5 m/s\"],\n  [\"Lumen Rover X3\", \"DAILY_USE\", \"check that the floor is clear and that the sensors are clean before each shift\"],\n  [\"Lumen Rover X3\", \"ERROR_CODE\", \"E-101 means a wheel motor fault; contact service"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 362,
+      "reply": "[\n  [\"Firmware\", \"releases\", \"Firmware 4.2\"],\n  [\"Firmware\", \"released\", \"May 2026\"],\n  [\"Firmware\", \"updates\", \"lidar module firmware\"],\n  [\"Firmware\", \"resolves\", \"lidar firmware mismatch on the Rover X3\"],\n  [\"Firmware\", \"adds\", \"quiet mode\"],\n  [\"Firmware\", \"quiet mode\", \"lowers motor noise during night shifts\"],\n  [\"Firmware\", \"improves\", \"route planning in narrow aisles\"],\n  [\"Firmware\", \"ap"
     }
   ]
 }
