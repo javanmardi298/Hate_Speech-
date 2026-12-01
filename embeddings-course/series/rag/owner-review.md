@@ -16,3 +16,4 @@ Corpus edits made so that the guide's stated traps hold (synthetic data, guide 3
 Other narration notes:
 - RAG 11 panel 1 mentions "the notebook's longer version uses thirty HotpotQA paragraphs". The HotpotQA slice is not part of this build (offline Lumen data only), so that longer version does not exist yet.
 - RAG notebooks use a local open model (Qwen3-1.7B, greedy, thinking off) through `llm()`, as the narration allows ("any model works").
+- RAG 20 panel 2 says the Lumen gold set "now holds thirty answerable questions". The notebook's gold set has 6 answerable questions (plus a 6-question held-out set with one unanswerable); the printed metrics are computed on those.
