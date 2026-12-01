@@ -1,0 +1,352 @@
+{
+  "episode": 18,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1018,
+  "total_sec": 635.299,
+  "speech_sec": 561.195,
+  "words": 1047,
+  "wpm": 111.9,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 33.038,
+      "lead_in": 1.197
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 33.038,
+      "end": 46.404,
+      "lead_in": 1.338
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 48.904,
+      "end": 78.981,
+      "lead_in": 1.393
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 78.981,
+      "end": 138.197,
+      "lead_in": 1.158
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 138.197,
+      "end": 171.221,
+      "lead_in": 1.368
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 173.721,
+      "end": 220.228,
+      "lead_in": 1.093
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 220.228,
+      "end": 299.552,
+      "lead_in": 1.263
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 299.552,
+      "end": 347.196,
+      "lead_in": 1.108
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 347.196,
+      "end": 406.851,
+      "lead_in": 1.376
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "start": 406.851,
+      "end": 446.717,
+      "lead_in": 1.057
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 449.217,
+      "end": 503.726,
+      "lead_in": 1.396
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "start": 503.726,
+      "end": 560.846,
+      "lead_in": 1.336
+    },
+    {
+      "id": "s13",
+      "kind": "recap",
+      "start": 560.846,
+      "end": 600.299,
+      "lead_in": 1.193
+    },
+    {
+      "id": "s14",
+      "kind": "end_screen",
+      "start": 615.299,
+      "end": 635.299,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.697,
+      "end": 20.412,
+      "text": "Ask a freshly pretrained language model, \"What is the capital of France?\", and it may not answer at all. It may continue with \"What is the capital of Germany?\", as if it were writing a geography quiz."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 20.412,
+      "end": 20.845
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 20.845,
+      "end": 31.675,
+      "text": "On the web, a question is often followed by another question. The model is doing exactly what it was trained to do: continue the text."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 31.675,
+      "end": 32.738
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 34.376,
+      "end": 46.104,
+      "text": "Module six is about turning a text predictor into an assistant. Today: instruction tuning, and reinforcement learning from human feedback."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 50.297,
+      "end": 78.681,
+      "text": "Modern assistants are built in stages. Pretraining, which we've studied so far, gives the model its knowledge and skills. Then comes post-training: first, supervised fine-tuning on examples of good behavior; then, tuning on human preferences. Each stage is tiny compared with pretraining, but it changes how the model behaves dramatically."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 80.139,
+      "end": 137.897,
+      "text": "The first idea was instruction tuning. Jason Wei and colleagues took more than sixty existing datasets, rewrote every example as a natural-language instruction, and fine-tuned a 137-billion-parameter model on them. The result, FLAN, followed instructions for tasks it had never seen, and beat zero-shot GPT-3 on twenty of the twenty-five datasets they tested. Victor Sanh and colleagues found the same pattern with T0, a smaller model trained on many prompted datasets. One caveat from the FLAN paper: for models of eight billion parameters or less, instruction tuning actually hurt performance on unseen tasks. The benefit needed scale."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 139.565,
+      "end": 170.921,
+      "text": "For chat assistants, the training examples are conversations, many written by people. Each conversation is turned into a single token sequence using a chat template: special tokens mark where each turn starts and ends, and who is speaking. During fine-tuning, the loss is usually computed only on the assistant's tokens: the model learns to write replies, not user messages."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 174.814,
+      "end": 219.928,
+      "text": "But demonstrations have limits. Writing a perfect answer is hard; comparing two answers is much easier. So the next step learns from comparisons. Paul Christiano and colleagues showed that a reinforcement-learning agent could learn a goal from human comparisons alone: a simulated robot learned to do backflips from about nine hundred comparisons, less than an hour of a person's time. Nisan Stiennon and colleagues applied the idea to summarization, and people preferred the trained model's summaries even to the human-written reference summaries."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 221.491,
+      "end": 278.933,
+      "text": "Long Ouyang and colleagues at OpenAI combined these ideas into the recipe behind InstructGPT. Step one: supervised fine-tuning on demonstrations. Step two: collect rankings of model outputs and train a reward model that gives each answer a score. It's trained so that the preferred answer scores higher, using the Bradley–Terry model: the probability that answer A beats answer B is the sigmoid of their score difference. Step three: optimize the model with reinforcement learning, using an algorithm called PPO, to produce answers the reward model scores highly, with a penalty for drifting too far from the fine-tuned model, measured by KL divergence."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 278.933,
+      "end": 279.362
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 279.362,
+      "end": 299.252,
+      "text": "The headline result: people preferred the answers of a 1.3-billion-parameter InstructGPT model to those of the 175-billion-parameter GPT-3. More than a hundred times fewer parameters, and preferred."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 300.66,
+      "end": 346.896,
+      "text": "Why the leash? Because the reward model is only a proxy for what people want, and optimizing a proxy too hard breaks it. That's Goodhart's law. Leo Gao and colleagues measured it: as a policy optimizes against a learned reward model, true quality first rises, then falls, even while the proxy reward keeps climbing. A common exploit is length. Prasann Singhal and colleagues found that reward models strongly favored longer answers, and that a reward based on length alone reproduced most of the gains of RLHF in their settings."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 348.572,
+      "end": 406.551,
+      "text": "RLHF with PPO works, but it's complicated: separate reward and value models, sampling during training, and many settings to tune. Direct Preference Optimization, or DPO, from Rafael Rafailov and colleagues, found a shortcut. The math of the KL-penalized objective implies that the best policy defines its own reward: the log-ratio of its probabilities to the reference model's. Substitute that into the Bradley–Terry loss, and you can train directly on preference pairs, with an ordinary supervised loss. The authors found it matched or beat PPO-based RLHF on their tasks, and DPO and its many variants became standard tools for open models."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 407.908,
+      "end": 445.354,
+      "text": "A common mistake is to think post-training is where a model learns most of what it knows. Chunting Zhou and colleagues fine-tuned a pretrained model on only a thousand carefully chosen examples, got strong responses, and proposed the \"superficial alignment hypothesis\": knowledge comes from pretraining, and alignment mainly teaches format and style. That's a useful default, but it's debated: as the next episode shows, reinforcement learning can also improve skills like reasoning."
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "pause",
+      "start": 445.354,
+      "end": 446.417
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 450.613,
+      "end": 474.968,
+      "text": "Let's look at a chat template. We write a short conversation as a list of messages, a system message and a user question, and ask Qwen3's tokenizer to turn it into the exact text the model sees, ending with the start of the assistant's turn. How does the model know where the user's message ends?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 474.968,
+      "end": 477.675
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 477.675,
+      "end": 503.426,
+      "text": "Special tokens: im-start and im-end mark each turn and its speaker, and the text ends by opening the assistant's turn, so the next token the model predicts is the start of its reply. A base model never saw these tokens; post-training taught them. Use the wrong template, and an assistant's quality can drop sharply."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 505.062,
+      "end": 532.476,
+      "text": "Now the DPO loss itself, with made-up log-probabilities. The reference model gives the chosen answer minus twelve and the rejected answer minus eleven. At the start, our policy equals the reference. After some training, it gives the chosen answer minus ten and the rejected one minus fourteen. Does the loss go down?"
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "predict",
+      "start": 532.476,
+      "end": 534.709
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 534.709,
+      "end": 560.546,
+      "text": "Yes: from about zero point six nine, which is log two, to about zero point four seven. What counts isn't the raw probability, but how much the policy raises the chosen answer and lowers the rejected one relative to the reference. The reference keeps the model on a leash, exactly like the KL penalty."
+    },
+    {
+      "id": "s13_k01",
+      "scene": "s13",
+      "type": "speech",
+      "start": 562.039,
+      "end": 599.999,
+      "text": "Let's recap. Pretrained models continue text, and supervised fine-tuning on instructions and conversations, formatted with chat templates, teaches them to respond. RLHF trains a reward model on human comparisons and optimizes the model against it on a KL leash, because overoptimizing a proxy reward, for example by writing longer answers, makes real quality fall. And DPO turns preference learning into a simple supervised loss, with no separate reward model."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 46.404,
+      "end": 48.904,
+      "title": "Teaching models to respond",
+      "subtitle": "Instruction tuning and chat templates",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 171.221,
+      "end": 173.721,
+      "title": "Learning from preferences",
+      "subtitle": "RLHF, reward hacking and DPO",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s11",
+      "start": 446.717,
+      "end": 449.217,
+      "title": "Hands-on",
+      "subtitle": "A chat template and the DPO loss",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 600.299,
+      "end": 615.299
+    }
+  ]
+}

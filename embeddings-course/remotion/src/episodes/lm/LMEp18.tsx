@@ -22,7 +22,7 @@ const S01 = custom((f, at) => (
 ));
 
 const S03 = pipeline([
-  { text: "pretraining · trillions of tokens", at: "Pretraining, which" }, { text: "supervised fine-tuning", at: "supervised fine-tuning on examples" }, { text: "preference tuning", at: "tuning on human preferences", color: C.secondary },
+  { text: "pretraining", at: "Pretraining, which" }, { text: "SFT", at: "supervised fine-tuning on examples" }, { text: "preference tuning", at: "tuning on human preferences", color: C.secondary },
 ], { notes: [{ text: "📖 → 💬", at: "changes how the model", size: 70 }] });
 
 const S04 = custom((f, at) => (
@@ -33,10 +33,10 @@ const S04 = custom((f, at) => (
     {[["GPT-3 zero-shot", 0.45, C.muted], ["FLAN zero-shot", 0.65, C.primary]].map(([l, v, c], i) => (
       <React.Fragment key={l as string}>
         <div style={{ position: "absolute", left: 1200 + i * 260, top: 820 - 500 * (v as number), width: 160, height: lerp(0, 500 * (v as number), progress(f, at("beat zero-shot") + i * 8, 18)), borderRadius: "10px 10px 0 0", background: c as string }} />
-        <div style={{ position: "absolute", left: 1170 + i * 260, top: 840, width: 220, textAlign: "center", fontSize: 30, color: C.text, opacity: fade(f, at("beat zero-shot"), 12) }}>{l}</div>
+        <div style={{ position: "absolute", left: 1170 + i * 260, top: 840, width: 240, textAlign: "center", fontSize: 26, whiteSpace: "nowrap", color: C.text, opacity: fade(f, at("beat zero-shot"), 12) }}>{l}</div>
       </React.Fragment>
     ))}
-    <div style={{ position: "absolute", left: 1160, top: 900, fontSize: 30, color: C.secondary, opacity: fade(f, at("beat zero-shot"), 12) }}>FLAN better on 20 of 25 datasets</div>
+    <div style={{ position: "absolute", left: 1160, top: 920, fontSize: 30, color: C.secondary, opacity: fade(f, at("beat zero-shot"), 12) }}>FLAN better on 20 of 25 datasets</div>
   </div>
 ));
 
@@ -115,13 +115,13 @@ const S10 = custom((f, at) => (
   </div>
 ));
 
-const SideTemplate = custom((f, at) => <div style={{ position: "absolute", left: 1250, top: 300, width: 620, fontFamily: font.sans, fontSize: 34, color: C.secondary, opacity: fade(f, at("Special tokens"), 12) }}>special tokens mark each turn and speaker; the text ends by opening the assistant's turn</div>);
+const SideTemplate = custom((f, at) => <div style={{ position: "absolute", left: 1400, top: 300, width: 480, fontFamily: font.sans, fontSize: 34, color: C.secondary, opacity: fade(f, at("Special tokens"), 12) }}>special tokens mark each turn and speaker; the text ends by opening the assistant's turn</div>);
 const S11 = notebookWith(SideTemplate, { width: 1150 });
 
 const S12 = notebookWith(custom((f, at) => {
   const a = at("Yes: from about");
   return (
-    <div style={{ position: "absolute", left: 1250, top: 220, width: 620, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
+    <div style={{ position: "absolute", left: 1420, top: 360, width: 460, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
       {[["chosen", -12, -10, C.primary], ["rejected", -11, -14, C.negative]].map(([l, r, p, c], i) => (
         <div key={l as string} style={{ marginBottom: 36 }}>
           <div style={{ fontSize: 32, color: C.text }}>{l}: {r} → {p}</div>

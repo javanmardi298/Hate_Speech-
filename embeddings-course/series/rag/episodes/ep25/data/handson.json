@@ -1,0 +1,80 @@
+{
+  "episode": 25,
+  "date": "2026-12-01T15:50:35",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import time",
+        "def timed(fn, *a):",
+        "    t = time.perf_counter(); out = fn(*a)",
+        "    return out, round((time.perf_counter() - t) * 1000)",
+        "q = \"How long does the X3 battery last?\"",
+        "cands, t1 = timed(hybrid, q, 10)",
+        "top, t2 = timed(rerank, q, cands)",
+        "ans, t3 = timed(grounded, q, top)",
+        "print(f\"retrieve {t1} ms | rerank {t2} ms | generate {t3} ms\")"
+      ],
+      "status": "ok",
+      "seconds": 93.71,
+      "output": [
+        "retrieve 22 ms | rerank 33488 ms | generate 60201 ms"
+      ],
+      "output_trimmed": false,
+      "output_full": "retrieve 22 ms | rerank 33488 ms | generate 60201 ms\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "import hashlib, json",
+        "cache = {}",
+        "def key(q, groups, version):",
+        "    raw = json.dumps([q.strip().lower(), sorted(groups), version])",
+        "    return hashlib.sha256(raw.encode()).hexdigest()",
+        "def answer_cached(q, groups, version=\"lumen-v7\"):",
+        "    k = key(q, groups, version)",
+        "    if k not in cache: cache[k] = grounded(q, rerank(q, hybrid(q, 10)))",
+        "    return cache[k]",
+        "print([timed(answer_cached, q, {\"staff\"})[1] for _ in range(2)], \"ms\")"
+      ],
+      "status": "ok",
+      "seconds": 122.74,
+      "output": [
+        "[122737, 0] ms"
+      ],
+      "output_trimmed": false,
+      "output_full": "[122737, 0] ms\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 14.32,
+    "log": "",
+    "error": null
+  }
+}

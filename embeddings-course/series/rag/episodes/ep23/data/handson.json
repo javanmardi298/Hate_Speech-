@@ -1,0 +1,78 @@
+{
+  "episode": 23,
+  "date": "2026-12-01T15:11:47",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "def evaluate(system, gold):",
+        "    hits, abst, lat = [], [], []",
+        "    for q, g in gold:",
+        "        t = time.perf_counter(); ans, used = system(q)",
+        "        lat.append(time.perf_counter() - t)",
+        "        hits.append(bool(set(used) & g) if g else None)",
+        "        abst.append((\"NOT IN SOURCES\" in ans) == (not g))",
+        "    rec = np.mean([h for h in hits if h is not None])",
+        "    return {\"recall\": rec, \"abstain_ok\": np.mean(abst),",
+        "            \"p95_s\": float(np.percentile(lat, 95))}"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "import json",
+        "baseline = json.load(open(\"eval/baseline.json\"))",
+        "current = evaluate(system_v2, gold)",
+        "rules = {\"recall\": -0.02, \"abstain_ok\": -0.02}    # largest allowed drop",
+        "fails = [m for m, t in rules.items() if current[m] < baseline[m] + t]",
+        "if current[\"p95_s\"] > 1.2 * baseline[\"p95_s\"]: fails.append(\"p95_s\")",
+        "print(current); print(\"PASS\" if not fails else f\"BLOCKED: {fails}\")"
+      ],
+      "status": "ok",
+      "seconds": 1096.71,
+      "output": [
+        "{'recall': np.float64(0.8571428571428571),",
+        "  'abstain_ok': np.float64(0.875), 'p95_s': 300.32281888785036}",
+        "BLOCKED: ['recall', 'abstain_ok']"
+      ],
+      "output_trimmed": false,
+      "output_full": "{'recall': np.float64(0.8571428571428571), 'abstain_ok': np.float64(0.875), 'p95_s': 300.32281888785036}\nBLOCKED: ['recall', 'abstain_ok']\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 13.57,
+    "log": "",
+    "error": null
+  }
+}

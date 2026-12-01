@@ -73,6 +73,16 @@
       "date": "2026-12-01",
       "prompt_chars": 1287,
       "reply": "NOT IN SOURCES"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1152,
+      "reply": "The error code E-217 on the Lumen Rover X2 means \"lidar obstruction: remove dust or objects blocking the lidar window and restart.\" This is stated in the source [rover-x2-manual]."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 785,
+      "reply": "NOT IN SOURCES"
     }
   ]
 }
