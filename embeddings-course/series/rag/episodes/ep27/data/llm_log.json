@@ -118,6 +118,21 @@
       "date": "2026-12-01",
       "prompt_chars": 825,
       "reply": "NOT IN SOURCES"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1493,
+      "reply": "The lowest temperature for charging a battery is not specified in the sources. The sources mention that charging at freezing temperatures (0 °C) can permanently damage the cells, but they do not state a minimum temperature for charging. Therefore, the answer is:\n\nNOT IN SOURCES"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 146,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1034,
+      "reply": "YES"
     }
   ]
 }

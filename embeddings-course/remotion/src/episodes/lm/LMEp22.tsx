@@ -111,11 +111,11 @@ const SideExtract: React.FC = () => {
   const out = usePanelOutput();
   const v = (out[0] ?? "").split(/\s+/).map(Number);
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1260, top: 260, fontFamily: font.sans, opacity: fade(f, at("Most likely the famous"), 12) }}>
+    <div style={{ position: "absolute", left: 1410, top: 300, fontFamily: font.sans, opacity: fade(f, at("Most likely the famous"), 12) }}>
       {[["famous", v[0], C.primary], ["ordinary", v[1], C.secondary]].map(([l, x, c], i) => (
         <div key={l as string} style={{ marginBottom: 36 }}>
-          <div style={{ fontSize: 32, color: C.text }}>{l} · {Math.round((x as number) * 16)}/16 tokens match</div>
-          <div style={{ marginTop: 8, display: "flex", gap: 4 }}>{Array.from({ length: 16 }).map((_, k) => <div key={k} style={{ width: 30, height: 34, borderRadius: 4, background: k < Math.round((x as number) * 16) ? (c as string) : C.panelBorder, opacity: fade(f, at("Most likely the famous") + i * 10 + k, 4) }} />)}</div>
+          <div style={{ fontSize: 26, color: C.text }}>{l} · {Math.round((x as number) * 16)}/16 tokens match</div>
+          <div style={{ marginTop: 8, display: "flex", gap: 4 }}>{Array.from({ length: 16 }).map((_, k) => <div key={k} style={{ width: 24, height: 30, borderRadius: 4, background: k < Math.round((x as number) * 16) ? (c as string) : C.panelBorder, opacity: fade(f, at("Most likely the famous") + i * 10 + k, 4) }} />)}</div>
         </div>
       ))}
     </div>
@@ -126,11 +126,11 @@ const SideMinK: React.FC = () => {
   const out = usePanelOutput();
   const rows = out.map((l) => l.match(/^(\w+) (-?[\d.]+)/)).filter(Boolean) as RegExpMatchArray[];
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1260, top: 260, fontFamily: font.sans, opacity: fade(f, at("The famous one, by a wide margin"), 12) }}>
+    <div style={{ position: "absolute", left: 1420, top: 360, fontFamily: font.sans, opacity: fade(f, at("The famous one, by a wide margin"), 12) }}>
       {rows.map((m, i) => (
         <div key={i} style={{ marginBottom: 34 }}>
           <div style={{ fontSize: 32, color: C.text }}>{m[1]} · Min-20% {m[2]}</div>
-          <div style={{ marginTop: 8, height: 36, width: lerp(0, 600 - 40 * Math.abs(Number(m[2])), progress(f, at("The famous one, by a wide margin") + i * 8, 18)), borderRadius: 8, background: i ? C.secondary : C.primary }} />
+          <div style={{ marginTop: 8, height: 36, width: lerp(0, 460 - 30 * Math.abs(Number(m[2])), progress(f, at("The famous one, by a wide margin") + i * 8, 18)), borderRadius: 8, background: i ? C.secondary : C.primary }} />
         </div>
       ))}
       <div style={{ fontSize: 26, color: C.muted }}>longer bar = fewer surprises</div>
