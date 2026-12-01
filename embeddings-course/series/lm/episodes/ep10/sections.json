@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Power laws", "subtitle": "Loss falls predictably with scale"},
+  {"scene": "s05", "title": "Compute-optimal training", "subtitle": "Chinchilla, replications and inference costs"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "The rule of thumb and the fitted law"}
+]}

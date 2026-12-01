@@ -62,12 +62,13 @@
       "status": "ok",
       "seconds": 136.11,
       "output": [
-        "greedy | 'm not sure what to do. I'm not sure what to do. I'm not sure …",
+        "greedy | 'm not sure what to do. I'm not sure what to do. I'm not sure",
+        "  what to do. I'm not sure what to do",
         "min-p | 'm going to be like, 'Oh,",
         "  what is going on?' But I'm going to make sure I'm in my place.\"",
         "The"
       ],
-      "output_trimmed": true,
+      "output_trimmed": false,
       "output_full": "greedy | 'm not sure what to do. I'm not sure what to do. I'm not sure what to do. I'm not sure what to do\nmin-p | 'm going to be like, 'Oh, what is going on?' But I'm going to make sure I'm in my place.\"\n\nThe\n",
       "error": null
     }

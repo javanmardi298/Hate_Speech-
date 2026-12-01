@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Why long context is hard", "subtitle": "Cost, positions and data"},
+  {"scene": "s04", "title": "Stretching the window", "subtitle": "Interpolation, YaRN and efficient attention"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "Angles and a needle in a haystack"}
+]}

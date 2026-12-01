@@ -71,7 +71,10 @@ def wrap(line: str, width: int = MAX_CHARS) -> list[str]:
     if len(line) <= width:
         return [line]
     out, cur = [], ""
-    for part in re.split(r"(?<=, )", line):
+    parts = re.split(r"(?<=, )", line)
+    if max(len(p) for p in parts) > width:          # no commas to break at: break at spaces
+        parts = re.split(r"(?<= )", line)
+    for part in parts:
         if cur and len(cur) + len(part) > width:
             out.append(cur.rstrip())
             cur = "  " + part

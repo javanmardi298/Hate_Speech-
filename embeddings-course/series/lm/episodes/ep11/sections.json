@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Learning from examples", "subtitle": "Zero-shot, few-shot, and what demonstrations teach"},
+  {"scene": "s06", "title": "How does it work?", "subtitle": "Induction heads, Bayes and gradient descent"},
+  {"scene": "s09", "title": "Hands-on", "subtitle": "Made-up labels and flipped labels"}
+]}

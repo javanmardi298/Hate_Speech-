@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "The data pipeline", "subtitle": "From web crawl to training tokens"},
+  {"scene": "s06", "title": "Duplicates, repeats and consent", "subtitle": "What limits the data"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "Quality rules and MinHash"}
+]}

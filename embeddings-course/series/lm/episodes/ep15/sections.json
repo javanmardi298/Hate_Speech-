@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Where the time goes", "subtitle": "Prefill, decode and the KV cache"},
+  {"scene": "s05", "title": "Moving fewer bytes", "subtitle": "Batching, quantization and speculative decoding"},
+  {"scene": "s09", "title": "Hands-on", "subtitle": "Cache sizes and a speculative step"}
+]}

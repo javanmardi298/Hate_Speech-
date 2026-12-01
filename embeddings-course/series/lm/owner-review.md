@@ -10,3 +10,4 @@ The narration is never changed by the agent. Where a real Hands-on output differ
 | 4 | 2 | "there's 'strawberry', in chunks" | GPT-2 tokenizes " strawberry" (with a leading space) as one token: [' strawberry']. Without the space it is st · raw · berry (shown in the cold open). |
 | 5 | 2 | "starts near six bits … guessing uniformly among about sixty-five characters" | starts at 6.63 bits: the complete works contain about 100 distinct characters (log₂ 100 ≈ 6.6); falls to 2.66 bits after 300 steps (matches "two or three") |
 | 6 | 2 | "Small models often follow the nearest noun, cabinet, and guess is" | GPT-2 small predicts " are" after "cabinet" (correct); the narration hedges ("often"), so it still holds |
+| 11 | 2 | "A small model usually sticks with its prior and answers negative … either way" | Qwen3-0.6B answers "negative" with gold labels and "positive" with flipped labels: it follows the flipped mapping |

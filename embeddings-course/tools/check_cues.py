@@ -20,7 +20,10 @@ for n in map(int, sys.argv[1:]):
         sid = mapping.get(name)
         if not sid:
             continue
-        for ph in re.findall(r"""\bat\((?:"((?:[^"\\]|\\.)*)"|'([^']*)')""", body):
+        hits = re.findall(r"""\bat\((?:"((?:[^"\\]|\\.)*)"|'([^']*)')""", body)
+        hits += [(x, "") for x in re.findall(r'\bat:\s*"((?:[^"\\]|\\.)*)"', body)]
+        hits += [(x, "") for x in re.findall(r'\b(?:dim|mark|after):\s*"((?:[^"\\]|\\.)*)"', body)]
+        for ph in hits:
             p = (ph[0] or ph[1]).replace('\\"', '"').lower()
             if p and p not in text[sid]:
                 print(f"{CODE}{n} {sid} ({name}): cue not in narration: {p!r}"); bad += 1

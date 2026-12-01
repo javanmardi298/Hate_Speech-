@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Mixture of experts", "subtitle": "Huge in total, small per token"},
+  {"scene": "s06", "title": "State-space models", "subtitle": "A fixed-size state instead of attention"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "A toy router and Mixtral's numbers"}
+]}

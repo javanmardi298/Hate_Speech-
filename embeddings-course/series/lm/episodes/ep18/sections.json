@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Teaching models to respond", "subtitle": "Instruction tuning and chat templates"},
+  {"scene": "s06", "title": "Learning from preferences", "subtitle": "RLHF, reward hacking and DPO"},
+  {"scene": "s11", "title": "Hands-on", "subtitle": "A chat template and the DPO loss"}
+]}

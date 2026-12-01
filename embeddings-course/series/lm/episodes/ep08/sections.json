@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Optimizers and schedules", "subtitle": "AdamW, warmup, cosine and WSD"},
+  {"scene": "s06", "title": "Stability at scale", "subtitle": "μP, mixed precision and parallelism"},
+  {"scene": "s11", "title": "Hands-on", "subtitle": "AdamW steps and two schedules"}
+]}

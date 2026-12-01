@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Maximizing probability", "subtitle": "Greedy, beam search and degeneration"},
+  {"scene": "s06", "title": "Sampling with truncation", "subtitle": "Temperature, top-k, top-p and min-p"},
+  {"scene": "s12", "title": "Hands-on", "subtitle": "Three cutoffs and two continuations"}
+]}
