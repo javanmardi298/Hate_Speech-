@@ -44,7 +44,7 @@ const S03 = custom((f, at) => {
 
 const S04 = custom((f, at) => (
   <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
-    <Cache tokens={["The", "keys", "to", "the", "cabinet", "are", "on", "the"]} at={at("they're stored")} stagger={14} layers={2} top={250} cell={110} />
+    <Cache tokens={["The", "keys", "to", "the", "cabinet", "are", "on", "the"]} at={at("they're stored")} stagger={14} layers={2} top={170} cell={90} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 760, textAlign: "center", fontFamily: font.mono, fontSize: 38, color: C.secondary, opacity: fade(f, at("two tensors"), 12) }}>2 × layers × KV heads × head size × bytes × tokens</div>
     <div style={{ position: "absolute", left: 0, right: 0, top: 860, textAlign: "center", fontSize: 38, color: C.text, opacity: fade(f, at("larger than the model"), 12) }}>can outgrow the model itself</div>
   </div>
