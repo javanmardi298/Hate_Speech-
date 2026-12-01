@@ -1,0 +1,79 @@
+{
+  "episode": 14,
+  "date": "2026-12-01T13:37:22",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import random",
+        "def raft_example(q, gold, quote, p_gold=0.8, k=3):",
+        "    ctx = random.sample([d[\"id\"] for d in docs if d[\"id\"] != gold], k)",
+        "    if random.random() < p_gold: ctx.append(gold)  # sometimes no gold",
+        "    random.shuffle(ctx)",
+        "    target = (f\"##begin_quote## {quote} ##end_quote## \"",
+        "              \"So the answer follows from the quote.\")",
+        "    return {\"question\": q, \"context\": ctx, \"target\": target}",
+        "print(raft_example(\"Battery warranty?\", \"warranty\", \"12 months\"))"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "{'question': 'Battery warranty?', 'context': ['shipping-faq',",
+        "  'travel-policy-2026', 'security-contact', 'warranty'], 'target':",
+        "  '##begin_quote## 12 months ##end_quote## So the answer follows from",
+        "  the quote.'}"
+      ],
+      "output_trimmed": false,
+      "output_full": "{'question': 'Battery warranty?', 'context': ['shipping-faq', 'travel-policy-2026', 'security-contact', 'warranty'], 'target': '##begin_quote## 12 months ##end_quote## So the answer follows from the quote.'}\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "out = (\"[ISREL=relevant] Batteries are covered for 12 months. \"",
+        "       \"[ISSUP=fully] [ISREL=irrelevant] Shipping is always free. \"",
+        "       \"[ISSUP=no]\")",
+        "segs = re.findall(r\"\\[ISREL=(\\w+)\\] (.*?) \\[ISSUP=(\\w+)\\]\", out)",
+        "kept = [s for r, s, u in segs if r == \"relevant\" and u == \"fully\"]",
+        "print(kept)"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "['Batteries are covered for 12 months.']"
+      ],
+      "output_trimmed": false,
+      "output_full": "['Batteries are covered for 12 months.']\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

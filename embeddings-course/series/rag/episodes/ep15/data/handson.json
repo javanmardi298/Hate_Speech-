@@ -1,0 +1,83 @@
+{
+  "episode": 15,
+  "date": "2026-12-01T13:37:24",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "def route(q):",
+        "    label = llm(\"Classify the question as CHAT (no facts needed), \"",
+        "                \"SIMPLE (one lookup) or COMPLEX (several lookups).\\n\"",
+        "                f\"Question: {q}\\nLabel:\").strip().upper()",
+        "    hit = [c for c in (\"CHAT\", \"SIMPLE\", \"COMPLEX\") if c in label]",
+        "    return hit[0] if hit else \"SIMPLE\"",
+        "for q in [\"Thanks, that helped!\", \"What is the X2's payload?\",",
+        "          \"My X3 shows E-217. What should I install?\"]:",
+        "    print(route(q), \"|\", q)"
+      ],
+      "status": "ok",
+      "seconds": 106.65,
+      "output": [
+        "SIMPLE | Thanks, that helped!",
+        "COMPLEX | What is the X2's payload?",
+        "COMPLEX | My X3 shows E-217. What should I install?"
+      ],
+      "output_trimmed": false,
+      "output_full": "SIMPLE | Thanks, that helped!\nCOMPLEX | What is the X2's payload?\nCOMPLEX | My X3 shows E-217. What should I install?\n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "def adaptive_answer(q, threshold=0.3):",
+        "    kind = route(q)",
+        "    if kind == \"CHAT\": return llm(q)",
+        "    if kind == \"COMPLEX\": return self_ask(q)[0]",
+        "    ids = hybrid(q, k=10)",
+        "    scores = ce.predict([(q, by_id[i][\"text\"]) for i in ids])",
+        "    if scores.max() < threshold: return \"NOT IN SOURCES (escalate)\"",
+        "    return grounded(q, rerank(q, ids))",
+        "print(adaptive_answer(\"What is the X2's payload?\"))",
+        "print(adaptive_answer(\"Who won the 1998 World Cup?\"))"
+      ],
+      "status": "ok",
+      "seconds": 339.03,
+      "output": [
+        "ANSWER: The X2's payload is 120 kg.",
+        "ANSWER: The 1998 FIFA World Cup was won by France."
+      ],
+      "output_trimmed": false,
+      "output_full": "ANSWER: The X2's payload is 120 kg.\nANSWER: The 1998 FIFA World Cup was won by France.\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 17.56,
+    "log": "",
+    "error": null
+  }
+}

@@ -8,6 +8,11 @@
       "date": "2026-12-01",
       "prompt_chars": 952,
       "reply": "The warranty covers manufacturing defects in materials and workmanship, and it is covered for 24 months from the date of purchase. \n\nSource: [warranty]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 351,
+      "reply": "YES.\n\nThe claim is fully supported by the passage. The passage explicitly states:\n\n- Lumen robots are covered by a 24-month warranty.\n- Batteries are covered for 12 months.\n- The warranty covers manufacturing defects in materials and workmanship.\n- It does not cover damage from misuse, accidents, or unauthorized repairs.\n\nThe claim about the warranty covering manufacturing defects is directly supp"
     }
   ]
 }

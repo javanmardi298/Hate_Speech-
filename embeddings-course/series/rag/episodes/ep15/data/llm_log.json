@@ -1,0 +1,48 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 136,
+      "reply": "SIMPLE"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 141,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 157,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 141,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 113,
+      "reply": "SEARCH: X2 payload"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 432,
+      "reply": "ANSWER: The X2's payload is 120 kg."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 143,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 115,
+      "reply": "ANSWER: The 1998 FIFA World Cup was won by France."
+    }
+  ]
+}
