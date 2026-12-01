@@ -25,14 +25,14 @@ const S01 = custom((f, at) => {
 });
 
 const S03 = pipeline([
-  { text: "crawl", at: "Common Crawl" }, { text: "extract text", at: "extract the main text" }, { text: "language", at: "target language" },
-  { text: "heuristics", at: "heuristic filters" }, { text: "deduplicate", at: "Then deduplicate" },
+  { text: "crawl", at: "Common Crawl" }, { text: "extract", at: "extract the main text" }, { text: "language", at: "target language" },
+  { text: "filter", at: "heuristic filters" }, { text: "dedupe", at: "Then deduplicate" },
 ], { notes: [{ text: "96 snapshots → 15 trillion tokens", at: "ninety-six crawl snapshots", color: "secondary" }, { text: "every step tested with small models", at: "tested every step", color: "primary" }] });
 
-const RULES = ["50–100,000 words", "mean word length 3–10", "few # or …", "80% words with letters"];
+const RULES = ["50–100,000 words", "mean word length 3–10", "few “#” or “…”", "80% words with letters"];
 const S04 = custom((f, at) => (
   <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
-    {RULES.map((r, i) => <div key={r} style={{ position: "absolute", left: 150 + i * 420, top: 240, width: 380, padding: "22px 0", textAlign: "center", borderRadius: 14, border: `3px solid ${C.secondary}`, fontSize: 34, color: C.text, opacity: fade(f, at(["fifty and a hundred thousand", "average word length", "few symbols", "at least one letter"][i]), 12) }}>{r}</div>)}
+    {RULES.map((r, i) => <div key={r} style={{ position: "absolute", left: 150 + i * 420, top: 240, width: 380, padding: "22px 0", textAlign: "center", borderRadius: 14, border: `3px solid ${C.secondary}`, fontSize: 30, color: C.text, opacity: fade(f, at(["fifty and a hundred thousand", "average word length", "few symbols", "at least one letter"][i]), 12) }}>{r}</div>)}
     {[["article", true], ["keyword list", false], ["table of numbers", false], ["essay", true]].map(([d, ok], i) => (
       <div key={d as string} style={{ position: "absolute", left: 300 + i * 360, top: lerp(800, ok ? 460 : 620, progress(f, at("Rules like these") + i * 8, 20)), padding: "16px 24px", borderRadius: 12, border: `3px solid ${ok ? C.primary : C.negative}`, background: C.panel, fontSize: 32, color: C.text, opacity: fade(f, at("Rules like these") + i * 8, 10) }}>{d} {ok ? "✓" : "✗"}</div>
     ))}
@@ -121,26 +121,26 @@ const Verdicts: React.FC = () => {
   const out = usePanelOutput();
   const vals = (out[0] ?? "").match(/True|False/g) ?? [];
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1250, top: 230, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1330, top: 230, fontFamily: font.sans }}>
       {["article", "article copy", "recipe", "keyword spam", "menu"].map((d, i) => {
         const ok = vals[i] === "True";
-        return <div key={d} style={{ marginBottom: 22, padding: "14px 22px", width: 520, borderRadius: 12, border: `3px solid ${ok ? C.primary : C.negative}`, fontSize: 34, color: C.text, opacity: fade(f, at("The article, its copy") + i * 6, 10) }}>{d} {ok ? "✓" : "✗"}</div>;
+        return <div key={d} style={{ marginBottom: 22, padding: "14px 22px", width: 480, borderRadius: 12, border: `3px solid ${ok ? C.primary : C.negative}`, fontSize: 34, color: C.text, opacity: fade(f, at("The article, its copy") + i * 6, 10) }}>{d} {ok ? "✓" : "✗"}</div>;
       })}
     </div>
   ));
   return vals.length ? <Inner /> : null;
 };
-const S10 = notebookWith(Verdicts, { width: 1150 });
+const S10 = notebookWith(Verdicts, { width: 1240 });
 
 const MinBars: React.FC = () => {
   const out = usePanelOutput();
   const [ab, ac] = (out[0] ?? "").split(/\s+/).map(Number);
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1250, top: 260, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1330, top: 260, fontFamily: font.sans }}>
       {[["article vs copy", ab, C.primary], ["article vs recipe", ac, C.negative]].map(([l, v, c], i) => (
         <div key={l as string} style={{ marginBottom: 40, opacity: fade(f, at("match on most") + i * 10, 12) }}>
           <div style={{ fontSize: 34, color: C.text }}>{l} · {(v as number).toFixed(2)}</div>
-          <div style={{ marginTop: 10, height: 44, width: lerp(0, 560 * (v as number), progress(f, at("match on most") + i * 10, 18)) + 4, borderRadius: 8, background: c as string }} />
+          <div style={{ marginTop: 10, height: 44, width: lerp(0, 500 * (v as number), progress(f, at("match on most") + i * 10, 18)) + 4, borderRadius: 8, background: c as string }} />
         </div>
       ))}
       <div style={{ fontSize: 30, color: C.muted, opacity: fade(f, at("match on most") + 30, 12) }}>share of 64 matching fingerprints</div>
@@ -148,7 +148,7 @@ const MinBars: React.FC = () => {
   ));
   return Number.isNaN(ab) || ab === undefined ? null : <Inner />;
 };
-const S11 = notebookWith(MinBars, { width: 1150 });
+const S11 = notebookWith(MinBars, { width: 1240 });
 
 export const lmEp09: EpisodeDefinition = {
   scenes: { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06, s07: S07, s08: S08, s09: S09, s10: S10, s11: S11 },

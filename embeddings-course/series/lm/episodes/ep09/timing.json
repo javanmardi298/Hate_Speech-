@@ -1,0 +1,369 @@
+{
+  "episode": 9,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1009,
+  "total_sec": 562.347,
+  "speech_sec": 490.893,
+  "words": 920,
+  "wpm": 112.4,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 33.604,
+      "lead_in": 1.09
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 33.604,
+      "end": 48.835,
+      "lead_in": 1.261
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 51.335,
+      "end": 108.648,
+      "lead_in": 1.46
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 108.648,
+      "end": 143.524,
+      "lead_in": 1.251
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 143.524,
+      "end": 213.09,
+      "lead_in": 1.408
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 215.59,
+      "end": 260.795,
+      "lead_in": 1.107
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 260.795,
+      "end": 287.119,
+      "lead_in": 1.044
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 287.119,
+      "end": 349.953,
+      "lead_in": 1.102
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 349.953,
+      "end": 379.552,
+      "lead_in": 1.337
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 382.052,
+      "end": 432.255,
+      "lead_in": 1.373
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 432.255,
+      "end": 489.681,
+      "lead_in": 1.232
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 489.681,
+      "end": 528.747,
+      "lead_in": 1.067
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 542.347,
+      "end": 562.347,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.59,
+      "end": 17.413,
+      "text": "The web is enormous, and most of it is not good training text. Navigation menus, cookie banners, spam, the same template copied a million times."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 17.413,
+      "end": 17.811
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 17.811,
+      "end": 32.431,
+      "text": "Today's open datasets start from petabytes of crawled pages and keep only a fraction. What you keep, and what you throw away, shapes the model as much as its architecture does."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 32.431,
+      "end": 33.304
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 34.865,
+      "end": 48.535,
+      "text": "Last episode we trained models stably. Today: what we train them on. The data pipeline, step by step, and the open questions about where data comes from."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 52.795,
+      "end": 77.804,
+      "text": "Most open datasets start from Common Crawl, a public archive of the web collected every few months since two thousand seven. The FineWeb project, from Guilherme Penedo and colleagues at Hugging Face, documented a full pipeline over ninety-six crawl snapshots, ending with about fifteen trillion tokens."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 77.804,
+      "end": 78.249
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 78.249,
+      "end": 108.348,
+      "text": "First, extract the main text from raw HTML, dropping menus and boilerplate. Keep documents in the target language. Then apply heuristic filters: rules about length, repetition and odd characters. Then deduplicate. And crucially, they tested every step by training small models on the result and checking benchmark scores, instead of trusting intuition."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 109.899,
+      "end": 143.224,
+      "text": "Heuristic filters are simple rules that catch obvious junk. DeepMind's Gopher project published a well-known set: documents should have between fifty and a hundred thousand words, an average word length between three and ten characters, few symbols like hash marks or ellipses, and most words containing at least one letter. Rules like these remove keyword lists, tables of numbers and broken pages cheaply."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 144.932,
+      "end": 174.309,
+      "text": "Rules can't judge quality, so the most effective recent step is model-based filtering. For FineWeb-Edu, a large model rated a sample of pages for educational value, and those ratings trained a small, fast classifier that scored every page. Keeping only high-scoring pages gave models that did markedly better on knowledge and reasoning benchmarks."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 174.309,
+      "end": 174.746
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 174.746,
+      "end": 212.79,
+      "text": "DataComp-LM, from Jeffrey Li and colleagues, turned data curation into a controlled competition: a fixed model and training recipe, with only the data allowed to vary. A simple quality classifier was among the most effective tools, and their filtered baseline trained a seven-billion-parameter model that reached about sixty-four percent on the MMLU benchmark with two point six trillion tokens. Two independent efforts, one conclusion: a learned notion of quality beats raw volume."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 216.697,
+      "end": 260.495,
+      "text": "Then deduplication. The web is full of near-copies: syndicated news, templates, mirrored sites. Katherine Lee and colleagues found that common datasets contained many near-duplicate documents and long repeated passages, and that removing them made training more efficient and cut how often models emitted memorized training text by about ten times. Exact duplicates are easy to find with hashes; near-duplicates are found with MinHash, which compares fingerprints of overlapping word sequences, as we'll do in code."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 261.839,
+      "end": 286.819,
+      "text": "What if you run out of unique data? Niklas Muennighoff and colleagues studied training on repeated data. Repeating the same data for up to about four epochs was almost as good as having fresh data; beyond that, each extra repeat was worth less and less. That matters, because high-quality text is finite."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 288.221,
+      "end": 317.792,
+      "text": "And the sources themselves are changing. Shayne Longpre and colleagues audited the websites behind popular datasets and found that within about a year, a substantial share of the most important sources had restricted AI crawlers through their robots files or terms of service. Consent and licensing for training data are now active legal and ethical questions."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "beat",
+      "start": 317.792,
+      "end": 318.202
+    },
+    {
+      "id": "s08_k03",
+      "scene": "s08",
+      "type": "speech",
+      "start": 318.202,
+      "end": 349.653,
+      "text": "Synthetic data, text written by models, is one response. But Ilia Shumailov and colleagues showed that training models recursively on their own outputs, generation after generation, makes them lose the rare tails of the original distribution, which they called model collapse. Mixing in real data mitigates it. How far synthetic data can substitute for human text is still debated."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 351.29,
+      "end": 378.354,
+      "text": "A common mistake is to treat data as a quantity to maximize. Within a fixed compute budget, cleaner, deduplicated, well-filtered data often beats more data. And every pipeline needs one more step we'll return to in Episode twenty-one: removing copies of evaluation benchmarks, so test scores mean something."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 378.354,
+      "end": 379.252
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 383.425,
+      "end": 409.259,
+      "text": "Let's implement a few of Gopher's rules: length, average word length, too many hash symbols, and the share of words containing letters. We run them on five sample pages from the notebook: a news article, a copy of it with a different header, a recipe, a page of keyword spam, and a navigation menu. Which pages pass?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 409.259,
+      "end": 411.812
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 411.812,
+      "end": 431.955,
+      "text": "The article, its copy and the recipe should pass. The navigation menu is too short, and the keyword spam fails on its hash tags or symbols. Notice that the copy passes: quality rules can't catch duplicates. That needs a different tool."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 433.487,
+      "end": 463.638,
+      "text": "Now near-duplicate detection with MinHash. Each page becomes a set of overlapping five-word sequences, called shingles. For each of sixty-four different hash functions, we keep the smallest hash value over all the shingles. The share of matching minimums estimates how much two pages overlap. How similar will the article and its copy be, compared with the recipe?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 463.638,
+      "end": 466.146
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 466.146,
+      "end": 489.381,
+      "text": "The article and its copy match on most of their sixty-four fingerprints, well above any sensible threshold; the recipe matches on almost none. At web scale, these fingerprints are grouped with a technique called locality-sensitive hashing, so you never compare every pair of pages."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 490.748,
+      "end": 528.447,
+      "text": "Let's recap. Pretraining data flows from web crawls through text extraction, language filtering, heuristic rules and deduplication, with each step tested by training small models. Model-based quality classifiers, as in FineWeb-Edu and DCLM, beat raw volume, and deduplication improves efficiency and reduces memorization. And repeating data is fine up to a few epochs, while consent, licensing and synthetic data remain open problems."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 48.835,
+      "end": 51.335,
+      "title": "The data pipeline",
+      "subtitle": "From web crawl to training tokens",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 213.09,
+      "end": 215.59,
+      "title": "Duplicates, repeats and consent",
+      "subtitle": "What limits the data",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 379.552,
+      "end": 382.052,
+      "title": "Hands-on",
+      "subtitle": "Quality rules and MinHash",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 528.747,
+      "end": 542.347
+    }
+  ]
+}
