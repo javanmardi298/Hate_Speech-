@@ -46,7 +46,7 @@ const S04 = custom((f, at) => {
       <div style={{ position: "absolute", left: 270, top: Y(3e14) - 50, fontSize: 30, color: C.secondary, opacity: fade(f, at("effective stock"), 12) }}>public human text ≈ 300T tokens (100T–1,000T)</div>
       <div style={{ position: "absolute", left: X(2026), top: 840, fontSize: 30, color: C.negative, opacity: fade(f, at("between 2026 and 2032"), 12) }}>2026–2032</div>
       <div style={{ position: "absolute", left: 270, top: 200, fontSize: 30, color: C.muted }}>training tokens (log) vs year</div>
-      <div style={{ position: "absolute", left: 1200, top: 900, fontSize: 32, color: C.text, opacity: fade(f, at("Matthias Gerstgrasser"), 12) }}>add, don't replace, real data → collapse avoided</div>
+      <div style={{ position: "absolute", left: 1000, top: 860, fontSize: 30, color: C.text, opacity: fade(f, at("Matthias Gerstgrasser"), 12) }}>add, don't replace, real data → collapse avoided</div>
     </div>
   );
 });
@@ -115,15 +115,15 @@ const SideData: React.FC = () => {
   const out = usePanelOutput();
   const rows = out.map((l) => l.match(/^(.+?)\s+(\d+) tokens\/param, ([\d.]+)% of the stock/)).filter(Boolean) as RegExpMatchArray[];
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1240, top: 230, fontFamily: font.sans, opacity: fade(f, at("Almost nineteen hundred"), 12) }}>
+    <div style={{ position: "absolute", left: 1410, top: 300, fontFamily: font.sans, opacity: fade(f, at("Almost nineteen hundred"), 12) }}>
       {rows.map((m, i) => (
         <div key={i} style={{ marginBottom: 26 }}>
           <div style={{ fontSize: 30, color: C.text }}>{m[1].trim()} · {m[2]} tokens/param</div>
-          <div style={{ marginTop: 6, height: 30, width: lerp(0, 600 * Number(m[3]) / 100 + 6, progress(f, at("Almost nineteen hundred") + i * 8, 18)), borderRadius: 6, background: C.primary }} />
+          <div style={{ marginTop: 6, height: 30, width: lerp(0, 460 * Number(m[3]) / 100 + 6, progress(f, at("Almost nineteen hundred") + i * 8, 18)), borderRadius: 6, background: C.primary }} />
           <div style={{ fontSize: 24, color: C.muted }}>{m[3]}% of the estimated stock</div>
         </div>
       ))}
-      <div style={{ height: 30, width: 600, borderRadius: 6, background: `${C.secondary}55`, border: `2px solid ${C.secondary}` }} />
+      <div style={{ height: 30, width: 460, borderRadius: 6, background: `${C.secondary}55`, border: `2px solid ${C.secondary}` }} />
       <div style={{ fontSize: 24, color: C.secondary }}>stock ≈ 300T tokens</div>
     </div>
   ));
@@ -133,7 +133,7 @@ const SideGrade: React.FC = () => {
   const out = usePanelOutput();
   const rows = out.map((l) => l.match(/penalty (\d), confidence (\d+)%: (.+)$/)).filter(Boolean) as RegExpMatchArray[];
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1240, top: 260, fontFamily: font.sans, opacity: fade(f, at("Never: guessing"), 12) }}>
+    <div style={{ position: "absolute", left: 1430, top: 360, fontFamily: font.sans, opacity: fade(f, at("Never: guessing"), 12) }}>
       <div style={{ display: "flex", gap: 10, marginLeft: 170 }}>{["20%", "50%", "80%"].map((p) => <div key={p} style={{ width: 130, textAlign: "center", fontSize: 28, color: C.muted }}>{p}</div>)}</div>
       {[0, 1].map((pen) => (
         <div key={pen} style={{ display: "flex", gap: 10, marginTop: 10, alignItems: "center" }}>

@@ -173,6 +173,26 @@
       "date": "2026-12-01",
       "prompt_chars": 160,
       "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 914,
+      "reply": "YES\n\nThe source explicitly states: \"Working from abroad is allowed for up to 30 days a year with approval from HR.\" Therefore, the answer is **YES**."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1088,
+      "reply": "The answer is: You can work from abroad for up to 30 days a year with approval from HR. [parental-leave]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 322,
+      "reply": "NO.\n\nThe passage does not fully support the claim \"parental-leave\" in a way that would make it \"fully supported.\" The passage provides specific details about Lumen's parental leave policy, such as:\n\n- 20 weeks of paid parental leave.\n- Eligibility after 6 months of employment.\n- Leave can start up to four weeks before the expected birth or adoption date.\n- Must notify manager and HR at least eight"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 163,
+      "reply": "COMPLEX"
     }
   ]
 }

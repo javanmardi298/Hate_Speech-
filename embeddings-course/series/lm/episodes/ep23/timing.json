@@ -1,0 +1,367 @@
+{
+  "episode": 23,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1023,
+  "total_sec": 608.623,
+  "speech_sec": 533.011,
+  "words": 1006,
+  "wpm": 113.2,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 30.0,
+      "lead_in": 1.244
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 30.0,
+      "end": 41.386,
+      "lead_in": 1.211
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 43.886,
+      "end": 91.89,
+      "lead_in": 1.001
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 94.39,
+      "end": 156.983,
+      "lead_in": 1.473
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 156.983,
+      "end": 208.168,
+      "lead_in": 1.21
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 208.168,
+      "end": 235.499,
+      "lead_in": 1.394
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 235.499,
+      "end": 265.204,
+      "lead_in": 1.184
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 265.204,
+      "end": 317.207,
+      "lead_in": 1.207
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 317.207,
+      "end": 343.965,
+      "lead_in": 1.033
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "start": 343.965,
+      "end": 377.689,
+      "lead_in": 1.499
+    },
+    {
+      "id": "s11",
+      "kind": "scene",
+      "start": 377.689,
+      "end": 406.161,
+      "lead_in": 1.133
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "start": 408.661,
+      "end": 471.56,
+      "lead_in": 1.313
+    },
+    {
+      "id": "s13",
+      "kind": "notebook",
+      "start": 471.56,
+      "end": 522.17,
+      "lead_in": 1.097
+    },
+    {
+      "id": "s14",
+      "kind": "recap",
+      "start": 522.17,
+      "end": 573.623,
+      "lead_in": 1.051
+    },
+    {
+      "id": "s15",
+      "kind": "end_screen",
+      "start": 588.623,
+      "end": 608.623,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.744,
+      "end": 21.866,
+      "text": "One survey of large language models, from Wayne Xin Zhao and colleagues, has been revised nineteen times since 2023 to keep up with the field, and dozens of specialized surveys now orbit it."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 21.866,
+      "end": 22.26
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 22.26,
+      "end": 28.551,
+      "text": "After all those updates, what do they agree on? And what remains genuinely open?"
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 28.551,
+      "end": 29.7
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 31.211,
+      "end": 41.086,
+      "text": "This is the final episode of the series. Today, we step back: the consensus, the open problems, and how to keep learning."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 44.887,
+      "end": 91.59,
+      "text": "First, the consensus. The major surveys, from Zhao and colleagues and from Shervin Minaee and colleagues, organize the field much as this series did. A language model assigns probabilities to the next token. Transformers trained on vast amounts of text do that well, and their loss falls predictably as parameters, data and compute grow. Prompting and in-context learning draw out what pretraining stored; post-training turns the predictor into an assistant and a reasoner; and inference engineering makes it affordable. None of that is controversial anymore."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 95.863,
+      "end": 156.683,
+      "text": "Open problem one: data. Pablo Villalobos and colleagues estimated the effective stock of public human text at around three hundred trillion tokens, and projected that, if trends continued, training sets would reach it sometime between 2026 and 2032. Synthetic data is the obvious answer, but it carries risks. As Episode nine showed, Ilia Shumailov and colleagues found in Nature that models trained recursively on their own outputs lose the rare tails of the distribution, which they called model collapse. Matthias Gerstgrasser and colleagues found that collapse can be avoided when synthetic data is added to real data rather than replacing it. How far synthetic data can carry the field is debated."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 158.193,
+      "end": 207.868,
+      "text": "Open problem two: reliability. Models still state falsehoods fluently, and post-training surveys, such as the one by Komal Kumar and colleagues, still list hallucination and unreliable reasoning among the main shortcomings. Adam Kalai and colleagues argued that part of the reason is how we grade models: most benchmarks give zero points both for a wrong answer and for \"I don't know\", so guessing always scores at least as well. Their proposed fix is to change the scoring of mainstream benchmarks so honest uncertainty stops being penalized. Calibration, knowing what you don't know, is still open."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 209.562,
+      "end": 235.199,
+      "text": "Open problem three: evaluation itself. As the last two episodes showed, benchmarks saturate, leak into training data and hide important choices. The evaluation surveys call for dynamic, contamination-resistant tests, and for measuring real-world usefulness, not only exam scores."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 236.683,
+      "end": 264.904,
+      "text": "Open problem four: efficiency. Reasoning models and long contexts move cost from training to every single answer. The test-time scaling survey by Qiyuan Zhang and colleagues and the long-context survey by Jiaheng Liu and colleagues both treat efficiency, deciding how much to think and how much to read, as a central open question."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 266.411,
+      "end": 316.907,
+      "text": "Open problem five: the architecture and the objective. Researchers are testing models that read raw bytes instead of tokens, like the Byte Latent Transformer from Episode four, which matched token-based models at scale in its authors' experiments. Diffusion language models, like LLaDA, refine a whole answer in parallel instead of writing left to right, and its eight-billion-parameter version was competitive with a similar-sized autoregressive model in in-context learning. Add the recurrent and hybrid designs from Episode seventeen. Whether any of these replaces the autoregressive transformer is an open question."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 318.24,
+      "end": 343.665,
+      "text": "Open problem six: understanding and oversight. We can train models we don't fully understand, and we increasingly ask them to do work we can't easily check. Interpretability research, and the limits of safety training from Episode twenty, are where these questions live, and both are young fields."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 345.464,
+      "end": 377.389,
+      "text": "How do you keep up? Start from the latest survey on a topic, then trace each important claim back to the primary paper. Check whether it's peer-reviewed, and whether anyone independent has replicated it. Notice the date, because results about specific models age quickly. And before you trust a technique, reproduce its benefit on your own data. That's the method behind every evidence badge in this series."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 378.822,
+      "end": 404.725,
+      "text": "A common mistake is to cite a survey's one-line summary as if it were the evidence. Surveys compress, and sometimes they repeat claims that later turned out weaker than reported, like the min-p results we saw in Episode fourteen. Use surveys as maps, and check the territory in the primary papers."
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "pause",
+      "start": 404.725,
+      "end": 405.861
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 409.974,
+      "end": 444.193,
+      "text": "Let's put the data question in numbers. We take three published training runs: Chinchilla, with seventy billion parameters on 1.4 trillion tokens; Llama 3 8B, on fifteen trillion; and Llama 3.1 405B, on 15.6 trillion. For each, we print the tokens seen per parameter and the share of the estimated stock of public text. How many tokens per parameter did the small Llama see?"
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "predict",
+      "start": 444.193,
+      "end": 447.005
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 447.005,
+      "end": 471.26,
+      "text": "Almost nineteen hundred, close to a hundred times the Chinchilla ratio of twenty. Small models are deliberately over-trained so they're cheap to run, and that pulls the data limit closer. The largest Llama used about five percent of the estimated stock, while datasets have kept growing quickly."
+    },
+    {
+      "id": "s13_k01",
+      "scene": "s13",
+      "type": "speech",
+      "start": 472.657,
+      "end": 500.621,
+      "text": "Finally, Kalai's argument as arithmetic. A model is twenty, fifty or eighty percent sure of an answer. Under the usual grading, a right answer scores one and a wrong answer zero; under a stricter rule, a wrong answer costs one point. \"I don't know\" always scores zero. Under the usual grading, when is \"I don't know\" the best choice?"
+    },
+    {
+      "id": "s13_k02",
+      "scene": "s13",
+      "type": "silence",
+      "kind": "predict",
+      "start": 500.621,
+      "end": 503.26
+    },
+    {
+      "id": "s13_k03",
+      "scene": "s13",
+      "type": "speech",
+      "start": 503.26,
+      "end": 521.87,
+      "text": "Never: guessing always scores at least as well. With a one-point penalty for wrong answers, saying \"I don't know\" wins whenever the model is fifty percent sure or less. Change the grading, and you change what models learn to do."
+    },
+    {
+      "id": "s14_k01",
+      "scene": "s14",
+      "type": "speech",
+      "start": 523.221,
+      "end": 566.77,
+      "text": "Let's recap. The surveys agree on the core: next-token prediction with transformers, predictable scaling, post-training for assistants and reasoners, and engineering for efficient inference. The open problems are data limits and synthetic data, reliability and calibration, trustworthy evaluation, efficiency, the architecture itself, and understanding and overseeing models we can't fully inspect. And the way to keep up is to use surveys as maps, trace claims to primary evidence, and test on your own data."
+    },
+    {
+      "id": "s14_k02",
+      "scene": "s14",
+      "type": "silence",
+      "kind": "para",
+      "start": 566.77,
+      "end": 567.002
+    },
+    {
+      "id": "s14_k03",
+      "scene": "s14",
+      "type": "speech",
+      "start": 567.002,
+      "end": 573.323,
+      "text": "Thank you for following this series to the end. Predict carefully, and measure honestly."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 41.386,
+      "end": 43.886,
+      "title": "The consensus",
+      "subtitle": "What the surveys agree on",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s04",
+      "start": 91.89,
+      "end": 94.39,
+      "title": "Open problems",
+      "subtitle": "Data, reliability, evaluation, efficiency, design, oversight",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s12",
+      "start": 406.161,
+      "end": 408.661,
+      "title": "Hands-on",
+      "subtitle": "The data limit and the grading rule",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 573.623,
+      "end": 588.623
+    }
+  ]
+}
