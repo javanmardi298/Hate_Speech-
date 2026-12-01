@@ -1,0 +1,449 @@
+{
+  "episode": 1,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1001,
+  "total_sec": 522.277,
+  "speech_sec": 447.085,
+  "words": 910,
+  "wpm": 122.1,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 30.62,
+      "lead_in": 1.398
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 30.62,
+      "end": 53.339,
+      "lead_in": 1.431
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 53.339,
+      "end": 71.126,
+      "lead_in": 1.046
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 73.626,
+      "end": 123.675,
+      "lead_in": 1.451
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 123.675,
+      "end": 155.325,
+      "lead_in": 1.203
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 155.325,
+      "end": 212.975,
+      "lead_in": 1.286
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 215.475,
+      "end": 257.518,
+      "lead_in": 1.369
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 257.518,
+      "end": 289.745,
+      "lead_in": 1.461
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 289.745,
+      "end": 334.773,
+      "lead_in": 1.328
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 337.273,
+      "end": 406.07,
+      "lead_in": 1.094
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 406.07,
+      "end": 455.93,
+      "lead_in": 1.463
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 455.93,
+      "end": 489.877,
+      "lead_in": 1.439
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 502.277,
+      "end": 522.277,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.898,
+      "end": 16.382,
+      "text": "Here is a question about a company's travel policy. Ask a language model, and it answers instantly, with confidence... and the answer is wrong."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 16.382,
+      "end": 16.729
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 16.729,
+      "end": 29.242,
+      "text": "Now give the same model one page from the company handbook, and ask again. Fifty-five euros, with the source. Same model. Same question. What changed?"
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 29.242,
+      "end": 30.32
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 32.051,
+      "end": 53.039,
+      "text": "Welcome to this series on retrieval-augmented generation, or RAG. Over twenty-seven episodes we'll build, evaluate and ship systems that let language models look things up. Today: what a model knows, what it can't know, and why retrieval is the fix."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 54.385,
+      "end": 70.826,
+      "text": "First, a map. This line of stations is the path every question takes in a RAG system. Each episode lights up the station it's about. Today, we stand in front of the whole line and ask why it exists."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 75.077,
+      "end": 99.642,
+      "text": "A large language model learns by reading enormous amounts of text and adjusting billions of numbers, its parameters, to predict the next word. Whatever it learns about the world ends up compressed into those numbers. Researchers call this parametric memory: knowledge stored in the parameters."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 99.642,
+      "end": 100.076
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 100.076,
+      "end": 123.375,
+      "text": "In two thousand nineteen, Fabio Petroni and colleagues showed how much is in there. They asked a pretrained model fill-in-the-blank questions, like \"Dante was born in blank,\" and it often filled in the right fact, with no database at all. The model behaved a little like a knowledge base."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 124.878,
+      "end": 135.741,
+      "text": "But parametric memory has four cracks. The first is time. Training stops at a cutoff date, and nothing after it is in the weights."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 135.741,
+      "end": 136.126
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 136.126,
+      "end": 144.367,
+      "text": "The second is privacy. Your company handbook, your tickets, your contracts were never in the training data."
+    },
+    {
+      "id": "s05_k04",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 144.367,
+      "end": 144.785
+    },
+    {
+      "id": "s05_k05",
+      "scene": "s05",
+      "type": "speech",
+      "start": 144.785,
+      "end": 152.451,
+      "text": "The third is provenance. Even when the model is right, the weights can't tell you where a fact came from."
+    },
+    {
+      "id": "s05_k06",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 152.451,
+      "end": 152.839
+    },
+    {
+      "id": "s05_k07",
+      "scene": "s05",
+      "type": "speech",
+      "start": 152.839,
+      "end": 155.025,
+      "text": "And the fourth is the long tail."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 156.611,
+      "end": 196.503,
+      "text": "Some facts appear millions of times on the web. Others appear a handful of times. Nikhil Kandpal and colleagues found that a model's accuracy on a question depends strongly on how many training documents mention the relevant facts. Alex Mallen and colleagues built a benchmark of questions about entities of different popularity, and saw the same pattern: models do well on famous entities and poorly on obscure ones. Making the model bigger helped mostly on the popular side. The long tail stayed hard."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 196.503,
+      "end": 196.916
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 196.916,
+      "end": 211.81,
+      "text": "When a model doesn't know but answers anyway, we call it a hallucination: fluent, plausible text that isn't supported by any source. The long tail is where hallucinations breed."
+    },
+    {
+      "id": "s06_k04",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "pause",
+      "start": 211.81,
+      "end": 212.675
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 216.844,
+      "end": 236.443,
+      "text": "The fix is old and simple: let the model look things up. Keep the knowledge outside the model, in a collection of documents you can search, and fetch the relevant passages at the moment a question arrives. This is non-parametric memory."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 236.443,
+      "end": 236.868
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 236.868,
+      "end": 257.218,
+      "text": "Retrieval-augmented generation puts the two together: retrieve relevant passages, place them in the model's input, and generate an answer grounded in them, ideally with citations. Patrick Lewis and colleagues coined the name in two thousand twenty."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 258.979,
+      "end": 288.381,
+      "text": "And look what this buys you. To update knowledge, you edit a document instead of retraining a model. To protect data, you control who can retrieve which documents. To build trust, you show the sources. Mallen's study even found a cheaper trick: retrieve only for rare entities, and let the model answer popular ones from memory. Better accuracy, and fewer searches."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 288.381,
+      "end": 289.445
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 291.073,
+      "end": 333.402,
+      "text": "A common mistake is to think RAG eliminates hallucinations. It doesn't. It moves the problem. Now retrieval can miss the right document, the context can mislead, and the model can ignore what it was given. In the CRAG benchmark from Meta, adding retrieval in a straightforward way raised accuracy only to about forty-four percent, and even strong industry systems answered only about sixty-three percent of questions without any hallucination, according to the authors. Every one of those cracks gets its own episode in this series."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 333.402,
+      "end": 334.473
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 338.367,
+      "end": 362.78,
+      "text": "Let's see the difference in code. In our notebook, `llm` is a tiny helper that sends a prompt to a language model. We use a small open model running locally, but any model works. And `docs` is the Lumen Handbook: a small knowledge base for a fictional robot company, written for this series."
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "beat",
+      "start": 362.78,
+      "end": 363.18
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 363.18,
+      "end": 381.834,
+      "text": "First, closed book: the bare question. Then open book: we pick the twenty-twenty-six travel policy by hand, paste its text into the prompt, and ask again. Before the output appears: will the closed-book answer be right?"
+    },
+    {
+      "id": "s10_k04",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 381.834,
+      "end": 384.63
+    },
+    {
+      "id": "s10_k05",
+      "scene": "s10",
+      "type": "speech",
+      "start": 384.63,
+      "end": 405.77,
+      "text": "It can't be. Lumen doesn't exist outside this notebook, so the facts were never in the training data. A careful model says it doesn't know. A less careful one invents a number. The open-book answer reads it straight from the policy: fifty-five euros per day."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 407.533,
+      "end": 426.428,
+      "text": "But we cheated: we picked the right page ourselves. The second panel lets the computer pick. It scores every document by how many words it shares with the question, and returns the top two. Which two documents come back, and in which order?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 426.428,
+      "end": 428.567
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 428.567,
+      "end": 455.63,
+      "text": "Both travel policies, with the twenty-twenty-six version first, because it shares the word \"2026\" with the question. Notice the outdated policy right behind it. Word overlap is a crude retriever. Episode seven replaces it with real search, and Episode six shows how metadata keeps outdated documents out."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 457.369,
+      "end": 489.577,
+      "text": "Let's recap. A model's weights are parametric memory: powerful, but frozen at a cutoff, blind to private data, silent about sources, and weak on rare facts. Retrieval adds non-parametric memory that you can search, update and secure at question time. And RAG doesn't end hallucination; it moves the risk into retrieval and context, which is why this series measures every step."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s04",
+      "start": 71.126,
+      "end": 73.626,
+      "title": "What a model knows",
+      "subtitle": "Parametric memory and its four cracks",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s07",
+      "start": 212.975,
+      "end": 215.475,
+      "title": "Letting models look things up",
+      "subtitle": "Retrieval-augmented generation",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 334.773,
+      "end": 337.273,
+      "title": "Hands-on",
+      "subtitle": "Closed book, open book",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 489.877,
+      "end": 502.277
+    }
+  ]
+}

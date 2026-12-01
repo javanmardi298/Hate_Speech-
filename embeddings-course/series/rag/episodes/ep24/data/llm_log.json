@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 638,
+      "reply": "The Lumen Rover X3 costs €9,900 according to the reseller page. \n\n[reseller-page]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 717,
+      "reply": "The Rover X3 costs €24,900 according to the price list [price-list-2026]."
+    }
+  ]
+}
