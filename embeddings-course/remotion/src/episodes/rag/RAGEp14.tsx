@@ -119,7 +119,7 @@ const S08 = custom((f, at) => (
 const S09 = custom((f, at) => (
   <div style={{ position: "absolute", inset: 0 }}>
     <Fork f={f} at={0} left={f > at("start with retrieval") ? "Fine-tune for skills" : "Fine-tune on our documents"} />
-    <OnScreenText text="Fine-tune for skills, retrieve for facts." at={6} />
+    <OnScreenText text="Fine-tune for skills, retrieve for facts." at={6} top={60} />
   </div>
 ));
 
