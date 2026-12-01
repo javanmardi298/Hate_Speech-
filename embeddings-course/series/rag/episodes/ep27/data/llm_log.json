@@ -178,6 +178,61 @@
       "date": "2026-12-01",
       "prompt_chars": 1088,
       "reply": "The answer is: You can work from abroad for up to 30 days a year with approval from HR. [travel-policy-2026]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 435,
+      "reply": "YES.\n\nThe claim \"[travel-policy-2026]\" is fully supported by the passage. The passage explicitly states the following key points:\n\n- Business travel policy version 2026, effective 1 March 2026.\n- Replaces the 2024 policy.\n- Book economy class for flights under 8 hours; business class may be approved for longer flights.\n- Meal allowance on business trips is €55 per day.\n- Hotels should be booked th"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 163,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 696,
+      "reply": "YES\n\nThe question asks where to report a security vulnerability, and the source explicitly states: \"Report security vulnerabilities to security@lumen.example. Please include steps to reproduce.\" Therefore, the source contains enough information to answer the question."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 864,
+      "reply": "According to the source [security-contact], you should report a security vulnerability to security@lumen.example. It specifies that reports should include steps to reproduce and that the organization acknowledges reports within two business days. \n\nTherefore, the answer is:\n\n[security-contact] Report security vulnerabilities to security@lumen.example. Please include steps to reproduce. We acknowle"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 328,
+      "reply": "YES.\n\nThe passage explicitly states: \"Report security vulnerabilities to security@lumen.example. Please include steps to reproduce. We acknowledge reports within two business days.\" This directly supports the claim that the source [security-contact] advises reporting vulnerabilities to security@lumen.example. The claim is fully supported by the passage."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 319,
+      "reply": "YES.\n\nThe claim is fully supported by the passage. The passage explicitly states: \"Report security vulnerabilities to security@lumen.example. Please include steps to reproduce. We acknowledge reports within two business days.\" This directly matches the claim: \"Report security vulnerabilities to security@lumen.example.\""
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 147,
+      "reply": "SIMPLE"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 650,
+      "reply": "NO.\n\nThe information provided does not mention anything about a dental plan. The text discusses paid parental leave, employment eligibility, pricing, and service plans, but there is no reference to a dental plan or any related benefits. Therefore, based on the given sources, the answer is **NO**."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 170,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1315,
+      "reply": "YES\n\nThe source explicitly states: \"Never charge a battery below 0 °C. Charging at freezing temperatures can permanently damage the cells.\" Therefore, the lowest temperature for charging a battery is 0 °C."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1493,
+      "reply": "The lowest temperature for charging a battery is not specified in the sources. The sources mention that charging at freezing temperatures (0 °C) can permanently damage the cells, but they do not state a minimum temperature for charging. Therefore, the answer is:\n\nNOT IN SOURCES"
     }
   ]
 }

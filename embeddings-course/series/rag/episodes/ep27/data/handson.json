@@ -1,0 +1,84 @@
+{
+  "episode": 27,
+  "date": "2026-12-01T19:36:36",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "journey = {\"Ep 3 baseline\": system_ep03, \"Ep 7 hybrid\": system_ep07,",
+        "           \"Ep 9 rerank\": system_ep09, \"Ep 12 grounded\": system_ep12,",
+        "           \"Ep 26 full\": system}",
+        "for name, s in journey.items():",
+        "    r = evaluate(s, gold_heldout)",
+        "    print(f\"{name:18s} R={r['recall']:.2f} A={r['abstain_ok']:.2f}\")"
+      ],
+      "status": "ok",
+      "seconds": 1218.51,
+      "output": [
+        "Ep 3 baseline      R=0.60 A=0.83",
+        "Ep 7 hybrid        R=1.00 A=0.83",
+        "Ep 9 rerank        R=1.00 A=0.83",
+        "Ep 12 grounded     R=1.00 A=0.67",
+        "Ep 26 full         R=1.00 A=0.83"
+      ],
+      "output_trimmed": false,
+      "output_full": "Ep 3 baseline      R=0.60 A=0.83\nEp 7 hybrid        R=1.00 A=0.83\nEp 9 rerank        R=1.00 A=0.83\nEp 12 grounded     R=1.00 A=0.67\nEp 26 full         R=1.00 A=0.83\n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "ledger = [",
+        "    (\"Retrieval helps long-tail facts\", \"strong evidence\", \"Ep 1\"),",
+        "    (\"Hybrid + rerank is a strong default\", \"strong evidence\", \"Ep 7\"),",
+        "    (\"GraphRAG beats plain RAG\", \"debated\", \"Ep 16\"),",
+        "    (\"Long context beats RAG\", \"debated\", \"Ep 19\"),",
+        "    (\"LLM judges can replace people for RAG\", \"debated\", \"Ep 22\"),",
+        "]",
+        "for claim, badge, where in sorted(ledger, key=lambda x: x[1]):",
+        "    print(f\"{badge:16s} | {claim} ({where})\")"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "debated          | GraphRAG beats plain RAG (Ep 16)",
+        "debated          | Long context beats RAG (Ep 19)",
+        "debated          | LLM judges can replace people for RAG (Ep 22)",
+        "strong evidence  | Retrieval helps long-tail facts (Ep 1)",
+        "strong evidence  | Hybrid + rerank is a strong default (Ep 7)"
+      ],
+      "output_trimmed": false,
+      "output_full": "debated          | GraphRAG beats plain RAG (Ep 16)\ndebated          | Long context beats RAG (Ep 19)\ndebated          | LLM judges can replace people for RAG (Ep 22)\nstrong evidence  | Retrieval helps long-tail facts (Ep 1)\nstrong evidence  | Hybrid + rerank is a strong default (Ep 7)\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 16.22,
+    "log": "",
+    "error": null
+  }
+}
