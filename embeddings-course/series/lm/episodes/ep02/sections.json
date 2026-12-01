@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Surprisal and entropy", "subtitle": "Information, measured in bits"},
+  {"scene": "s05", "title": "Cross-entropy and perplexity", "subtitle": "How surprised a model is by real text"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "GPT-2's surprisal, token by token"}
+]}

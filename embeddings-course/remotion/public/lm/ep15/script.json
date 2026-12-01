@@ -1,0 +1,387 @@
+{
+  "episode": 15,
+  "title": "Fast Inference: KV Cache, Quantization and Speculative Decoding",
+  "module": 5,
+  "module_title": "Generation and efficiency",
+  "target": "8–9 min",
+  "goals": "explain prefill and decode and why decoding is limited by memory bandwidth, compute the size of a KV cache, describe paged attention, FlashAttention and batching, explain weight quantization with int8 and 4-bit methods, and explain why speculative decoding speeds up generation without changing its output distribution.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A GPU's dashboard while a model generates text token by token: the “compute” gauge flickers at a low level, while the “memory traffic” gauge is pinned at maximum. Each new token triggers a full sweep of all the weights from memory.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "compute",
+        "memory traffic"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Watch a GPU while a language model writes an answer, one token at a time. Its arithmetic units, built for trillions of operations per second, sit mostly idle. What's maxed out is memory: for every single new token, the model's weights are read from memory all over again."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Making inference fast is mostly about moving fewer bytes."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 15”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 15"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode we chose tokens. Today we produce them quickly and cheaply: the techniques behind every fast language-model service."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "A timeline split in two. “Prefill”: the whole prompt processed in one wide parallel block, labeled “compute-bound”. “Decode”: a long row of thin slices, one per token, each requiring a full read of the weights, labeled “memory-bound”. Evidence badge: established. Chip: “Pope et al., 2023”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Prefill",
+        "compute-bound",
+        "Decode",
+        "memory-bound",
+        "Pope et al., 2023"
+      ],
+      "evidence": "established",
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Generation has two phases, analyzed in detail by Reiner Pope and colleagues at Google. In prefill, the model reads the whole prompt in one parallel pass: lots of arithmetic, used efficiently. In decode, it produces one token at a time, and for each token it must read every weight from memory, but does only a little arithmetic with them. For a single user, decoding is limited by memory bandwidth, not by compute.",
+          "emphasis": [
+            "prefill",
+            "decode"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "The Cache motif: as each token is generated, a new column of key and value blocks is added for every layer; the attention for the next token reads all columns instead of recomputing them. A formula chip: “2 × layers × KV heads × head size × bytes × tokens”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "2 × layers × KV heads × head size × bytes × tokens"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "There's a second memory cost. To compute attention for a new token, the model needs the keys and values of every previous token, in every layer. Recomputing them each step would be wasteful, so they're stored: the KV cache. It grows with every token: two tensors, keys and values, times the number of layers, times the number of key-value heads, times their size, times the number of tokens. For long conversations, the cache can grow larger than the model itself. That's exactly why grouped-query attention, from Episode seven, shares keys and values across heads.",
+          "emphasis": [
+            "KV cache"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Many users' requests batched into one wide pass; the weights are read once and used for all. Then the cache memory as a grid of pages, assigned to requests without gaps; two requests with the same prefix point to the same pages. Chip: “Kwon et al., 2023 (vLLM); Dao et al., 2022 (FlashAttention)”.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Kwon et al., 2023 (vLLM); Dao et al., 2022 (FlashAttention)"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Serving systems attack these costs together. Batching runs many users' requests through the model at once, so each weight read from memory serves many tokens. To batch efficiently, the KV cache must be managed well. Woosuk Kwon and colleagues built vLLM around paged attention, which stores the cache in fixed-size pages, like an operating system's virtual memory: almost no memory is wasted, and requests that share a prompt prefix can share pages. The authors report two to four times higher throughput than earlier systems.",
+          "emphasis": [
+            "Batching",
+            "paged attention"
+          ]
+        },
+        {
+          "id": "s05_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s05_k03",
+          "type": "speech",
+          "text": "Inside the attention computation itself, FlashAttention, from Tri Dao and colleagues, computes exact attention in tiles that stay in the GPU's small, fast on-chip memory, instead of writing a full attention matrix out to slow memory and reading it back. Same result, far fewer bytes moved."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A weight matrix's numbers shrink from 16-bit strips to 8-bit and 4-bit strips; a model's memory footprint shrinks accordingly. A few large “outlier” values glow and stay in 16 bits. Chip: “Dettmers et al., 2022; Frantar et al., 2023; Lin et al., 2024”.",
+      "motifs": [
+        "Grid"
+      ],
+      "onscreen": [],
+      "labels": [
+        "outlier",
+        "Dettmers et al., 2022; Frantar et al., 2023; Lin et al., 2024"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "If decoding is limited by bytes, store fewer bytes per weight. Quantization stores weights in eight or four bits instead of sixteen. The challenge is accuracy. Tim Dettmers and colleagues found that large models develop a few \"outlier\" features with huge values, and handled them separately in sixteen bits while quantizing the rest to eight, with essentially no loss in quality. GPTQ, from Elias Frantar and colleagues, quantizes weights to three or four bits in one pass, using second-order information to compensate for rounding errors. AWQ, from Ji Lin and colleagues, protects the small fraction of weights that matter most, judged by the size of the activations they multiply. Four-bit models now run on laptops and phones.",
+          "emphasis": [
+            "Quantization"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A small draft model quickly writes five tokens; the large model checks all five in one parallel pass; the first three get ✓, the fourth ✗ and is replaced by the large model's own choice. A counter: “4 tokens for the cost of about 1 large-model step”. Evidence badge: established. Chip: “Leviathan et al., 2023; Chen et al., 2023”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "4 tokens for the cost of about 1 large-model step",
+        "Leviathan et al., 2023; Chen et al., 2023"
+      ],
+      "evidence": "established",
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "The last trick is the cleverest. Speculative decoding, introduced independently by Yaniv Leviathan's team at Google and Charlie Chen's team at DeepMind, uses a small, fast draft model to guess several tokens ahead. The large model then checks all the guesses in one parallel pass, which costs about the same as generating one token. An acceptance rule keeps each guessed token with a probability based on how much the two models agree, and when a guess is rejected, it samples a replacement from a corrected distribution.",
+          "emphasis": [
+            "Speculative decoding"
+          ]
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "The remarkable part, proved in both papers: the output follows exactly the large model's distribution. You get the same quality, with reported speed-ups of two to three times, whenever the draft model guesses well.",
+          "emphasis": [
+            "exactly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: Latency and throughput pull apart.” Two gauges: “time to first token” for one user and “total tokens per second” for the whole server; increasing the batch size raises throughput and slows each individual user.",
+      "motifs": [],
+      "onscreen": [
+        "Latency and throughput pull apart."
+      ],
+      "labels": [
+        "time to first token",
+        "total tokens per second"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to describe speed with a single number. Time to first token is what a user feels; total throughput across users is what pays the bills, and batching trades one against the other. Always say which one you measured."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Qwen3's configuration feeds a calculator; three cache sizes appear as bars next to a bar for the model's own weights.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "c = qwen.config",
+          "hd = getattr(c, \"head_dim\", c.hidden_size // c.num_attention_heads)",
+          "per_tok = 2 * c.num_hidden_layers * c.num_key_value_heads * hd * 2",
+          "for n in [1_000, 32_000]:",
+          "    print(f\"{n:>6} tokens: KV cache {per_tok * n / 2**20:.0f} MiB\")",
+          "mha = per_tok * c.num_attention_heads / c.num_key_value_heads",
+          "print(f\"without GQA: {mha * 32_000 / 2**20:.0f} MiB at 32k tokens\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's compute Qwen3's KV cache. Per token: keys and values, times the layers, times the key-value heads, times the head size, times two bytes per number in sixteen-bit precision. Then the cache for a thousand tokens and for thirty-two thousand, and what it would be without grouped-query attention. At thirty-two thousand tokens, is the cache bigger or smaller than the model's own weights, about one point two gigabytes?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Bigger: about three and a half gigabytes, for one conversation. Without grouped-query attention it would be twice that. For long contexts, memory for the cache, not for the model, becomes the limit."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A draft distribution and a target distribution as two small Dice; after many speculative steps, a histogram of accepted tokens grows and matches the target Dice, not the draft.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import numpy as np",
+          "rng = np.random.default_rng(0)",
+          "p = np.array([.6, .3, .1]); q = np.array([.4, .4, .2])   # big, draft",
+          "def speculative_step():",
+          "    x = rng.choice(3, p=q)                           # draft proposes",
+          "    if rng.random() < min(1, p[x] / q[x]): return x  # big model accepts",
+          "    resid = np.maximum(p - q, 0)",
+          "    return rng.choice(3, p=resid / resid.sum())  # resample leftover",
+          "draws = [speculative_step() for _ in range(100_000)]",
+          "print(np.bincount(draws) / len(draws))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now the guarantee behind speculative decoding, in miniature. A big model's next-token distribution is sixty, thirty and ten percent; a draft model's is forty, forty and twenty. The draft proposes a token; the big model accepts it with probability equal to the ratio of their probabilities, capped at one; otherwise we resample from the leftover difference. After a hundred thousand steps, which distribution do the tokens follow: the draft's, or the big model's?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "The big model's: about sixty, thirty and ten percent, even though every token started as a draft proposal. That's why speculative decoding is safe to use: it changes the speed, not the answer."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. Decoding is limited by memory traffic, and the KV cache grows with every token, sometimes beyond the size of the model itself. Batching, paged attention and FlashAttention move fewer bytes per token, and quantization to eight or four bits shrinks the weights with little loss. And speculative decoding lets a small model draft and a large model verify, speeding generation while provably preserving the large model's distribution."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Pope, R. et al. (2023). Efficiently Scaling Transformer Inference. *MLSys 2023*. [arXiv:2211.05102](https://arxiv.org/abs/2211.05102)",
+    "Kwon, W. et al. (2023). Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM). *SOSP 2023*. [arXiv:2309.06180](https://arxiv.org/abs/2309.06180)",
+    "Dao, T. et al. (2022). FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness. *NeurIPS 2022*. [arXiv:2205.14135](https://arxiv.org/abs/2205.14135)",
+    "Dettmers, T. et al. (2022). LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale. *NeurIPS 2022*. [arXiv:2208.07339](https://arxiv.org/abs/2208.07339)",
+    "Frantar, E. et al. (2023). GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers. *ICLR 2023*. [arXiv:2210.17323](https://arxiv.org/abs/2210.17323)",
+    "Lin, J. et al. (2024). AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration. *MLSys 2024*. [arXiv:2306.00978](https://arxiv.org/abs/2306.00978)",
+    "Leviathan, Y., Kalman, M. & Matias, Y. (2023). Fast Inference from Transformers via Speculative Decoding. *ICML 2023*. [arXiv:2211.17192](https://arxiv.org/abs/2211.17192)",
+    "Chen, C. et al. (2023). Accelerating Large Language Model Decoding with Speculative Sampling. Preprint. [arXiv:2302.01318](https://arxiv.org/abs/2302.01318)",
+    "Zhou, Z. et al. (2024). A Survey on Efficient Inference for Large Language Models. Preprint. [arXiv:2404.14294](https://arxiv.org/abs/2404.14294)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2211.05102",
+    "https://arxiv.org/abs/2309.06180",
+    "https://arxiv.org/abs/2205.14135",
+    "https://arxiv.org/abs/2208.07339",
+    "https://arxiv.org/abs/2210.17323",
+    "https://arxiv.org/abs/2306.00978",
+    "https://arxiv.org/abs/2211.17192",
+    "https://arxiv.org/abs/2302.01318",
+    "https://arxiv.org/abs/2404.14294"
+  ],
+  "related": [
+    "RAG 25 · Production Engineering: Latency, Cost, Caching and Freshness"
+  ],
+  "practice": "measure Qwen3's tokens per second on your machine with and without the KV cache (`use_cache=False`), for outputs of 50, 200 and 500 tokens; then load a 4-bit version of the same model and compare speed, memory and the perplexity of one page of text.",
+  "short": "\"Why your GPU sits idle while the AI is typing.\"",
+  "check_yourself": [
+    {
+      "q": "Why is decoding usually limited by memory bandwidth?",
+      "a": "Each new token requires reading all the weights (and the KV cache) from memory, while doing relatively little arithmetic with them."
+    },
+    {
+      "q": "What does the KV cache store, and why does it grow?",
+      "a": "The keys and values of all previous tokens in every layer; it grows by one entry per layer for every generated token."
+    },
+    {
+      "q": "Why doesn't speculative decoding change the output quality?",
+      "a": "Its acceptance and resampling rule makes the accepted tokens follow exactly the large model's distribution."
+    }
+  ],
+  "word_count": 926,
+  "word_count_handson": 206
+}

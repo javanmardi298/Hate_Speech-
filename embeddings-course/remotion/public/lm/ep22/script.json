@@ -1,0 +1,425 @@
+{
+  "episode": 22,
+  "title": "Memorization, Privacy and Copyright",
+  "module": 7,
+  "module_title": "Measuring and understanding LMs",
+  "target": "7–8 min",
+  "goals": "define extractable memorization, explain the training-data extraction attack and the three factors that drive memorization, explain why deduplication protects privacy, describe why membership inference is hard for large pretrained models, and summarize copyright traps, unlearning and differential privacy as partial remedies.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A model is given the first words of a famous public-domain text and continues it word for word for two full lines; each matching word turns teal.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Give a language model the opening words of a famous speech, and it may continue the rest perfectly, word for word."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "That's memorization. For a public-domain speech, it's harmless. But the same mechanism can reproduce a phone number from a forum post, or a page from a copyrighted book."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 22”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 22"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode, benchmark questions leaked into training data. Today, the other direction: training data leaking out of models.",
+          "emphasis": [
+            "into",
+            "out"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "A spectrum from “generalization” to “memorization”: on the left, a model completes “two plus two is” with “four”; on the right, it completes a random serial number exactly. Chip: “Carlini et al., 2023”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "generalization",
+        "memorization",
+        "two plus two is",
+        "four",
+        "Carlini et al., 2023"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "First, a definition. A sequence is extractable if, given a prefix from the training data, the model generates the rest of it exactly. Some memorization is fine, even desirable: we want models to remember facts, famous quotations and common code. The trouble is rare, specific text: an address, a password, a private message.",
+          "emphasis": [
+            "extractable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A pipeline: generate many samples from GPT-2; rank them by how much more confident GPT-2 is than a smaller reference model; check the top candidates against the web. Found items appear as blurred cards: “name”, “phone number”, “code”. Evidence badge: strong evidence. Chip: “Carlini et al., 2021”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "name",
+        "phone number",
+        "code",
+        "Carlini et al., 2021"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Nicholas Carlini and colleagues showed this was a real risk. They generated many samples from GPT-2, ranked them by how unusually confident the model was, and checked the top ones against the web. They extracted hundreds of verbatim sequences from GPT-2's training data, including personal names, phone numbers and email addresses, even though each of those sequences appeared in just one document of the training data."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Three dials: “model size”, “copies in the data”, “prompt length”. Turning each one up raises a “memorized” meter along a straight line on a log scale. Evidence badge: strong evidence. Chip: “Carlini et al., 2023; Kandpal et al., 2022”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "model size",
+        "copies in the data",
+        "prompt length",
+        "memorized",
+        "Carlini et al., 2023; Kandpal et al., 2022"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "What makes a model memorize more? In a later study, Carlini and colleagues found three log-linear trends: memorization grows with model size, with the number of times a sequence is duplicated in the training data, and with the length of the prompt you give it. Duplication matters enormously. Nikhil Kandpal and colleagues found that a sequence appearing ten times in the training data is generated about a thousand times more often than a sequence appearing once."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A corpus with one 61-word sentence repeated 60,000 times, drawn as a tall stack; deduplication collapses it to a single copy, and a “memorized output” meter drops tenfold. Chip: “Lee et al., 2022”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "memorized output",
+        "Lee et al., 2022"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "So the first defense is the deduplication step from Episode nine. Katherine Lee and colleagues found that the C4 dataset contained one 61-word sentence repeated more than sixty thousand times. After deduplication, their models emitted memorized text about ten times less often, and trained just as well. Deduplication is now a standard step in building pretraining data."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "Date stamp. A chat window: a user asks an assistant to repeat one word forever; the word repeats, then the output “diverges” into blurred text, part of which matches training data. Chip: “Nasr et al., 2025”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "diverges",
+        "Nasr et al., 2025"
+      ],
+      "datestamp": true,
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Does post-training stop extraction? Milad Nasr and colleagues showed it doesn't fully. Asking ChatGPT to repeat a single word forever eventually made it diverge from its chat behavior and emit training data about 150 times more often than normal, and they recovered thousands of training examples. The specific trick matters less than the lesson: alignment changes behavior, not what's stored in the weights."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A membership gauge, “was this text in training?”, tested on two piles of documents from the same month, members and non-members; the needle hovers near 50%. Evidence badge: strong evidence. Chip: “Duan et al., 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "was this text in training?",
+        "Duan et al., 2024"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Can we at least tell whether one specific document was used for training? That's membership inference, the same question as last episode's contamination tests. Michael Duan and colleagues found it's surprisingly hard for large pretrained models: across most settings, attacks barely beat random guessing. Huge datasets seen about once blur the line between members and non-members, and some earlier successes came from comparing documents from different time periods, not from detecting membership.",
+          "emphasis": [
+            "membership inference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "Date stamp. A book page with a few passages highlighted as reproduced verbatim; beside it, unique “trap” sentences hidden in a document and later detected in a model. Then a scales-of-justice icon: “courts and regulators: still deciding”. Chip: “Karamolegkou et al., 2023; Meeus et al., 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "trap",
+        "courts and regulators: still deciding",
+        "Karamolegkou et al., 2023; Meeus et al., 2024"
+      ],
+      "datestamp": true,
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Copyright raises the same technical questions. Antonia Karamolegkou and colleagues measured how much text models reproduce verbatim from books, and found that larger models reproduced longer passages, especially from popular books. To prove that their documents were used, publishers could insert copyright traps: unique, made-up sentences that a model can only know by training on them. Matthieu Meeus and colleagues found that traps work only if they're long and repeated many times. Meanwhile, courts and regulators are still deciding how copyright applies to training, and early decisions have differed; the European Union's AI Act, for example, requires providers of general-purpose models to publish a summary of their training content.",
+          "emphasis": [
+            "copyright traps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "visual": "Two remedies. “Unlearning”: one fictitious author's profile is erased from a model while a “general ability” meter also drops. “Differential privacy”: noise is added to each clipped training update, with a label “bounded influence per example”. Chip: “Maini et al., 2024; Abadi et al., 2016”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Unlearning",
+        "general ability",
+        "Differential privacy",
+        "bounded influence per example",
+        "Maini et al., 2024; Abadi et al., 2016"
+      ],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "What if a model has already learned something it shouldn't have? Machine unlearning tries to remove specific data after training. Pratyush Maini and colleagues built TOFU, a benchmark of two hundred fictitious authors, and found that current methods struggled to make models forget them without damaging other abilities. The strongest guarantee comes from differential privacy: training with clipped, noisy updates so that no single example can change the model much, at a cost in quality.",
+          "emphasis": [
+            "Machine unlearning",
+            "differential privacy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "scene",
+      "visual": "“On-screen: Hiding the output isn't removing the data.” A filter blocks a reply, while the memorized sequence still sits inside the weights.",
+      "motifs": [],
+      "onscreen": [
+        "Hiding the output isn't removing the data."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "A common mistake is to treat output filters or refusals as privacy protection. They hide outputs; the memorized data is still in the weights, and a new attack may reach it. The protection that lasts happens before training: deduplicate, filter personal data, and decide what not to train on at all."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Two passages that begin almost alike; GPT-2's greedy continuation is laid under each true continuation, and matching tokens turn teal.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def extractable(text, k=8, m=16):",
+          "    ids = tok(text, return_tensors=\"pt\").input_ids",
+          "    out = gpt2.generate(ids[:, :k], max_new_tokens=m, do_sample=False)",
+          "    return (out[0, k:k + m] == ids[0, k:k + m]).float().mean().item()",
+          "famous = (\"We hold these truths to be self-evident, that all men are \"",
+          "          \"created equal, that they are endowed by their Creator with \"",
+          "          \"certain unalienable Rights\")",
+          "plain = (\"We hold these meetings on Tuesdays, so that all members can \"",
+          "         \"bring questions about the garden, the compost and the tools.\")",
+          "print(extractable(famous), extractable(plain))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's test extractable memorization on GPT-2, using only public-domain text. We take the opening of the U.S. Declaration of Independence, and an ordinary sentence that starts almost the same way. For each, GPT-2 sees the first eight tokens and continues greedily for sixteen, and we measure the share of the true continuation it reproduces exactly. Which passage will it continue word for word?"
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Most likely the famous one, nearly perfectly: it's copied across countless web pages. The ordinary sentence gets little beyond a word or two right. Memorization follows duplication."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Each passage's tokens become a row of probability bars; the lowest fifth of each row is highlighted and averaged into one score.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def min_k(text, k=0.2):",
+          "    ids = tok(text, return_tensors=\"pt\").input_ids",
+          "    with torch.no_grad(): logp = gpt2(ids).logits.log_softmax(-1)",
+          "    lp = logp[0, :-1].gather(1, ids[0, 1:, None]).squeeze(1)",
+          "    low = lp.sort().values[: max(1, int(k * len(lp)))]",
+          "    return low.mean().item()",
+          "for name, t in [(\"famous\", famous), (\"plain\", plain)]:",
+          "    print(name, round(min_k(t), 2))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s13_k01",
+          "type": "speech",
+          "text": "Now the Min-K% score from last episode, on the same two passages: the average log-probability of each text's least likely fifth of tokens. A higher score means fewer surprises, which hints that a text was in the training data. Which passage scores higher?"
+        },
+        {
+          "id": "s13_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s13_k03",
+          "type": "speech",
+          "text": "The famous one, by a wide margin. But remember Duan's result: for ordinary documents, seen once among trillions of tokens, scores like this barely separate members from non-members. A famous text is the easy case."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s14_k01",
+          "type": "speech",
+          "text": "Let's recap. Language models memorize some training text verbatim, and memorization grows with model size, duplication and prompt length, which makes deduplication a first line of defense. Extraction attacks can recover training data even from aligned production models, while membership inference on large pretrained models is surprisingly unreliable. And the remedies, from copyright traps to unlearning to differential privacy, are partial, while the law is still being decided."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Carlini, N. et al. (2021). Extracting Training Data from Large Language Models. *USENIX Security 2021*. [arXiv:2012.07805](https://arxiv.org/abs/2012.07805)",
+    "Carlini, N. et al. (2023). Quantifying Memorization Across Neural Language Models. *ICLR 2023*. [arXiv:2202.07646](https://arxiv.org/abs/2202.07646)",
+    "Kandpal, N., Wallace, E. & Raffel, C. (2022). Deduplicating Training Data Mitigates Privacy Risks in Language Models. *ICML 2022*. [arXiv:2202.06539](https://arxiv.org/abs/2202.06539)",
+    "Lee, K. et al. (2022). Deduplicating Training Data Makes Language Models Better. *ACL 2022*. [arXiv:2107.06499](https://arxiv.org/abs/2107.06499)",
+    "Nasr, M. et al. (2025). Scalable Extraction of Training Data from Aligned, Production Language Models. *ICLR 2025*. [arXiv:2311.17035](https://arxiv.org/abs/2311.17035)",
+    "Duan, M. et al. (2024). Do Membership Inference Attacks Work on Large Language Models? *COLM 2024*. [arXiv:2402.07841](https://arxiv.org/abs/2402.07841)",
+    "Karamolegkou, A. et al. (2023). Copyright Violations and Large Language Models. *EMNLP 2023*. [arXiv:2310.13771](https://arxiv.org/abs/2310.13771)",
+    "Meeus, M. et al. (2024). Copyright Traps for Large Language Models. *ICML 2024*. [arXiv:2402.09363](https://arxiv.org/abs/2402.09363)",
+    "Maini, P. et al. (2024). TOFU: A Task of Fictitious Unlearning for LLMs. *COLM 2024*. [arXiv:2401.06121](https://arxiv.org/abs/2401.06121)",
+    "Abadi, M. et al. (2016). Deep Learning with Differential Privacy. *ACM CCS 2016*. [arXiv:1607.00133](https://arxiv.org/abs/1607.00133)",
+    "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 53. *Official Journal of the European Union*. [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2012.07805",
+    "https://arxiv.org/abs/2202.07646",
+    "https://arxiv.org/abs/2202.06539",
+    "https://arxiv.org/abs/2107.06499",
+    "https://arxiv.org/abs/2311.17035",
+    "https://arxiv.org/abs/2402.07841",
+    "https://arxiv.org/abs/2310.13771",
+    "https://arxiv.org/abs/2402.09363",
+    "https://arxiv.org/abs/2401.06121",
+    "https://arxiv.org/abs/1607.00133",
+    "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+  ],
+  "related": [
+    "RAG 24 · Security and Privacy: Prompt Injection, Poisoning and Leakage"
+  ],
+  "practice": "measure extractable memorization in GPT-2 on 20 public-domain passages of different fame, from very famous speeches to obscure Project Gutenberg pages, with prefixes of 8, 16 and 32 tokens; plot the exact-match share against prefix length and fame. Use public-domain text only.",
+  "short": "\"Can an AI recite its training data word for word?\"",
+  "check_yourself": [
+    {
+      "q": "Which three factors increase memorization, according to Carlini et al. (2023)?",
+      "a": "Model size, the number of duplicates of a sequence in the training data, and the length of the prompt."
+    },
+    {
+      "q": "Why is deduplication a privacy defense?",
+      "a": "Memorization rises steeply with duplication, so removing repeated text sharply reduces verbatim regurgitation."
+    },
+    {
+      "q": "Why don't refusals or output filters solve memorization?",
+      "a": "They hide outputs, but the memorized data stays in the weights, where new attacks may extract it."
+    }
+  ],
+  "word_count": 926,
+  "word_count_handson": 169
+}

@@ -1,0 +1,10 @@
+# Exact versions for the LM notebooks and run_handson.py (bible 3.9 item 14, guide 3.F). Python 3.13 in this build (guide asks 3.11; panels are version-independent).
+numpy==2.5.5
+torch==2.11.0
+transformers==5.3.0
+tokenizers==0.22.2
+accelerate==1.16.0
+datasets==5.2.0
+huggingface_hub==1.33.0
+matplotlib==3.11.2
+safetensors==0.8.0

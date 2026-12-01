@@ -26,13 +26,14 @@ export const Dice: React.FC<{
   title?: string;
   /** bars dimmed below this index ("out" after the cutoff) */
   dimFrom?: number;
-}> = ({ tokens, cutoff, cutoffLabel, temperature = 1, chosen, left = 560, top = 260, width = 800, barH = 58, at = 0, stagger = 5, showP = true, title, dimFrom }) => {
+  labelW?: number;
+}> = ({ labelW: labelW0, tokens, cutoff, cutoffLabel, temperature = 1, chosen, left = 560, top = 260, width = 800, barH = 58, at = 0, stagger = 5, showP = true, title, dimFrom }) => {
   const f = useCurrentFrame();
   const raw = tokens.map((t) => Math.pow(Math.max(t.p, 1e-9), 1 / temperature));
   const z = raw.reduce((a, b) => a + b, 0) / Math.max(1e-9, tokens.reduce((a, t) => a + t.p, 0));
   const ps = raw.map((r) => r / z);
   const maxP = Math.max(...ps, 1e-6);
-  const labelW = 230;
+  const labelW = labelW0 ?? 230;
   const barW = width - labelW - 130;
   const gap = Math.round(barH * 0.38);
   return (

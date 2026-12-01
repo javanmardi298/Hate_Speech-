@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s04", "title": "Shannon's guessing game", "subtitle": "More context, better predictions"},
+  {"scene": "s06", "title": "The definition", "subtitle": "The chain rule turns sentences into next words"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "A bigram model and GPT-2"}
+]}

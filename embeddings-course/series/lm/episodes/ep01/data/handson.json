@@ -1,0 +1,80 @@
+{
+  "episode": 1,
+  "date": "2026-12-01T04:46:00",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "94b22e4e8bc7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "from collections import Counter, defaultdict",
+        "words = shakespeare.lower().split()",
+        "counts = defaultdict(Counter)",
+        "for a, b in zip(words, words[1:]):",
+        "    counts[a][b] += 1",
+        "def p_next(w, k=5):",
+        "    total = sum(counts[w].values())",
+        "    top = counts[w].most_common(k)",
+        "    return [(b, round(c / total, 3)) for b, c in top]",
+        "print(p_next(\"good\"))"
+      ],
+      "status": "ok",
+      "seconds": 0.83,
+      "output": [
+        "[('my', 0.042), ('morrow,', 0.027), ('lord,', 0.023), ('to', 0.018),",
+        "  ('master', 0.017)]"
+      ],
+      "output_trimmed": false,
+      "output_full": "[('my', 0.042), ('morrow,', 0.027), ('lord,', 0.023), ('to', 0.018), ('master', 0.017)]\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "import torch",
+        "ids = tok(\"The capital of France is\", return_tensors=\"pt\").input_ids",
+        "with torch.no_grad():",
+        "    logits = gpt2(ids).logits[0, -1]",
+        "probs = torch.softmax(logits, dim=-1)",
+        "top = torch.topk(probs, 5)",
+        "print([(tok.decode(int(i)), round(float(p), 3)) for p, i in zip(*top)])"
+      ],
+      "status": "ok",
+      "seconds": 2.76,
+      "output": [
+        "[(' the', 0.085), (' now', 0.048), (' a', 0.046), (' France', 0.032),",
+        "  (' Paris', 0.032)]"
+      ],
+      "output_trimmed": false,
+      "output_full": "[(' the', 0.085), (' now', 0.048), (' a', 0.046), (' France', 0.032), (' Paris', 0.032)]\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 39.14,
+    "log": "",
+    "error": null
+  }
+}

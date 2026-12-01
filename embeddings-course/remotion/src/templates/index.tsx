@@ -467,7 +467,7 @@ export const notebookWith = (Side: React.FC, opts: { width?: number } = {}): Rea
     <AbsoluteFill>
       <_Notebook lines={scene.code?.lines ?? []} output={out?.status === "ok" ? out.output ?? [] : []} typeFrom={c.firstSpeech} typeTo={typeTo}
         highlightTo={predict?.from} predict={Boolean(predict)} predictFrom={predict?.from} predictTo={predict?.to}
-        width={opts.width ?? 1150} left={40} top={100} title={`Episode ${ep.script.episode} · panel ${scene.panel}`} />
+        width={opts.width ?? 1150} left={40} top={100} title={`${ep.series === "emb" ? "Episode" : ep.series.toUpperCase()} ${ep.script.episode} · panel ${scene.panel}`} />
       <Side />
     </AbsoluteFill>
   );

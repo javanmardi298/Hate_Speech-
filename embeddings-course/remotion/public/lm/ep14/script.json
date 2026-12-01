@@ -1,0 +1,450 @@
+{
+  "episode": 14,
+  "title": "Decoding: Greedy, Beam, Sampling and Min-p",
+  "module": 5,
+  "module_title": "Generation and efficiency",
+  "target": "7–8 min",
+  "goals": "explain why maximizing probability produces dull, repetitive text, compare greedy decoding, beam search, temperature, top-k, top-p, typical and min-p sampling, choose a decoding method for a task, and explain constrained decoding for structured outputs.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "A story prompt, “I don't know what to do.”, continues with greedy decoding: “I don't know what to do. I don't know what to do. I don't know what to do…”. The repeated phrase stacks up in an endless loop, each copy slightly brighter.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "I don't know what to do.",
+        "I don't know what to do. I don't know what to do. I don't know what to do…"
+      ],
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Ask a language model to continue a sentence by always choosing its single most likely next token, and very often it falls into a loop: the same phrase, again and again, forever."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "The model isn't broken. Its probabilities are fine. The problem is how we turn those probabilities into text."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 14”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 14"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Module five is about generation and efficiency. Today: decoding, the step between the Dice and the words on your screen."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The Dice for one step; greedy picks the tallest bar. Then a beam-search tree: at each step, the top three partial sentences survive and branch. A label: “keeps the B most probable sequences”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "keeps the B most probable sequences"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "The simplest strategy is greedy decoding: at each step, take the most likely token. Beam search is a smarter maximizer: it keeps the best few partial sequences at every step and returns the most probable complete one. For tasks with one right answer and short outputs, like translation, beam search works well, and it was the standard for years.",
+          "emphasis": [
+            "greedy",
+            "Beam search"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "An exact-search drill digs past the beam to the true most probable translation: an empty box. A counter: “> 50% of sentences”. Chip: “Stahlberg & Byrne, 2019; Meister et al., 2020”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "> 50% of sentences",
+        "Stahlberg & Byrne, 2019; Meister et al., 2020"
+      ],
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Oddly, beam search works partly because it misses the most probable output. Felix Stahlberg and Bill Byrne ran an exact search on a translation model: for over half the sentences, the single most probable translation was empty. Beam search's shortcuts, Clara Meister and colleagues argue, favor text that spreads information evenly, as people do.",
+          "emphasis": [
+            "because"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "Two probability traces over a passage: human-written text zigzags between high and low probability tokens; beam-search text stays flat and high. Beside it, a repeated phrase whose probability climbs with each repetition. Evidence badge: strong evidence. Chip: “Holtzman et al., 2020”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Holtzman et al., 2020"
+      ],
+      "evidence": "strong",
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "But for open-ended text, maximization backfires. Ari Holtzman and colleagues compared human text with what maximizing decoders produce. Human text isn't the most probable text: people regularly choose surprising words. Text chosen for maximum probability is bland, generic and repetitive. And repetition feeds itself: each time a phrase repeats, the model assigns it an even higher probability of repeating again. They called this neural text degeneration.",
+          "emphasis": [
+            "degeneration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "A temperature knob turns. At low temperature, the Dice's tallest bar grows and the rest shrink; at high temperature, the bars flatten toward equal heights. A tail of tiny bars, labeled “junk tokens”, glows when the temperature is high.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "junk tokens"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "So we sample instead: draw the next token at random, in proportion to its probability. A temperature setting reshapes the Dice before drawing: dividing the scores by a temperature below one sharpens the distribution toward the favorites; above one flattens it.",
+          "emphasis": [
+            "sample"
+          ]
+        },
+        {
+          "id": "s06_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s06_k03",
+          "type": "speech",
+          "text": "Pure sampling has its own problem. The vocabulary has tens of thousands of tokens, and each of the many unlikely ones has a tiny probability, but together the long tail holds real mass. Sample often enough, and you'll draw junk that derails the text."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "Three truncation rules on two different Dice, one confident (one tall bar) and one uncertain (many medium bars). “Top-k = 5”: a fixed cutoff after five bars. “Top-p = 0.9”: a cutoff after the bars whose sum reaches 90%. On the confident Dice, top-k keeps junk; on the uncertain one, top-k cuts good options. Chip: “Fan et al., 2018; Holtzman et al., 2020”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Top-k = 5",
+        "Top-p = 0.9",
+        "Fan et al., 2018; Holtzman et al., 2020"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "The fix is to truncate the tail before sampling. Top-k sampling, used by Angela Fan and colleagues, keeps only the k most likely tokens. But a fixed k is wrong half the time: when the model is confident, five options include junk; when it's uncertain, five options cut good ones. Holtzman's nucleus or top-p sampling adapts: keep the smallest set of tokens whose probabilities add up to, say, ninety percent. A confident model keeps a few tokens; an uncertain one keeps many.",
+          "emphasis": [
+            "truncate",
+            "Top-k",
+            "nucleus",
+            "top-p"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "A min-p threshold line drawn at 10% of the top bar's height: on the confident Dice, it sits high and keeps one or two tokens; on the uncertain Dice, it sits low and keeps many. A temperature slider moves up; min-p's text stays coherent while top-p's starts to wander. Chip: “Meister et al., 2023; Nguyen et al., 2025”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Meister et al., 2023; Nguyen et al., 2025"
+      ],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Two newer ideas refine this. Typical sampling, from Clara Meister and colleagues, uses information theory: keep tokens whose surprisal is close to the distribution's entropy, the \"typical\" amount of information, rather than simply the most probable ones.",
+          "emphasis": [
+            "Typical sampling"
+          ]
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s08_k03",
+          "type": "speech",
+          "text": "And min-p sampling, from Minh Nguyen and colleagues, sets the threshold relative to the top token: keep any token whose probability is at least, say, a tenth of the favorite's. When the model is sure, that excludes almost everything else; when it's unsure, many options survive. The authors reported that min-p kept text coherent at high temperatures, where top-p degrades, and it's available in common open-source libraries.",
+          "emphasis": [
+            "min-p"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "The same human ratings re-plotted with error bars: the min-p and top-p bars overlap. Evidence badge: debated. Chip: “Schaeffer et al., 2026”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Schaeffer et al., 2026"
+      ],
+      "evidence": "debated",
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "But a re-analysis by Rylan Schaeffer and colleagues concluded that the original evidence doesn't show min-p improving quality or diversity over established samplers. Treat it as a sensible option, not a proven upgrade."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "visual": "A decision card with three rows: “one right answer (math, code, extraction) → greedy or low temperature”, “creative writing → sampling with top-p or min-p”, “structured output → constrained decoding”. A JSON template filters the Dice so only tokens that keep the output valid remain.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "one right answer (math, code, extraction) → greedy or low temperature",
+        "creative writing → sampling with top-p or min-p",
+        "structured output → constrained decoding"
+      ],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Which should you use? For tasks with one right answer, such as extraction, code or math, use greedy decoding or a low temperature. For creative or conversational text, sample with truncation. And when the output must follow a format, like JSON for a program to read, use constrained decoding: at each step, mask out every token that would break the grammar or schema, so the output is valid by construction. Many libraries also offer repetition penalties, which lower the scores of tokens already used; apply them gently, since names and key terms should repeat.",
+          "emphasis": [
+            "constrained decoding"
+          ]
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "One practical note: even at temperature zero, outputs can occasionally differ between runs on some serving systems, because of how floating-point arithmetic is batched on GPUs."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "scene",
+      "visual": "“On-screen: The most likely text isn't the best text.” A beam-search tree produces a perfectly probable, perfectly boring sentence.",
+      "motifs": [],
+      "onscreen": [
+        "The most likely text isn't the best text."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "A common mistake is to assume that the most probable output is the best one, and to use beam search or greedy decoding for open-ended writing. For creative text, maximizing probability gives degeneration; good text needs a carefully truncated amount of randomness."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. The Dice after “Once upon a time, the dragon” appears with three cutoff lines, labeled top-k, top-p and min-p; a counter shows how many tokens each keeps.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Once upon a time, the dragon"
+      ],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "ids = tok(\"Once upon a time, the dragon\", return_tensors=\"pt\").input_ids",
+          "with torch.no_grad(): logits = gpt2(ids).logits[0, -1]",
+          "p = torch.softmax(logits / 1.0, -1)",
+          "srt, idx = p.sort(descending=True)",
+          "keep_topk = 40",
+          "keep_topp = int((srt.cumsum(0) < 0.9).sum()) + 1",
+          "keep_minp = int((srt >= 0.1 * srt[0]).sum())",
+          "print(\"kept:\", keep_topk, keep_topp, keep_minp)",
+          "print([tok.decode(int(i)) for i in idx[:5]])"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's compare the three truncation rules on a real distribution. GPT-2 reads \"Once upon a time, the dragon\", and we sort its next-token probabilities. Top-k keeps forty tokens, always. Top-p keeps tokens until their probabilities sum to ninety percent. Min-p keeps tokens with at least a tenth of the top token's probability. Which rule keeps the most tokens here?"
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Top-p, probably by far: after \"the dragon\", many verbs are plausible, so reaching ninety percent of the probability takes hundreds of tokens. Min-p keeps only the handful within a factor of ten of the favorite. The same distribution, three very different candidate sets."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. Two continuations of “I don't know what to do. I” appear side by side: the greedy one loops; the min-p one moves on.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "I don't know what to do. I"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "torch.manual_seed(0)",
+          "ids = tok(\"I don't know what to do. I\", return_tensors=\"pt\").input_ids",
+          "greedy = gpt2.generate(ids, max_new_tokens=30, do_sample=False)",
+          "sample = gpt2.generate(ids, max_new_tokens=30, do_sample=True,",
+          "                       temperature=1.0, min_p=0.1)",
+          "for name, out in [(\"greedy\", greedy), (\"min-p\", sample)]:",
+          "    print(name, \"|\", tok.decode(out[0, ids.shape[1]:]))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s13_k01",
+          "type": "speech",
+          "text": "Now generation. We continue the opening sentence twice with GPT-2: once greedily, once by sampling with min-p at temperature one, with a fixed random seed so the result is reproducible. Will the greedy continuation fall into a loop?"
+        },
+        {
+          "id": "s13_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s13_k03",
+          "type": "speech",
+          "text": "Very likely: a small model decoding greedily from a repetitive start tends to repeat itself. The min-p sample takes the story somewhere new, sometimes oddly, but rarely into junk. Decoding is a design choice, not a detail."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s14_k01",
+          "type": "speech",
+          "text": "Let's recap. Maximizing probability, with greedy decoding or beam search, suits short tasks with one answer, but makes open-ended text bland and repetitive. Sampling with temperature adds variety, and truncation rules, top-k, top-p, typical and min-p, cut off the junk tail; top-p and min-p adapt to the model's confidence, though whether min-p beats top-p is debated. And constrained decoding guarantees structured outputs by masking invalid tokens."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Holtzman, A. et al. (2020). The Curious Case of Neural Text Degeneration. *ICLR 2020*. [arXiv:1904.09751](https://arxiv.org/abs/1904.09751)",
+    "Fan, A., Lewis, M. & Dauphin, Y. (2018). Hierarchical Neural Story Generation (top-k sampling). *ACL 2018*. [arXiv:1805.04833](https://arxiv.org/abs/1805.04833)",
+    "Meister, C. et al. (2023). Locally Typical Sampling. *TACL* 11. [arXiv:2202.00666](https://arxiv.org/abs/2202.00666)",
+    "Nguyen, M. N. et al. (2025). Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs. *ICLR 2025*. [arXiv:2407.01082](https://arxiv.org/abs/2407.01082)",
+    "Schaeffer, R., Kazdan, J. & Denisov-Blanch, Y. (2026). Min-p, Max Exaggeration: A Critical Analysis of Min-p Sampling in Language Models. *NeurIPS 2026*. [arXiv:2506.13681](https://arxiv.org/abs/2506.13681)",
+    "Stahlberg, F. & Byrne, B. (2019). On NMT Search Errors and Model Errors: Cat Got Your Tongue? *EMNLP-IJCNLP 2019*. [arXiv:1908.10090](https://arxiv.org/abs/1908.10090)",
+    "Meister, C., Cotterell, R. & Vieira, T. (2020). If Beam Search is the Answer, What was the Question? *EMNLP 2020*. [arXiv:2010.02650](https://arxiv.org/abs/2010.02650)",
+    "Willard, B. T. & Louf, R. (2023). Efficient Guided Generation for Large Language Models (constrained decoding). Preprint. [arXiv:2307.09702](https://arxiv.org/abs/2307.09702)",
+    "Jurafsky & Martin, SLP3 (Aug 2026), Ch. 7 (sampling and decoding). [Book site](https://web.stanford.edu/~jurafsky/slp3/)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/1904.09751",
+    "https://arxiv.org/abs/1805.04833",
+    "https://arxiv.org/abs/2202.00666",
+    "https://arxiv.org/abs/2407.01082",
+    "https://arxiv.org/abs/2506.13681",
+    "https://arxiv.org/abs/1908.10090",
+    "https://arxiv.org/abs/2010.02650",
+    "https://arxiv.org/abs/2307.09702",
+    "https://web.stanford.edu/~jurafsky/slp3/"
+  ],
+  "related": [],
+  "practice": "generate 20 continuations of one story prompt with Qwen3 at temperatures 0.7, 1.0 and 1.5, using top-p 0.9 and min-p 0.1; count distinct words and judge coherence for each setting, and describe where each method breaks.",
+  "short": "\"Why AI repeats itself when it plays it safe.\"",
+  "check_yourself": [
+    {
+      "q": "Why does maximizing probability degrade open-ended text?",
+      "a": "Human text isn't the most probable text; maximization yields bland, repetitive output, and repetition reinforces itself."
+    },
+    {
+      "q": "How does top-p differ from top-k?",
+      "a": "Top-k keeps a fixed number of tokens; top-p keeps the smallest set whose probabilities sum to p, adapting to the model's confidence."
+    },
+    {
+      "q": "What does min-p keep?",
+      "a": "Tokens whose probability is at least a fixed fraction of the most likely token's probability."
+    }
+  ],
+  "word_count": 958,
+  "word_count_handson": 177
+}

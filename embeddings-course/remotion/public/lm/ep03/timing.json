@@ -1,0 +1,361 @@
+{
+  "episode": 3,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1003,
+  "total_sec": 529.723,
+  "speech_sec": 461.865,
+  "words": 903,
+  "wpm": 117.3,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 37.437,
+      "lead_in": 1.249
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 37.437,
+      "end": 59.062,
+      "lead_in": 1.223
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 61.562,
+      "end": 115.585,
+      "lead_in": 1.227
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 115.585,
+      "end": 145.991,
+      "lead_in": 1.167
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 148.491,
+      "end": 180.789,
+      "lead_in": 1.238
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 180.789,
+      "end": 238.236,
+      "lead_in": 1.226
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 238.236,
+      "end": 282.913,
+      "lead_in": 1.148
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 282.913,
+      "end": 335.431,
+      "lead_in": 1.169
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 335.431,
+      "end": 360.896,
+      "lead_in": 1.359
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 363.396,
+      "end": 414.396,
+      "lead_in": 1.016
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 414.396,
+      "end": 465.686,
+      "lead_in": 1.269
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 465.686,
+      "end": 499.723,
+      "lead_in": 1.115
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 509.723,
+      "end": 529.723,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.749,
+      "end": 27.079,
+      "text": "Our Shakespeare bigram model from Episode one reads a modern sentence, and meets a pair of words it has never seen. Probability zero. Multiply by zero anywhere in a sentence, and the whole sentence gets probability zero, and perplexity goes to infinity."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 27.079,
+      "end": 27.462
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 27.462,
+      "end": 36.07,
+      "text": "One unseen pair breaks the entire model. Fixing that problem kept researchers busy for decades."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 36.07,
+      "end": 37.137
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 38.66,
+      "end": 58.762,
+      "text": "Last time we learned to measure models. Today, the models that ruled language technology from the nineteen-eighties until the early twenty-tens: n-grams, built purely from counts, and the clever ways people taught them to handle what they'd never seen."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 62.789,
+      "end": 89.582,
+      "text": "An n-gram model makes one simplifying bet, the Markov assumption: the next word depends only on the previous n minus one words. A bigram looks back one word; a trigram, two. Probabilities come straight from counts: how often did these three words appear together, divided by how often the first two appeared."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 89.582,
+      "end": 89.925
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 89.925,
+      "end": 115.285,
+      "text": "Longer windows predict better, as Shannon saw. But the number of possible n-grams grows explosively with n. With a vocabulary of fifty thousand words, there are over a hundred trillion possible trigrams. Most will never appear in any corpus, so most counts are zero. That's the sparsity problem."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 116.752,
+      "end": 145.691,
+      "text": "The first fix is add-one, or Laplace, smoothing: pretend you saw every possible pair one extra time. No more zeros. But it's far too generous to the unseen. With a large vocabulary, those tens of thousands of extra ones steal a big chunk of probability from the pairs you actually observed. It's a fine teaching tool and a poor language model."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 149.729,
+      "end": 180.489,
+      "text": "Better ideas share one principle: borrow strength from shorter contexts. Interpolation always mixes the trigram, bigram and unigram estimates, with weights tuned on held-out text. Backoff uses the longest context that has reliable counts, and falls back to shorter ones only when needed, after discounting the observed counts a little to make room for the unseen."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 182.015,
+      "end": 215.383,
+      "text": "The champion of this era was Kneser-Ney smoothing, and its key idea is lovely. When backing off to a unigram, don't ask how frequent a word is. Ask how many different words it follows. \"Francisco\" may be frequent, but it almost always comes after \"San\", so it's a poor guess in a new context. \"Glasses\" follows many different words, so it's a good guess wherever it hasn't been seen before. That's the continuation probability."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 215.383,
+      "end": 215.734
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 215.734,
+      "end": 237.936,
+      "text": "In a careful study, Stanley Chen and Joshua Goodman compared smoothing methods across many conditions and found that a modified version of Kneser-Ney consistently performed best. It became the standard for speech recognition and machine translation for years."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 239.384,
+      "end": 282.613,
+      "text": "Then data got big. In two thousand seven, Thorsten Brants and colleagues at Google trained n-gram models on up to two trillion words of web text, for machine translation. Proper smoothing was expensive at that scale, so they used a deliberately crude method they called Stupid Backoff: if a long n-gram is unseen, use the shorter one's relative frequency times a fixed factor, without even producing real probabilities. As the data grew, it approached the quality of Kneser-Ney. With enough data, a simple method can be enough."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 284.082,
+      "end": 334.01,
+      "text": "Counting models had one more revival, in twenty twenty-four. Jiacheng Liu and colleagues built infini-gram, using a data structure called a suffix array over trillions of tokens of training data. It can count any n-gram, of any length, in milliseconds. So instead of fixing n, it uses the longest suffix of the context that appears anywhere in the corpus: an \"infinity-gram\". The authors report that combining it with neural language models lowered their perplexity, and it has become a tool for studying what's in training data, which we'll need for memorization and contamination later in the series."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 334.01,
+      "end": 335.131
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 336.79,
+      "end": 359.476,
+      "text": "A common mistake is to treat n-gram models as obsolete history. They're still the strongest simple baseline, the clearest way to understand smoothing and sparsity, and, at trillion-token scale, a powerful instrument for inspecting the data that neural models learn from."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 359.476,
+      "end": 360.596
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 364.412,
+      "end": 392.065,
+      "text": "Let's see sparsity and add-one smoothing with Episode one's Shakespeare counts. The raw estimate is the pair count over the first word's count. The add-one estimate adds one to every pair, and the vocabulary size to the denominator. We compare a frequent pair, \"good lord\", with one Shakespeare never wrote, \"good internet\". What happens to each?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 392.065,
+      "end": 394.361
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 394.361,
+      "end": 414.096,
+      "text": "\"Good internet\" goes from zero to a tiny but positive number. But look at \"good lord\": add-one cuts its probability dramatically, because tens of thousands of imaginary pairs each took a share. That's why add-one is too generous."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 415.665,
+      "end": 440.802,
+      "text": "Now Kneser-Ney's key idea in four lines. For each word, we count how many different words appear right before it: its continuation count. Then we compare that with its plain frequency, for \"lord\" and for \"york\". Which word follows a wider variety of words, relative to how often it appears?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 440.802,
+      "end": 442.973
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 442.973,
+      "end": 465.386,
+      "text": "\"Lord\" follows a huge variety of words: \"my lord\", \"good lord\", \"dear lord\" and many more. \"York\" is frequent in the history plays, but it mostly follows \"of\", as in \"Duke of York\". So Kneser-Ney would rank \"york\" much lower as a guess in a brand-new context."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 466.801,
+      "end": 499.423,
+      "text": "Let's recap. N-gram models assume the next word depends only on a short window, and they suffer from sparsity: most possible n-grams are never seen. Smoothing borrows strength from shorter contexts, and Kneser-Ney's continuation counts made it the long-time champion. And at web scale, crude methods like Stupid Backoff caught up, while infini-gram turned counting into a tool for studying training data."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 59.062,
+      "end": 61.562,
+      "title": "N-grams and sparsity",
+      "subtitle": "Most possible word sequences are never seen",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 145.991,
+      "end": 148.491,
+      "title": "Smoothing",
+      "subtitle": "Borrowing strength from shorter contexts",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 360.896,
+      "end": 363.396,
+      "title": "Hands-on",
+      "subtitle": "Add-one smoothing and continuation counts",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 499.723,
+      "end": 509.723
+    }
+  ]
+}

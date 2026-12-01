@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Norms and positions", "subtitle": "RMSNorm, pre-norm and RoPE"},
+  {"scene": "s05", "title": "Gated MLPs and shared heads", "subtitle": "SwiGLU and grouped-query attention"},
+  {"scene": "s09", "title": "Hands-on", "subtitle": "Two configurations and RoPE in NumPy"}
+]}

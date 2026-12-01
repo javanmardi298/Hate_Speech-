@@ -1,0 +1,353 @@
+{
+  "episode": 4,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1004,
+  "total_sec": 526.154,
+  "speech_sec": 455.691,
+  "words": 893,
+  "wpm": 117.6,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 29.96,
+      "lead_in": 1.211
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 29.96,
+      "end": 48.326,
+      "lead_in": 1.347
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 48.326,
+      "end": 88.651,
+      "lead_in": 1.254
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 91.151,
+      "end": 147.383,
+      "lead_in": 1.415
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 147.383,
+      "end": 191.634,
+      "lead_in": 1.105
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 194.134,
+      "end": 227.929,
+      "lead_in": 1.325
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 227.929,
+      "end": 277.074,
+      "lead_in": 1.35
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 277.074,
+      "end": 328.952,
+      "lead_in": 1.358
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 328.952,
+      "end": 356.225,
+      "lead_in": 1.405
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 358.725,
+      "end": 404.253,
+      "lead_in": 1.185
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 404.253,
+      "end": 455.912,
+      "lead_in": 1.36
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 455.912,
+      "end": 493.754,
+      "lead_in": 1.013
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 506.154,
+      "end": 526.154,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.711,
+      "end": 17.456,
+      "text": "Ask a language model how many r's are in \"strawberry\", and for a long time many models got it wrong. That seems absurd for a system that writes essays."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 17.456,
+      "end": 17.913
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 17.913,
+      "end": 28.626,
+      "text": "Until you see the word the way the model sees it: not as ten letters, but as a few chunks, and the letters inside the chunks are invisible."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 28.626,
+      "end": 29.66
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 31.307,
+      "end": 48.026,
+      "text": "We've been saying \"word\" loosely. Models actually predict tokens. Today: how text is cut into tokens, why it matters far more than it seems, and whether models could do without a tokenizer at all."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 49.58,
+      "end": 79.237,
+      "text": "Why not use words? Because no list of words is ever complete: names, typos, new terms and other languages keep arriving, and an unknown word is a dead end. Why not characters? Because sequences become very long, and every prediction carries little information. Subwords sit in between. Common words stay whole; rare words split into reusable pieces."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 79.237,
+      "end": 79.6
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 79.6,
+      "end": 88.351,
+      "text": "Our Embeddings series covered subwords from the embedding side. Today we look at what they mean for language models."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 92.566,
+      "end": 128.755,
+      "text": "The most common method is byte-pair encoding, adapted from data compression for language by Rico Sennrich and colleagues. Start with individual characters. Count every pair of adjacent symbols in the training text, and merge the most frequent pair into a new symbol. Repeat, thousands of times, until the vocabulary reaches the size you want, typically somewhere between thirty thousand and a few hundred thousand tokens. The ordered list of merges is the tokenizer."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 128.755,
+      "end": 129.196
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 129.196,
+      "end": 147.083,
+      "text": "GPT-2 added a clever twist: start not from characters but from the two hundred fifty-six possible bytes. Then any text in any language, even emoji, can be encoded, and there's never an unknown token."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 148.488,
+      "end": 191.334,
+      "text": "A second method works in the opposite direction. Unigram tokenization, from Taku Kudo, starts with a large set of candidate pieces and prunes the ones that contribute least to the likelihood of the training text. Because it's probabilistic, a word can be segmented in several ways, and sampling among them during training, called subword regularization, can make models more robust. The SentencePiece toolkit implements both methods and treats spaces as ordinary symbols, which suits languages written without spaces."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 195.459,
+      "end": 227.629,
+      "text": "Tokenization shapes what a model finds easy. Spelling and counting letters are hard when letters are hidden inside tokens. Numbers get split into irregular chunks, so the same digit can land in different positions in different numbers, which makes arithmetic harder to learn. Even indentation in code can turn into many tokens. Many quirks people attribute to \"reasoning\" are really tokenization."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 229.279,
+      "end": 276.774,
+      "text": "And tokenization has a fairness problem. A tokenizer trained mostly on English text compresses English well and other languages poorly. Aleksandar Petrov and colleagues measured the same content, translated into many languages, and found that some languages needed up to fifteen times more tokens than English. That means higher costs when you pay per token, slower responses, and less content fitting in the context window, for the same message. Phillip Rust and colleagues showed that a tokenizer's quality for a language also affects how well a multilingual model performs on it."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 278.432,
+      "end": 328.652,
+      "text": "Could we drop tokenizers entirely? ByT5, from Linting Xue and colleagues, works directly on bytes, which makes it robust to spelling variation and noise, at the cost of much longer sequences. The Byte Latent Transformer, from Artidoro Pagnoni and colleagues at Meta, groups bytes into patches of variable size: long patches where the next byte is easy to predict, short ones where it's hard, using the entropy idea from Episode two. The authors report matching a strong tokenizer-based model at scale, with better efficiency. Whether such models will replace tokenizers in general is still open."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 330.357,
+      "end": 354.821,
+      "text": "A common mistake is to compare models or prices in tokens as if tokens were a universal unit. A \"token\" from one tokenizer isn't a token from another, and the same text costs different numbers of tokens in different languages. Compare in characters, bytes or words when it matters."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 354.821,
+      "end": 355.925
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 359.91,
+      "end": 381.195,
+      "text": "Let's run byte-pair encoding by hand, on five words, with characters instead of bytes for readability. Each word ends with an end-of-word marker. At every step, count adjacent pairs, merge the most frequent, and print the new symbol. Which pair merges first?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 381.195,
+      "end": 383.699
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 383.699,
+      "end": 403.953,
+      "text": "\"L\" and \"o\", from low, lower and lowest. Then \"low\" itself. Then \"e\" and \"r\", shared by lower, newer and wider, and then \"er\" with the end marker. Four merges, and the tokenizer has discovered a stem and a suffix, with no linguistics at all."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 405.613,
+      "end": 425.031,
+      "text": "Now GPT-2's real tokenizer. We count tokens for the same short sentence in English, German and Persian, and for a sum of two numbers. Then we look inside \"strawberry\" and a long number. Which language needs the most tokens?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 425.031,
+      "end": 427.263
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 427.263,
+      "end": 455.612,
+      "text": "Persian, by far, even though the sentence is shorter in characters: GPT-2's tokenizer was trained mostly on English, so Persian falls apart into many byte-level pieces. And there's \"strawberry\", in chunks, and the long number, split into irregular groups of digits. The model never sees the r's, or the individual digits, directly."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 456.925,
+      "end": 493.454,
+      "text": "Let's recap. Language models predict subword tokens, built by byte-pair encoding's frequent merges or by unigram pruning, with byte-level vocabularies so nothing is ever unknown. Tokenization explains many quirks with spelling, numbers and code, and it makes some languages several times more expensive than English. And byte-level models like ByT5 and the Byte Latent Transformer are trying to remove the tokenizer altogether, a question that's still open."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s04",
+      "start": 88.651,
+      "end": 91.151,
+      "title": "How tokenizers are built",
+      "subtitle": "Byte-pair encoding and unigram",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 191.634,
+      "end": 194.134,
+      "title": "Why tokenization matters",
+      "subtitle": "Spelling, numbers and fairness",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 356.225,
+      "end": 358.725,
+      "title": "Hands-on",
+      "subtitle": "BPE by hand and GPT-2's tokenizer",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 493.754,
+      "end": 506.154
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "episode": 6,
+  "date": "2026-12-01T04:53:22",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "94b22e4e8bc7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "cfg = gpt2.config",
+        "L, d = cfg.n_layer, cfg.n_embd",
+        "print(\"layers\", L, \"d_model\", d, \"heads\", cfg.n_head)",
+        "print(\"context length\", cfg.n_positions)",
+        "total = sum(p.numel() for p in gpt2.parameters())",
+        "print(f\"total {total/1e6:.1f}M, 12Ld^2 {12*L*d*d/1e6:.1f}M\")"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "layers 12 d_model 768 heads 12",
+        "context length 1024",
+        "total 124.4M, 12Ld^2 84.9M"
+      ],
+      "output_trimmed": false,
+      "output_full": "layers 12 d_model 768 heads 12\ncontext length 1024\ntotal 124.4M, 12Ld^2 84.9M\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "text = \"The keys to the cabinet are on the table\"",
+        "ids = tok(text, return_tensors=\"pt\").input_ids",
+        "with torch.no_grad():",
+        "    preds = gpt2(ids).logits[0].argmax(-1)",
+        "for i in range(ids.shape[1] - 1):",
+        "    print(tok.decode(ids[0, i]), \"->\", tok.decode(preds[i]))"
+      ],
+      "status": "ok",
+      "seconds": 1.79,
+      "output": [
+        "The ->",
+        " keys ->  to",
+        " to ->  the",
+        " the ->  game",
+        " cabinet ->  are",
+        " are -> :"
+      ],
+      "output_trimmed": true,
+      "output_full": "The -> \n\n keys ->  to\n to ->  the\n the ->  game\n cabinet ->  are\n are -> :\n on ->  the\n the ->  left\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 4.83,
+    "log": "",
+    "error": null
+  }
+}

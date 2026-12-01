@@ -1,0 +1,401 @@
+{
+  "episode": 2,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1002,
+  "total_sec": 528.12,
+  "speech_sec": 458.917,
+  "words": 926,
+  "wpm": 121.1,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 32.87,
+      "lead_in": 1.26
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 32.87,
+      "end": 49.381,
+      "lead_in": 1.065
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 51.881,
+      "end": 92.476,
+      "lead_in": 1.242
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 92.476,
+      "end": 126.378,
+      "lead_in": 1.311
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 128.878,
+      "end": 179.062,
+      "lead_in": 1.354
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 179.062,
+      "end": 218.958,
+      "lead_in": 1.024
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 218.958,
+      "end": 260.818,
+      "lead_in": 1.394
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 260.818,
+      "end": 319.267,
+      "lead_in": 1.283
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 319.267,
+      "end": 352.087,
+      "lead_in": 1.378
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 354.587,
+      "end": 406.454,
+      "lead_in": 1.233
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 406.454,
+      "end": 459.028,
+      "lead_in": 1.467
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 459.028,
+      "end": 498.12,
+      "lead_in": 1.45
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 508.12,
+      "end": 528.12,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.76,
+      "end": 18.18,
+      "text": "Two models read \"The capital of France is\", and the true next word is \"Paris\". Model A gave it ninety percent. Model B gave it ten. Obviously A did better."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 18.18,
+      "end": 18.571
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 18.571,
+      "end": 31.654,
+      "text": "But by how much? And what about a whole book, with millions of words, some easy and some hard? We need a single number for how surprised a model is by real text."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 31.654,
+      "end": 32.57
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 33.935,
+      "end": 49.081,
+      "text": "Last time we defined a language model. Today we measure one, with the tools Shannon invented: surprisal, entropy and cross-entropy, and the number everyone reports, perplexity."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 53.123,
+      "end": 82.209,
+      "text": "Start with one event. The surprisal of an outcome is minus the logarithm, base two, of its probability, measured in bits. If something has probability one half, seeing it is one bit of surprise: like learning the result of a coin flip. Probability one eighth: three bits. Something you were certain of: zero bits, no surprise at all. Rare events carry more information."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 82.209,
+      "end": 82.624
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 82.624,
+      "end": 92.176,
+      "text": "For Model A, \"Paris\" at ninety percent is about a sixth of a bit. For Model B, at ten percent, it's over three bits."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 93.787,
+      "end": 126.078,
+      "text": "Entropy is the average surprisal of a distribution: how uncertain it is before you look. A fair coin has one bit of entropy. A fair six-sided die, about two point six bits. A distribution where one outcome takes almost everything has entropy near zero. Shannon's estimate for English, about one bit per letter, is an entropy: the uncertainty left when you already know the language well."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 130.232,
+      "end": 147.863,
+      "text": "Now the key quantity. Take real text, and at every position ask the model how much probability it gave to the word that actually came next. Average the surprisals. That's the cross-entropy of the model on the text."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 147.863,
+      "end": 148.255
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 148.255,
+      "end": 178.762,
+      "text": "It's the training loss of almost every language model in this series: lowering cross-entropy is the same as raising the probability of the training text, which statisticians call maximum likelihood. And there's a floor. Cross-entropy can never go below the true entropy of the language; the gap between them, called the KL divergence, measures how far the model's beliefs are from reality."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 180.086,
+      "end": 211.404,
+      "text": "Cross-entropy in bits is hard to feel. So we usually report perplexity: two raised to the cross-entropy. If a model's cross-entropy is about four point three bits per word, its perplexity is about twenty, which means it's as uncertain, on average, as if it were choosing uniformly among twenty equally likely words at every step. Lower perplexity, better predictions."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 211.404,
+      "end": 211.771
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 211.771,
+      "end": 218.658,
+      "text": "Perplexity is often called the effective branching factor of the text, as the model sees it."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 220.352,
+      "end": 240.828,
+      "text": "But there's a trap. Perplexity is per token, and different models cut text into different tokens. A model whose tokens are longer has fewer, harder predictions; one with shorter tokens has more, easier ones. Their perplexities aren't comparable."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 240.828,
+      "end": 241.219
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 241.219,
+      "end": 260.518,
+      "text": "The fix is to normalize by something every model shares: the text itself. Bits per byte, or per character, divides the total surprisal by the number of bytes of text, so models with any tokenizer can be compared fairly."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 262.101,
+      "end": 285.712,
+      "text": "And now the surprise. Shannon proved that, given a probability model, you can encode each symbol in about its surprisal in bits, and a method called arithmetic coding gets close to that limit in practice. So a language model is a compressor: the better it predicts, the shorter the code."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "beat",
+      "start": 285.712,
+      "end": 286.133
+    },
+    {
+      "id": "s08_k03",
+      "scene": "s08",
+      "type": "speech",
+      "start": 286.133,
+      "end": 318.967,
+      "text": "Grégoire Delétang and colleagues at DeepMind took this literally. They used large language models with arithmetic coding as general-purpose compressors and found that Chinchilla, a seventy-billion-parameter model trained on text, compressed image patches and audio samples better than PNG and FLAC, the specialized formats for images and audio. Prediction and compression are two sides of one coin."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 320.645,
+      "end": 350.888,
+      "text": "A common mistake is to compare perplexities between models that use different tokenizers, or that were measured on different text. The numbers mean different things. Compare on the same data, and use bits per byte when tokenizers differ. And remember that lower perplexity doesn't always mean better answers to real questions; we'll come back to that in the evaluation episode."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 350.888,
+      "end": 351.787
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 355.82,
+      "end": 381.124,
+      "text": "Let's measure surprisal token by token. We run GPT-2 on our sentence, turn its scores into log probabilities, and for each position pick the log probability of the token that actually came next. Dividing by the log of two converts to bits. Which token will surprise GPT-2 the most?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 381.124,
+      "end": 383.738
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 383.738,
+      "end": 406.154,
+      "text": "Content words carry the most bits: \"keys\" and \"cabinet\" are hard to predict, while \"the\" and \"on\" are cheap. Notice \"are\": after \"the cabinet\", a model that tracks the real subject, \"keys\", shouldn't be very surprised. We'll test exactly that kind of grammar in Episode thirteen."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 407.921,
+      "end": 434.831,
+      "text": "Now the summary numbers. The mean surprisal is the cross-entropy; two to that power is the perplexity. Then bits per byte: the total surprisal divided by the number of bytes we predicted, leaving out the first token, which had no context. What range do you expect for GPT-2's perplexity on one short sentence?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 434.831,
+      "end": 437.167
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 437.167,
+      "end": 458.728,
+      "text": "On a single short sentence, something in the tens, or low hundreds; a short text gives a noisy number. Bits per byte comes out around one to two. Remember Shannon's estimate of about one bit per letter for skilled humans. Small models have room to improve."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 460.478,
+      "end": 497.82,
+      "text": "Let's recap. Surprisal is minus the log probability of what happened, and entropy is the average surprisal of a distribution. Cross-entropy measures a model's average surprisal on real text, it's the standard training loss, and perplexity is its exponential: an effective number of choices, comparable only with the same tokenization, which is why bits per byte exists. And because good prediction gives short codes, every language model is also a compressor."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 49.381,
+      "end": 51.881,
+      "title": "Surprisal and entropy",
+      "subtitle": "Information, measured in bits",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 126.378,
+      "end": 128.878,
+      "title": "Cross-entropy and perplexity",
+      "subtitle": "How surprised a model is by real text",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 352.087,
+      "end": 354.587,
+      "title": "Hands-on",
+      "subtitle": "GPT-2's surprisal, token by token",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 498.12,
+      "end": 508.12
+    }
+  ]
+}

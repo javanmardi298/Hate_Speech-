@@ -1,0 +1,80 @@
+{
+  "episode": 15,
+  "date": "2026-12-01T05:01:00",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "94b22e4e8bc7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "c = qwen.config",
+        "hd = getattr(c, \"head_dim\", c.hidden_size // c.num_attention_heads)",
+        "per_tok = 2 * c.num_hidden_layers * c.num_key_value_heads * hd * 2",
+        "for n in [1_000, 32_000]:",
+        "    print(f\"{n:>6} tokens: KV cache {per_tok * n / 2**20:.0f} MiB\")",
+        "mha = per_tok * c.num_attention_heads / c.num_key_value_heads",
+        "print(f\"without GQA: {mha * 32_000 / 2**20:.0f} MiB at 32k tokens\")"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "  1000 tokens: KV cache 109 MiB",
+        " 32000 tokens: KV cache 3500 MiB",
+        "without GQA: 7000 MiB at 32k tokens"
+      ],
+      "output_trimmed": false,
+      "output_full": "  1000 tokens: KV cache 109 MiB\n 32000 tokens: KV cache 3500 MiB\nwithout GQA: 7000 MiB at 32k tokens\n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "import numpy as np",
+        "rng = np.random.default_rng(0)",
+        "p = np.array([.6, .3, .1]); q = np.array([.4, .4, .2])   # big, draft",
+        "def speculative_step():",
+        "    x = rng.choice(3, p=q)                           # draft proposes",
+        "    if rng.random() < min(1, p[x] / q[x]): return x  # big model accepts",
+        "    resid = np.maximum(p - q, 0)",
+        "    return rng.choice(3, p=resid / resid.sum())  # resample leftover",
+        "draws = [speculative_step() for _ in range(100_000)]",
+        "print(np.bincount(draws) / len(draws))"
+      ],
+      "status": "ok",
+      "seconds": 1.14,
+      "output": [
+        "[0.60016 0.30098 0.09886]"
+      ],
+      "output_trimmed": false,
+      "output_full": "[0.60016 0.30098 0.09886]\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 6.8,
+    "log": "",
+    "error": null
+  }
+}

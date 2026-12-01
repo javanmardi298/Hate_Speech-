@@ -1,0 +1,85 @@
+{
+  "episode": 4,
+  "date": "2026-12-01T04:47:51",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "94b22e4e8bc7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "from collections import Counter",
+        "corpus = [\"low\", \"lower\", \"lowest\", \"newer\", \"wider\"]",
+        "seqs = [list(w) + [\"</w>\"] for w in corpus]",
+        "for step in range(4):",
+        "    pairs = Counter(p for s in seqs for p in zip(s, s[1:]))",
+        "    (a, b), n = pairs.most_common(1)[0]",
+        "    seqs = [merge(s, a, b) for s in seqs]    # helper from the notebook",
+        "    print(step, a + b, n)"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "0 lo 3",
+        "1 low 3",
+        "2 er 3",
+        "3 er</w> 3"
+      ],
+      "output_trimmed": false,
+      "output_full": "0 lo 3\n1 low 3\n2 er 3\n3 er</w> 3\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "samples = {\"English\": \"The weather is nice today.\",",
+        "           \"German\": \"Das Wetter ist heute schön.\",",
+        "           \"Persian\": \"هوا امروز خوب است.\",",
+        "           \"Numbers\": \"123456789 + 987654321\"}",
+        "for name, s in samples.items():",
+        "    print(f\"{name:8} {len(tok(s).input_ids):3} tokens\")",
+        "print([tok.decode([i]) for i in tok(\" strawberry\").input_ids])",
+        "print([tok.decode([i]) for i in tok(\"123456789\").input_ids])"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "English    6 tokens",
+        "German    11 tokens",
+        "Persian   19 tokens",
+        "Numbers   10 tokens",
+        "[' strawberry']",
+        "['123', '45', '67', '89']"
+      ],
+      "output_trimmed": false,
+      "output_full": "English    6 tokens\nGerman    11 tokens\nPersian   19 tokens\nNumbers   10 tokens\n[' strawberry']\n['123', '45', '67', '89']\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 4.53,
+    "log": "",
+    "error": null
+  }
+}

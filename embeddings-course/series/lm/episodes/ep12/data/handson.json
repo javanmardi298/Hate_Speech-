@@ -1,0 +1,81 @@
+{
+  "episode": 12,
+  "date": "2026-12-01T04:55:29",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "94b22e4e8bc7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "import numpy as np",
+        "log_c = np.linspace(20, 25, 6)                 # log10 training compute",
+        "p = 1 / (1 + np.exp(-(log_c - 22.5) * 1.2))   # per-token accuracy",
+        "for c, pt in zip(log_c, p):",
+        "    print(f\"1e{c:.0f}: per-token {pt:.2f}, exact match {pt ** 5:.3f}\")"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "1e20: per-token 0.05, exact match 0.000",
+        "1e21: per-token 0.14, exact match 0.000",
+        "1e22: per-token 0.35, exact match 0.006",
+        "1e23: per-token 0.65, exact match 0.112",
+        "1e24: per-token 0.86, exact match 0.465",
+        "1e25: per-token 0.95, exact match 0.784"
+      ],
+      "output_trimmed": false,
+      "output_full": "1e20: per-token 0.05, exact match 0.000\n1e21: per-token 0.14, exact match 0.000\n1e22: per-token 0.35, exact match 0.006\n1e23: per-token 0.65, exact match 0.112\n1e24: per-token 0.86, exact match 0.465\n1e25: per-token 0.95, exact match 0.784\n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "from transformers import AutoModelForCausalLM",
+        "qs = [f\"{a}+{b}=\" for a, b in [(12, 7), (23, 45), (31, 18), (40, 29)]]",
+        "answers = [\"19\", \"68\", \"49\", \"69\"]",
+        "for name in [\"gpt2\", \"gpt2-medium\", \"gpt2-large\"]:",
+        "    m = AutoModelForCausalLM.from_pretrained(name).eval()",
+        "    lp = [answer_logprob(m, tok, q, a) for q, a in zip(qs, answers)]",
+        "    em = [exact_match(m, tok, q, a) for q, a in zip(qs, answers)]",
+        "    print(name, round(sum(lp) / 4, 2), \"| exact\", sum(em), \"/ 4\")"
+      ],
+      "status": "ok",
+      "seconds": 155.78,
+      "output": [
+        "gpt2 -6.48 | exact 0 / 4",
+        "gpt2-medium -5.6 | exact 0 / 4",
+        "gpt2-large -4.39 | exact 0 / 4"
+      ],
+      "output_trimmed": false,
+      "output_full": "gpt2 -6.48 | exact 0 / 4\ngpt2-medium -5.6 | exact 0 / 4\ngpt2-large -4.39 | exact 0 / 4\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 5.29,
+    "log": "",
+    "error": null
+  }
+}

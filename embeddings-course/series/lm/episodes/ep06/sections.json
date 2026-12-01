@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Inside one block", "subtitle": "The residual stream, attention and the MLP"},
+  {"scene": "s07", "title": "Why transformers scale", "subtitle": "One pass trains every position"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "GPT-2's numbers and teacher forcing"}
+]}

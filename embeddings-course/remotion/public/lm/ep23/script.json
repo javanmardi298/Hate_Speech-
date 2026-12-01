@@ -1,0 +1,434 @@
+{
+  "episode": 23,
+  "title": "What the Surveys Say: Open Problems in Language Modeling",
+  "module": 7,
+  "module_title": "Measuring and understanding LMs",
+  "target": "8–9 min",
+  "goals": "summarize the consensus that the major surveys share, explain six open problems (data, reliability, evaluation, efficiency, architecture, and understanding and oversight) with the evidence on each, and use surveys and primary papers together to keep up with the field.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Date stamp. A large survey paper's version counter ticks up: “v1, March 2023 … v19, March 2026”. Around it, newer specialized surveys appear like satellites: “long context”, “test-time scaling”, “mixture of experts”, “efficient inference”, “post-training”, “evaluation”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "v1, March 2023 … v19, March 2026",
+        "long context",
+        "test-time scaling",
+        "mixture of experts",
+        "efficient inference",
+        "post-training",
+        "evaluation"
+      ],
+      "datestamp": true,
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "One survey of large language models, from Wayne Xin Zhao and colleagues, has been revised nineteen times since 2023 to keep up with the field, and dozens of specialized surveys now orbit it."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "After all those updates, what do they agree on? And what remains genuinely open?"
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 23”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 23"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "This is the final episode of the series. Today, we step back: the consensus, the open problems, and how to keep learning."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "The series in one picture: seven module icons in a row, connected by the Token Tape: “prediction”, “neural models”, “scale”, “prompting”, “generation”, “assistants”, “measurement”. Evidence badge: established. Chip: “Zhao et al., 2023–2026; Minaee et al., 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "prediction",
+        "neural models",
+        "scale",
+        "prompting",
+        "generation",
+        "assistants",
+        "measurement",
+        "Zhao et al., 2023–2026; Minaee et al., 2024"
+      ],
+      "evidence": "established",
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "First, the consensus. The major surveys, from Zhao and colleagues and from Shervin Minaee and colleagues, organize the field much as this series did. A language model assigns probabilities to the next token. Transformers trained on vast amounts of text do that well, and their loss falls predictably as parameters, data and compute grow. Prompting and in-context learning draw out what pretraining stored; post-training turns the predictor into an assistant and a reasoner; and inference engineering makes it affordable. None of that is controversial anymore."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A rising line, “tokens used to train notable models”, heads toward a horizontal band, “effective stock of public human text: about 300T tokens (100T–1,000T)”; the crossing region is shaded “2026–2032”. Then a chain of models, each trained on the previous one's output, whose distribution loses its tails. Evidence badge: debated. Chip: “Villalobos et al., 2024; Shumailov et al., 2024”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "tokens used to train notable models",
+        "effective stock of public human text: about 300T tokens (100T–1,000T)",
+        "2026–2032",
+        "Villalobos et al., 2024; Shumailov et al., 2024"
+      ],
+      "evidence": "debated",
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Open problem one: data. Pablo Villalobos and colleagues estimated the effective stock of public human text at around three hundred trillion tokens, and projected that, if trends continued, training sets would reach it sometime between 2026 and 2032. Synthetic data is the obvious answer, but it carries risks. As Episode nine showed, Ilia Shumailov and colleagues found in Nature that models trained recursively on their own outputs lose the rare tails of the distribution, which they called model collapse. Matthias Gerstgrasser and colleagues found that collapse can be avoided when synthetic data is added to real data rather than replacing it. How far synthetic data can carry the field is debated."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "A confident wrong answer stamped ✗. A grading sheet: “right: 1 point; wrong: 0; ‘I don't know’: 0”, with an arrow to “always guess”. Evidence badge: debated. Chip: “Kalai et al., 2025; Kumar et al., 2025”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "right: 1 point; wrong: 0; ‘I don't know’: 0",
+        "always guess",
+        "Kalai et al., 2025; Kumar et al., 2025"
+      ],
+      "evidence": "debated",
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Open problem two: reliability. Models still state falsehoods fluently, and post-training surveys, such as the one by Komal Kumar and colleagues, still list hallucination and unreliable reasoning among the main shortcomings. Adam Kalai and colleagues argued that part of the reason is how we grade models: most benchmarks give zero points both for a wrong answer and for \"I don't know\", so guessing always scores at least as well. Their proposed fix is to change the scoring of mainstream benchmarks so honest uncertainty stops being penalized. Calibration, knowing what you don't know, is still open."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "The measurement motifs return: a saturated benchmark line, a contamination arrow, a leaderboard with hidden rows. Chip: “Chang et al., 2024”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Chang et al., 2024"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Open problem three: evaluation itself. As the last two episodes showed, benchmarks saturate, leak into training data and hide important choices. The evaluation surveys call for dynamic, contamination-resistant tests, and for measuring real-world usefulness, not only exam scores."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A cost meter: test-time compute rises as reasoning chains lengthen, and a context window widens; both feed a growing energy gauge. Chip: “Zhang et al., 2025; Liu et al., 2025”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Zhang et al., 2025; Liu et al., 2025"
+      ],
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "Open problem four: efficiency. Reasoning models and long contexts move cost from training to every single answer. The test-time scaling survey by Qiyuan Zhang and colleagues and the long-context survey by Jiaheng Liu and colleagues both treat efficiency, deciding how much to think and how much to read, as a central open question."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "Three alternative designs sketched with question marks: “bytes instead of tokens”, “diffusion: refine every position in parallel”, “recurrent and hybrid models”. Evidence badge: debated. Chip: “Pagnoni et al., 2025; Nie et al., 2025”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "bytes instead of tokens",
+        "diffusion: refine every position in parallel",
+        "recurrent and hybrid models",
+        "Pagnoni et al., 2025; Nie et al., 2025"
+      ],
+      "evidence": "debated",
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "Open problem five: the architecture and the objective. Researchers are testing models that read raw bytes instead of tokens, like the Byte Latent Transformer from Episode four, which matched token-based models at scale in its authors' experiments. Diffusion language models, like LLaDA, refine a whole answer in parallel instead of writing left to right, and its eight-billion-parameter version was competitive with a similar-sized autoregressive model in in-context learning. Add the recurrent and hybrid designs from Episode seventeen. Whether any of these replaces the autoregressive transformer is an open question."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "visual": "A sealed box labeled “model” under a magnifying glass; beside it, a balance with a small human figure on one side and a large model on the other, labeled “oversight”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "model",
+        "oversight"
+      ],
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Open problem six: understanding and oversight. We can train models we don't fully understand, and we increasingly ask them to do work we can't easily check. Interpretability research, and the limits of safety training from Episode twenty, are where these questions live, and both are young fields."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "visual": "A checklist for reading a new result: “primary source?”, “peer-reviewed or preprint?”, “replicated?”, “date?”, “tested on your data?”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "primary source?",
+        "peer-reviewed or preprint?",
+        "replicated?",
+        "date?",
+        "tested on your data?"
+      ],
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "How do you keep up? Start from the latest survey on a topic, then trace each important claim back to the primary paper. Check whether it's peer-reviewed, and whether anyone independent has replicated it. Notice the date, because results about specific models age quickly. And before you trust a technique, reproduce its benefit on your own data. That's the method behind every evidence badge in this series."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "scene",
+      "visual": "“On-screen: Surveys summarize; papers prove.” A one-line claim in a survey traces back to a primary paper's table, with its caveats highlighted.",
+      "motifs": [],
+      "onscreen": [
+        "Surveys summarize; papers prove."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "A common mistake is to cite a survey's one-line summary as if it were the evidence. Surveys compress, and sometimes they repeat claims that later turned out weaker than reported, like the min-p results we saw in Episode fourteen. Use surveys as maps, and check the territory in the primary papers."
+        },
+        {
+          "id": "s11_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. Three bars of training data, Chinchilla, Llama 3 8B and Llama 3.1 405B, set against a long bar for the estimated stock of public text; a tokens-per-parameter label sits on each bar.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "stock = 300e12                      # effective public text, tokens",
+          "for name, n, d in [(\"Chinchilla 70B\", 70e9, 1.4e12),",
+          "                   (\"Llama 3 8B\", 8e9, 15e12),",
+          "                   (\"Llama 3.1 405B\", 405e9, 15.6e12)]:",
+          "    print(f\"{name:15} {d / n:5.0f} tokens/param, \"",
+          "          f\"{d / stock:.1%} of the stock\")",
+          "print(f\"params for 20 tokens/param on all of it: {stock / 20:.1e}\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s12_k01",
+          "type": "speech",
+          "text": "Let's put the data question in numbers. We take three published training runs: Chinchilla, with seventy billion parameters on 1.4 trillion tokens; Llama 3 8B, on fifteen trillion; and Llama 3.1 405B, on 15.6 trillion. For each, we print the tokens seen per parameter and the share of the estimated stock of public text. How many tokens per parameter did the small Llama see?"
+        },
+        {
+          "id": "s12_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s12_k03",
+          "type": "speech",
+          "text": "Almost nineteen hundred, close to a hundred times the Chinchilla ratio of twenty. Small models are deliberately over-trained so they're cheap to run, and that pulls the data limit closer. The largest Llama used about five percent of the estimated stock, while datasets have kept growing quickly."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A small table fills in: two grading rules down the side, three confidence levels across the top; each cell shows “guess” or “I don't know”.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [
+        "guess",
+        "I don't know"
+      ],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "def expected(p, wrong_penalty):",
+          "    guess = p - (1 - p) * wrong_penalty    # right: +1, wrong: -penalty",
+          "    return guess, 0.0                       # \"I don't know\" scores 0",
+          "for penalty in [0, 1]:",
+          "    for p in [0.2, 0.5, 0.8]:",
+          "        guess, idk = expected(p, penalty)",
+          "        best = \"guess\" if guess > idk else \"say I don't know\"",
+          "        print(f\"penalty {penalty}, confidence {p:.0%}: {best}\")"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s13_k01",
+          "type": "speech",
+          "text": "Finally, Kalai's argument as arithmetic. A model is twenty, fifty or eighty percent sure of an answer. Under the usual grading, a right answer scores one and a wrong answer zero; under a stricter rule, a wrong answer costs one point. \"I don't know\" always scores zero. Under the usual grading, when is \"I don't know\" the best choice?"
+        },
+        {
+          "id": "s13_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s13_k03",
+          "type": "speech",
+          "text": "Never: guessing always scores at least as well. With a one-point penalty for wrong answers, saying \"I don't know\" wins whenever the model is fifty percent sure or less. Change the grading, and you change what models learn to do."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s14_k01",
+          "type": "speech",
+          "text": "Let's recap. The surveys agree on the core: next-token prediction with transformers, predictable scaling, post-training for assistants and reasoners, and engineering for efficient inference. The open problems are data limits and synthetic data, reliability and calibration, trustworthy evaluation, efficiency, the architecture itself, and understanding and overseeing models we can't fully inspect. And the way to keep up is to use surveys as maps, trace claims to primary evidence, and test on your own data."
+        },
+        {
+          "id": "s14_k02",
+          "type": "silence",
+          "kind": "para",
+          "sec": 0.25
+        },
+        {
+          "id": "s14_k03",
+          "type": "speech",
+          "text": "Thank you for following this series to the end. Predict carefully, and measure honestly."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Zhao, W. X. et al. (2023–2026). A Survey of Large Language Models (v19, March 2026). Preprint. [arXiv:2303.18223](https://arxiv.org/abs/2303.18223)",
+    "Minaee, S. et al. (2024). Large Language Models: A Survey. Preprint. [arXiv:2402.06196](https://arxiv.org/abs/2402.06196)",
+    "Villalobos, P. et al. (2024). Position: Will We Run Out of Data? Limits of LLM Scaling Based on Human-Generated Data. *ICML 2024*. [arXiv:2211.04325](https://arxiv.org/abs/2211.04325)",
+    "Shumailov, I. et al. (2024). AI Models Collapse When Trained on Recursively Generated Data. *Nature* 631, 755–759. [doi:10.1038/s41586-024-07566-y](https://doi.org/10.1038/s41586-024-07566-y)",
+    "Gerstgrasser, M. et al. (2024). Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data. Preprint. [arXiv:2404.01413](https://arxiv.org/abs/2404.01413)",
+    "Kalai, A. T. et al. (2025). Why Language Models Hallucinate. Preprint. [arXiv:2509.04664](https://arxiv.org/abs/2509.04664)",
+    "Kumar, K. et al. (2025). LLM Post-Training: A Deep Dive into Reasoning Large Language Models. Preprint. [arXiv:2502.21321](https://arxiv.org/abs/2502.21321)",
+    "Chang, Y. et al. (2024). A Survey on Evaluation of Large Language Models. *ACM Transactions on Intelligent Systems and Technology* 15(3). [arXiv:2307.03109](https://arxiv.org/abs/2307.03109)",
+    "Zhang, Q. et al. (2025). A Survey on Test-Time Scaling in Large Language Models: What, How, Where, and How Well? Preprint. [arXiv:2503.24235](https://arxiv.org/abs/2503.24235)",
+    "Liu, J. et al. (2025). A Comprehensive Survey on Long Context Language Modeling. Preprint. [arXiv:2503.17407](https://arxiv.org/abs/2503.17407)",
+    "Pagnoni, A. et al. (2025). Byte Latent Transformer: Patches Scale Better Than Tokens. *ACL 2025*. [arXiv:2412.09871](https://arxiv.org/abs/2412.09871)",
+    "Nie, S. et al. (2025). Large Language Diffusion Models (LLaDA). *NeurIPS 2025*. [arXiv:2502.09992](https://arxiv.org/abs/2502.09992)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/2303.18223",
+    "https://arxiv.org/abs/2402.06196",
+    "https://arxiv.org/abs/2211.04325",
+    "https://doi.org/10.1038/s41586-024-07566-y",
+    "https://arxiv.org/abs/2404.01413",
+    "https://arxiv.org/abs/2509.04664",
+    "https://arxiv.org/abs/2502.21321",
+    "https://arxiv.org/abs/2307.03109",
+    "https://arxiv.org/abs/2503.24235",
+    "https://arxiv.org/abs/2503.17407",
+    "https://arxiv.org/abs/2412.09871",
+    "https://arxiv.org/abs/2502.09992"
+  ],
+  "related": [
+    "RAG 27 · What the Surveys Say: Open Problems and the Road Ahead",
+    "INT 20 · What the Surveys Say: Open Problems in Interpretability"
+  ],
+  "practice": "pick one open problem from this episode, find the two most recent surveys that cover it, and trace three of their key claims back to the primary papers; for each, note the venue, the date and whether an independent replication exists.",
+  "short": "\"Six unsolved problems in language AI.\"",
+  "check_yourself": [
+    {
+      "q": "According to Villalobos et al., when might training sets reach the stock of public human text if trends continue?",
+      "a": "Sometime between 2026 and 2032, at around 300 trillion tokens."
+    },
+    {
+      "q": "Why do Kalai et al. argue that evaluation encourages hallucination?",
+      "a": "Most benchmarks give no credit for \"I don't know\", so guessing always scores at least as well as admitting uncertainty."
+    },
+    {
+      "q": "How should surveys be used when learning a field?",
+      "a": "As maps: trace important claims back to primary papers, check venue, date and replication, and test on your own data."
+    }
+  ],
+  "word_count": 1006,
+  "word_count_handson": 213
+}

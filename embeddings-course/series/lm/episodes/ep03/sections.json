@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "N-grams and sparsity", "subtitle": "Most possible word sequences are never seen"},
+  {"scene": "s05", "title": "Smoothing", "subtitle": "Borrowing strength from shorter contexts"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "Add-one smoothing and continuation counts"}
+]}

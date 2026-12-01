@@ -17,7 +17,7 @@
     "wpm": 133.4
   },
   "seed": 1001,
-  "total_sec": 481.951,
+  "total_sec": 489.451,
   "speech_sec": 419.975,
   "words": 892,
   "wpm": 127.4,
@@ -46,71 +46,71 @@
     {
       "id": "s04",
       "kind": "scene",
-      "start": 75.047,
-      "end": 114.322,
+      "start": 77.547,
+      "end": 116.822,
       "lead_in": 1.393
     },
     {
       "id": "s05",
       "kind": "scene",
-      "start": 114.322,
-      "end": 160.669,
+      "start": 116.822,
+      "end": 163.169,
       "lead_in": 1.187
     },
     {
       "id": "s06",
       "kind": "scene",
-      "start": 160.669,
-      "end": 208.732,
+      "start": 165.669,
+      "end": 213.732,
       "lead_in": 1.2
     },
     {
       "id": "s07",
       "kind": "scene",
-      "start": 208.732,
-      "end": 243.148,
+      "start": 213.732,
+      "end": 248.148,
       "lead_in": 1.304
     },
     {
       "id": "s08",
       "kind": "scene",
-      "start": 243.148,
-      "end": 285.625,
+      "start": 248.148,
+      "end": 290.625,
       "lead_in": 1.025
     },
     {
       "id": "s09",
       "kind": "scene",
-      "start": 285.625,
-      "end": 317.742,
+      "start": 290.625,
+      "end": 322.742,
       "lead_in": 1.354
     },
     {
       "id": "s10",
       "kind": "notebook",
-      "start": 317.742,
-      "end": 364.86,
+      "start": 325.242,
+      "end": 372.36,
       "lead_in": 1.357
     },
     {
       "id": "s11",
       "kind": "notebook",
-      "start": 364.86,
-      "end": 416.442,
+      "start": 372.36,
+      "end": 423.942,
       "lead_in": 1.369
     },
     {
       "id": "s12",
       "kind": "recap",
-      "start": 416.442,
-      "end": 451.951,
+      "start": 423.942,
+      "end": 459.451,
       "lead_in": 1.251
     },
     {
       "id": "s13",
       "kind": "end_screen",
-      "start": 461.951,
-      "end": 481.951,
+      "start": 469.451,
+      "end": 489.451,
       "lead_in": 20.0
     }
   ],
@@ -183,8 +183,8 @@
       "id": "s04_k01",
       "scene": "s04",
       "type": "speech",
-      "start": 76.44,
-      "end": 107.632,
+      "start": 78.94,
+      "end": 110.132,
       "text": "The idea is older than computers. In nineteen forty-eight, Claude Shannon, founding information theory, built approximations of English by hand. Random letters gave gibberish. Choosing each letter based on the previous one looked a little better. Using the previous two letters, better still. And choosing each word based on the previous word produced strings that almost read like English."
     },
     {
@@ -192,23 +192,23 @@
       "scene": "s04",
       "type": "silence",
       "kind": "beat",
-      "start": 107.632,
-      "end": 108.021
+      "start": 110.132,
+      "end": 110.521
     },
     {
       "id": "s04_k03",
       "scene": "s04",
       "type": "speech",
-      "start": 108.021,
-      "end": 114.022,
+      "start": 110.521,
+      "end": 116.522,
       "text": "More context, better predictions. That's the whole field in one experiment."
     },
     {
       "id": "s05_k01",
       "scene": "s05",
       "type": "speech",
-      "start": 115.509,
-      "end": 150.374,
+      "start": 118.009,
+      "end": 152.874,
       "text": "In nineteen fifty-one, Shannon turned it into a game. He showed people a text one letter at a time and asked them to guess the next letter, counting how many guesses each one took. People are extraordinarily good at this, because they know the language and the world. From the guesses, Shannon estimated that printed English carries only about one bit of information per letter, far less than the nearly five bits you'd need to pick among twenty-six letters and a space at random."
     },
     {
@@ -216,23 +216,23 @@
       "scene": "s05",
       "type": "silence",
       "kind": "beat",
-      "start": 150.374,
-      "end": 150.792
+      "start": 152.874,
+      "end": 153.292
     },
     {
       "id": "s05_k03",
       "scene": "s05",
       "type": "speech",
-      "start": 150.792,
-      "end": 160.369,
+      "start": 153.292,
+      "end": 162.869,
       "text": "Keep that number in mind. Next episode, we'll see that a language model's quality is measured in exactly these units."
     },
     {
       "id": "s06_k01",
       "scene": "s06",
       "type": "speech",
-      "start": 161.869,
-      "end": 191.654,
+      "start": 166.869,
+      "end": 196.654,
       "text": "Now the definition. A language model assigns a probability to any sequence of words. That sounds impossible: there are infinitely many sentences. But the chain rule of probability breaks the problem down. The probability of \"the cat sat\" equals the probability of \"the\", times the probability of \"cat\" given \"the\", times the probability of \"sat\" given \"the cat\"."
     },
     {
@@ -240,31 +240,31 @@
       "scene": "s06",
       "type": "silence",
       "kind": "beat",
-      "start": 191.654,
-      "end": 192.063
+      "start": 196.654,
+      "end": 197.063
     },
     {
       "id": "s06_k03",
       "scene": "s06",
       "type": "speech",
-      "start": 192.063,
-      "end": 208.432,
+      "start": 197.063,
+      "end": 213.432,
       "text": "So a language model is, equivalently, a next-word predictor. If you can predict the next word given everything before it, you can score any sentence, and you can generate new ones, one word at a time."
     },
     {
       "id": "s07_k01",
       "scene": "s07",
       "type": "speech",
-      "start": 210.036,
-      "end": 242.848,
+      "start": 215.036,
+      "end": 247.848,
       "text": "For decades, language models were mostly used to score: choosing between candidate outputs in speech recognition, translation or spelling correction, by asking which candidate sounds most like real language. Today we mostly use them to generate: sample a word from the Dice, add it to the text, and repeat. And, as Shannon understood, a good predictor is also a good compressor, which is next episode's surprise."
     },
     {
       "id": "s08_k01",
       "scene": "s08",
       "type": "speech",
-      "start": 244.173,
-      "end": 272.211,
+      "start": 249.173,
+      "end": 277.211,
       "text": "How does a model produce the Dice? The simplest way is counting: how often did \"cat\" follow \"the\" in a big pile of text? Neural models instead compute a score for every word in the vocabulary, called a logit, and a function called softmax turns those scores into probabilities: it makes every score positive and rescales them so they add up to one."
     },
     {
@@ -272,23 +272,23 @@
       "scene": "s08",
       "type": "silence",
       "kind": "beat",
-      "start": 272.211,
-      "end": 272.639
+      "start": 277.211,
+      "end": 277.639
     },
     {
       "id": "s08_k03",
       "scene": "s08",
       "type": "speech",
-      "start": 272.639,
-      "end": 285.325,
+      "start": 277.639,
+      "end": 290.325,
       "text": "From a table of counts to a model with hundreds of billions of parameters, the interface is the same: text in, a distribution over the next token out."
     },
     {
       "id": "s09_k01",
       "scene": "s09",
       "type": "speech",
-      "start": 286.979,
-      "end": 316.315,
+      "start": 291.979,
+      "end": 321.315,
       "text": "A common mistake is to imagine a language model as a database that looks up stored sentences. It doesn't store a list of sentences to retrieve; it computes a distribution from learned parameters, and samples. Models can sometimes reproduce training text word for word, and Episode twenty-two measures how often. But that's a side effect, not the mechanism."
     },
     {
@@ -296,15 +296,15 @@
       "scene": "s09",
       "type": "silence",
       "kind": "pause",
-      "start": 316.315,
-      "end": 317.442
+      "start": 321.315,
+      "end": 322.442
     },
     {
       "id": "s10_k01",
       "scene": "s10",
       "type": "speech",
-      "start": 319.099,
-      "end": 348.488,
+      "start": 326.599,
+      "end": 355.988,
       "text": "Let's build the simplest language model there is, from the complete plays of Shakespeare, which are in the public domain. Split the text into words, and count every pair of neighboring words. The probability of a word given the previous one is its count divided by the total count of that previous word. That's a bigram model. What does Shakespeare most often write after \"good\"?"
     },
     {
@@ -312,23 +312,23 @@
       "scene": "s10",
       "type": "silence",
       "kind": "predict",
-      "start": 348.488,
-      "end": 351.105
+      "start": 355.988,
+      "end": 358.605
     },
     {
       "id": "s10_k03",
       "scene": "s10",
       "type": "speech",
-      "start": 351.105,
-      "end": 364.56,
+      "start": 358.605,
+      "end": 372.06,
       "text": "Something like \"lord\", \"my\" or \"night\". \"Good my lord\" and \"good night\" are everywhere in the plays. Our five-line model has learned a little of Shakespeare's style, and nothing else."
     },
     {
       "id": "s11_k01",
       "scene": "s11",
       "type": "speech",
-      "start": 366.229,
-      "end": 392.963,
+      "start": 373.729,
+      "end": 400.463,
       "text": "Now a neural language model: GPT-2 small, released by OpenAI in twenty nineteen, with a hundred and twenty-four million parameters. We give it our prompt, take its scores for the next token, apply softmax, and print the five most likely continuations. How sure is GPT-2 that the next word is Paris?"
     },
     {
@@ -336,23 +336,23 @@
       "scene": "s11",
       "type": "silence",
       "kind": "predict",
-      "start": 392.963,
-      "end": 395.229
+      "start": 400.463,
+      "end": 402.729
     },
     {
       "id": "s11_k03",
       "scene": "s11",
       "type": "speech",
-      "start": 395.229,
-      "end": 416.142,
+      "start": 402.729,
+      "end": 423.642,
       "text": "Paris should be among the top candidates, but GPT-2 small spreads its bets across words like \"the\" and \"a\" as well. A small model from twenty nineteen is far less sure than you are. Over the coming episodes, we'll see what it takes to sharpen that Dice."
     },
     {
       "id": "s12_k01",
       "scene": "s12",
       "type": "speech",
-      "start": 417.693,
-      "end": 451.651,
+      "start": 425.193,
+      "end": 459.151,
       "text": "Let's recap. A language model assigns probabilities to sequences, and by the chain rule that's the same as predicting the next token given all the previous ones. Shannon showed that more context gives better predictions, and that English carries only about one bit per letter for a good predictor. And every model, from counts to giant networks, has the same interface: text in, a distribution over the next token out, the Dice."
     }
   ],
@@ -363,9 +363,39 @@
       "end": 3.5
     },
     {
+      "type": "section",
+      "before": "s04",
+      "start": 75.047,
+      "end": 77.547,
+      "title": "Shannon's guessing game",
+      "subtitle": "More context, better predictions",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 163.169,
+      "end": 165.669,
+      "title": "The definition",
+      "subtitle": "The chain rule turns sentences into next words",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 322.742,
+      "end": 325.242,
+      "title": "Hands-on",
+      "subtitle": "A bigram model and GPT-2",
+      "index": 3,
+      "of": 3
+    },
+    {
       "type": "sources",
-      "start": 451.951,
-      "end": 461.951
+      "start": 459.451,
+      "end": 469.451
     }
   ]
 }

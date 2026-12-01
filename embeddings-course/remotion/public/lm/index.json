@@ -1,0 +1,243 @@
+{
+ "episodes": [
+  {
+   "id": "ep01",
+   "script.json": true,
+   "timing.json": true,
+   "chapters.json": true,
+   "narration_mix_norm.wav": true,
+   "narration.wav": true,
+   "data": [
+    "dice_france.json",
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep02",
+   "script.json": true,
+   "timing.json": true,
+   "chapters.json": true,
+   "narration_mix_norm.wav": true,
+   "narration.wav": true,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep03",
+   "script.json": true,
+   "timing.json": true,
+   "chapters.json": true,
+   "narration_mix_norm.wav": true,
+   "narration.wav": true,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep04",
+   "script.json": true,
+   "timing.json": true,
+   "chapters.json": true,
+   "narration_mix_norm.wav": true,
+   "narration.wav": true,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep05",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep06",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep07",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep08",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep09",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep10",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep11",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep12",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep13",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep14",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep15",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": [
+    "handson.json"
+   ]
+  },
+  {
+   "id": "ep16",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": []
+  },
+  {
+   "id": "ep17",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": []
+  },
+  {
+   "id": "ep18",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": []
+  },
+  {
+   "id": "ep19",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": []
+  },
+  {
+   "id": "ep20",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": []
+  },
+  {
+   "id": "ep21",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": []
+  },
+  {
+   "id": "ep22",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": []
+  },
+  {
+   "id": "ep23",
+   "script.json": true,
+   "timing.json": false,
+   "chapters.json": false,
+   "narration_mix_norm.wav": false,
+   "narration.wav": false,
+   "data": []
+  }
+ ],
+ "music": false
+}

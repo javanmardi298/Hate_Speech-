@@ -44,7 +44,7 @@ const DefaultNotebook: React.FC = () => {
         predict={Boolean(predict)}
         predictFrom={predict?.from}
         predictTo={predict?.to}
-        title={`Episode ${ep.script.episode} · panel ${scene.panel}`}
+        title={`${ep.series === "emb" ? "Episode" : ep.series.toUpperCase()} ${ep.script.episode} · panel ${scene.panel}`}
       />
     </AbsoluteFill>
   );

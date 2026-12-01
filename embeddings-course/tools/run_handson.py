@@ -66,8 +66,25 @@ def requirements_sha() -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()[:12] if p.exists() else ""
 
 
+def wrap(line: str, width: int = MAX_CHARS) -> list[str]:
+    """Wrap a long printed line (for example a list of tuples) at ", " so nothing is cut off."""
+    if len(line) <= width:
+        return [line]
+    out, cur = [], ""
+    for part in re.split(r"(?<=, )", line):
+        if cur and len(cur) + len(part) > width:
+            out.append(cur.rstrip())
+            cur = "  " + part
+        else:
+            cur += part
+    out.append(cur.rstrip())
+    return out
+
+
 def trim(text: str) -> tuple[list[str], bool]:
     lines = [ln.rstrip() for ln in text.splitlines() if not NOISE.search(ln)]
+    if os.environ.get("SERIES", "emb") != "emb":   # LM/RAG: wrap long lines instead of cutting them
+        lines = [w for ln in lines for w in wrap(ln)]
     cut = len(lines) > MAX_LINES or any(len(ln) > MAX_CHARS for ln in lines)
     lines = [ln if len(ln) <= MAX_CHARS else ln[: MAX_CHARS - 1] + "…" for ln in lines[:MAX_LINES]]
     return lines, cut

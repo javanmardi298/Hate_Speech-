@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Neural language models", "subtitle": "Learned vectors instead of counts"},
+  {"scene": "s04", "title": "Recurrence and LSTMs", "subtitle": "Memory through time, and its limits"},
+  {"scene": "s09", "title": "Hands-on", "subtitle": "A character LSTM on Shakespeare"}
+]}

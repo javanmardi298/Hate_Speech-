@@ -1,0 +1,80 @@
+{
+  "episode": 10,
+  "date": "2026-12-01T04:53:47",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "94b22e4e8bc7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "def chinchilla(C, tokens_per_param=20):",
+        "    N = (C / (6 * tokens_per_param)) ** 0.5   # from C = 6 N D, D = 20 N",
+        "    return N, tokens_per_param * N",
+        "for C in [1e21, 1e23, 5.76e23]:",
+        "    N, D = chinchilla(C)",
+        "    print(f\"C={C:.2e}: N={N/1e9:.1f}B params, D={D/1e12:.2f}T tokens\")"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "C=1.00e+21: N=2.9B params, D=0.06T tokens",
+        "C=1.00e+23: N=28.9B params, D=0.58T tokens",
+        "C=5.76e+23: N=69.3B params, D=1.39T tokens"
+      ],
+      "output_trimmed": false,
+      "output_full": "C=1.00e+21: N=2.9B params, D=0.06T tokens\nC=1.00e+23: N=28.9B params, D=0.58T tokens\nC=5.76e+23: N=69.3B params, D=1.39T tokens\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "def loss(N, D, E=1.69, A=406.4, B=410.7, a=0.34, b=0.28):",
+        "    return E + A / N ** a + B / D ** b       # Hoffmann et al. fit",
+        "print(\"Gopher     280B, 0.3T:\", round(loss(280e9, 0.3e12), 3))",
+        "print(\"Chinchilla  70B, 1.4T:\", round(loss(70e9, 1.4e12), 3))",
+        "for tpp in [5, 20, 80]:                      # tokens per parameter",
+        "    N = (5.76e23 / (6 * tpp)) ** 0.5",
+        "    print(tpp, \"tokens/param ->\", round(loss(N, tpp * N), 3))"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "Gopher     280B, 0.3T: 1.993",
+        "Chinchilla  70B, 1.4T: 1.937",
+        "5 tokens/param -> 1.955",
+        "20 tokens/param -> 1.937",
+        "80 tokens/param -> 1.931"
+      ],
+      "output_trimmed": false,
+      "output_full": "Gopher     280B, 0.3T: 1.993\nChinchilla  70B, 1.4T: 1.937\n5 tokens/param -> 1.955\n20 tokens/param -> 1.937\n80 tokens/param -> 1.931\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

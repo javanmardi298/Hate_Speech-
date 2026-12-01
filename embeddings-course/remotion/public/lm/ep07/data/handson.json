@@ -1,0 +1,82 @@
+{
+  "episode": 7,
+  "date": "2026-12-01T08:01:17",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "94b22e4e8bc7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "q = qwen.config",
+        "print(\"GPT-2  layers\", gpt2.config.n_layer, \"d\", gpt2.config.n_embd,",
+        "      \"heads\", gpt2.config.n_head, \"vocab\", gpt2.config.vocab_size)",
+        "print(\"Qwen3  layers\", q.num_hidden_layers, \"d\", q.hidden_size,",
+        "      \"heads\", q.num_attention_heads, \"kv heads\", q.num_key_value_heads,",
+        "      \"vocab\", q.vocab_size)",
+        "theta = q.rope_parameters[\"rope_theta\"]       # transformers 5",
+        "print(\"Qwen3  act\", q.hidden_act, \"| rope theta\", theta,",
+        "      \"| max positions\", q.max_position_embeddings)"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "GPT-2  layers 12 d 768 heads 12 vocab 50257",
+        "Qwen3  layers 28 d 1024 heads 16 kv heads 8 vocab 151936",
+        "Qwen3  act silu | rope theta 1000000 | max positions 40960"
+      ],
+      "output_trimmed": false,
+      "output_full": "GPT-2  layers 12 d 768 heads 12 vocab 50257\nQwen3  layers 28 d 1024 heads 16 kv heads 8 vocab 151936\nQwen3  act silu | rope theta 1000000 | max positions 40960\n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "import numpy as np",
+        "def rope(x, pos, base=10000):",
+        "    d = len(x); i = np.arange(d // 2)",
+        "    ang = pos / base ** (2 * i / d)",
+        "    x1, x2 = x[0::2], x[1::2]",
+        "    return np.concatenate([x1 * np.cos(ang) - x2 * np.sin(ang),",
+        "                           x1 * np.sin(ang) + x2 * np.cos(ang)])",
+        "q, k = np.random.default_rng(0).normal(size=(2, 8))",
+        "a = rope(q, 5) @ rope(k, 3); b = rope(q, 12) @ rope(k, 10)",
+        "print(round(a, 4), round(b, 4))"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "-1.7631 -1.7631"
+      ],
+      "output_trimmed": false,
+      "output_full": "-1.7631 -1.7631\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 118.07,
+    "log": "",
+    "error": null
+  }
+}

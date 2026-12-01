@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s04", "title": "How tokenizers are built", "subtitle": "Byte-pair encoding and unigram"},
+  {"scene": "s06", "title": "Why tokenization matters", "subtitle": "Spelling, numbers and fairness"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "BPE by hand and GPT-2's tokenizer"}
+]}

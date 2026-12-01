@@ -1,0 +1,391 @@
+{
+  "episode": 7,
+  "title": "The Modern Recipe: RoPE, RMSNorm, SwiGLU and GQA",
+  "module": 2,
+  "module_title": "Neural language models",
+  "target": "7–8 min",
+  "goals": "list the main architectural changes between GPT-2 and today's open models, explain RMSNorm and pre-normalization, explain how rotary position embeddings encode relative position, explain SwiGLU feed-forward layers, and explain how grouped-query attention shrinks the memory needed during generation.",
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "visual": "Two configuration cards side by side: “GPT-2 · 2019” and “Qwen3-0.6B · 2025”. Most lines differ by a single word: “LayerNorm → RMSNorm”, “learned positions → RoPE”, “GELU → SwiGLU”, “12 heads → 16 query + 8 key-value heads”. Date stamp.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "GPT-2 · 2019",
+        "Qwen3-0.6B · 2025",
+        "LayerNorm → RMSNorm",
+        "learned positions → RoPE",
+        "GELU → SwiGLU",
+        "12 heads → 16 query + 8 key-value heads"
+      ],
+      "datestamp": true,
+      "segments": [
+        {
+          "id": "s01_k01",
+          "type": "speech",
+          "text": "Put the configuration of GPT-2 from twenty nineteen next to a small open model from twenty twenty-five. The skeleton is the same: embeddings, a stack of attention and MLP blocks, an unembedding. But almost every component has been swapped for a refined version."
+        },
+        {
+          "id": "s01_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s01_k03",
+          "type": "speech",
+          "text": "Today: the four changes that make up the modern recipe, and why each one stuck."
+        },
+        {
+          "id": "s01_k04",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "visual": "Title sting: “Episode 7”.",
+      "motifs": [
+        "TitleSting"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Episode 7"
+      ],
+      "segments": [
+        {
+          "id": "s02_k01",
+          "type": "speech",
+          "text": "Last episode we opened GPT-2. Today we upgrade it, one component at a time, into the design used by most open models today, such as the Llama, Qwen and Mistral families."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "visual": "Inside a block, the normalization step zooms in. “LayerNorm: subtract mean, divide by spread, shift and scale” simplifies to “RMSNorm: divide by root-mean-square, scale”. The normalization box slides from after each sublayer to before it, labeled “pre-norm”. Chip: “Zhang & Sennrich, 2019; Xiong et al., 2020”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "LayerNorm: subtract mean, divide by spread, shift and scale",
+        "RMSNorm: divide by root-mean-square, scale",
+        "pre-norm",
+        "Zhang & Sennrich, 2019; Xiong et al., 2020"
+      ],
+      "segments": [
+        {
+          "id": "s03_k01",
+          "type": "speech",
+          "text": "Change one: normalization. Layer normalization centers each vector by subtracting its mean, then rescales it. Biao Zhang and Rico Sennrich proposed RMSNorm, which skips the centering and simply divides by the root-mean-square of the vector, then applies a learned scale. It's cheaper and works about as well."
+        },
+        {
+          "id": "s03_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s03_k03",
+          "type": "speech",
+          "text": "Where you normalize matters too. The original transformer normalized after each sublayer; modern models normalize the input before each sublayer, leaving the residual highway itself untouched. Ruibin Xiong and colleagues showed why this \"pre-norm\" placement trains more stably, especially in deep models, with less need for careful warm-up. Some recent models also normalize the queries and keys inside attention, for the same reason.",
+          "emphasis": [
+            "after",
+            "before"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "visual": "A query arrow and a key arrow rotate around a circle by angles proportional to their positions, 5 and 3. Their angle difference, 2 positions, is highlighted. Then the same pair at positions 12 and 10: same difference, same attention score. Evidence badge: established. Chip: “Su et al., 2024 (RoPE)”.",
+      "motifs": [
+        "Arrow"
+      ],
+      "onscreen": [],
+      "labels": [
+        "Su et al., 2024 (RoPE)"
+      ],
+      "evidence": "established",
+      "segments": [
+        {
+          "id": "s04_k01",
+          "type": "speech",
+          "text": "Change two: positions. GPT-2 added a learned vector for each absolute position, which also capped it at the positions it was trained on. Rotary position embeddings, or RoPE, from Jianlin Su and colleagues, take a different approach. Split each query and key vector into pairs of numbers, and rotate each pair by an angle proportional to the token's position, with different pairs rotating at different speeds."
+        },
+        {
+          "id": "s04_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s04_k03",
+          "type": "speech",
+          "text": "When a query at position five meets a key at position three, the rotations partly cancel, and the attention score depends only on their distance, two. That gives a relative sense of position with no extra parameters, and, as we'll see in Episode sixteen, it's the starting point for stretching models to much longer contexts. Another option, ALiBi, simply subtracts a penalty proportional to distance from each attention score.",
+          "emphasis": [
+            "distance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "visual": "The MLP opens. “GELU MLP: expand → nonlinearity → contract” becomes “SwiGLU: two parallel projections; one passes through a smooth gate (Swish) and multiplies the other; then contract”. A small bar chart shows lower loss for GLU variants. Chip: “Shazeer, 2020”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "GELU MLP: expand → nonlinearity → contract",
+        "SwiGLU: two parallel projections; one passes through a smooth gate (Swish) and multiplies the other; then contract",
+        "Shazeer, 2020"
+      ],
+      "segments": [
+        {
+          "id": "s05_k01",
+          "type": "speech",
+          "text": "Change three: the feed-forward layer. Noam Shazeer tested several \"gated\" variants of the MLP. Instead of one expansion followed by a nonlinearity, the input goes through two parallel projections; one passes through a smooth function called Swish and acts as a gate, multiplying the other element by element. In his experiments, gated variants such as SwiGLU gave better results than the standard design at the same compute. To keep the parameter count equal, models shrink the hidden width a little, to about eight thirds of the model width instead of four times."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "visual": "Attention heads as columns. “Multi-head”: 16 query heads, each with its own key and value. “Multi-query”: 16 query heads share one key-value pair. “Grouped-query”: 16 query heads share 8 key-value pairs, two queries per group. A memory bar for the cache shrinks from left to right. Chip: “Shazeer, 2019; Ainslie et al., 2023”.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "Multi-head",
+        "Multi-query",
+        "Grouped-query",
+        "Shazeer, 2019; Ainslie et al., 2023"
+      ],
+      "segments": [
+        {
+          "id": "s06_k01",
+          "type": "speech",
+          "text": "Change four: attention heads, for faster generation. When a model generates text, it stores the keys and values of every previous token, the KV cache that Episode fifteen covers in detail, and that memory grows with every head. Multi-query attention, again from Shazeer, lets all query heads share a single key and value head: far less memory, but some loss in quality. Grouped-query attention, from Joshua Ainslie and colleagues, is the compromise: query heads are split into groups, and each group shares one key-value head. With sixteen query heads and eight key-value heads, the cache is half the size, with little loss in quality."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "visual": "A checklist of smaller changes ticks down: “no bias terms”, “bigger vocabularies (~150K)”, “separate input and output embeddings in large models”, “longer context”. Evidence badge: strong evidence. Date stamp.",
+      "motifs": [],
+      "onscreen": [],
+      "labels": [
+        "no bias terms",
+        "bigger vocabularies (~150K)",
+        "separate input and output embeddings in large models",
+        "longer context"
+      ],
+      "evidence": "strong",
+      "datestamp": true,
+      "segments": [
+        {
+          "id": "s07_k01",
+          "type": "speech",
+          "text": "There are smaller changes too: dropping bias terms from linear layers, much larger vocabularies, around a hundred fifty thousand tokens in some families, which also helps the multilingual fairness problem from Episode four, and much longer training contexts. Look at the technical reports of today's open models and you'll find this same recipe, with small variations, almost everywhere."
+        },
+        {
+          "id": "s07_k02",
+          "type": "silence",
+          "kind": "beat",
+          "sec": 0.4
+        },
+        {
+          "id": "s07_k03",
+          "type": "speech",
+          "text": "Notice what didn't change: the residual stream, causal attention, the MLP, next-token prediction. The big gains of the last few years came less from new architecture than from data and scale, the subject of Module three."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "visual": "“On-screen: Same skeleton, refined parts.” The 2017 transformer diagram and a 2025 model diagram overlap almost perfectly.",
+      "motifs": [],
+      "onscreen": [
+        "Same skeleton, refined parts."
+      ],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s08_k01",
+          "type": "speech",
+          "text": "A common mistake is to think today's models are a completely different architecture from twenty seventeen. They're refinements of the same design, chosen for training stability, efficient inference and longer context. If you understand GPT-2, you understand the core of the newest open models."
+        },
+        {
+          "id": "s08_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "visual": "The Notebook, first panel. The two configuration cards from the opening fill in with real values from the loaded models.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 1,
+      "code": {
+        "language": "python",
+        "lines": [
+          "q = qwen.config",
+          "print(\"GPT-2  layers\", gpt2.config.n_layer, \"d\", gpt2.config.n_embd,",
+          "      \"heads\", gpt2.config.n_head, \"vocab\", gpt2.config.vocab_size)",
+          "print(\"Qwen3  layers\", q.num_hidden_layers, \"d\", q.hidden_size,",
+          "      \"heads\", q.num_attention_heads, \"kv heads\", q.num_key_value_heads,",
+          "      \"vocab\", q.vocab_size)",
+          "theta = q.rope_parameters[\"rope_theta\"]       # transformers 5",
+          "print(\"Qwen3  act\", q.hidden_act, \"| rope theta\", theta,",
+          "      \"| max positions\", q.max_position_embeddings)"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s09_k01",
+          "type": "speech",
+          "text": "Let's read the two configurations directly. For GPT-2: layers, width, heads and vocabulary. For Qwen3 with six hundred million parameters: the same, plus the number of key-value heads, the activation function, the RoPE base frequency, and the maximum number of positions. How many key-value heads does Qwen3 use for its query heads?"
+        },
+        {
+          "id": "s09_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s09_k03",
+          "type": "speech",
+          "text": "Half as many: two query heads share each key-value head. That's grouped-query attention. The activation reads \"silu\", another name for Swish, used inside SwiGLU. And the vocabulary is about three times GPT-2's."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "visual": "The Notebook, second panel. A query and a key rotate on a circle at positions 5 and 3, then at 12 and 10; two attention scores appear and match.",
+      "motifs": [
+        "Notebook"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "panel": 2,
+      "code": {
+        "language": "python",
+        "lines": [
+          "import numpy as np",
+          "def rope(x, pos, base=10000):",
+          "    d = len(x); i = np.arange(d // 2)",
+          "    ang = pos / base ** (2 * i / d)",
+          "    x1, x2 = x[0::2], x[1::2]",
+          "    return np.concatenate([x1 * np.cos(ang) - x2 * np.sin(ang),",
+          "                           x1 * np.sin(ang) + x2 * np.cos(ang)])",
+          "q, k = np.random.default_rng(0).normal(size=(2, 8))",
+          "a = rope(q, 5) @ rope(k, 3); b = rope(q, 12) @ rope(k, 10)",
+          "print(round(a, 4), round(b, 4))"
+        ]
+      },
+      "segments": [
+        {
+          "id": "s10_k01",
+          "type": "speech",
+          "text": "Now RoPE in a few lines of NumPy. Split a vector into pairs, and rotate each pair by an angle equal to the position divided by a frequency that differs from pair to pair. Then a test: take a random query and key, and compute their attention score at positions five and three, and again at twelve and ten. Will the two scores match?"
+        },
+        {
+          "id": "s10_k02",
+          "type": "silence",
+          "kind": "pause",
+          "sec": 2.5,
+          "predict": true
+        },
+        {
+          "id": "s10_k03",
+          "type": "speech",
+          "text": "Exactly, up to rounding. Both pairs are two positions apart, so the rotations cancel to the same relative angle. That's the whole idea: absolute rotations, relative scores."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "visual": "Recap card: the episode's key image shrinks to one side, and three short takeaway labels appear, one per recap sentence.",
+      "motifs": [
+        "RecapCard"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": [
+        {
+          "id": "s11_k01",
+          "type": "speech",
+          "text": "Let's recap. Modern open models keep the transformer's skeleton but use pre-normalization with RMSNorm for stable training, and rotary embeddings that make attention depend on relative position. SwiGLU's gated MLP improves quality at the same compute, and grouped-query attention shares keys and values across heads to shrink the memory needed during generation. And these refinements, not a new architecture, define the modern recipe; the bigger gains came from data and scale."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "visual": "End screen.",
+      "motifs": [
+        "EndScreen"
+      ],
+      "onscreen": [],
+      "labels": [],
+      "segments": []
+    }
+  ],
+  "sources": [
+    "Zhang, B. & Sennrich, R. (2019). Root Mean Square Layer Normalization. *NeurIPS 2019*. [arXiv:1910.07467](https://arxiv.org/abs/1910.07467)",
+    "Xiong, R. et al. (2020). On Layer Normalization in the Transformer Architecture. *ICML 2020*. [arXiv:2002.04745](https://arxiv.org/abs/2002.04745)",
+    "Su, J. et al. (2024). RoFormer: Enhanced Transformer with Rotary Position Embedding. *Neurocomputing* 568. [arXiv:2104.09864](https://arxiv.org/abs/2104.09864)",
+    "Press, O., Smith, N. A. & Lewis, M. (2022). Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation (ALiBi). *ICLR 2022*. [arXiv:2108.12409](https://arxiv.org/abs/2108.12409)",
+    "Shazeer, N. (2020). GLU Variants Improve Transformer. Preprint. [arXiv:2002.05202](https://arxiv.org/abs/2002.05202)",
+    "Shazeer, N. (2019). Fast Transformer Decoding: One Write-Head is All You Need (multi-query attention). Preprint. [arXiv:1911.02150](https://arxiv.org/abs/1911.02150)",
+    "Ainslie, J. et al. (2023). GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints. *EMNLP 2023*. [arXiv:2305.13245](https://arxiv.org/abs/2305.13245)",
+    "Touvron, H. et al. (2023). LLaMA: Open and Efficient Foundation Language Models. Preprint. [arXiv:2302.13971](https://arxiv.org/abs/2302.13971)",
+    "Yang, A. et al. (2025). Qwen3 Technical Report. Preprint. [arXiv:2505.09388](https://arxiv.org/abs/2505.09388)"
+  ],
+  "source_links": [
+    "https://arxiv.org/abs/1910.07467",
+    "https://arxiv.org/abs/2002.04745",
+    "https://arxiv.org/abs/2104.09864",
+    "https://arxiv.org/abs/2108.12409",
+    "https://arxiv.org/abs/2002.05202",
+    "https://arxiv.org/abs/1911.02150",
+    "https://arxiv.org/abs/2305.13245",
+    "https://arxiv.org/abs/2302.13971",
+    "https://arxiv.org/abs/2505.09388"
+  ],
+  "related": [],
+  "practice": "implement RMSNorm and a SwiGLU feed-forward layer in PyTorch, check that your RMSNorm matches the one inside the loaded Qwen3 model on a random input, and compute how much smaller Qwen3's KV cache is than it would be with one key-value head per query head.",
+  "short": "\"Four small changes between GPT-2 and today's models.\"",
+  "check_yourself": [
+    {
+      "q": "How does RMSNorm differ from LayerNorm?",
+      "a": "It doesn't subtract the mean; it divides by the root-mean-square of the vector and applies a learned scale."
+    },
+    {
+      "q": "Why does RoPE make attention scores depend on relative position?",
+      "a": "Queries and keys are rotated by angles proportional to their positions, so in their dot product the rotations combine into an angle that depends only on the distance between them."
+    },
+    {
+      "q": "What does grouped-query attention save?",
+      "a": "Memory for the KV cache during generation, by letting groups of query heads share one key-value head, with little loss in quality."
+    }
+  ],
+  "word_count": 914,
+  "word_count_handson": 175
+}

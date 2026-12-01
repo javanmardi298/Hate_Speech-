@@ -891,7 +891,8 @@ print("GPT-2  layers", gpt2.config.n_layer, "d", gpt2.config.n_embd,
 print("Qwen3  layers", q.num_hidden_layers, "d", q.hidden_size,
       "heads", q.num_attention_heads, "kv heads", q.num_key_value_heads,
       "vocab", q.vocab_size)
-print("Qwen3  act", q.hidden_act, "| rope theta", q.rope_theta,
+theta = q.rope_parameters["rope_theta"]       # transformers 5
+print("Qwen3  act", q.hidden_act, "| rope theta", theta,
       "| max positions", q.max_position_embeddings)
 ```
 
