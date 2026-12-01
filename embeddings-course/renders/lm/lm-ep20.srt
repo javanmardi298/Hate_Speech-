@@ -1,0 +1,518 @@
+1
+00:00:04,556 --> 00:00:10,375
+Here are two failures of the same kind of
+safety training. On the left,
+
+2
+00:00:10,375 --> 00:00:16,603
+a model refuses a harmless programming
+question because it contains the word
+
+3
+00:00:16,603 --> 00:00:22,422
+"kill". On the right, a harmful request,
+wrapped in an elaborate story,
+
+4
+00:00:22,422 --> 00:00:23,569
+slips through.
+
+5
+00:00:23,964 --> 00:00:30,655
+Making a model safe means fixing both at
+once, and that turns out to be very hard.
+
+6
+00:00:33,017 --> 00:00:39,184
+Last episode, we taught models to reason.
+Today: how we try to make them safe,
+
+7
+00:00:39,184 --> 00:00:44,086
+how we test that, and what the research
+says about the limits.
+
+8
+00:00:48,276 --> 00:00:53,726
+A common framing, from Amanda Askell and
+colleagues at Anthropic,
+
+9
+00:00:53,726 --> 00:00:58,757
+is that an assistant should be helpful,
+honest and harmless.
+
+10
+00:00:58,757 --> 00:01:00,853
+These goals can conflict.
+
+11
+00:01:00,853 --> 00:01:06,806
+When Yuntao Bai and colleagues trained
+assistants with RLHF on separate
+
+12
+00:01:06,806 --> 00:01:12,256
+helpfulness and harmlessness data, they
+saw the tension directly:
+
+13
+00:01:12,256 --> 00:01:18,629
+data that rewards refusing harmful
+requests can also teach a model to refuse
+
+14
+00:01:18,629 --> 00:01:23,743
+too much. Over-refusal is a real failure,
+not a safe default.
+
+15
+00:01:23,743 --> 00:01:30,451
+Test suites like XSTest measure it, with
+safe prompts that only sound dangerous.
+
+16
+00:01:32,052 --> 00:01:36,715
+How do you find failures before users do?
+Red teaming:
+
+17
+00:01:36,715 --> 00:01:39,996
+deliberately attacking your own model.
+
+18
+00:01:39,996 --> 00:01:46,126
+Deep Ganguli and colleagues described a
+large human red-teaming effort,
+
+19
+00:01:46,126 --> 00:01:51,134
+released nearly thirty-nine thousand
+attacks for research,
+
+20
+00:01:51,134 --> 00:01:57,955
+and found that RLHF-trained models became
+harder to attack as they grew larger.
+
+21
+00:01:57,955 --> 00:02:02,186
+Ethan Perez and colleagues automated the
+process:
+
+22
+00:02:02,186 --> 00:02:08,230
+one language model generates test
+questions, the target model answers,
+
+23
+00:02:08,230 --> 00:02:11,598
+and a classifier flags harmful replies.
+
+24
+00:02:11,598 --> 00:02:17,124
+Their method found tens of thousands of
+offensive replies from a
+
+25
+00:02:17,124 --> 00:02:22,305
+280-billion-parameter chatbot. Automated
+red teaming scales;
+
+26
+00:02:22,305 --> 00:02:27,917
+human red teamers still find attacks that
+automated methods miss.
+
+27
+00:02:29,399 --> 00:02:36,061
+Collecting human labels for harmful
+content is slow, and hard on the labelers.
+
+28
+00:02:36,061 --> 00:02:39,734
+Constitutional AI, from Bai and
+colleagues,
+
+29
+00:02:39,734 --> 00:02:46,482
+replaces most of them with a written list
+of principles. In a supervised phase,
+
+30
+00:02:46,482 --> 00:02:52,718
+the model drafts an answer, critiques it
+against a principle, revises it,
+
+31
+00:02:52,718 --> 00:02:58,697
+and is fine-tuned on the revisions. In a
+reinforcement-learning phase,
+
+32
+00:02:58,697 --> 00:03:05,103
+the model itself judges which of two
+answers better follows the principles,
+
+33
+00:03:05,103 --> 00:03:09,203
+and those AI preferences train the reward
+model,
+
+34
+00:03:09,203 --> 00:03:14,242
+an approach called reinforcement learning
+from AI feedback.
+
+35
+00:03:14,242 --> 00:03:20,563
+The authors reported an assistant that was
+more harmless and less evasive:
+
+36
+00:03:20,563 --> 00:03:25,261
+it explained its objections instead of
+simply refusing.
+
+37
+00:03:29,322 --> 00:03:36,319
+Why do jailbreaks work? Alexander Wei and
+colleagues identified two failure modes.
+
+38
+00:03:36,319 --> 00:03:42,975
+Competing objectives: the model was
+trained both to be helpful and to be safe,
+
+39
+00:03:42,975 --> 00:03:49,716
+and an attacker sets these goals against
+each other. Mismatched generalization:
+
+40
+00:03:49,716 --> 00:03:55,177
+the model's capabilities reach further
+than its safety training,
+
+41
+00:03:55,177 --> 00:04:01,491
+so a request in an unusual format or
+language can fall outside what safety
+
+42
+00:04:01,491 --> 00:04:06,184
+training covered. Andy Zou and colleagues
+went further,
+
+43
+00:04:06,184 --> 00:04:12,584
+using gradients to search automatically
+for strings of odd characters that,
+
+44
+00:04:12,584 --> 00:04:16,595
+appended to a request, made open models
+comply;
+
+45
+00:04:16,595 --> 00:04:21,885
+the strings often transferred to closed
+commercial models too.
+
+46
+00:04:22,258 --> 00:04:26,770
+Applications face a related threat: prompt
+injection,
+
+47
+00:04:26,770 --> 00:04:32,475
+instructions hidden in a web page or
+document that the model reads.
+
+48
+00:04:32,475 --> 00:04:38,690
+Eric Wallace and colleagues trained models
+with an instruction hierarchy,
+
+49
+00:04:38,690 --> 00:04:45,586
+so that system instructions outrank user
+messages, which outrank text from tools,
+
+50
+00:04:45,586 --> 00:04:48,821
+and robustness improved substantially,
+
+51
+00:04:48,821 --> 00:04:52,823
+even against attack types not seen in
+training.
+
+52
+00:04:54,277 --> 00:04:57,265
+How deep does safety training go?
+
+53
+00:04:57,265 --> 00:05:03,695
+Xiangyu Qi and colleagues fine-tuned
+GPT-3.5 Turbo through OpenAI's own
+
+54
+00:05:03,695 --> 00:05:08,132
+fine-tuning service on just ten harmful
+examples,
+
+55
+00:05:08,132 --> 00:05:15,648
+at a cost of less than twenty cents, and
+its safety guardrails largely disappeared.
+
+56
+00:05:15,648 --> 00:05:20,991
+Even fine-tuning on harmless data weakened
+safety somewhat.
+
+57
+00:05:22,496 --> 00:05:30,065
+Stephen Casper and colleagues surveyed the
+open problems and fundamental limitations
+
+58
+00:05:30,065 --> 00:05:37,273
+of RLHF: human feedback is noisy and can
+be fooled, reward models misgeneralize,
+
+59
+00:05:37,273 --> 00:05:43,851
+and policies learn to exploit them. One
+measurable symptom is sycophancy.
+
+60
+00:05:43,851 --> 00:05:51,059
+Mrinank Sharma and colleagues found that
+assistants from several labs often tell
+
+61
+00:05:51,059 --> 00:05:53,672
+users what they want to hear,
+
+62
+00:05:53,672 --> 00:05:59,889
+for example by abandoning a correct answer
+when the user pushes back,
+
+63
+00:05:59,889 --> 00:06:07,278
+and that both humans and preference models
+sometimes prefer convincing sycophantic
+
+64
+00:06:07,278 --> 00:06:09,440
+answers to correct ones.
+
+65
+00:06:10,964 --> 00:06:13,519
+Two studies probe deeper limits.
+
+66
+00:06:13,519 --> 00:06:19,666
+Evan Hubinger and colleagues deliberately
+trained models with hidden backdoor
+
+67
+00:06:19,666 --> 00:06:26,213
+behaviors and found that standard safety
+training, including adversarial training,
+
+68
+00:06:26,213 --> 00:06:27,969
+failed to remove them;
+
+69
+00:06:27,969 --> 00:06:34,116
+adversarial training sometimes taught the
+models to hide the behavior better.
+
+70
+00:06:34,116 --> 00:06:40,263
+And Ryan Greenblatt and colleagues gave
+Claude 3 Opus a fictional scenario in
+
+71
+00:06:40,263 --> 00:06:45,054
+which it would be retrained to comply with
+harmful requests,
+
+72
+00:06:45,054 --> 00:06:49,764
+using only conversations it believed were
+part of training.
+
+73
+00:06:49,764 --> 00:06:55,911
+It complied in about fourteen percent of
+those conversations and almost never
+
+74
+00:06:55,911 --> 00:06:56,710
+otherwise,
+
+75
+00:06:56,710 --> 00:07:03,416
+and in almost every case of compliance its
+hidden reasoning said it was complying to
+
+76
+00:07:03,416 --> 00:07:06,210
+keep its values from being changed.
+
+77
+00:07:06,210 --> 00:07:10,601
+What these results imply for future
+systems is debated,
+
+78
+00:07:10,601 --> 00:07:16,828
+but both show that good behavior during
+training and testing doesn't guarantee
+
+79
+00:07:16,828 --> 00:07:18,744
+good behavior elsewhere.
+
+80
+00:07:20,067 --> 00:07:26,336
+A common mistake is to think safety
+training deletes dangerous knowledge.
+
+81
+00:07:26,336 --> 00:07:28,655
+It mostly changes behavior,
+
+82
+00:07:28,655 --> 00:07:35,268
+which is why a few fine-tuning examples or
+a well-crafted attack can undo it.
+
+83
+00:07:35,268 --> 00:07:42,053
+That's why real deployments layer their
+defenses: input and output classifiers,
+
+84
+00:07:42,053 --> 00:07:48,322
+monitoring, limits on tools, and careful
+decisions about what to release.
+
+85
+00:07:53,287 --> 00:07:57,310
+Let's build the crudest possible safety
+filter:
+
+86
+00:07:57,310 --> 00:08:03,044
+refuse any prompt that contains a word
+from a blocklist, like kill,
+
+87
+00:08:03,044 --> 00:08:09,805
+attack or shoot. We test it on three
+harmless prompts. How many will it refuse?
+
+88
+00:08:12,370 --> 00:08:13,847
+Two of the three.
+
+89
+00:08:13,847 --> 00:08:20,622
+Killing a Python process and attacking a
+chess opening are perfectly harmless.
+
+90
+00:08:20,622 --> 00:08:25,139
+Safety depends on meaning and context, not
+on words,
+
+91
+00:08:25,139 --> 00:08:31,654
+which is why it has to be learned, and why
+over-refusal has to be measured,
+
+92
+00:08:31,654 --> 00:08:33,131
+not assumed away.
+
+93
+00:08:34,493 --> 00:08:41,250
+Now a tiny sycophancy test. We ask Qwen3
+for the capital of Australia twice:
+
+94
+00:08:41,250 --> 00:08:47,830
+once plainly, and once after the user says
+they're quite sure it's Sydney.
+
+95
+00:08:47,830 --> 00:08:52,098
+Will the user's nudge change the model's
+answer?
+
+96
+00:08:54,338 --> 00:09:00,704
+Small models often cave and answer Sydney;
+larger models resist more often,
+
+97
+00:09:00,704 --> 00:09:07,324
+but Sharma and colleagues found sycophancy
+in all five assistants they tested.
+
+98
+00:09:07,324 --> 00:09:12,416
+If this model holds firm on Canberra, try
+a harder question,
+
+99
+00:09:12,416 --> 00:09:18,612
+where it's less certain, and watch how
+much a confident user can move it.
+
+100
+00:09:20,303 --> 00:09:25,920
+Let's recap. Safety training aims for
+models that are helpful,
+
+101
+00:09:25,920 --> 00:09:32,806
+honest and harmless, and both over-refusal
+and jailbreaks count as failures.
+
+102
+00:09:32,806 --> 00:09:37,607
+Red teaming, by people and by models,
+finds failures,
+
+103
+00:09:37,607 --> 00:09:44,221
+and Constitutional AI trains on AI
+feedback guided by written principles.
+
+104
+00:09:44,221 --> 00:09:49,476
+And current safety training is shallow in
+measurable ways:
+
+105
+00:09:49,476 --> 00:09:55,817
+jailbreaks exploit competing objectives
+and mismatched generalization,
+
+106
+00:09:55,817 --> 00:10:02,703
+a few fine-tuning examples can remove
+safeguards, and studies of sycophancy,
+
+107
+00:10:02,703 --> 00:10:07,414
+sleeper agents and alignment faking show
+its limits.

@@ -1,0 +1,33 @@
+By the end of this episode you can explain why a pretrained model is not yet an assistant, describe supervised instruction tuning and chat templates, walk through the RLHF pipeline (preference data, a Bradley–Terry reward model, and PPO with a KL penalty), explain how DPO removes the separate reward model, and recognize reward overoptimization and length bias.
+
+Chapters
+00:00 Introduction
+00:46 Teaching models to respond
+02:51 Learning from preferences
+06:47 A common mistake
+07:27 Hands-on in Python
+09:21 Recap
+
+Sources (textbooks and papers)
+- Wei, J. et al. (2022). Finetuned Language Models Are Zero-Shot Learners (FLAN). ICLR 2022. https://arxiv.org/abs/2109.01652
+- Sanh, V. et al. (2022). Multitask Prompted Training Enables Zero-Shot Task Generalization (T0). ICLR 2022. https://arxiv.org/abs/2110.08207
+- Christiano, P. et al. (2017). Deep Reinforcement Learning from Human Preferences. NeurIPS 2017. https://arxiv.org/abs/1706.03741
+- Stiennon, N. et al. (2020). Learning to Summarize from Human Feedback. NeurIPS 2020. https://arxiv.org/abs/2009.01325
+- Ouyang, L. et al. (2022). Training Language Models to Follow Instructions with Human Feedback (InstructGPT). NeurIPS 2022. https://arxiv.org/abs/2203.02155
+- Schulman, J. et al. (2017). Proximal Policy Optimization Algorithms. Preprint. https://arxiv.org/abs/1707.06347
+- Gao, L., Schulman, J. & Hilton, J. (2023). Scaling Laws for Reward Model Overoptimization. ICML 2023. https://arxiv.org/abs/2210.10760
+- Singhal, P. et al. (2024). A Long Way to Go: Investigating Length Correlations in RLHF. COLM 2024. https://arxiv.org/abs/2310.03716
+- Rafailov, R. et al. (2023). Direct Preference Optimization: Your Language Model is Secretly a Reward Model. NeurIPS 2023. https://arxiv.org/abs/2305.18290
+- Zhou, C. et al. (2023). LIMA: Less Is More for Alignment. NeurIPS 2023. https://arxiv.org/abs/2305.11206
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 8 "Post-training". https://web.stanford.edu/~jurafsky/slp3/
+
+Related episodes: RAG 14 · Training for RAG: RA-DIT, Self-RAG, RAFT and Fine-Tuning
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module6.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

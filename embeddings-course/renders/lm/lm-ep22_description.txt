@@ -1,0 +1,33 @@
+By the end of this episode you can define extractable memorization, explain the training-data extraction attack and the three factors that drive memorization, explain why deduplication protects privacy, describe why membership inference is hard for large pretrained models, and summarize copyright traps, unlearning and differential privacy as partial remedies.
+
+Chapters
+00:00 Introduction
+00:42 What models memorize
+02:59 Privacy and copyright
+05:54 A common mistake
+06:22 Hands-on in Python
+08:03 Recap
+
+Sources (textbooks and papers)
+- Carlini, N. et al. (2021). Extracting Training Data from Large Language Models. USENIX Security 2021. https://arxiv.org/abs/2012.07805
+- Carlini, N. et al. (2023). Quantifying Memorization Across Neural Language Models. ICLR 2023. https://arxiv.org/abs/2202.07646
+- Kandpal, N., Wallace, E. & Raffel, C. (2022). Deduplicating Training Data Mitigates Privacy Risks in Language Models. ICML 2022. https://arxiv.org/abs/2202.06539
+- Lee, K. et al. (2022). Deduplicating Training Data Makes Language Models Better. ACL 2022. https://arxiv.org/abs/2107.06499
+- Nasr, M. et al. (2025). Scalable Extraction of Training Data from Aligned, Production Language Models. ICLR 2025. https://arxiv.org/abs/2311.17035
+- Duan, M. et al. (2024). Do Membership Inference Attacks Work on Large Language Models? COLM 2024. https://arxiv.org/abs/2402.07841
+- Karamolegkou, A. et al. (2023). Copyright Violations and Large Language Models. EMNLP 2023. https://arxiv.org/abs/2310.13771
+- Meeus, M. et al. (2024). Copyright Traps for Large Language Models. ICML 2024. https://arxiv.org/abs/2402.09363
+- Maini, P. et al. (2024). TOFU: A Task of Fictitious Unlearning for LLMs. COLM 2024. https://arxiv.org/abs/2401.06121
+- Abadi, M. et al. (2016). Deep Learning with Differential Privacy. ACM CCS 2016. https://arxiv.org/abs/1607.00133
+- Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 53. Official Journal of the European Union. https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+
+Related episodes: RAG 24 · Security and Privacy: Prompt Injection, Poisoning and Leakage
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module7.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

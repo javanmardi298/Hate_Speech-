@@ -1,0 +1,36 @@
+By the end of this episode you can explain chain-of-thought prompting and why intermediate tokens add computation, use self-consistency and verifiers to spend more compute at test time, describe how reinforcement learning with verifiable rewards trains reasoning models such as DeepSeek-R1, and weigh the evidence on what RL adds and on overthinking.
+
+Chapters
+00:00 Introduction
+00:44 Chains of thought
+03:15 Training models to reason
+06:30 A common mistake
+07:07 Hands-on in Python
+09:12 Recap
+
+Sources (textbooks and papers)
+- Wei, J. et al. (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. NeurIPS 2022. https://arxiv.org/abs/2201.11903
+- Kojima, T. et al. (2022). Large Language Models are Zero-Shot Reasoners. NeurIPS 2022. https://arxiv.org/abs/2205.11916
+- Merrill, W. & Sabharwal, A. (2024). The Expressive Power of Transformers with Chain of Thought. ICLR 2024. https://arxiv.org/abs/2310.07923
+- Wang, X. et al. (2023). Self-Consistency Improves Chain of Thought Reasoning in Language Models. ICLR 2023. https://arxiv.org/abs/2203.11171
+- Lightman, H. et al. (2024). Let's Verify Step by Step. ICLR 2024. https://arxiv.org/abs/2305.20050
+- Snell, C. et al. (2025). Scaling LLM Test-Time Compute Optimally Can be More Effective than Scaling Parameters for Reasoning. ICLR 2025. https://arxiv.org/abs/2408.03314
+- Zelikman, E. et al. (2022). STaR: Bootstrapping Reasoning With Reasoning. NeurIPS 2022. https://arxiv.org/abs/2203.14465
+- OpenAI (2024). Learning to Reason with LLMs (o1 announcement). Blog post. https://openai.com/index/learning-to-reason-with-llms/
+- Shao, Z. et al. (2024). DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (introduces GRPO). Preprint. https://arxiv.org/abs/2402.03300
+- Guo, D. et al. (2025). DeepSeek-R1 Incentivizes Reasoning in LLMs through Reinforcement Learning. Nature 645, 633–638. https://doi.org/10.1038/s41586-025-09422-z · https://arxiv.org/abs/2501.12948
+- Muennighoff, N. et al. (2025). s1: Simple Test-Time Scaling. EMNLP 2025. https://arxiv.org/abs/2501.19393
+- Yue, Y. et al. (2025). Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model? NeurIPS 2025. https://arxiv.org/abs/2504.13837
+- Chen, X. et al. (2025). Do NOT Think That Much for 2+3=? On the Overthinking of Long Reasoning Models. ICML 2025. https://arxiv.org/abs/2412.21187
+- Zhang, Q. et al. (2025). A Survey on Test-Time Scaling in Large Language Models: What, How, Where, and How Well? Preprint. https://arxiv.org/abs/2503.24235
+
+Related episodes: RAG 18 · Deep Research Agents and Search-Trained Models · INT 17 · Chain-of-Thought Faithfulness and Monitorability
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module6.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

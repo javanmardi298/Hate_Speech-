@@ -1,0 +1,547 @@
+1
+00:00:04,517 --> 00:00:09,331
+Two ways to answer the same question:
+blurt out an answer,
+
+2
+00:00:09,331 --> 00:00:13,482
+or write out the steps first. For language
+models,
+
+3
+00:00:13,482 --> 00:00:17,134
+the second way is often dramatically
+better.
+
+4
+00:00:17,500 --> 00:00:24,549
+And since 2024, a new kind of model has
+been built around that idea. It thinks,
+
+5
+00:00:24,549 --> 00:00:29,278
+sometimes for thousands of tokens, before
+it answers.
+
+6
+00:00:31,884 --> 00:00:38,715
+Last episode, we turned a predictor into
+an assistant. Today: reasoning models,
+
+7
+00:00:38,715 --> 00:00:43,643
+and the idea of spending more computation
+at answer time.
+
+8
+00:00:47,936 --> 00:00:49,986
+It began with prompting.
+
+9
+00:00:49,986 --> 00:00:57,075
+Jason Wei and colleagues showed that when
+the examples in a few-shot prompt include
+
+10
+00:00:57,075 --> 00:01:00,748
+step-by-step reasoning, a chain of
+thought,
+
+11
+00:01:00,748 --> 00:01:06,043
+large models imitate it and solve far more
+math word problems,
+
+12
+00:01:06,043 --> 00:01:13,132
+with the gains appearing mainly in models
+of about a hundred billion parameters and
+
+13
+00:01:13,132 --> 00:01:19,880
+up. Takeshi Kojima and colleagues then
+found that you don't even need examples:
+
+14
+00:01:19,880 --> 00:01:26,115
+adding "Let's think step by step" raised
+one model's accuracy on a set of
+
+15
+00:01:26,115 --> 00:01:31,581
+arithmetic problems from about eighteen
+percent to seventy-nine.
+
+16
+00:01:33,377 --> 00:01:35,717
+Why should writing steps help?
+
+17
+00:01:35,717 --> 00:01:40,318
+A transformer does a fixed amount of
+computation per token.
+
+18
+00:01:40,318 --> 00:01:46,557
+A hard problem may need more sequential
+steps than one forward pass can perform.
+
+19
+00:01:46,557 --> 00:01:52,952
+Every reasoning token is another pass, and
+its result is written into the context,
+
+20
+00:01:52,952 --> 00:01:55,292
+where later steps can read it.
+
+21
+00:01:55,292 --> 00:02:00,985
+William Merrill and Ashish Sabharwal
+showed theoretically that generating
+
+22
+00:02:00,985 --> 00:02:06,678
+intermediate steps expands the class of
+problems a transformer can solve,
+
+23
+00:02:06,678 --> 00:02:10,499
+by an amount that grows with the number of
+steps.
+
+24
+00:02:10,499 --> 00:02:13,463
+The chain of thought is scratch paper.
+
+25
+00:02:14,877 --> 00:02:19,501
+If one chain helps, many can help more.
+Self-consistency,
+
+26
+00:02:19,501 --> 00:02:22,097
+from Xuezhi Wang and colleagues,
+
+27
+00:02:22,097 --> 00:02:28,262
+samples several chains of thought and
+takes a majority vote over their final
+
+28
+00:02:28,262 --> 00:02:34,590
+answers, because correct reasoning paths
+tend to agree while mistakes scatter.
+
+29
+00:02:34,590 --> 00:02:36,294
+On grade-school math,
+
+30
+00:02:36,294 --> 00:02:41,242
+it added about eighteen points to
+chain-of-thought prompting.
+
+31
+00:02:41,242 --> 00:02:47,083
+Another way to spend compute is a
+verifier: a model that scores answers,
+
+32
+00:02:47,083 --> 00:02:50,571
+so you can generate many and keep the
+best.
+
+33
+00:02:50,571 --> 00:02:57,304
+Hunter Lightman and colleagues trained a
+verifier to judge each step of a solution,
+
+34
+00:02:57,304 --> 00:03:01,604
+using eight hundred thousand step-level
+human labels.
+
+35
+00:03:01,604 --> 00:03:06,390
+This process supervision beat checking
+final answers alone,
+
+36
+00:03:06,390 --> 00:03:12,637
+and their best system solved seventy-eight
+percent of a representative set of
+
+37
+00:03:12,637 --> 00:03:14,746
+competition math problems.
+
+38
+00:03:18,942 --> 00:03:21,592
+How far can test-time compute go?
+
+39
+00:03:21,592 --> 00:03:25,687
+Charlie Snell and colleagues studied the
+trade-off.
+
+40
+00:03:25,687 --> 00:03:31,710
+Choosing the best strategy for each
+problem's difficulty was more than four
+
+41
+00:03:31,710 --> 00:03:35,484
+times as efficient as plain best-of-N
+sampling.
+
+42
+00:03:35,484 --> 00:03:40,382
+And on problems where a small model
+already had some success,
+
+43
+00:03:40,382 --> 00:03:45,682
+extra test-time compute let it beat a
+model fourteen times larger,
+
+44
+00:03:45,682 --> 00:03:50,339
+at matched total compute. On the hardest
+problems, though,
+
+45
+00:03:50,339 --> 00:03:53,230
+a bigger pretrained model still won.
+
+46
+00:03:54,677 --> 00:03:59,991
+Then came the step from prompting
+reasoning to training it.
+
+47
+00:03:59,991 --> 00:04:05,576
+The idea goes back to STaR, from Eric
+Zelikman and colleagues:
+
+48
+00:04:05,576 --> 00:04:12,422
+let the model generate rationales, keep
+the ones that reach correct answers,
+
+49
+00:04:12,422 --> 00:04:18,187
+and fine-tune on them. OpenAI's o1,
+announced in September 2024,
+
+50
+00:04:18,187 --> 00:04:25,303
+showed that large-scale reinforcement
+learning on reasoning kept improving with
+
+51
+00:04:25,303 --> 00:04:32,059
+more training and with more thinking time,
+but its method wasn't published.
+
+52
+00:04:32,059 --> 00:04:38,544
+DeepSeek's R1 paper, later published in
+Nature, laid out an open recipe.
+
+53
+00:04:38,544 --> 00:04:40,976
+Starting from a base model,
+
+54
+00:04:40,976 --> 00:04:46,020
+they ran reinforcement learning with
+verifiable rewards:
+
+55
+00:04:46,020 --> 00:04:53,317
+an answer checker for math and test cases
+for code, with no learned reward model.
+
+56
+00:04:53,317 --> 00:04:55,298
+Their algorithm, GRPO,
+
+57
+00:04:55,298 --> 00:05:02,324
+samples a group of answers per problem and
+scores each one against the group's
+
+58
+00:05:02,324 --> 00:05:07,008
+average, instead of training a separate
+value model.
+
+59
+00:05:07,008 --> 00:05:14,214
+Without any reasoning demonstrations, the
+model's chains of thought grew longer,
+
+60
+00:05:14,214 --> 00:05:17,998
+it began to check and revise its own work,
+
+61
+00:05:17,998 --> 00:05:24,933
+and its pass rate on the AIME 2024
+competition rose from 15.6 percent to 77.9
+
+62
+00:05:24,933 --> 00:05:25,733
+percent.
+
+63
+00:05:26,039 --> 00:05:32,769
+Niklas Muennighoff and colleagues then
+showed how simple test-time scaling can
+
+64
+00:05:32,769 --> 00:05:37,428
+be: fine-tuning on just a thousand
+reasoning examples,
+
+65
+00:05:37,428 --> 00:05:43,036
+then making the model keep thinking by
+appending the word "Wait",
+
+66
+00:05:43,036 --> 00:05:49,507
+beat OpenAI's o1-preview on competition
+math by up to twenty-seven percent.
+
+67
+00:05:50,950 --> 00:05:54,703
+What does reinforcement learning actually
+add?
+
+68
+00:05:54,703 --> 00:05:58,211
+Yang Yue and colleagues measured pass at
+k:
+
+69
+00:05:58,211 --> 00:06:02,535
+the chance that at least one of k samples
+is correct.
+
+70
+00:06:02,535 --> 00:06:08,735
+RL-trained models won clearly with one
+sample. But with hundreds of samples,
+
+71
+00:06:08,735 --> 00:06:14,446
+the base models solved as many problems or
+more. Their interpretation:
+
+72
+00:06:14,446 --> 00:06:20,973
+current RL mostly makes the model find
+reasoning paths it could already produce,
+
+73
+00:06:20,973 --> 00:06:24,644
+more reliably, rather than creating new
+ones.
+
+74
+00:06:24,644 --> 00:06:29,213
+How general that conclusion is remains an
+active debate.
+
+75
+00:06:30,626 --> 00:06:36,007
+A common mistake is to assume that longer
+reasoning is always better.
+
+76
+00:06:36,007 --> 00:06:41,543
+Xingyu Chen and colleagues found that
+reasoning models often overthink:
+
+77
+00:06:41,543 --> 00:06:44,195
+on a question like two plus three,
+
+78
+00:06:44,195 --> 00:06:49,341
+they used about twenty times more tokens
+than conventional models,
+
+79
+00:06:49,341 --> 00:06:53,630
+and the extra rounds of checking added
+little accuracy.
+
+80
+00:06:53,630 --> 00:06:59,713
+And a written chain of thought isn't
+guaranteed to reflect the computation the
+
+81
+00:06:59,713 --> 00:07:05,717
+model actually used; interpretability
+research takes that question seriously.
+
+82
+00:07:10,724 --> 00:07:13,360
+Let's simulate self-consistency.
+
+83
+00:07:13,360 --> 00:07:18,795
+Each sampled chain of thought reaches the
+right answer, forty-two,
+
+84
+00:07:18,795 --> 00:07:25,384
+only forty percent of the time; otherwise
+it lands on one of four wrong answers.
+
+85
+00:07:25,384 --> 00:07:31,809
+We vote over one, five and twenty-five
+samples, and repeat two thousand times.
+
+86
+00:07:31,809 --> 00:07:33,703
+With twenty-five votes,
+
+87
+00:07:33,703 --> 00:07:38,727
+will we be right more or less than forty
+percent of the time?
+
+88
+00:07:41,159 --> 00:07:45,489
+Far more: about eighty-seven percent, more
+than double.
+
+89
+00:07:45,489 --> 00:07:50,606
+Each wrong answer gets only about fifteen
+percent of the samples,
+
+90
+00:07:50,606 --> 00:07:53,991
+so with enough votes the right answer
+wins.
+
+91
+00:07:53,991 --> 00:07:56,904
+With just five votes it barely helps,
+
+92
+00:07:56,904 --> 00:08:03,123
+because a wrong answer often ties the
+right one, and here ties count as losses.
+
+93
+00:08:03,123 --> 00:08:07,138
+And notice the key assumption: errors must
+scatter.
+
+94
+00:08:07,138 --> 00:08:11,625
+If one wrong answer were more popular than
+the right one,
+
+95
+00:08:11,625 --> 00:08:15,246
+voting would make the model confidently
+wrong.
+
+96
+00:08:16,638 --> 00:08:22,762
+Now a real reasoning model. Qwen3 can
+answer directly or think first,
+
+97
+00:08:22,762 --> 00:08:26,756
+switched by one setting in its chat
+template.
+
+98
+00:08:26,756 --> 00:08:29,773
+We ask the pen question both ways,
+
+99
+00:08:29,773 --> 00:08:35,630
+using the sampling settings its developers
+recommend for thinking,
+
+100
+00:08:35,630 --> 00:08:42,553
+and count the tokens each reply uses. How
+many more tokens will thinking take?
+
+101
+00:08:45,011 --> 00:08:50,564
+Typically tens of times more: a few
+hundred tokens of reasoning,
+
+102
+00:08:50,564 --> 00:08:55,250
+versus a short direct answer. On a
+question this easy,
+
+103
+00:08:55,250 --> 00:09:01,757
+both modes usually reach eight dollars, so
+the thinking is mostly overhead.
+
+104
+00:09:01,757 --> 00:09:06,616
+On harder problems, that overhead is what
+buys accuracy.
+
+105
+00:09:06,616 --> 00:09:11,215
+Results vary from run to run, because
+we're sampling.
+
+106
+00:09:12,920 --> 00:09:13,997
+Let's recap.
+
+107
+00:09:13,997 --> 00:09:21,448
+Chain-of-thought tokens give a transformer
+extra sequential computation and scratch
+
+108
+00:09:21,448 --> 00:09:28,630
+space, and self-consistency and verifiers
+turn more samples into better answers.
+
+109
+00:09:28,630 --> 00:09:34,555
+Reinforcement learning with verifiable
+rewards, as in DeepSeek-R1,
+
+110
+00:09:34,555 --> 00:09:37,607
+trains models to reason at length,
+
+111
+00:09:37,607 --> 00:09:44,340
+and test-time compute can substitute for
+model size on problems of moderate
+
+112
+00:09:44,340 --> 00:09:47,752
+difficulty. And open questions remain:
+
+113
+00:09:47,752 --> 00:09:53,048
+RL may mostly sharpen abilities the base
+model already had,
+
+114
+00:09:53,048 --> 00:09:56,639
+and longer thinking isn't always better.

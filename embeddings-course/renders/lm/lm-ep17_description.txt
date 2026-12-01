@@ -1,0 +1,33 @@
+By the end of this episode you can explain how a sparse mixture-of-experts layer routes tokens, distinguish total and active parameters, describe Switch, Mixtral and DeepSeek-style experts and their trade-offs, explain how state-space models like Mamba process sequences in linear time, and summarize the evidence on hybrids and on copying.
+
+Chapters
+00:00 Introduction
+00:47 Mixture of experts
+03:34 State-space models
+06:12 A common mistake
+06:42 Hands-on in Python
+08:29 Recap
+
+Sources (textbooks and papers)
+- Shazeer, N. et al. (2017). Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer. ICLR 2017. https://arxiv.org/abs/1701.06538
+- Fedus, W., Zoph, B. & Shazeer, N. (2022). Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity. JMLR 23. https://arxiv.org/abs/2101.03961
+- Jiang, A. Q. et al. (2024). Mixtral of Experts. Preprint. https://arxiv.org/abs/2401.04088
+- Dai, D. et al. (2024). DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models. ACL 2024. https://arxiv.org/abs/2401.06066
+- DeepSeek-AI (2024). DeepSeek-V3 Technical Report. Preprint. https://arxiv.org/abs/2412.19437
+- Cai, W. et al. (2024). A Survey on Mixture of Experts in Large Language Models. Preprint. https://arxiv.org/abs/2407.06204
+- Gu, A., Goel, K. & Ré, C. (2022). Efficiently Modeling Long Sequences with Structured State Spaces (S4). ICLR 2022. https://arxiv.org/abs/2111.00396
+- Katharopoulos, A. et al. (2020). Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention. ICML 2020. https://arxiv.org/abs/2006.16236
+- Peng, B. et al. (2023). RWKV: Reinventing RNNs for the Transformer Era. Findings of EMNLP 2023. https://arxiv.org/abs/2305.13048
+- Gu, A. & Dao, T. (2024). Mamba: Linear-Time Sequence Modeling with Selective State Spaces. COLM 2024. https://arxiv.org/abs/2312.00752
+- Dao, T. & Gu, A. (2024). Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality (Mamba-2). ICML 2024. https://arxiv.org/abs/2405.21060
+- Lieber, O. et al. (2024). Jamba: A Hybrid Transformer-Mamba Language Model. Preprint. https://arxiv.org/abs/2403.19887
+- Jelassi, S. et al. (2024). Repeat After Me: Transformers are Better than State Space Models at Copying. ICML 2024. https://arxiv.org/abs/2402.01032
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module5.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

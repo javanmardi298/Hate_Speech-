@@ -1,0 +1,522 @@
+1
+00:00:04,697 --> 00:00:10,600
+Ask a freshly pretrained language model,
+"What is the capital of France?",
+
+2
+00:00:10,600 --> 00:00:12,913
+and it may not answer at all.
+
+3
+00:00:12,913 --> 00:00:17,301
+It may continue with "What is the capital
+of Germany?",
+
+4
+00:00:17,301 --> 00:00:20,412
+as if it were writing a geography quiz.
+
+5
+00:00:20,845 --> 00:00:25,812
+On the web, a question is often followed
+by another question.
+
+6
+00:00:25,812 --> 00:00:31,675
+The model is doing exactly what it was
+trained to do: continue the text.
+
+7
+00:00:34,376 --> 00:00:40,368
+Module six is about turning a text
+predictor into an assistant. Today:
+
+8
+00:00:40,368 --> 00:00:46,104
+instruction tuning, and reinforcement
+learning from human feedback.
+
+9
+00:00:50,297 --> 00:00:56,991
+Modern assistants are built in stages.
+Pretraining, which we've studied so far,
+
+10
+00:00:56,991 --> 00:01:03,260
+gives the model its knowledge and skills.
+Then comes post-training: first,
+
+11
+00:01:03,260 --> 00:01:08,175
+supervised fine-tuning on examples of good
+behavior; then,
+
+12
+00:01:08,175 --> 00:01:14,445
+tuning on human preferences. Each stage is
+tiny compared with pretraining,
+
+13
+00:01:14,445 --> 00:01:18,681
+but it changes how the model behaves
+dramatically.
+
+14
+00:01:20,139 --> 00:01:23,639
+The first idea was instruction tuning.
+
+15
+00:01:23,639 --> 00:01:29,535
+Jason Wei and colleagues took more than
+sixty existing datasets,
+
+16
+00:01:29,535 --> 00:01:34,694
+rewrote every example as a
+natural-language instruction,
+
+17
+00:01:34,694 --> 00:01:41,234
+and fine-tuned a 137-billion-parameter
+model on them. The result, FLAN,
+
+18
+00:01:41,234 --> 00:01:45,840
+followed instructions for tasks it had
+never seen,
+
+19
+00:01:45,840 --> 00:01:52,749
+and beat zero-shot GPT-3 on twenty of the
+twenty-five datasets they tested.
+
+20
+00:01:52,749 --> 00:01:58,092
+Victor Sanh and colleagues found the same
+pattern with T0,
+
+21
+00:01:58,092 --> 00:02:05,645
+a smaller model trained on many prompted
+datasets. One caveat from the FLAN paper:
+
+22
+00:02:05,645 --> 00:02:09,975
+for models of eight billion parameters or
+less,
+
+23
+00:02:09,975 --> 00:02:15,594
+instruction tuning actually hurt
+performance on unseen tasks.
+
+24
+00:02:15,594 --> 00:02:17,897
+The benefit needed scale.
+
+25
+00:02:19,565 --> 00:02:26,768
+For chat assistants, the training examples
+are conversations, many written by people.
+
+26
+00:02:26,768 --> 00:02:33,463
+Each conversation is turned into a single
+token sequence using a chat template:
+
+27
+00:02:33,463 --> 00:02:39,650
+special tokens mark where each turn starts
+and ends, and who is speaking.
+
+28
+00:02:39,650 --> 00:02:46,429
+During fine-tuning, the loss is usually
+computed only on the assistant's tokens:
+
+29
+00:02:46,429 --> 00:02:50,921
+the model learns to write replies, not
+user messages.
+
+30
+00:02:54,814 --> 00:03:00,244
+But demonstrations have limits. Writing a
+perfect answer is hard;
+
+31
+00:03:00,244 --> 00:03:06,844
+comparing two answers is much easier. So
+the next step learns from comparisons.
+
+32
+00:03:06,844 --> 00:03:13,946
+Paul Christiano and colleagues showed that
+a reinforcement-learning agent could learn
+
+33
+00:03:13,946 --> 00:03:16,953
+a goal from human comparisons alone:
+
+34
+00:03:16,953 --> 00:03:23,470
+a simulated robot learned to do backflips
+from about nine hundred comparisons,
+
+35
+00:03:23,470 --> 00:03:26,561
+less than an hour of a person's time.
+
+36
+00:03:26,561 --> 00:03:31,908
+Nisan Stiennon and colleagues applied the
+idea to summarization,
+
+37
+00:03:31,908 --> 00:03:38,257
+and people preferred the trained model's
+summaries even to the human-written
+
+38
+00:03:38,257 --> 00:03:39,928
+reference summaries.
+
+39
+00:03:41,491 --> 00:03:48,002
+Long Ouyang and colleagues at OpenAI
+combined these ideas into the recipe
+
+40
+00:03:48,002 --> 00:03:55,227
+behind InstructGPT. Step one: supervised
+fine-tuning on demonstrations. Step two:
+
+41
+00:03:55,227 --> 00:04:01,828
+collect rankings of model outputs and
+train a reward model that gives each
+
+42
+00:04:01,828 --> 00:04:08,250
+answer a score. It's trained so that the
+preferred answer scores higher,
+
+43
+00:04:08,250 --> 00:04:10,926
+using the Bradley–Terry model:
+
+44
+00:04:10,926 --> 00:04:17,526
+the probability that answer A beats answer
+B is the sigmoid of their score
+
+45
+00:04:17,526 --> 00:04:23,859
+difference. Step three: optimize the model
+with reinforcement learning,
+
+46
+00:04:23,859 --> 00:04:31,084
+using an algorithm called PPO, to produce
+answers the reward model scores highly,
+
+47
+00:04:31,084 --> 00:04:36,614
+with a penalty for drifting too far from
+the fine-tuned model,
+
+48
+00:04:36,614 --> 00:04:38,933
+measured by KL divergence.
+
+49
+00:04:39,362 --> 00:04:41,402
+The headline result:
+
+50
+00:04:41,402 --> 00:04:49,154
+people preferred the answers of a
+1.3-billion-parameter InstructGPT model to
+
+51
+00:04:49,154 --> 00:04:53,336
+those of the 175-billion-parameter GPT-3.
+
+52
+00:04:53,336 --> 00:04:59,252
+More than a hundred times fewer
+parameters, and preferred.
+
+53
+00:05:00,660 --> 00:05:07,520
+Why the leash? Because the reward model is
+only a proxy for what people want,
+
+54
+00:05:07,520 --> 00:05:13,310
+and optimizing a proxy too hard breaks it.
+That's Goodhart's law.
+
+55
+00:05:13,310 --> 00:05:16,428
+Leo Gao and colleagues measured it:
+
+56
+00:05:16,428 --> 00:05:23,466
+as a policy optimizes against a learned
+reward model, true quality first rises,
+
+57
+00:05:23,466 --> 00:05:28,366
+then falls, even while the proxy reward
+keeps climbing.
+
+58
+00:05:28,366 --> 00:05:30,771
+A common exploit is length.
+
+59
+00:05:30,771 --> 00:05:37,809
+Prasann Singhal and colleagues found that
+reward models strongly favored longer
+
+60
+00:05:37,809 --> 00:05:38,522
+answers,
+
+61
+00:05:38,522 --> 00:05:45,560
+and that a reward based on length alone
+reproduced most of the gains of RLHF in
+
+62
+00:05:45,560 --> 00:05:46,896
+their settings.
+
+63
+00:05:48,572 --> 00:05:55,544
+RLHF with PPO works, but it's complicated:
+separate reward and value models,
+
+64
+00:05:55,544 --> 00:06:00,315
+sampling during training, and many
+settings to tune.
+
+65
+00:06:00,315 --> 00:06:07,287
+Direct Preference Optimization, or DPO,
+from Rafael Rafailov and colleagues,
+
+66
+00:06:07,287 --> 00:06:08,846
+found a shortcut.
+
+67
+00:06:08,846 --> 00:06:16,094
+The math of the KL-penalized objective
+implies that the best policy defines its
+
+68
+00:06:16,094 --> 00:06:22,699
+own reward: the log-ratio of its
+probabilities to the reference model's.
+
+69
+00:06:22,699 --> 00:06:26,735
+Substitute that into the Bradley–Terry
+loss,
+
+70
+00:06:26,735 --> 00:06:34,166
+and you can train directly on preference
+pairs, with an ordinary supervised loss.
+
+71
+00:06:34,166 --> 00:06:40,313
+The authors found it matched or beat
+PPO-based RLHF on their tasks,
+
+72
+00:06:40,313 --> 00:06:46,551
+and DPO and its many variants became
+standard tools for open models.
+
+73
+00:06:47,908 --> 00:06:54,359
+A common mistake is to think post-training
+is where a model learns most of what it
+
+74
+00:06:54,359 --> 00:06:54,831
+knows.
+
+75
+00:06:54,831 --> 00:07:00,888
+Chunting Zhou and colleagues fine-tuned a
+pretrained model on only a thousand
+
+76
+00:07:00,888 --> 00:07:04,664
+carefully chosen examples, got strong
+responses,
+
+77
+00:07:04,664 --> 00:07:08,755
+and proposed the "superficial alignment
+hypothesis":
+
+78
+00:07:08,755 --> 00:07:15,048
+knowledge comes from pretraining, and
+alignment mainly teaches format and style.
+
+79
+00:07:15,048 --> 00:07:20,477
+That's a useful default, but it's debated:
+as the next episode shows,
+
+80
+00:07:20,477 --> 00:07:25,354
+reinforcement learning can also improve
+skills like reasoning.
+
+81
+00:07:30,613 --> 00:07:37,536
+Let's look at a chat template. We write a
+short conversation as a list of messages,
+
+82
+00:07:37,536 --> 00:07:40,622
+a system message and a user question,
+
+83
+00:07:40,622 --> 00:07:46,627
+and ask Qwen3's tokenizer to turn it into
+the exact text the model sees,
+
+84
+00:07:46,627 --> 00:07:50,464
+ending with the start of the assistant's
+turn.
+
+85
+00:07:50,464 --> 00:07:54,968
+How does the model know where the user's
+message ends?
+
+86
+00:07:57,675 --> 00:08:03,223
+Special tokens: im-start and im-end mark
+each turn and its speaker,
+
+87
+00:08:03,223 --> 00:08:07,363
+and the text ends by opening the
+assistant's turn,
+
+88
+00:08:07,363 --> 00:08:12,579
+so the next token the model predicts is
+the start of its reply.
+
+89
+00:08:12,579 --> 00:08:17,796
+A base model never saw these tokens;
+post-training taught them.
+
+90
+00:08:17,796 --> 00:08:23,426
+Use the wrong template, and an assistant's
+quality can drop sharply.
+
+91
+00:08:25,062 --> 00:08:29,998
+Now the DPO loss itself, with made-up
+log-probabilities.
+
+92
+00:08:29,998 --> 00:08:36,433
+The reference model gives the chosen
+answer minus twelve and the rejected
+
+93
+00:08:36,433 --> 00:08:42,339
+answer minus eleven. At the start, our
+policy equals the reference.
+
+94
+00:08:42,339 --> 00:08:44,102
+After some training,
+
+95
+00:08:44,102 --> 00:08:50,537
+it gives the chosen answer minus ten and
+the rejected one minus fourteen.
+
+96
+00:08:50,537 --> 00:08:52,476
+Does the loss go down?
+
+97
+00:08:54,709 --> 00:08:59,423
+Yes: from about zero point six nine, which
+is log two,
+
+98
+00:08:59,423 --> 00:09:05,533
+to about zero point four seven. What
+counts isn't the raw probability,
+
+99
+00:09:05,533 --> 00:09:12,166
+but how much the policy raises the chosen
+answer and lowers the rejected one
+
+100
+00:09:12,166 --> 00:09:18,102
+relative to the reference. The reference
+keeps the model on a leash,
+
+101
+00:09:18,102 --> 00:09:20,546
+exactly like the KL penalty.
+
+102
+00:09:22,039 --> 00:09:25,810
+Let's recap. Pretrained models continue
+text,
+
+103
+00:09:25,810 --> 00:09:30,921
+and supervised fine-tuning on instructions
+and conversations,
+
+104
+00:09:30,921 --> 00:09:35,530
+formatted with chat templates, teaches
+them to respond.
+
+105
+00:09:35,530 --> 00:09:41,480
+RLHF trains a reward model on human
+comparisons and optimizes the model
+
+106
+00:09:41,480 --> 00:09:46,843
+against it on a KL leash, because
+overoptimizing a proxy reward,
+
+107
+00:09:46,843 --> 00:09:52,122
+for example by writing longer answers,
+makes real quality fall.
+
+108
+00:09:52,122 --> 00:09:57,485
+And DPO turns preference learning into a
+simple supervised loss,
+
+109
+00:09:57,485 --> 00:09:59,999
+with no separate reward model.

@@ -1,0 +1,466 @@
+1
+00:00:04,682 --> 00:00:09,183
+Train a model on documents of four
+thousand tokens,
+
+2
+00:00:09,183 --> 00:00:15,626
+then hand it one of sixteen thousand. For
+the first four thousand tokens,
+
+3
+00:00:15,626 --> 00:00:20,303
+all is well. Beyond that, its predictions
+fall apart,
+
+4
+00:00:20,303 --> 00:00:23,039
+and the text turns to nonsense.
+
+5
+00:00:23,426 --> 00:00:29,122
+Reading further than you were trained to
+read turns out to be one of the hardest
+
+6
+00:00:29,122 --> 00:00:31,258
+problems in language modeling.
+
+7
+00:00:33,793 --> 00:00:39,349
+Last episode, we saw the KV cache grow
+with every token. Today,
+
+8
+00:00:39,349 --> 00:00:43,405
+the whole long-context problem: why it's
+hard,
+
+9
+00:00:43,405 --> 00:00:48,873
+how today's models stretch to hundreds of
+thousands of tokens,
+
+10
+00:00:48,873 --> 00:00:51,959
+and how well they really read them.
+
+11
+00:00:56,081 --> 00:01:00,996
+There are three obstacles. First, cost: in
+standard attention,
+
+12
+00:01:00,996 --> 00:01:04,246
+every token looks at every earlier token,
+
+13
+00:01:04,246 --> 00:01:08,051
+so the work grows with the square of the
+length,
+
+14
+00:01:08,051 --> 00:01:12,332
+and the KV cache grows with it too.
+Second, positions:
+
+15
+00:01:12,332 --> 00:01:18,118
+a model trained up to four thousand has
+never seen position ten thousand,
+
+16
+00:01:18,118 --> 00:01:23,430
+and position encodings don't automatically
+generalize. Third, data:
+
+17
+00:01:23,430 --> 00:01:28,582
+genuinely long documents, where the end
+depends on the beginning,
+
+18
+00:01:28,582 --> 00:01:30,881
+are a small share of the web.
+
+19
+00:01:35,008 --> 00:01:39,183
+Start with positions. Remember rotary
+embeddings:
+
+20
+00:01:39,183 --> 00:01:45,404
+each pair of dimensions rotates with
+position, some quickly, some slowly.
+
+21
+00:01:45,404 --> 00:01:48,812
+At positions beyond the training length,
+
+22
+00:01:48,812 --> 00:01:54,266
+the slowly rotating pairs reach angles the
+model has never seen.
+
+23
+00:01:54,648 --> 00:02:01,110
+Shouyuan Chen and colleagues proposed a
+simple fix: position interpolation.
+
+24
+00:02:01,110 --> 00:02:06,451
+Instead of extrapolating to new angles,
+squeeze the positions,
+
+25
+00:02:06,451 --> 00:02:09,725
+dividing them by the extension factor,
+
+26
+00:02:09,725 --> 00:02:15,498
+so that sixteen thousand tokens map onto
+the range the model knows.
+
+27
+00:02:15,498 --> 00:02:18,427
+With a short round of fine-tuning,
+
+28
+00:02:18,427 --> 00:02:24,975
+they extended LLaMA models to thirty-two
+thousand tokens in under a thousand
+
+29
+00:02:24,975 --> 00:02:26,267
+training steps.
+
+30
+00:02:27,813 --> 00:02:32,585
+But squeezing every frequency equally
+blurs fine-grained,
+
+31
+00:02:32,585 --> 00:02:38,027
+local position information. YaRN, from
+Bowen Peng and colleagues,
+
+32
+00:02:38,027 --> 00:02:44,054
+treats frequencies differently: it leaves
+the fast-rotating pairs alone,
+
+33
+00:02:44,054 --> 00:02:49,747
+so nearby tokens stay precisely ordered,
+interpolates the slow ones,
+
+34
+00:02:49,747 --> 00:02:56,110
+blends the ones in between, and slightly
+adjusts the sharpness of attention.
+
+35
+00:02:56,110 --> 00:03:00,630
+It extended models further with less
+fine-tuning data,
+
+36
+00:03:00,630 --> 00:03:07,411
+and variants of it are used in many open
+models today. ALiBi, from Episode seven,
+
+37
+00:03:07,411 --> 00:03:10,593
+took a different route from the start,
+
+38
+00:03:10,593 --> 00:03:14,946
+with a distance penalty that extrapolates
+naturally.
+
+39
+00:03:15,342 --> 00:03:18,233
+Data matters as much as the math.
+
+40
+00:03:18,233 --> 00:03:24,890
+Yao Fu and colleagues found that continued
+pretraining on a modest amount of
+
+41
+00:03:24,890 --> 00:03:31,459
+well-chosen long documents was key to
+making long contexts actually useful.
+
+42
+00:03:33,213 --> 00:03:39,225
+Then cost. One family of methods restricts
+which tokens attend to which.
+
+43
+00:03:39,225 --> 00:03:46,073
+Sliding-window attention lets each token
+see only a fixed window of recent tokens,
+
+44
+00:03:46,073 --> 00:03:51,918
+as in Mistral 7B, while stacked layers
+still pass information further.
+
+45
+00:03:51,918 --> 00:03:58,515
+Sparse patterns, as in Longformer, add a
+few global tokens that see everything.
+
+46
+00:03:58,515 --> 00:04:03,024
+And for exact full attention over very
+long sequences,
+
+47
+00:04:03,024 --> 00:04:07,366
+ring attention splits the sequence across
+many GPUs,
+
+48
+00:04:07,366 --> 00:04:11,625
+which pass blocks of keys and values
+around a ring.
+
+49
+00:04:11,625 --> 00:04:16,301
+FlashAttention from last episode makes
+each block cheap.
+
+50
+00:04:17,840 --> 00:04:24,327
+So how well do long-context models read?
+The popular needle-in-a-haystack test,
+
+51
+00:04:24,327 --> 00:04:27,940
+finding one planted sentence in a long
+text,
+
+52
+00:04:27,940 --> 00:04:34,180
+is passed by almost every modern model.
+Harder tests tell a different story.
+
+53
+00:04:34,180 --> 00:04:39,681
+RULER, from Cheng-Ping Hsieh and
+colleagues, adds multiple needles,
+
+54
+00:04:39,681 --> 00:04:45,429
+variable tracking and aggregation:
+performance dropped as length grew,
+
+55
+00:04:45,429 --> 00:04:51,587
+and only about half of the models that
+claimed at least thirty-two thousand
+
+56
+00:04:51,587 --> 00:04:55,447
+tokens performed satisfactorily at that
+length.
+
+57
+00:04:55,447 --> 00:04:58,403
+Add the "lost in the middle" effect,
+
+58
+00:04:58,403 --> 00:05:03,986
+where information in the middle of a long
+context is used less well,
+
+59
+00:05:03,986 --> 00:05:05,957
+and the lesson is clear:
+
+60
+00:05:05,957 --> 00:05:12,033
+a model's effective context is often much
+shorter than its advertised one.
+
+61
+00:05:13,587 --> 00:05:18,242
+Long context isn't the only way to give a
+model memory.
+
+62
+00:05:18,242 --> 00:05:21,880
+Retrieval fetches only the relevant
+pieces,
+
+63
+00:05:21,880 --> 00:05:25,012
+as in retrieval-augmented generation.
+
+64
+00:05:25,012 --> 00:05:29,412
+Recurrent memory carries a fixed-size
+state forward,
+
+65
+00:05:29,412 --> 00:05:33,136
+like the state-space models of next
+episode.
+
+66
+00:05:33,136 --> 00:05:39,991
+And compression summarizes old context
+into a shorter form. Each trades off cost,
+
+67
+00:05:39,991 --> 00:05:43,037
+fidelity and simplicity differently;
+
+68
+00:05:43,037 --> 00:05:48,792
+the long-context survey by Jiaheng Liu and
+colleagues maps them all.
+
+69
+00:05:51,413 --> 00:05:57,792
+A common mistake is to treat a model's
+context window as if it were reliable
+
+70
+00:05:57,792 --> 00:06:04,758
+memory. Fitting a document in the window
+doesn't mean the model will use all of it.
+
+71
+00:06:04,758 --> 00:06:10,969
+Test long-context behavior with tasks like
+yours, at the lengths you need,
+
+72
+00:06:10,969 --> 00:06:12,899
+not with a needle test.
+
+73
+00:06:17,896 --> 00:06:21,717
+Let's see the extrapolation problem in
+numbers.
+
+74
+00:06:21,717 --> 00:06:27,652
+We compute the frequencies of rotary
+embeddings and take the slowest one.
+
+75
+00:06:27,652 --> 00:06:33,750
+For positions four thousand and sixteen
+thousand, we print its angle as is,
+
+76
+00:06:33,750 --> 00:06:40,173
+and after interpolating sixteen thousand
+tokens into the trained range of about
+
+77
+00:06:40,173 --> 00:06:41,311
+four thousand.
+
+78
+00:06:41,311 --> 00:06:47,896
+Is the slowest pair's angle at position
+sixteen thousand inside the range seen in
+
+79
+00:06:47,896 --> 00:06:48,696
+training?
+
+80
+00:06:50,997 --> 00:06:56,389
+No: it's about four times larger than
+anything the model saw.
+
+81
+00:06:56,389 --> 00:07:02,666
+After interpolation, it lands exactly at
+the edge of the trained range.
+
+82
+00:07:02,666 --> 00:07:06,378
+That's position interpolation in one line:
+
+83
+00:07:06,378 --> 00:07:10,975
+never ask the model to read an angle it
+hasn't seen.
+
+84
+00:07:12,456 --> 00:07:15,803
+Now a tiny needle-in-a-haystack test.
+
+85
+00:07:15,803 --> 00:07:22,498
+We plant a secret code in about four
+thousand tokens of repetitive filler,
+
+86
+00:07:22,498 --> 00:07:26,026
+at ten, fifty and ninety percent depth,
+
+87
+00:07:26,026 --> 00:07:30,277
+and ask Qwen3 to complete "the secret code
+is".
+
+88
+00:07:30,277 --> 00:07:34,077
+Will it find the code at all three depths?
+
+89
+00:07:36,862 --> 00:07:43,565
+Almost certainly. A single, distinctive
+needle in repetitive filler is easy,
+
+90
+00:07:43,565 --> 00:07:50,974
+which is exactly why benchmarks like RULER
+exist. The practice task makes it harder:
+
+91
+00:07:50,974 --> 00:07:56,089
+several needles, distractor codes and real
+text as filler.
+
+92
+00:07:57,555 --> 00:07:58,560
+Let's recap.
+
+93
+00:07:58,560 --> 00:08:04,924
+Long context is hard because attention
+cost grows with the square of length,
+
+94
+00:08:04,924 --> 00:08:11,371
+positions beyond training are unseen, and
+long training documents are scarce.
+
+95
+00:08:11,371 --> 00:08:17,568
+Position interpolation and YaRN stretch
+rotary embeddings into new ranges,
+
+96
+00:08:17,568 --> 00:08:22,508
+and sliding-window, sparse and ring
+attention control cost.
+
+97
+00:08:22,508 --> 00:08:28,370
+And effective context is often far shorter
+than claimed, so retrieval,
+
+98
+00:08:28,370 --> 00:08:33,645
+recurrent memory and compression remain
+important alternatives.

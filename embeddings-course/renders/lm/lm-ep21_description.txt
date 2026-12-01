@@ -1,0 +1,36 @@
+By the end of this episode you can explain how benchmarks are scored, describe saturation and label errors using MMLU, GPQA and Humanity's Last Exam, compare holistic evaluation and human-preference arenas, explain data contamination and three ways to detect it, and report a benchmark result reproducibly.
+
+Chapters
+00:00 Introduction
+00:38 How benchmarks work
+03:58 When scores mislead
+06:50 A common mistake
+07:17 Hands-on in Python
+09:10 Recap
+
+Sources (textbooks and papers)
+- Hendrycks, D. et al. (2021). Measuring Massive Multitask Language Understanding (MMLU). ICLR 2021. https://arxiv.org/abs/2009.03300
+- Wang, Y. et al. (2024). MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark. NeurIPS 2024 (Datasets and Benchmarks). https://arxiv.org/abs/2406.01574
+- Rein, D. et al. (2024). GPQA: A Graduate-Level Google-Proof Q&A Benchmark. COLM 2024. https://arxiv.org/abs/2311.12022
+- Phan, L. et al. (2026). A Benchmark of Expert-Level Academic Questions to Assess AI Capabilities (Humanity's Last Exam). Nature 649, 1139–1146. https://doi.org/10.1038/s41586-025-09962-4 · https://arxiv.org/abs/2501.14249
+- Gema, A. P. et al. (2025). Are We Done with MMLU? NAACL 2025. https://arxiv.org/abs/2406.04127
+- Liang, P. et al. (2023). Holistic Evaluation of Language Models (HELM). TMLR. https://arxiv.org/abs/2211.09110
+- Chiang, W.-L. et al. (2024). Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference. ICML 2024. https://arxiv.org/abs/2403.04132
+- Singh, S. et al. (2025). The Leaderboard Illusion. NeurIPS 2025. https://arxiv.org/abs/2504.20879
+- Sainz, O. et al. (2023). NLP Evaluation in Trouble: On the Need to Measure LLM Data Contamination for Each Benchmark. Findings of EMNLP 2023. https://arxiv.org/abs/2310.18018
+- Zhang, H. et al. (2024). A Careful Examination of Large Language Model Performance on Grade School Arithmetic (GSM1k). NeurIPS 2024 (Datasets and Benchmarks). https://arxiv.org/abs/2405.00332
+- Oren, Y. et al. (2024). Proving Test Set Contamination in Black-Box Language Models. ICLR 2024. https://arxiv.org/abs/2310.17623
+- Shi, W. et al. (2024). Detecting Pretraining Data from Large Language Models (Min-K% Prob). ICLR 2024. https://arxiv.org/abs/2310.16789
+- Biderman, S. et al. (2024). Lessons from the Trenches on Reproducible Evaluation of Language Models. Preprint. https://arxiv.org/abs/2405.14782
+- Chang, Y. et al. (2024). A Survey on Evaluation of Large Language Models. ACM Transactions on Intelligent Systems and Technology 15(3). https://arxiv.org/abs/2307.03109
+
+Related episodes: RAG 21 · Building an Evaluation Set: Benchmarks and Golden Data
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module7.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

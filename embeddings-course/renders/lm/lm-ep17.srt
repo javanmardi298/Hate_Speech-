@@ -1,0 +1,487 @@
+1
+00:00:04,741 --> 00:00:11,543
+Here's a language model with six hundred
+seventy-one billion parameters. And yet,
+
+2
+00:00:11,543 --> 00:00:18,010
+for each token it processes, it uses only
+about thirty-seven billion of them.
+
+3
+00:00:18,426 --> 00:00:24,514
+How can a model be enormous and relatively
+cheap to run at the same time?
+
+4
+00:00:24,514 --> 00:00:29,018
+And can we avoid attention's growing costs
+altogether?
+
+5
+00:00:31,272 --> 00:00:38,348
+Last episode we fought the costs of long
+context within the transformer. Today,
+
+6
+00:00:38,348 --> 00:00:44,618
+two architectural ideas that change the
+economics: mixture of experts,
+
+7
+00:00:44,618 --> 00:00:46,678
+and state-space models.
+
+8
+00:00:50,634 --> 00:00:57,784
+A mixture of experts replaces the single
+MLP in a block with many parallel MLPs,
+
+9
+00:00:57,784 --> 00:01:02,164
+the experts, plus a small router. For each
+token,
+
+10
+00:01:02,164 --> 00:01:08,778
+the router scores all the experts and
+sends the token to only the top few,
+
+11
+00:01:08,778 --> 00:01:14,587
+often two; their outputs are combined
+using the router's weights.
+
+12
+00:01:14,962 --> 00:01:20,935
+The idea was scaled up by Noam Shazeer and
+colleagues in twenty seventeen.
+
+13
+00:01:20,935 --> 00:01:25,617
+The Switch Transformer, from William Fedus
+and colleagues,
+
+14
+00:01:25,617 --> 00:01:30,056
+simplified it by routing each token to a
+single expert,
+
+15
+00:01:30,056 --> 00:01:36,352
+and reported pretraining several times
+faster than a dense model with the same
+
+16
+00:01:36,352 --> 00:01:37,805
+compute per token.
+
+17
+00:01:38,237 --> 00:01:40,178
+One practical problem:
+
+18
+00:01:40,178 --> 00:01:47,414
+routers like to send most tokens to a few
+favorite experts, leaving the rest idle.
+
+19
+00:01:47,414 --> 00:01:54,121
+Training adds a load-balancing term that
+encourages tokens to spread evenly.
+
+20
+00:01:55,909 --> 00:02:00,972
+The key distinction is between total and
+active parameters.
+
+21
+00:02:00,972 --> 00:02:04,577
+Mixtral eight by seven B, from Mistral AI,
+
+22
+00:02:04,577 --> 00:02:09,468
+has eight experts per layer and routes
+each token to two:
+
+23
+00:02:09,468 --> 00:02:13,416
+about forty-seven billion parameters in
+total,
+
+24
+00:02:13,416 --> 00:02:17,621
+but only about thirteen billion active per
+token.
+
+25
+00:02:17,621 --> 00:02:24,057
+Its authors report that it matched or beat
+much larger dense models on most
+
+26
+00:02:24,057 --> 00:02:26,031
+benchmarks they tested.
+
+27
+00:02:26,372 --> 00:02:31,825
+DeepSeek's models pushed the design
+further, with many small,
+
+28
+00:02:31,825 --> 00:02:37,636
+fine-grained experts plus "shared" experts
+that every token uses,
+
+29
+00:02:37,636 --> 00:02:44,519
+and DeepSeek-V3 reached six hundred
+seventy-one billion total parameters with
+
+30
+00:02:44,519 --> 00:02:47,022
+thirty-seven billion active.
+
+31
+00:02:47,396 --> 00:02:51,686
+The trade-offs: all experts must sit in
+memory,
+
+32
+00:02:51,686 --> 00:02:54,880
+even though few are used per token;
+
+33
+00:02:54,880 --> 00:03:00,082
+experts spread across many GPUs mean heavy
+communication;
+
+34
+00:03:00,082 --> 00:03:03,459
+and routing can be unstable to train.
+
+35
+00:03:04,998 --> 00:03:10,577
+And despite the name, experts don't become
+subject specialists.
+
+36
+00:03:10,577 --> 00:03:15,005
+When Mistral AI's team analyzed Mixtral's
+routing,
+
+37
+00:03:15,005 --> 00:03:19,698
+they found no obvious assignment of
+experts by topic,
+
+38
+00:03:19,698 --> 00:03:22,355
+whether biology or philosophy.
+
+39
+00:03:22,355 --> 00:03:29,350
+Routing followed syntax and token-level
+patterns instead: in code, for example,
+
+40
+00:03:29,350 --> 00:03:33,778
+indentation tokens kept going to the same
+experts.
+
+41
+00:03:38,012 --> 00:03:44,169
+Now the second idea. Attention's cost
+grows with the square of the length,
+
+42
+00:03:44,169 --> 00:03:47,248
+and its cache grows with every token.
+
+43
+00:03:47,248 --> 00:03:53,905
+State-space models go back to the idea of
+a fixed-size state carried through the
+
+44
+00:03:53,905 --> 00:03:57,982
+sequence, like a recurrent network, with a
+twist:
+
+45
+00:03:57,982 --> 00:04:03,141
+their linear structure means training can
+be done in parallel,
+
+46
+00:04:03,141 --> 00:04:10,047
+as one long convolution, while generation
+needs only constant memory per token. S4,
+
+47
+00:04:10,047 --> 00:04:12,543
+from Albert Gu and colleagues,
+
+48
+00:04:12,543 --> 00:04:18,950
+showed that well-designed state-space
+layers could model very long sequences.
+
+49
+00:04:18,950 --> 00:04:22,778
+Linear attention and RWKV are close
+relatives:
+
+50
+00:04:22,778 --> 00:04:29,684
+both rewrite an attention-like computation
+as a recurrence with a fixed-size state.
+
+51
+00:04:31,299 --> 00:04:35,198
+Early state-space models struggled with
+language,
+
+52
+00:04:35,198 --> 00:04:39,973
+because their dynamics were the same for
+every token. Mamba,
+
+53
+00:04:39,973 --> 00:04:43,793
+from Albert Gu and Tri Dao, made them
+selective:
+
+54
+00:04:43,793 --> 00:04:50,160
+the parameters that decide what to keep
+and what to forget depend on the current
+
+55
+00:04:50,160 --> 00:04:55,571
+input, so the model can choose to remember
+a name and ignore filler.
+
+56
+00:04:55,571 --> 00:04:58,516
+With a hardware-aware implementation,
+
+57
+00:04:58,516 --> 00:05:04,166
+Mamba models matched transformers of
+similar size in their experiments,
+
+58
+00:05:04,166 --> 00:05:09,657
+and the authors report about five times
+higher generation throughput.
+
+59
+00:05:09,657 --> 00:05:15,705
+Mamba-2 later showed a mathematical
+connection between selective state-space
+
+60
+00:05:15,705 --> 00:05:18,172
+models and a form of attention.
+
+61
+00:05:19,784 --> 00:05:24,201
+So will state-space models replace
+transformers?
+
+62
+00:05:24,201 --> 00:05:28,527
+The evidence so far points to a split
+decision.
+
+63
+00:05:28,527 --> 00:05:32,392
+A fixed-size state must compress the past,
+
+64
+00:05:32,392 --> 00:05:39,846
+and Samy Jelassi and colleagues showed
+that transformers are much better at tasks
+
+65
+00:05:39,846 --> 00:05:45,275
+that require exact copying or retrieval
+from long contexts,
+
+66
+00:05:45,275 --> 00:05:52,361
+both in theory and in experiments. Many
+recent designs are therefore hybrids.
+
+67
+00:05:52,361 --> 00:05:54,386
+Jamba, from AI21 Labs,
+
+68
+00:05:54,386 --> 00:06:00,460
+interleaves Mamba layers with occasional
+attention layers and adds
+
+69
+00:06:00,460 --> 00:06:07,178
+mixture-of-experts layers, aiming for long
+contexts at lower memory cost.
+
+70
+00:06:07,178 --> 00:06:11,503
+Which mix is best is an open research
+question.
+
+71
+00:06:13,092 --> 00:06:18,961
+A common mistake is to compare
+mixture-of-experts models by a single
+
+72
+00:06:18,961 --> 00:06:24,829
+parameter count. Total parameters tell you
+how much memory you need;
+
+73
+00:06:24,829 --> 00:06:29,058
+active parameters tell you the compute per
+token.
+
+74
+00:06:29,058 --> 00:06:36,308
+A forty-seven-billion-parameter MoE needs
+the memory of a forty-seven-billion model,
+
+75
+00:06:36,308 --> 00:06:41,141
+and runs at roughly the speed of a
+thirteen-billion one.
+
+76
+00:06:46,234 --> 00:06:52,746
+Let's build a toy mixture-of-experts
+layer: eight small experts, a router,
+
+77
+00:06:52,746 --> 00:06:54,771
+and five token vectors.
+
+78
+00:06:54,771 --> 00:07:00,051
+The router turns each token into
+probabilities over experts,
+
+79
+00:07:00,051 --> 00:07:04,979
+keeps the top two, and the output is their
+weighted sum.
+
+80
+00:07:04,979 --> 00:07:09,908
+Each token uses only a quarter of the
+expert parameters.
+
+81
+00:07:09,908 --> 00:07:13,692
+Will all five tokens pick the same
+experts?
+
+82
+00:07:16,166 --> 00:07:22,759
+Probably not: even with random weights,
+choices spread across the experts.
+
+83
+00:07:22,759 --> 00:07:28,105
+In real training, the load-balancing term
+keeps them spread,
+
+84
+00:07:28,105 --> 00:07:33,362
+so that every expert learns something and
+no GPU sits idle.
+
+85
+00:07:34,699 --> 00:07:38,834
+Now real numbers. Using Mixtral's
+published shape,
+
+86
+00:07:38,834 --> 00:07:41,812
+a width of four thousand ninety-six,
+
+87
+00:07:41,812 --> 00:07:48,511
+an expert width of fourteen thousand three
+hundred thirty-six, thirty-two layers,
+
+88
+00:07:48,511 --> 00:07:52,729
+eight experts with two active, we count
+parameters:
+
+89
+00:07:52,729 --> 00:07:58,519
+three matrices per SwiGLU expert,
+full-size query and output matrices,
+
+90
+00:07:58,519 --> 00:08:04,474
+and smaller key and value matrices for the
+eight shared key-value heads.
+
+91
+00:08:04,474 --> 00:08:09,436
+How many parameters in total, and how many
+active per token?
+
+92
+00:08:12,299 --> 00:08:17,950
+About forty-six billion in total and about
+thirteen billion active,
+
+93
+00:08:17,950 --> 00:08:24,782
+within rounding of the published figures
+once you add the embeddings. Same model,
+
+94
+00:08:24,782 --> 00:08:28,831
+two honest numbers, for two different
+questions.
+
+95
+00:08:30,450 --> 00:08:36,402
+Let's recap. Mixture-of-experts layers
+route each token to a few experts,
+
+96
+00:08:36,402 --> 00:08:41,947
+so total parameters can grow far beyond
+the compute spent per token,
+
+97
+00:08:41,947 --> 00:08:46,106
+at the cost of memory, communication and
+balancing.
+
+98
+00:08:46,106 --> 00:08:51,487
+State-space models like Mamba carry a
+selective, fixed-size state,
+
+99
+00:08:51,487 --> 00:08:56,298
+giving linear-time training and
+constant-memory generation.
+
+100
+00:08:56,298 --> 00:09:00,620
+And because fixed states struggle with
+exact copying,
+
+101
+00:09:00,620 --> 00:09:06,572
+many new designs are hybrids, and the best
+mix is still an open question.

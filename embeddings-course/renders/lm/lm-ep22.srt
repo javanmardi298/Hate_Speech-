@@ -1,0 +1,484 @@
+1
+00:00:04,566 --> 00:00:09,341
+Give a language model the opening words of
+a famous speech,
+
+2
+00:00:09,341 --> 00:00:13,712
+and it may continue the rest perfectly,
+word for word.
+
+3
+00:00:14,164 --> 00:00:19,594
+That's memorization. For a public-domain
+speech, it's harmless.
+
+4
+00:00:19,594 --> 00:00:25,628
+But the same mechanism can reproduce a
+phone number from a forum post,
+
+5
+00:00:25,628 --> 00:00:28,559
+or a page from a copyrighted book.
+
+6
+00:00:31,225 --> 00:00:36,684
+Last episode, benchmark questions leaked
+into training data. Today,
+
+7
+00:00:36,684 --> 00:00:41,328
+the other direction: training data leaking
+out of models.
+
+8
+00:00:45,400 --> 00:00:49,765
+First, a definition. A sequence is
+extractable if,
+
+9
+00:00:49,765 --> 00:00:56,924
+given a prefix from the training data, the
+model generates the rest of it exactly.
+
+10
+00:00:56,924 --> 00:01:03,559
+Some memorization is fine, even desirable:
+we want models to remember facts,
+
+11
+00:01:03,559 --> 00:01:09,670
+famous quotations and common code. The
+trouble is rare, specific text:
+
+12
+00:01:09,670 --> 00:01:13,337
+an address, a password, a private message.
+
+13
+00:01:14,967 --> 00:01:19,983
+Nicholas Carlini and colleagues showed
+this was a real risk.
+
+14
+00:01:19,983 --> 00:01:23,243
+They generated many samples from GPT-2,
+
+15
+00:01:23,243 --> 00:01:27,674
+ranked them by how unusually confident the
+model was,
+
+16
+00:01:27,674 --> 00:01:31,101
+and checked the top ones against the web.
+
+17
+00:01:31,101 --> 00:01:37,204
+They extracted hundreds of verbatim
+sequences from GPT-2's training data,
+
+18
+00:01:37,204 --> 00:01:42,220
+including personal names, phone numbers
+and email addresses,
+
+19
+00:01:42,220 --> 00:01:48,239
+even though each of those sequences
+appeared in just one document of the
+
+20
+00:01:48,239 --> 00:01:49,409
+training data.
+
+21
+00:01:51,069 --> 00:01:54,943
+What makes a model memorize more? In a
+later study,
+
+22
+00:01:54,943 --> 00:01:58,968
+Carlini and colleagues found three
+log-linear trends:
+
+23
+00:01:58,968 --> 00:02:01,626
+memorization grows with model size,
+
+24
+00:02:01,626 --> 00:02:07,019
+with the number of times a sequence is
+duplicated in the training data,
+
+25
+00:02:07,019 --> 00:02:12,943
+and with the length of the prompt you give
+it. Duplication matters enormously.
+
+26
+00:02:12,943 --> 00:02:18,867
+Nikhil Kandpal and colleagues found that a
+sequence appearing ten times in the
+
+27
+00:02:18,867 --> 00:02:24,640
+training data is generated about a
+thousand times more often than a sequence
+
+28
+00:02:24,640 --> 00:02:25,779
+appearing once.
+
+29
+00:02:27,508 --> 00:02:33,093
+So the first defense is the deduplication
+step from Episode nine.
+
+30
+00:02:33,093 --> 00:02:39,622
+Katherine Lee and colleagues found that
+the C4 dataset contained one 61-word
+
+31
+00:02:39,622 --> 00:02:45,637
+sentence repeated more than sixty thousand
+times. After deduplication,
+
+32
+00:02:45,637 --> 00:02:51,049
+their models emitted memorized text about
+ten times less often,
+
+33
+00:02:51,049 --> 00:02:53,197
+and trained just as well.
+
+34
+00:02:53,197 --> 00:02:58,868
+Deduplication is now a standard step in
+building pretraining data.
+
+35
+00:03:02,787 --> 00:03:05,647
+Does post-training stop extraction?
+
+36
+00:03:05,647 --> 00:03:09,733
+Milad Nasr and colleagues showed it
+doesn't fully.
+
+37
+00:03:09,733 --> 00:03:16,107
+Asking ChatGPT to repeat a single word
+forever eventually made it diverge from
+
+38
+00:03:16,107 --> 00:03:22,645
+its chat behavior and emit training data
+about 150 times more often than normal,
+
+39
+00:03:22,645 --> 00:03:26,731
+and they recovered thousands of training
+examples.
+
+40
+00:03:26,731 --> 00:03:32,941
+The specific trick matters less than the
+lesson: alignment changes behavior,
+
+41
+00:03:32,941 --> 00:03:35,638
+not what's stored in the weights.
+
+42
+00:03:36,965 --> 00:03:42,469
+Can we at least tell whether one specific
+document was used for training?
+
+43
+00:03:42,469 --> 00:03:44,580
+That's membership inference,
+
+44
+00:03:44,580 --> 00:03:48,802
+the same question as last episode's
+contamination tests.
+
+45
+00:03:48,802 --> 00:03:54,607
+Michael Duan and colleagues found it's
+surprisingly hard for large pretrained
+
+46
+00:03:54,607 --> 00:03:59,584
+models: across most settings, attacks
+barely beat random guessing.
+
+47
+00:03:59,584 --> 00:04:05,314
+Huge datasets seen about once blur the
+line between members and non-members,
+
+48
+00:04:05,314 --> 00:04:11,044
+and some earlier successes came from
+comparing documents from different time
+
+49
+00:04:11,044 --> 00:04:13,984
+periods, not from detecting membership.
+
+50
+00:04:15,421 --> 00:04:19,169
+Copyright raises the same technical
+questions.
+
+51
+00:04:19,169 --> 00:04:25,280
+Antonia Karamolegkou and colleagues
+measured how much text models reproduce
+
+52
+00:04:25,280 --> 00:04:31,553
+verbatim from books, and found that larger
+models reproduced longer passages,
+
+53
+00:04:31,553 --> 00:04:37,338
+especially from popular books. To prove
+that their documents were used,
+
+54
+00:04:37,338 --> 00:04:41,249
+publishers could insert copyright traps:
+unique,
+
+55
+00:04:41,249 --> 00:04:46,545
+made-up sentences that a model can only
+know by training on them.
+
+56
+00:04:46,545 --> 00:04:52,737
+Matthieu Meeus and colleagues found that
+traps work only if they're long and
+
+57
+00:04:52,737 --> 00:04:55,263
+repeated many times. Meanwhile,
+
+58
+00:04:55,263 --> 00:05:01,373
+courts and regulators are still deciding
+how copyright applies to training,
+
+59
+00:05:01,373 --> 00:05:07,566
+and early decisions have differed; the
+European Union's AI Act, for example,
+
+60
+00:05:07,566 --> 00:05:13,595
+requires providers of general-purpose
+models to publish a summary of their
+
+61
+00:05:13,595 --> 00:05:14,980
+training content.
+
+62
+00:05:16,645 --> 00:05:21,541
+What if a model has already learned
+something it shouldn't have?
+
+63
+00:05:21,541 --> 00:05:26,436
+Machine unlearning tries to remove
+specific data after training.
+
+64
+00:05:26,436 --> 00:05:29,573
+Pratyush Maini and colleagues built TOFU,
+
+65
+00:05:29,573 --> 00:05:33,091
+a benchmark of two hundred fictitious
+authors,
+
+66
+00:05:33,091 --> 00:05:38,828
+and found that current methods struggled
+to make models forget them without
+
+67
+00:05:38,828 --> 00:05:45,101
+damaging other abilities. The strongest
+guarantee comes from differential privacy:
+
+68
+00:05:45,101 --> 00:05:46,784
+training with clipped,
+
+69
+00:05:46,784 --> 00:05:51,833
+noisy updates so that no single example
+can change the model much,
+
+70
+00:05:51,833 --> 00:05:53,439
+at a cost in quality.
+
+71
+00:05:55,158 --> 00:06:01,819
+A common mistake is to treat output
+filters or refusals as privacy protection.
+
+72
+00:06:01,819 --> 00:06:07,113
+They hide outputs; the memorized data is
+still in the weights,
+
+73
+00:06:07,113 --> 00:06:09,675
+and a new attack may reach it.
+
+74
+00:06:09,675 --> 00:06:15,055
+The protection that lasts happens before
+training: deduplicate,
+
+75
+00:06:15,055 --> 00:06:20,264
+filter personal data, and decide what not
+to train on at all.
+
+76
+00:06:25,089 --> 00:06:31,755
+Let's test extractable memorization on
+GPT-2, using only public-domain text.
+
+77
+00:06:31,755 --> 00:06:37,017
+We take the opening of the U.S.
+Declaration of Independence,
+
+78
+00:06:37,017 --> 00:06:42,894
+and an ordinary sentence that starts
+almost the same way. For each,
+
+79
+00:06:42,894 --> 00:06:48,946
+GPT-2 sees the first eight tokens and
+continues greedily for sixteen,
+
+80
+00:06:48,946 --> 00:06:55,261
+and we measure the share of the true
+continuation it reproduces exactly.
+
+81
+00:06:55,261 --> 00:06:59,208
+Which passage will it continue word for
+word?
+
+82
+00:07:01,629 --> 00:07:05,556
+Most likely the famous one, nearly
+perfectly:
+
+83
+00:07:05,556 --> 00:07:08,959
+it's copied across countless web pages.
+
+84
+00:07:08,959 --> 00:07:14,282
+The ordinary sentence gets little beyond a
+word or two right.
+
+85
+00:07:14,282 --> 00:07:17,162
+Memorization follows duplication.
+
+86
+00:07:18,947 --> 00:07:24,726
+Now the Min-K% score from last episode, on
+the same two passages:
+
+87
+00:07:24,726 --> 00:07:31,127
+the average log-probability of each text's
+least likely fifth of tokens.
+
+88
+00:07:31,127 --> 00:07:34,417
+A higher score means fewer surprises,
+
+89
+00:07:34,417 --> 00:07:38,774
+which hints that a text was in the
+training data.
+
+90
+00:07:38,774 --> 00:07:41,263
+Which passage scores higher?
+
+91
+00:07:43,729 --> 00:07:49,233
+The famous one, by a wide margin. But
+remember Duan's result:
+
+92
+00:07:49,233 --> 00:07:54,647
+for ordinary documents, seen once among
+trillions of tokens,
+
+93
+00:07:54,647 --> 00:07:59,881
+scores like this barely separate members
+from non-members.
+
+94
+00:07:59,881 --> 00:08:02,678
+A famous text is the easy case.
+
+95
+00:08:04,007 --> 00:08:09,242
+Let's recap. Language models memorize some
+training text verbatim,
+
+96
+00:08:09,242 --> 00:08:14,794
+and memorization grows with model size,
+duplication and prompt length,
+
+97
+00:08:14,794 --> 00:08:18,759
+which makes deduplication a first line of
+defense.
+
+98
+00:08:18,759 --> 00:08:25,184
+Extraction attacks can recover training
+data even from aligned production models,
+
+99
+00:08:25,184 --> 00:08:30,657
+while membership inference on large
+pretrained models is surprisingly
+
+100
+00:08:30,657 --> 00:08:32,957
+unreliable. And the remedies,
+
+101
+00:08:32,957 --> 00:08:38,667
+from copyright traps to unlearning to
+differential privacy, are partial,
+
+102
+00:08:38,667 --> 00:08:41,602
+while the law is still being decided.

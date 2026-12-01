@@ -1,0 +1,519 @@
+1
+00:00:04,766 --> 00:00:09,311
+A model scores ninety percent on a famous
+math test.
+
+2
+00:00:09,311 --> 00:00:14,555
+Researchers write fresh questions in
+exactly the same style,
+
+3
+00:00:14,555 --> 00:00:21,721
+at exactly the same difficulty, and its
+score drops. Same skills, same difficulty,
+
+4
+00:00:21,721 --> 00:00:23,382
+a different number.
+
+5
+00:00:23,743 --> 00:00:26,548
+So what was the first test really
+measuring?
+
+6
+00:00:28,898 --> 00:00:34,787
+Module seven is about measuring and
+understanding language models. Today:
+
+7
+00:00:34,787 --> 00:00:38,094
+benchmarks, and the many ways they break.
+
+8
+00:00:42,098 --> 00:00:46,170
+Most benchmarks are scored in one of three
+ways.
+
+9
+00:00:46,170 --> 00:00:52,448
+Multiple-choice tests compare the
+probabilities a model gives each option,
+
+10
+00:00:52,448 --> 00:00:54,739
+or ask it to name a letter.
+
+11
+00:00:54,739 --> 00:01:01,695
+Generation tasks extract the model's final
+answer and compare it with a reference,
+
+12
+00:01:01,695 --> 00:01:03,986
+for example by exact match.
+
+13
+00:01:03,986 --> 00:01:09,500
+And code benchmarks run the generated
+program against unit tests.
+
+14
+00:01:09,500 --> 00:01:16,033
+The best-known multiple-choice test, MMLU,
+from Dan Hendrycks and colleagues,
+
+15
+00:01:16,033 --> 00:01:20,868
+covers fifty-seven subjects, from
+elementary math to law.
+
+16
+00:01:20,868 --> 00:01:26,298
+When it appeared in 2020, GPT-3 scored
+about forty-four percent.
+
+17
+00:01:27,813 --> 00:01:33,290
+Benchmarks have a life cycle: hard at
+first, then saturated.
+
+18
+00:01:33,290 --> 00:01:38,310
+Frontier models now score above ninety
+percent on MMLU,
+
+19
+00:01:38,310 --> 00:01:42,692
+so newer tests aim higher. MMLU-Pro adds
+harder,
+
+20
+00:01:42,692 --> 00:01:48,625
+reasoning-heavy questions with ten options
+instead of four. GPQA,
+
+21
+00:01:48,625 --> 00:01:55,289
+from David Rein and colleagues, has 448
+expert-written science questions:
+
+22
+00:01:55,289 --> 00:02:00,583
+PhD experts in the field reached about
+sixty-five percent,
+
+23
+00:02:00,583 --> 00:02:06,699
+while skilled non-experts with
+unrestricted web access reached only
+
+24
+00:02:06,699 --> 00:02:09,802
+thirty-four. Humanity's Last Exam,
+
+25
+00:02:09,802 --> 00:02:16,649
+written by nearly a thousand subject
+experts and later published in Nature,
+
+26
+00:02:16,649 --> 00:02:21,669
+has 2,500 questions at the frontier of
+human knowledge.
+
+27
+00:02:21,669 --> 00:02:28,150
+At its release in early 2025, the best
+models scored under ten percent.
+
+28
+00:02:28,150 --> 00:02:31,071
+Scores have risen quickly since.
+
+29
+00:02:32,576 --> 00:02:35,570
+Benchmarks also contain mistakes.
+
+30
+00:02:35,570 --> 00:02:42,193
+Aryo Gema and colleagues had experts
+re-annotate 5,700 MMLU questions and
+
+31
+00:02:42,193 --> 00:02:47,545
+estimated that about six and a half
+percent contain errors,
+
+32
+00:02:47,545 --> 00:02:53,533
+such as wrong answer keys, with far higher
+rates in some subjects.
+
+33
+00:02:53,533 --> 00:02:59,430
+Re-scoring on the corrected questions
+changed the model rankings.
+
+34
+00:02:59,430 --> 00:03:05,871
+When models differ by a point or two,
+label noise of that size matters.
+
+35
+00:03:07,225 --> 00:03:14,493
+A single accuracy number hides trade-offs.
+HELM, from Percy Liang and colleagues,
+
+36
+00:03:14,493 --> 00:03:20,505
+evaluated dozens of models across many
+scenarios and seven metrics,
+
+37
+00:03:20,505 --> 00:03:27,504
+including calibration, robustness and
+toxicity, all under the same conditions.
+
+38
+00:03:27,504 --> 00:03:32,259
+Another approach asks people directly.
+Chatbot Arena,
+
+39
+00:03:32,259 --> 00:03:35,400
+from Wei-Lin Chiang and colleagues,
+
+40
+00:03:35,400 --> 00:03:42,578
+shows a user two anonymous models' answers
+to their own prompt, collects a vote,
+
+41
+00:03:42,578 --> 00:03:49,577
+and fits the same Bradley–Terry model we
+met with reward models to hundreds of
+
+42
+00:03:49,577 --> 00:03:57,204
+thousands of votes. It measures what users
+prefer, which isn't always what's correct.
+
+43
+00:04:01,410 --> 00:04:06,763
+Leaderboards can be distorted even when
+everyone follows the rules.
+
+44
+00:04:06,763 --> 00:04:12,915
+Shivalika Singh and colleagues found that
+a few providers tested many private
+
+45
+00:04:12,915 --> 00:04:18,428
+variants on Chatbot Arena before release
+and published only the best;
+
+46
+00:04:18,428 --> 00:04:21,064
+one provider tested twenty-seven.
+
+47
+00:04:21,064 --> 00:04:25,698
+Picking the best of many noisy scores
+inflates the result.
+
+48
+00:04:25,698 --> 00:04:31,930
+They also estimated that the top two
+providers had each received about a fifth
+
+49
+00:04:31,930 --> 00:04:36,085
+of all the Arena's data, which lets them
+tune to it.
+
+50
+00:04:37,514 --> 00:04:43,312
+The deepest problem is contamination: test
+questions, or close copies,
+
+51
+00:04:43,312 --> 00:04:45,631
+end up in the training data,
+
+52
+00:04:45,631 --> 00:04:51,926
+because benchmarks are published on the
+same web that models are trained on.
+
+53
+00:04:51,926 --> 00:04:58,386
+Oscar Sainz and colleagues argued that
+contamination must be measured for each
+
+54
+00:04:58,386 --> 00:05:04,184
+benchmark and model, not assumed away. The
+cold open was a real study:
+
+55
+00:05:04,184 --> 00:05:10,976
+Hugh Zhang and colleagues wrote 1,250 new
+problems matching a popular grade-school
+
+56
+00:05:10,976 --> 00:05:12,218
+math benchmark.
+
+57
+00:05:12,218 --> 00:05:18,181
+Some model families scored up to eight
+points lower on the new problems,
+
+58
+00:05:18,181 --> 00:05:24,807
+and the drop correlated with how readily
+the models could reproduce the original
+
+59
+00:05:24,807 --> 00:05:30,688
+test questions. Frontier models showed
+little sign of this overfitting.
+
+60
+00:05:32,200 --> 00:05:37,519
+How can you detect contamination when the
+training data is secret?
+
+61
+00:05:37,519 --> 00:05:42,516
+Yonatan Oren and colleagues devised a
+clever statistical test:
+
+62
+00:05:42,516 --> 00:05:48,641
+a model that saw a test set during
+training will assign higher likelihood to
+
+63
+00:05:48,641 --> 00:05:53,638
+its examples in their published order than
+to random shuffles,
+
+64
+00:05:53,638 --> 00:05:57,748
+while for an unseen set every order looks
+the same.
+
+65
+00:05:57,748 --> 00:06:02,100
+Weijia Shi and colleagues proposed Min-K%
+probability:
+
+66
+00:06:02,100 --> 00:06:07,097
+average the log-probabilities of a text's
+least likely tokens,
+
+67
+00:06:07,097 --> 00:06:13,867
+since text seen in training contains fewer
+surprises. Both give evidence, not proof,
+
+68
+00:06:13,867 --> 00:06:15,640
+as next episode shows.
+
+69
+00:06:17,299 --> 00:06:22,319
+Then there are the details. Stella
+Biderman and colleagues,
+
+70
+00:06:22,319 --> 00:06:26,658
+who maintain the widely used
+lm-evaluation-harness,
+
+71
+00:06:26,658 --> 00:06:31,763
+summarized lessons from years of
+evaluations: small choices,
+
+72
+00:06:31,763 --> 00:06:35,762
+like the prompt format, the number of
+examples,
+
+73
+00:06:35,762 --> 00:06:42,058
+or how answers are extracted and scored,
+can change results substantially.
+
+74
+00:06:42,058 --> 00:06:48,354
+Their advice is to share the exact
+evaluation code and settings with every
+
+75
+00:06:48,354 --> 00:06:49,885
+number you report.
+
+76
+00:06:51,639 --> 00:06:57,706
+A common mistake is to read a benchmark
+score as a fact about a model.
+
+77
+00:06:57,706 --> 00:07:01,606
+It's a measurement, with noise, label
+errors,
+
+78
+00:07:01,606 --> 00:07:05,679
+possible contamination and many hidden
+choices.
+
+79
+00:07:05,679 --> 00:07:11,312
+Compare models only under identical
+settings, report uncertainty,
+
+80
+00:07:11,312 --> 00:07:15,559
+and check your own task with your own
+fresh data.
+
+81
+00:07:20,538 --> 00:07:27,450
+Let's score a multiple-choice question the
+way many benchmarks do. For each option,
+
+82
+00:07:27,450 --> 00:07:33,529
+we add up the log-probabilities Qwen3
+gives the option's tokens after the
+
+83
+00:07:33,529 --> 00:07:40,024
+question, and we also divide by the number
+of tokens. Two options are correct:
+
+84
+00:07:40,024 --> 00:07:46,186
+"Jupiter" and "the planet Jupiter". Which
+one gets the higher total score?
+
+85
+00:07:48,483 --> 00:07:54,117
+The short one. Every extra token adds a
+negative log-probability,
+
+86
+00:07:54,117 --> 00:07:59,317
+so longer answers lose on the total even
+when they're right;
+
+87
+00:07:59,317 --> 00:08:03,478
+dividing by length removes much of that
+penalty.
+
+88
+00:08:03,478 --> 00:08:07,291
+Evaluation tools often report both
+versions,
+
+89
+00:08:07,291 --> 00:08:10,498
+and they can rank models differently,
+
+90
+00:08:10,498 --> 00:08:15,092
+which is exactly why you must say which
+one you used.
+
+91
+00:08:16,691 --> 00:08:22,613
+Now a simple contamination check, of the
+kind early model reports used:
+
+92
+00:08:22,613 --> 00:08:28,702
+look for long word sequences shared
+between test items and training data.
+
+93
+00:08:28,702 --> 00:08:34,874
+We treat the Shakespeare corpus as
+training data and build two test items:
+
+94
+00:08:34,874 --> 00:08:39,628
+one copied straight from it, and one
+written fresh today.
+
+95
+00:08:39,628 --> 00:08:45,967
+How many of each item's thirteen-word
+sequences appear in the training text?
+
+96
+00:08:48,352 --> 00:08:53,283
+All of them for the leaked item, none for
+the fresh one.
+
+97
+00:08:53,283 --> 00:09:00,590
+Overlap checks are cheap and convincing,
+but they need access to the training data,
+
+98
+00:09:00,590 --> 00:09:04,728
+and they miss paraphrased or translated
+copies.
+
+99
+00:09:04,728 --> 00:09:09,659
+That's why black-box tests like Oren's and
+Min-K% exist.
+
+100
+00:09:11,008 --> 00:09:15,749
+Let's recap. Benchmarks are scored by
+option probabilities,
+
+101
+00:09:15,749 --> 00:09:21,454
+matched answers or unit tests, and they
+saturate, contain label errors,
+
+102
+00:09:21,454 --> 00:09:27,319
+and are sensitive to details like prompt
+format and length normalization.
+
+103
+00:09:27,319 --> 00:09:30,855
+Arenas and leaderboards measure
+preferences,
+
+104
+00:09:30,855 --> 00:09:35,676
+and selective reporting can distort them.
+And contamination,
+
+105
+00:09:35,676 --> 00:09:40,095
+detected by overlap checks, fresh
+look-alike test sets,
+
+106
+00:09:40,095 --> 00:09:45,238
+or black-box tests like ordering and
+Min-K%, can inflate scores,
+
+107
+00:09:45,238 --> 00:09:48,452
+so a score is a measurement, not a fact.

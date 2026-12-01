@@ -1,0 +1,36 @@
+By the end of this episode you can describe the helpful, honest and harmless goals and the tension between helpfulness and harmlessness, explain human and automated red teaming, explain how Constitutional AI uses AI feedback, describe the two failure modes behind jailbreaks and the instruction hierarchy, and summarize the evidence on the limits of current safety training.
+
+Chapters
+00:00 Introduction
+00:44 Training for safety
+03:26 The limits
+07:19 A common mistake
+07:50 Hands-on in Python
+09:19 Recap
+
+Sources (textbooks and papers)
+- Askell, A. et al. (2021). A General Language Assistant as a Laboratory for Alignment. Preprint. https://arxiv.org/abs/2112.00861
+- Bai, Y. et al. (2022). Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback. Preprint. https://arxiv.org/abs/2204.05862
+- Röttger, P. et al. (2024). XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models. NAACL 2024. https://arxiv.org/abs/2308.01263
+- Ganguli, D. et al. (2022). Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned. Preprint. https://arxiv.org/abs/2209.07858
+- Perez, E. et al. (2022). Red Teaming Language Models with Language Models. EMNLP 2022. https://arxiv.org/abs/2202.03286
+- Bai, Y. et al. (2022). Constitutional AI: Harmlessness from AI Feedback. Preprint. https://arxiv.org/abs/2212.08073
+- Wei, A., Haghtalab, N. & Steinhardt, J. (2023). Jailbroken: How Does LLM Safety Training Fail? NeurIPS 2023. https://arxiv.org/abs/2307.02483
+- Zou, A. et al. (2023). Universal and Transferable Adversarial Attacks on Aligned Language Models. Preprint. https://arxiv.org/abs/2307.15043
+- Wallace, E. et al. (2024). The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions. Preprint. https://arxiv.org/abs/2404.13208
+- Qi, X. et al. (2024). Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To! ICLR 2024. https://arxiv.org/abs/2310.03693
+- Casper, S. et al. (2023). Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback. TMLR. https://arxiv.org/abs/2307.15217
+- Sharma, M. et al. (2024). Towards Understanding Sycophancy in Language Models. ICLR 2024. https://arxiv.org/abs/2310.13548
+- Hubinger, E. et al. (2024). Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training. Preprint. https://arxiv.org/abs/2401.05566
+- Greenblatt, R. et al. (2024). Alignment Faking in Large Language Models. Preprint. https://arxiv.org/abs/2412.14093
+
+Related episodes: RAG 24 · Security and Privacy: Prompt Injection, Poisoning and Leakage · INT 16 · Steering: Controlling Behavior Through Activations
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module6.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

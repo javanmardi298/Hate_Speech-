@@ -1,0 +1,32 @@
+By the end of this episode you can explain why longer contexts are hard (attention cost, unseen positions, training data), describe how position interpolation and YaRN extend rotary embeddings, name efficient-attention strategies, explain the gap between claimed and effective context length, and compare long context with retrieval and recurrent memory.
+
+Chapters
+00:00 Introduction
+00:52 Why long context is hard
+01:31 Stretching the window
+05:50 A common mistake
+06:14 Hands-on in Python
+07:56 Recap
+
+Sources (textbooks and papers)
+- Chen, S. et al. (2023). Extending Context Window of Large Language Models via Positional Interpolation. Preprint. https://arxiv.org/abs/2306.15595
+- Peng, B. et al. (2024). YaRN: Efficient Context Window Extension of Large Language Models. ICLR 2024. https://arxiv.org/abs/2309.00071
+- Press, O., Smith, N. A. & Lewis, M. (2022). Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation (ALiBi). ICLR 2022. https://arxiv.org/abs/2108.12409
+- Fu, Y. et al. (2024). Data Engineering for Scaling Language Models to 128K Context. ICML 2024. https://arxiv.org/abs/2402.10171
+- Beltagy, I., Peters, M. E. & Cohan, A. (2020). Longformer: The Long-Document Transformer. Preprint. https://arxiv.org/abs/2004.05150
+- Jiang, A. Q. et al. (2023). Mistral 7B (sliding-window attention). Preprint. https://arxiv.org/abs/2310.06825
+- Liu, H., Zaharia, M. & Abbeel, P. (2024). Ring Attention with Blockwise Transformers for Near-Infinite Context. ICLR 2024. https://arxiv.org/abs/2310.01889
+- Hsieh, C.-P. et al. (2024). RULER: What's the Real Context Size of Your Long-Context Language Models? COLM 2024. https://arxiv.org/abs/2404.06654
+- Liu, N. F. et al. (2024). Lost in the Middle: How Language Models Use Long Contexts. TACL 12. https://arxiv.org/abs/2307.03172
+- Liu, J. et al. (2025). A Comprehensive Survey on Long Context Language Modeling. Preprint. https://arxiv.org/abs/2503.17407
+
+Related episodes: RAG 11 · Building the Context: Lost in the Middle, Noise and Compression · RAG 19 · Long Context versus RAG
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module5.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning
