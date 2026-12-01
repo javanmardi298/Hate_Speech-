@@ -134,11 +134,11 @@ const SideGrade: React.FC = () => {
   const rows = out.map((l) => l.match(/penalty (\d), confidence (\d+)%: (.+)$/)).filter(Boolean) as RegExpMatchArray[];
   const Inner = custom((f, at) => (
     <div style={{ position: "absolute", left: 1430, top: 360, fontFamily: font.sans, opacity: fade(f, at("Never: guessing"), 12) }}>
-      <div style={{ display: "flex", gap: 10, marginLeft: 170 }}>{["20%", "50%", "80%"].map((p) => <div key={p} style={{ width: 130, textAlign: "center", fontSize: 28, color: C.muted }}>{p}</div>)}</div>
+      <div style={{ display: "flex", gap: 10, marginLeft: 170 }}>{["20%", "50%", "80%"].map((p) => <div key={p} style={{ width: 100, textAlign: "center", fontSize: 28, color: C.muted }}>{p}</div>)}</div>
       {[0, 1].map((pen) => (
         <div key={pen} style={{ display: "flex", gap: 10, marginTop: 10, alignItems: "center" }}>
-          <div style={{ width: 160, fontSize: 28, color: C.text }}>wrong = {pen ? "−1" : "0"}</div>
-          {rows.filter((m) => Number(m[1]) === pen).map((m, i) => { const g = m[3].startsWith("guess"); return <div key={i} style={{ width: 130, padding: "16px 0", textAlign: "center", borderRadius: 10, border: `3px solid ${g ? C.secondary : C.primary}`, fontSize: 24, color: C.text }}>{g ? "guess" : "I don't know"}</div>; })}
+          <div style={{ width: 120, fontSize: 28, color: C.text }}>wrong = {pen ? "−1" : "0"}</div>
+          {rows.filter((m) => Number(m[1]) === pen).map((m, i) => { const g = m[3].startsWith("guess"); return <div key={i} style={{ width: 100, padding: "16px 0", textAlign: "center", borderRadius: 10, border: `3px solid ${g ? C.secondary : C.primary}`, fontSize: 24, color: C.text }}>{g ? "guess" : "I don't know"}</div>; })}
         </div>
       ))}
     </div>
