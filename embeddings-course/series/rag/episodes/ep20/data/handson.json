@@ -1,0 +1,80 @@
+{
+  "episode": 20,
+  "date": "2026-12-01T14:42:55",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "import numpy as np",
+        "def recall_at_k(r, gold, k): return len(set(r[:k]) & gold) / len(gold)",
+        "def mrr(r, gold):",
+        "    return next((1 / i for i, d in enumerate(r, 1) if d in gold), 0.0)",
+        "def ndcg_at_k(r, gold, k):",
+        "    dcg = sum(1 / np.log2(i + 1)",
+        "              for i, d in enumerate(r[:k], 1) if d in gold)",
+        "    m = min(k, len(gold))",
+        "    return dcg / sum(1 / np.log2(i + 1) for i in range(1, m + 1))"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "r = [\"warranty\", \"price-list-2026\", \"battery-safety\"]",
+        "g = {\"battery-safety\"}",
+        "print(recall_at_k(r, g, 3), mrr(r, g), ndcg_at_k(r, g, 3))",
+        "for name, fn in [(\"bm25\", bm25_ids), (\"dense\", dense_ids),",
+        "                 (\"hybrid\", hybrid)]:",
+        "    runs = [(fn(q, 10), g) for q, g in gold]",
+        "    rec = np.mean([recall_at_k(r, g, 3) for r, g in runs])",
+        "    rr = np.mean([mrr(r, g) for r, g in runs])",
+        "    print(f\"{name:7s} recall@3={rec:.2f}  MRR={rr:.2f}\")"
+      ],
+      "status": "ok",
+      "seconds": 26.45,
+      "output": [
+        "1.0 0.3333333333333333 0.5",
+        "bm25    recall@3=0.67  MRR=0.65",
+        "dense   recall@3=0.92  MRR=0.92",
+        "hybrid  recall@3=0.75  MRR=0.71"
+      ],
+      "output_trimmed": false,
+      "output_full": "1.0 0.3333333333333333 0.5\nbm25    recall@3=0.67  MRR=0.65\ndense   recall@3=0.92  MRR=0.92\nhybrid  recall@3=0.75  MRR=0.71\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 12.57,
+    "log": "",
+    "error": null
+  }
+}

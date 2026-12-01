@@ -13,6 +13,11 @@
       "date": "2026-12-01",
       "prompt_chars": 1129,
       "reply": "NOT IN SOURCES"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 5959,
+      "reply": "The document that mentions Rotterdam is:\n\n**[company-history]**  \n*Lumen Robotics was founded in 2019 in Rotterdam. The first Rover shipped in 2021. The company now serves warehouses in twelve countries.*\n\nThis document cites Rotterdam as the founding location of Lumen Robotics."
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 353,
+      "reply": "[\n  \"Can I work from home up to 3 days a week?\",\n  \"Is working abroad allowed for more than 30 days a year?\"\n]"
+    }
+  ]
+}

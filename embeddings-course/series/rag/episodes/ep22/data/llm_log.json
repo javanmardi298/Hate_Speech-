@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1227,
+      "reply": "The warranty on batteries for Lumen robots is 12 months. This is stated in the source [warranty]."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 135,
+      "reply": "The warranty on batteries for Lumen robots is 12 months."
+    }
+  ]
+}

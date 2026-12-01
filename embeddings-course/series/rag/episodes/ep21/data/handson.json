@@ -1,0 +1,87 @@
+{
+  "episode": 21,
+  "date": "2026-12-01T14:43:37",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "import json",
+        "def synth_questions(doc, n=2):",
+        "    out = llm(f\"Write {n} questions a customer might ask that the text \"",
+        "              \"answers. Use everyday words, not the text's phrasing. \"",
+        "              f\"Return JSON list of strings.\\nText: {doc['text']}\")",
+        "    try: qs = json.loads(out[out.find(\"[\"): out.rfind(\"]\") + 1])",
+        "    except ValueError: qs = []",
+        "    return [{\"q\": q, \"gold_ids\": [doc[\"id\"]], \"source\": \"synthetic\",",
+        "             \"reviewed\": False} for q in qs]",
+        "print(synth_questions(by_id[\"remote-work\"]))"
+      ],
+      "status": "ok",
+      "seconds": 211.87,
+      "output": [
+        "[{'q': 'Can I work from home up to 3 days a week?',",
+        "  'gold_ids': ['remote-work'], 'source': 'synthetic',",
+        "  'reviewed': False},",
+        "  {'q': 'Is working abroad allowed for more than 30 days a year?',",
+        "  'gold_ids': ['remote-work'], 'source': 'synthetic',",
+        "  'reviewed': False}]"
+      ],
+      "output_trimmed": false,
+      "output_full": "[{'q': 'Can I work from home up to 3 days a week?', 'gold_ids': ['remote-work'], 'source': 'synthetic', 'reviewed': False}, {'q': 'Is working abroad allowed for more than 30 days a year?', 'gold_ids': ['remote-work'], 'source': 'synthetic', 'reviewed': False}]\n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "import numpy as np",
+        "rng = np.random.default_rng(0)",
+        "a = rng.random(200) < 0.80               # simulated: A right or wrong",
+        "b = a.copy(); flip = rng.random(200) < 0.08; b[flip] = ~b[flip]",
+        "se = np.sqrt(a.mean() * (1 - a.mean()) / len(a))",
+        "print(f\"A: {a.mean():.2f} ± {1.96 * se:.2f}\")",
+        "idx = rng.integers(0, 200, (10_000, 200))    # paired bootstrap",
+        "diff = b[idx].mean(1) - a[idx].mean(1)",
+        "lo, hi = np.percentile(diff, [2.5, 97.5])",
+        "print(f\"B - A: {diff.mean():+.3f}  95% CI [{lo:+.3f}, {hi:+.3f}]\")"
+      ],
+      "status": "ok",
+      "seconds": 0.05,
+      "output": [
+        "A: 0.72 ± 0.06",
+        "B - A: -0.020  95% CI [-0.055, +0.015]"
+      ],
+      "output_trimmed": false,
+      "output_full": "A: 0.72 ± 0.06\nB - A: -0.020  95% CI [-0.055, +0.015]\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}
