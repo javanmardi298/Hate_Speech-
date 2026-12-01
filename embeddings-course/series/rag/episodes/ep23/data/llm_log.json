@@ -18,6 +18,16 @@
       "date": "2026-12-01",
       "prompt_chars": 818,
       "reply": "Yes, two-factor authentication is mandatory for all accounts. [it-onboarding]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 931,
+      "reply": "The meal allowance per day on business trips is €40 per day under the 2024 policy, and €55 per day under the 2026 policy. \n\n[travel-policy-2024] states that the meal allowance on business trips is €40 per day.  \n[travel-policy-2026] states that the meal allowance on business trips is €55 per day."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 831,
+      "reply": "The warranty on batteries for Lumen robots is 12 months. This is stated in the source [warranty]."
     }
   ]
 }
