@@ -1,0 +1,362 @@
+{
+  "episode": 12,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1012,
+  "total_sec": 537.259,
+  "speech_sec": 468.65,
+  "words": 900,
+  "wpm": 115.2,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 32.272,
+      "lead_in": 1.169
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 32.272,
+      "end": 47.682,
+      "lead_in": 1.015
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 50.182,
+      "end": 109.111,
+      "lead_in": 1.128
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 111.611,
+      "end": 165.553,
+      "lead_in": 1.267
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 165.553,
+      "end": 216.745,
+      "lead_in": 1.076
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 216.745,
+      "end": 277.714,
+      "lead_in": 1.208
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 277.714,
+      "end": 328.821,
+      "lead_in": 1.46
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 328.821,
+      "end": 357.221,
+      "lead_in": 1.446
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 359.721,
+      "end": 412.74,
+      "lead_in": 1.242
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 412.74,
+      "end": 469.224,
+      "lead_in": 1.083
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 469.224,
+      "end": 506.059,
+      "lead_in": 1.442
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 517.259,
+      "end": 537.259,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.669,
+      "end": 18.138,
+      "text": "Plot a model family's accuracy on multi-digit arithmetic against its size. For small models: nothing, zero. Then, past some scale, the line shoots up."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 18.138,
+      "end": 18.495
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 18.495,
+      "end": 31.06,
+      "text": "It looks like a new ability switching on. Is something qualitatively new happening inside larger models, or are we fooling ourselves with the way we measure?"
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 31.06,
+      "end": 31.972
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 33.287,
+      "end": 47.382,
+      "text": "Last episode we saw in-context learning grow with scale. Today, one of the liveliest debates in the field: emergent abilities, and the claim that they are a mirage."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 51.31,
+      "end": 96.817,
+      "text": "In twenty twenty-two, Jason Wei and colleagues defined an ability as emergent if it's absent in smaller models but present in larger ones, so that it can't be predicted by extrapolating the performance of smaller models. Looking across model families and benchmarks such as BIG-bench, they collected dozens of tasks where few-shot performance stayed near random up to some scale and then rose sharply. Their examples spanned several model families, so this wasn't a quirk of one lab's models. Some prompting techniques, like asking for step-by-step reasoning, helped only beyond a certain size too."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 96.817,
+      "end": 97.259
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 97.259,
+      "end": 108.811,
+      "text": "If abilities can appear unpredictably, that matters for planning, and for safety: you might not know what a bigger model can do until you train it."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 112.878,
+      "end": 149.049,
+      "text": "In twenty twenty-three, Rylan Schaeffer, Brando Miranda and Sanmi Koyejo offered a different explanation. Suppose a model's chance of getting each token right improves smoothly with scale. Now score it with exact match on a five-token answer: all five must be right, so the score is that chance to the fifth power. A smooth improvement from, say, thirty percent to ninety percent per token becomes a near-zero exact-match score that suddenly leaps."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 149.049,
+      "end": 149.413
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 149.413,
+      "end": 165.253,
+      "text": "The jump lives in the metric, not necessarily in the model. They also noted that limited resolution, too few model sizes and small test sets, can make a smooth trend look like a step."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 166.629,
+      "end": 216.445,
+      "text": "They backed this up. Analyzing the BIG-bench tasks that had been called emergent, they found that the vast majority were scored with one of two all-or-nothing metrics: exact string match, or multiple-choice grade. When they re-scored model outputs with continuous metrics, such as how many characters away the answer was, or the probability given to the correct answer, many of the sharp jumps turned into smooth, predictable curves. They even produced \"emergence\" on purpose in vision models, just by choosing a harsh metric. The paper received an outstanding paper award at NeurIPS twenty twenty-three."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 217.953,
+      "end": 251.968,
+      "text": "Is that the end of the story? Not quite. Some researchers argue that genuine thresholds still exist. Zhengxiao Du and colleagues found that certain abilities appear once a model's pretraining loss falls below a threshold, whatever its size, and that the jump persists even with continuous metrics on some tasks. And inside training, we do see sudden internal changes, like the formation of induction heads from last episode."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 251.968,
+      "end": 252.356
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 252.356,
+      "end": 277.414,
+      "text": "Part of the disagreement is about words. \"Emergent\" can mean \"unpredictable from smaller models\", or \"a discontinuous change in the underlying capability\". The metric argument shows that many jumps are predictable, if you measure the right thing. It doesn't prove that no ability ever changes sharply."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 279.174,
+      "end": 327.528,
+      "text": "The practical lesson is clear, whichever side you lean toward. If you want to forecast what larger models will do, measure with continuous metrics, like the probability of the correct answer, across many model sizes, and fit trends. All-or-nothing scores hide progress until it suddenly appears. And always report which metric you used, because the same outputs can tell opposite stories. Anthropic researchers made a related point in a twenty twenty-two paper on predictability and surprise: overall loss is predictable, while specific capabilities can still surprise."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 327.528,
+      "end": 328.521
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 330.267,
+      "end": 355.784,
+      "text": "A common mistake is to swing to either extreme: treating emergence as proof of mysterious new properties, or treating it as fully debunked. The evidence supports a narrower conclusion: many apparent jumps are measurement artifacts, some nonlinear changes may be real, and the question remains open."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 355.784,
+      "end": 356.921
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 360.963,
+      "end": 385.619,
+      "text": "Let's reproduce the mirage argument with made-up but simple numbers. Per-token accuracy rises smoothly across six orders of magnitude of compute. Exact match on a five-token answer is that accuracy to the fifth power. At which compute level does exact match first pass ten percent?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 385.619,
+      "end": 388.014
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 388.014,
+      "end": 412.44,
+      "text": "At ten to the twenty-three. Below that, exact match looks like zero, then it climbs fast, while per-token accuracy improved steadily all along. Same model family, two very different stories. If you only had the three smallest models, you'd have predicted that this ability never appears."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 413.823,
+      "end": 442.369,
+      "text": "Now real models. Three sizes of GPT-2, four small addition problems. For each, we measure two things, with helper functions from the notebook: the log-probability the model gives to the correct answer, a continuous metric, and whether its greedy answer is exactly right. Which metric will show progress across the three sizes?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 442.369,
+      "end": 444.954
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 444.954,
+      "end": 468.924,
+      "text": "The log-probability improves steadily as the models grow, while exact matches stay at zero, or maybe one out of four. Under an all-or-nothing metric, these models look identical. Under a continuous one, you can see them getting better, and you could fit a trend to forecast a bigger model."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 470.666,
+      "end": 505.759,
+      "text": "Let's recap. Emergent abilities were defined as abilities absent in small models and present in large ones, unpredictable by extrapolation. Schaeffer and colleagues showed that many apparent jumps come from all-or-nothing metrics applied to smooth underlying progress, while others argue that some thresholds are real. And the practical rule is to forecast with continuous metrics across many scales, treating the deeper question as open."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 47.682,
+      "end": 50.182,
+      "title": "The emergence claim",
+      "subtitle": "Abilities that seem to switch on",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s04",
+      "start": 109.111,
+      "end": 111.611,
+      "title": "The mirage argument",
+      "subtitle": "Metrics, thresholds and what remains open",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 357.221,
+      "end": 359.721,
+      "title": "Hands-on",
+      "subtitle": "One trend, two metrics",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 506.059,
+      "end": 517.259
+    }
+  ]
+}

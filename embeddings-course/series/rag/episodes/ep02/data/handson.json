@@ -1,0 +1,70 @@
+{
+  "episode": 2,
+  "date": "2026-12-01T12:04:05",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s11",
+      "panel": 1,
+      "code": [
+        "import numpy as np",
+        "p_doc = np.array([0.6, 0.3, 0.1])     # retriever: p(z | x)",
+        "p_ans = np.array([[0.9, 0.1],         # generator: p(y | x, z)",
+        "                  [0.2, 0.8],         # rows: documents",
+        "                  [0.5, 0.5]])        # cols: answers",
+        "p_y = p_doc @ p_ans                   # average over documents",
+        "print(dict(zip([\"55 EUR\", \"40 EUR\"], p_y.round(3))))"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "{'55 EUR': np.float64(0.65), '40 EUR': np.float64(0.35)}"
+      ],
+      "output_trimmed": false,
+      "output_full": "{'55 EUR': np.float64(0.65), '40 EUR': np.float64(0.35)}\n",
+      "error": null
+    },
+    {
+      "scene": "s12",
+      "panel": 2,
+      "code": [
+        "post = p_doc * p_ans[:, 0] / p_y[0]   # p(z | x, y = \"55 EUR\")",
+        "print(post.round(3))"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "[0.831 0.092 0.077]"
+      ],
+      "output_trimmed": false,
+      "output_full": "[0.831 0.092 0.077]\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

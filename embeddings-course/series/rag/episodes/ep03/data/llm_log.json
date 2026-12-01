@@ -1,0 +1,28 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 955,
+      "reply": "The EU shipping takes 10–15 business days from order confirmation. [shipping-faq]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 955,
+      "reply": "The EU shipping takes 10–15 business days from order confirmation. [shipping-faq]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1463,
+      "reply": "E-217 means lidar firmware mismatch: the lidar module and the main controller run incompatible firmware versions. [ticket-1182]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1049,
+      "reply": "Yes, two-factor authentication is required for all accounts. This is stated in the onboarding information: \"[it-onboarding] Welcome to Lumen IT. Two-factor authentication is mandatory for all accounts. Your laptop is set up on your first day; change your initial password at first login.\" [id]"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "episode": 4,
+  "date": "2026-12-01T12:17:30",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s08",
+      "panel": 1,
+      "code": [
+        "from pypdf import PdfReader",
+        "from docling.document_converter import DocumentConverter",
+        "raw = PdfReader(\"maintenance.pdf\").pages[0].extract_text()",
+        "print(raw[:200])                                # text layer only",
+        "doc = DocumentConverter().convert(\"maintenance.pdf\").document",
+        "print(doc.export_to_markdown()[:300])           # layout-aware"
+      ],
+      "status": "ok",
+      "seconds": 33.91,
+      "output": [
+        "Lumen Robotics - Maintenance Schedule",
+        "Applies to Rover X2 and Rover X3. Version 2025-04.",
+        "Component",
+        "Wheels",
+        "Lidar",
+        "Battery"
+      ],
+      "output_trimmed": true,
+      "output_full": "Lumen Robotics - Maintenance Schedule\nApplies to Rover X2 and Rover X3. Version 2025-04.\nComponent\nWheels\nLidar\nBattery\nTask\ninspection\ncleaning\ncheck\nInterval\nevery 6 months\nmonthly\nevery 3 months\nRe\n## Lumen Robotics - Maintenance Schedule\n\nApplies to Rover X2 and Rover X3. Version 2025-04.\n\n| Component   | Task       | Interval       |\n|-------------|------------|----------------|\n| Wheels      | inspection | every 6 months |\n| Lidar       | cleaning   | monthly        |\n| Battery     | check \n",
+      "error": null
+    },
+    {
+      "scene": "s09",
+      "panel": 2,
+      "code": [
+        "rows = [(\"wheels\", \"inspection\", \"every 6 months\"),",
+        "        (\"lidar\", \"cleaning\", \"monthly\"),",
+        "        (\"battery\", \"check\", \"every 3 months\")]",
+        "chunks = [f\"Maintenance schedule: {c} {t}: {i}.\" for c, t, i in rows]",
+        "print(\"\\n\".join(chunks))",
+        "q = \"How often should the lidar be cleaned?\"",
+        "print(max(chunks, key=lambda c: len(words(q) & words(c))))"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "Maintenance schedule: wheels inspection: every 6 months.",
+        "Maintenance schedule: lidar cleaning: monthly.",
+        "Maintenance schedule: battery check: every 3 months.",
+        "Maintenance schedule: lidar cleaning: monthly."
+      ],
+      "output_trimmed": false,
+      "output_full": "Maintenance schedule: wheels inspection: every 6 months.\nMaintenance schedule: lidar cleaning: monthly.\nMaintenance schedule: battery check: every 3 months.\nMaintenance schedule: lidar cleaning: monthly.\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.01,
+    "log": "",
+    "error": null
+  }
+}

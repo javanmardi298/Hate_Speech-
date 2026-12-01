@@ -1,0 +1,76 @@
+{
+  "episode": 3,
+  "date": "2026-12-01T12:04:08",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s08",
+      "panel": 1,
+      "code": [
+        "def rag(q, k=3):",
+        "    hits = retrieve(q, k)                 # Episode 1's toy retriever",
+        "    ctx = \"\\n\\n\".join(f\"[{i}] {by_id[i]['text']}\" for _, i in hits)",
+        "    prompt = (f\"Answer using only the sources below. Cite [id].\\n\\n\"",
+        "              f\"{ctx}\\n\\nQuestion: {q}\\nAnswer:\")",
+        "    return llm(prompt), [i for _, i in hits]",
+        "answer, used = rag(\"How long does EU shipping take?\")",
+        "print(answer); print(used)"
+      ],
+      "status": "ok",
+      "seconds": 148.61,
+      "output": [
+        "The EU shipping takes 10–15 business days from order confirmation.",
+        "  [shipping-faq]",
+        "['shipping-faq', 'warranty', 'x3-quickstart-copy']"
+      ],
+      "output_trimmed": false,
+      "output_full": "The EU shipping takes 10–15 business days from order confirmation. [shipping-faq]\n['shipping-faq', 'warranty', 'x3-quickstart-copy']\n",
+      "error": null
+    },
+    {
+      "scene": "s09",
+      "panel": 2,
+      "code": [
+        "gold = [(\"How long does EU shipping take?\", \"shipping-faq\"),",
+        "        (\"What does E-217 mean on the X3?\", \"rover-x3-manual\"),",
+        "        (\"Is two-factor login required?\", \"it-onboarding\")]",
+        "hits = [g in rag(q)[1] for q, g in gold]",
+        "print(f\"retrieval hit rate: {sum(hits)}/{len(gold)}\")"
+      ],
+      "status": "ok",
+      "seconds": 650.11,
+      "output": [
+        "retrieval hit rate: 3/3"
+      ],
+      "output_trimmed": false,
+      "output_full": "retrieval hit rate: 3/3\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

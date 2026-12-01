@@ -1,0 +1,82 @@
+{
+  "episode": 5,
+  "date": "2026-12-01T12:18:07",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "def chunk(text, size=40, overlap=10):",
+        "    w = text.split()",
+        "    step = size - overlap",
+        "    return [\" \".join(w[i:i + size]) for i in range(0, len(w), step)]",
+        "x3 = by_id[\"rover-x3-manual\"]",
+        "pieces = chunk(x3[\"text\"])",
+        "q = \"What does E-217 mean on the X3?\"",
+        "print(len(pieces)); print(pieces[1][:120])"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        "3",
+        "floor is clear and that the sensors are clean before each shift. Error",
+        "  codes: E-101 means a wheel motor fault; contact s"
+      ],
+      "output_trimmed": false,
+      "output_full": "3\nfloor is clear and that the sensors are clean before each shift. Error codes: E-101 means a wheel motor fault; contact s\n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "plain, hdr, src = [], [], []",
+        "for d in (by_id[\"rover-x2-manual\"], by_id[\"rover-x3-manual\"]):",
+        "    for p in chunk(d[\"text\"]):",
+        "        plain.append(p)",
+        "        hdr.append(f\"{d['title']}: {p}\")",
+        "        src.append(d[\"id\"])",
+        "qv = emb.encode(q, normalize_embeddings=True)",
+        "for name, cs in [(\"plain\", plain), (\"header\", hdr)]:",
+        "    best = (emb.encode(cs, normalize_embeddings=True) @ qv).argmax()",
+        "    print(name, \"->\", src[best])"
+      ],
+      "status": "ok",
+      "seconds": 5.33,
+      "output": [
+        "plain -> rover-x3-manual",
+        "header -> rover-x3-manual"
+      ],
+      "output_trimmed": false,
+      "output_full": "plain -> rover-x3-manual\nheader -> rover-x3-manual\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 10.8,
+    "log": "",
+    "error": null
+  }
+}
