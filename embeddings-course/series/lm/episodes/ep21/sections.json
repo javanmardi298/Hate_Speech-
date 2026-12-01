@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "How benchmarks work", "subtitle": "Scoring, saturation and label errors"},
+  {"scene": "s07", "title": "When scores mislead", "subtitle": "Leaderboards, contamination and hidden choices"},
+  {"scene": "s12", "title": "Hands-on", "subtitle": "Scoring options and checking overlap"}
+]}

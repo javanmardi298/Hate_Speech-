@@ -1,1 +1,8 @@
-{"strings": {}}
+{
+  "strings": {
+    "as uncertain as choosing among 20 equally likely words": "LM 2 s06: shown shortened as 'like choosing among 20 equally likely words' (8 words)",
+    "The keys to the cabinet are on the table.": "LM 2/13: the fixed sentence, shown as a token strip (one token per tile), not a caption",
+    "The keys to the cabinet is on the table.": "LM 13: minimal-pair sentence shown as a token strip / balance label"
+  },
+  "notes": "Guide label strings over 8 words, with how they are shown. Owner approval pending."
+}

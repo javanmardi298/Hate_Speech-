@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Training for safety", "subtitle": "Red teaming and Constitutional AI"},
+  {"scene": "s06", "title": "The limits", "subtitle": "Jailbreaks, shallow safety and sycophancy"},
+  {"scene": "s11", "title": "Hands-on", "subtitle": "A keyword filter and a nudge"}
+]}

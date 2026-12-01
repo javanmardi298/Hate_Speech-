@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "What models memorize", "subtitle": "Extraction, scale and duplication"},
+  {"scene": "s07", "title": "Privacy and copyright", "subtitle": "Attacks, membership and remedies"},
+  {"scene": "s12", "title": "Hands-on", "subtitle": "Extraction and Min-K% on public-domain text"}
+]}

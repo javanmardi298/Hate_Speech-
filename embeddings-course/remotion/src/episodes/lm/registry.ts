@@ -19,6 +19,11 @@ import { lmEp15 } from "./LMEp15";
 import { lmEp16 } from "./LMEp16";
 import { lmEp17 } from "./LMEp17";
 import { lmEp18 } from "./LMEp18";
+import { lmEp19 } from "./LMEp19";
+import { lmEp20 } from "./LMEp20";
+import { lmEp21 } from "./LMEp21";
+import { lmEp22 } from "./LMEp22";
+import { lmEp23 } from "./LMEp23";
 
 const placeholder: EpisodeDefinition = {
   scenes: {},
@@ -27,5 +32,5 @@ const placeholder: EpisodeDefinition = {
   thumbnailWords: "",
 };
 
-export const definitions: Record<number, EpisodeDefinition> = { 1: lmEp01, 2: lmEp02, 3: lmEp03, 4: lmEp04, 5: lmEp05, 6: lmEp06, 7: lmEp07, 8: lmEp08, 9: lmEp09, 10: lmEp10, 11: lmEp11, 12: lmEp12, 13: lmEp13, 14: lmEp14, 15: lmEp15, 16: lmEp16, 17: lmEp17, 18: lmEp18 };
+export const definitions: Record<number, EpisodeDefinition> = { 1: lmEp01, 2: lmEp02, 3: lmEp03, 4: lmEp04, 5: lmEp05, 6: lmEp06, 7: lmEp07, 8: lmEp08, 9: lmEp09, 10: lmEp10, 11: lmEp11, 12: lmEp12, 13: lmEp13, 14: lmEp14, 15: lmEp15, 16: lmEp16, 17: lmEp17, 18: lmEp18, 19: lmEp19, 20: lmEp20, 21: lmEp21, 22: lmEp22, 23: lmEp23 };
 export const definitionFor = (n: number): EpisodeDefinition => definitions[n] ?? placeholder;

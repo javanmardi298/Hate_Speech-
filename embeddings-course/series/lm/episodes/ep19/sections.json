@@ -1,0 +1,5 @@
+{"approved": false, "sections": [
+  {"scene": "s03", "title": "Chains of thought", "subtitle": "Why writing steps helps"},
+  {"scene": "s06", "title": "Training models to reason", "subtitle": "Test-time compute, RL and its limits"},
+  {"scene": "s10", "title": "Hands-on", "subtitle": "Voting, and thinking on and off"}
+]}
