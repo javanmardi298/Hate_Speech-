@@ -1,0 +1,30 @@
+By the end of this episode you can explain how Bengio's neural language model generalizes through learned word vectors, describe a recurrent language model and its hidden state, explain vanishing and exploding gradients, describe how LSTM gates help, and train a tiny character-level LSTM.
+
+Chapters
+00:00 Introduction
+00:51 Neural language models
+01:58 Recurrence and LSTMs
+05:17 A common mistake
+05:45 Hands-on in Python
+07:18 Recap
+
+Sources (textbooks and papers)
+- Bengio, Y. et al. (2003). A Neural Probabilistic Language Model. Journal of Machine Learning Research 3. https://www.jmlr.org/papers/v3/bengio03a.html
+- Mikolov, T. et al. (2010). Recurrent Neural Network Based Language Model. Interspeech 2010. https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.html
+- Bengio, Y., Simard, P. & Frasconi, P. (1994). Learning Long-Term Dependencies with Gradient Descent is Difficult. IEEE Transactions on Neural Networks 5(2). https://doi.org/10.1109/72.279181
+- Hochreiter, S. & Schmidhuber, J. (1997). Long Short-Term Memory. Neural Computation 9(8). https://doi.org/10.1162/neco.1997.9.8.1735
+- Pascanu, R., Mikolov, T. & Bengio, Y. (2013). On the Difficulty of Training Recurrent Neural Networks. ICML 2013. https://arxiv.org/abs/1211.5063
+- Khandelwal, U. et al. (2018). Sharp Nearby, Fuzzy Far Away: How Neural Language Models Use Context. ACL 2018. https://arxiv.org/abs/1805.04623
+- Bahdanau, D., Cho, K. & Bengio, Y. (2015). Neural Machine Translation by Jointly Learning to Align and Translate. ICLR 2015. https://arxiv.org/abs/1409.0473
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 14 "RNNs and LSTMs". https://web.stanford.edu/~jurafsky/slp3/
+
+Related episodes: EMB 5 · Neural Language Models: Embeddings as Learned Parameters · EMB 17 · Context Changes Everything: ELMo
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module2.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

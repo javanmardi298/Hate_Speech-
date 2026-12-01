@@ -1,0 +1,29 @@
+By the end of this episode you can explain how Adam and AdamW adapt step sizes, describe learning-rate warmup, cosine decay and warmup-stable-decay schedules, explain mixed precision and the main causes of loss spikes, describe data, tensor and pipeline parallelism and ZeRO, and explain why μP helps transfer hyperparameters across model sizes.
+
+Chapters
+00:00 Introduction
+00:47 Optimizers and schedules
+03:16 Stability at scale
+06:36 A common mistake
+07:04 Hands-on in Python
+08:37 Recap
+
+Sources (textbooks and papers)
+- Kingma, D. P. & Ba, J. (2015). Adam: A Method for Stochastic Optimization. ICLR 2015. https://arxiv.org/abs/1412.6980
+- Loshchilov, I. & Hutter, F. (2019). Decoupled Weight Decay Regularization (AdamW). ICLR 2019. https://arxiv.org/abs/1711.05101
+- Hu, S. et al. (2024). MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies (warmup-stable-decay). Preprint. https://arxiv.org/abs/2404.06395
+- Yang, G. et al. (2022). Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (μP). Preprint. https://arxiv.org/abs/2203.03466
+- Micikevicius, P. et al. (2018). Mixed Precision Training. ICLR 2018. https://arxiv.org/abs/1710.03740
+- Wortsman, M. et al. (2024). Small-scale Proxies for Large-scale Transformer Training Instabilities. ICLR 2024. https://arxiv.org/abs/2309.14322
+- Rajbhandari, S. et al. (2020). ZeRO: Memory Optimizations Toward Training Trillion Parameter Models. SC20. https://arxiv.org/abs/1910.02054
+- Shoeybi, M. et al. (2019). Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism. Preprint. https://arxiv.org/abs/1909.08053
+- Liu, J. et al. (2025). Muon is Scalable for LLM Training. Preprint. https://arxiv.org/abs/2502.16982
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module3.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

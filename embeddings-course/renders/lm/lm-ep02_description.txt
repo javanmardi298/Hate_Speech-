@@ -1,0 +1,25 @@
+By the end of this episode you can compute surprisal and entropy in bits, explain cross-entropy as both a training loss and an evaluation measure, interpret perplexity as an effective number of choices, use bits per byte to compare models with different tokenizers, and explain why a language model is a compressor.
+
+Chapters
+00:00 Introduction
+00:49 Surprisal and entropy
+02:06 Cross-entropy and perplexity
+05:19 A common mistake
+05:52 Hands-on in Python
+07:39 Recap
+
+Sources (textbooks and papers)
+- Shannon, C. E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal 27(3). https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
+- Cover, T. M. & Thomas, J. A. (2006). Elements of Information Theory, 2nd ed., Ch. 2 and 6. Wiley. https://doi.org/10.1002/047174882X
+- MacKay, D. J. C. (2003). Information Theory, Inference, and Learning Algorithms, Ch. 2–6. Cambridge University Press; free online. https://www.inference.org.uk/itila/
+- Delétang, G. et al. (2024). Language Modeling Is Compression. ICLR 2024. https://arxiv.org/abs/2309.10668
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 3 (perplexity). https://web.stanford.edu/~jurafsky/slp3/
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module1.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

@@ -1,0 +1,480 @@
+1
+00:00:04,673 --> 00:00:10,543
+GPT-2 reads "The capital of France is"
+and, twelve layers later,
+
+2
+00:00:10,543 --> 00:00:12,194
+produces the Dice.
+
+3
+00:00:12,194 --> 00:00:19,440
+Between the input and the output are a
+hundred and twenty-four million numbers,
+
+4
+00:00:19,440 --> 00:00:22,558
+arranged in a very particular way.
+
+5
+00:00:22,925 --> 00:00:26,326
+Today we open the box, layer by layer.
+
+6
+00:00:26,326 --> 00:00:32,769
+This is the architecture inside nearly
+every language model you've used.
+
+7
+00:00:35,388 --> 00:00:41,740
+Last episode we met recurrent networks,
+which read one token at a time.
+
+8
+00:00:41,740 --> 00:00:43,529
+In twenty seventeen,
+
+9
+00:00:43,529 --> 00:00:49,971
+a paper called "Attention Is All You Need"
+replaced recurrence entirely.
+
+10
+00:00:49,971 --> 00:00:55,428
+Its decoder half became the language model
+of the modern era.
+
+11
+00:00:59,389 --> 00:01:06,285
+Step one: each token id is looked up in an
+embedding table, giving a vector,
+
+12
+00:01:06,285 --> 00:01:10,731
+seven hundred sixty-eight numbers in GPT-2
+small.
+
+13
+00:01:10,731 --> 00:01:16,266
+Because the rest of the model has no
+built-in sense of order,
+
+14
+00:01:16,266 --> 00:01:20,894
+GPT-2 also adds a learned vector for each
+position.
+
+15
+00:01:21,234 --> 00:01:28,154
+These vectors enter what's best pictured
+as a highway running up through the model:
+
+16
+00:01:28,154 --> 00:01:34,406
+the residual stream. Every layer reads
+from the stream, computes something,
+
+17
+00:01:34,406 --> 00:01:40,659
+and adds its result back. Nothing is
+overwritten; each layer makes an edit.
+
+18
+00:01:40,659 --> 00:01:46,245
+This addition is also what lets gradients
+flow through deep stacks,
+
+19
+00:01:46,245 --> 00:01:50,080
+the same lesson as the LSTM's additive
+memory.
+
+20
+00:01:51,485 --> 00:01:55,770
+Each block has two parts. The first is
+self-attention:
+
+21
+00:01:55,770 --> 00:01:58,389
+the way tokens share information.
+
+22
+00:01:58,389 --> 00:02:03,944
+Every position produces three vectors from
+its current state: a query,
+
+23
+00:02:03,944 --> 00:02:08,468
+a key and a value. A query asks "what am I
+looking for?";
+
+24
+00:02:08,468 --> 00:02:10,848
+keys say "what do I contain?".
+
+25
+00:02:10,848 --> 00:02:16,086
+Each position compares its query with the
+keys of other positions,
+
+26
+00:02:16,086 --> 00:02:20,451
+the comparisons go through a softmax to
+become weights,
+
+27
+00:02:20,451 --> 00:02:24,974
+and the position receives a weighted mix
+of their values.
+
+28
+00:02:25,376 --> 00:02:28,966
+In a language model, attention is causal:
+
+29
+00:02:28,966 --> 00:02:35,096
+a position may look only at itself and
+earlier positions, never ahead,
+
+30
+00:02:35,096 --> 00:02:37,723
+enforced by a triangular mask.
+
+31
+00:02:37,723 --> 00:02:42,452
+Otherwise predicting the next token would
+be cheating.
+
+32
+00:02:44,133 --> 00:02:50,336
+And the model doesn't do this once per
+layer, but several times in parallel.
+
+33
+00:02:50,336 --> 00:02:55,233
+Multi-head attention splits the vectors
+into smaller pieces,
+
+34
+00:02:55,233 --> 00:03:01,110
+twelve heads in GPT-2 small, each with its
+own queries, keys and values.
+
+35
+00:03:01,110 --> 00:03:06,823
+Different heads learn to track different
+relations: the previous word,
+
+36
+00:03:06,823 --> 00:03:10,251
+the subject of a verb, a matching bracket.
+
+37
+00:03:10,251 --> 00:03:16,209
+Interpretability research has looked
+inside some of these heads and found
+
+38
+00:03:16,209 --> 00:03:17,760
+exactly such roles.
+
+39
+00:03:19,214 --> 00:03:24,455
+The second part of each block is a small
+feed-forward network,
+
+40
+00:03:24,455 --> 00:03:29,611
+usually called the MLP, applied to every
+position separately:
+
+41
+00:03:29,611 --> 00:03:36,797
+expand the vector to four times its width,
+apply a nonlinearity, and project it back.
+
+42
+00:03:36,797 --> 00:03:40,685
+Attention moves information between
+positions;
+
+43
+00:03:40,685 --> 00:03:44,658
+the MLP processes information at each
+position,
+
+44
+00:03:44,658 --> 00:03:50,998
+and it holds about two thirds of each
+block's parameters. Before each part,
+
+45
+00:03:50,998 --> 00:03:55,901
+a normalization step keeps the numbers in
+a healthy range.
+
+46
+00:03:56,259 --> 00:04:00,229
+After the last block, a final
+normalization,
+
+47
+00:04:00,229 --> 00:04:07,357
+and the unembedding matrix turns the
+vector at the last position into one score
+
+48
+00:04:07,357 --> 00:04:12,049
+per vocabulary token. Softmax, and there's
+the Dice.
+
+49
+00:04:15,884 --> 00:04:20,899
+Here's the trick that made transformers
+win. During training,
+
+50
+00:04:20,899 --> 00:04:26,161
+we feed in a whole sequence at once.
+Because of the causal mask,
+
+51
+00:04:26,161 --> 00:04:31,012
+each position can predict its next token
+without seeing it,
+
+52
+00:04:31,012 --> 00:04:36,521
+so a single forward pass produces
+predictions for every position in
+
+53
+00:04:36,521 --> 00:04:42,358
+parallel, and the loss is the average
+cross-entropy across all of them.
+
+54
+00:04:42,358 --> 00:04:44,907
+This is called teacher forcing.
+
+55
+00:04:45,352 --> 00:04:49,599
+An LSTM must process tokens one after
+another;
+
+56
+00:04:49,599 --> 00:04:54,677
+a transformer processes the whole sequence
+in parallel,
+
+57
+00:04:54,677 --> 00:05:02,064
+which is exactly what GPUs are good at.
+Generation is still one token at a time,
+
+58
+00:05:02,064 --> 00:05:06,957
+which is why Episode fifteen is about
+making it fast.
+
+59
+00:05:08,411 --> 00:05:12,772
+How big are these models? A useful rule of
+thumb:
+
+60
+00:05:12,772 --> 00:05:18,379
+each block has about twelve times the
+width squared parameters,
+
+61
+00:05:18,379 --> 00:05:25,053
+four for attention and eight for the MLP.
+Multiply by the number of layers.
+
+62
+00:05:25,053 --> 00:05:30,571
+GPT-2 small: twelve layers of width seven
+hundred sixty-eight,
+
+63
+00:05:30,571 --> 00:05:35,110
+about eighty-five million parameters in
+its blocks,
+
+64
+00:05:35,110 --> 00:05:41,162
+plus about forty million in its
+embeddings. GPT-3, in twenty twenty:
+
+65
+00:05:41,162 --> 00:05:47,214
+ninety-six layers of width twelve thousand
+two hundred eighty-eight,
+
+66
+00:05:47,214 --> 00:05:52,464
+and the formula gives about a hundred
+seventy-four billion,
+
+67
+00:05:52,464 --> 00:05:57,982
+close to its reported hundred
+seventy-five. Same architecture,
+
+68
+00:05:57,982 --> 00:06:00,385
+just much wider and deeper.
+
+69
+00:06:01,821 --> 00:06:07,352
+A common mistake is to think the
+transformer is "just attention".
+
+70
+00:06:07,352 --> 00:06:11,097
+Attention routes information between
+tokens,
+
+71
+00:06:11,097 --> 00:06:14,756
+but most of the parameters sit in the
+MLPs,
+
+72
+00:06:14,756 --> 00:06:21,308
+and interpretability research suggests
+that's where much of a model's factual
+
+73
+00:06:21,308 --> 00:06:24,712
+knowledge is stored. Both halves matter.
+
+74
+00:06:30,026 --> 00:06:37,344
+Let's check the numbers on GPT-2 itself.
+We read its configuration: layers, width,
+
+75
+00:06:37,344 --> 00:06:43,056
+heads and maximum context length. Then we
+count every parameter,
+
+76
+00:06:43,056 --> 00:06:47,519
+and compare with the rule of thumb for the
+blocks.
+
+77
+00:06:47,519 --> 00:06:50,910
+How far apart will the two numbers be?
+
+78
+00:06:53,612 --> 00:07:00,021
+About forty million apart: roughly a
+hundred twenty-four million in total,
+
+79
+00:07:00,021 --> 00:07:03,571
+versus eighty-five million in the blocks.
+
+80
+00:07:03,571 --> 00:07:07,468
+The difference is mostly the embedding
+table,
+
+81
+00:07:07,468 --> 00:07:14,397
+fifty thousand tokens times seven hundred
+sixty-eight numbers. In a small model,
+
+82
+00:07:14,397 --> 00:07:19,420
+the vocabulary is a big share of the
+parameters; in GPT-3,
+
+83
+00:07:19,420 --> 00:07:21,325
+it's a rounding error.
+
+84
+00:07:22,992 --> 00:07:25,532
+Now teacher forcing in action.
+
+85
+00:07:25,532 --> 00:07:32,136
+One forward pass over the whole sentence
+gives a prediction at every position,
+
+86
+00:07:32,136 --> 00:07:38,401
+and we print each token next to the
+model's top guess for what follows it.
+
+87
+00:07:38,401 --> 00:07:42,211
+At "cabinet", will GPT-2 guess "is" or
+"are"?
+
+88
+00:07:44,366 --> 00:07:50,923
+Watch that line closely. Small models
+often follow the nearest noun, "cabinet",
+
+89
+00:07:50,923 --> 00:07:55,073
+and guess "is", even though the subject is
+"keys".
+
+90
+00:07:55,073 --> 00:07:58,809
+All nine predictions came from a single
+pass,
+
+91
+00:07:58,809 --> 00:08:02,710
+which is why transformers train so
+efficiently.
+
+92
+00:08:02,710 --> 00:08:09,682
+And that "is" or "are" question is exactly
+the kind of test Episode thirteen uses to
+
+93
+00:08:09,682 --> 00:08:12,753
+probe what models know about grammar.
+
+94
+00:08:14,445 --> 00:08:19,209
+Let's recap. A decoder-only transformer
+embeds tokens,
+
+95
+00:08:19,209 --> 00:08:26,355
+sends them up a residual stream through
+blocks of causal multi-head attention and
+
+96
+00:08:26,355 --> 00:08:30,855
+MLPs, and unembeds the last position into
+the Dice.
+
+97
+00:08:30,855 --> 00:08:36,413
+Teacher forcing lets one pass train every
+position in parallel,
+
+98
+00:08:36,413 --> 00:08:40,648
+which is why transformers scale so well on
+GPUs.
+
+99
+00:08:40,648 --> 00:08:46,824
+And a model's size is roughly twelve times
+layers times width squared,
+
+100
+00:08:46,824 --> 00:08:50,000
+the same design from GPT-2 to GPT-3.

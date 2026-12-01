@@ -1,0 +1,29 @@
+By the end of this episode you can explain why language models use subword tokens, run byte-pair encoding by hand, contrast it with unigram tokenization, explain how tokenization causes problems with spelling, numbers and multilingual cost, and describe byte-level alternatives such as ByT5 and the Byte Latent Transformer.
+
+Chapters
+00:00 Introduction
+01:29 How tokenizers are built
+03:12 Why tokenization matters
+05:29 A common mistake
+05:56 Hands-on in Python
+07:36 Recap
+
+Sources (textbooks and papers)
+- Sennrich, R., Haddow, B. & Birch, A. (2016). Neural Machine Translation of Rare Words with Subword Units. ACL 2016. https://arxiv.org/abs/1508.07909
+- Kudo, T. (2018). Subword Regularization: Improving Neural Network Translation Models with Multiple Subword Candidates. ACL 2018. https://arxiv.org/abs/1804.10959
+- Kudo, T. & Richardson, J. (2018). SentencePiece: A Simple and Language Independent Subword Tokenizer and Detokenizer. EMNLP 2018 System Demonstrations. https://arxiv.org/abs/1808.06226
+- Petrov, A. et al. (2023). Language Model Tokenizers Introduce Unfairness Between Languages. NeurIPS 2023. https://arxiv.org/abs/2305.15425
+- Rust, P. et al. (2021). How Good is Your Tokenizer? On the Monolingual Performance of Multilingual Language Models. ACL 2021. https://arxiv.org/abs/2012.15613
+- Xue, L. et al. (2022). ByT5: Towards a Token-Free Future with Pre-trained Byte-to-Byte Models. TACL. https://arxiv.org/abs/2105.13626
+- Pagnoni, A. et al. (2024). Byte Latent Transformer: Patches Scale Better Than Tokens. Preprint. https://arxiv.org/abs/2412.09871
+
+Related episodes: EMB 10 · Subwords: fastText, BPE, WordPiece and SentencePiece
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module1.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

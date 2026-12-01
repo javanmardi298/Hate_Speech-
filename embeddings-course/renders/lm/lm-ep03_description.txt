@@ -1,0 +1,25 @@
+By the end of this episode you can explain the Markov assumption behind n-gram models, describe why unseen n-grams break them, compare add-one smoothing, interpolation, backoff and Kneser-Ney, and explain how Stupid Backoff and infini-gram scaled counting to web-sized data.
+
+Chapters
+00:00 Introduction
+00:59 N-grams and sparsity
+02:26 Smoothing
+05:35 A common mistake
+06:01 Hands-on in Python
+07:46 Recap
+
+Sources (textbooks and papers)
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 3 "N-gram Language Models" and Appendix C (Kneser-Ney smoothing). https://web.stanford.edu/~jurafsky/slp3/
+- Kneser, R. & Ney, H. (1995). Improved Backing-off for M-gram Language Modeling. ICASSP 1995. https://doi.org/10.1109/ICASSP.1995.479394
+- Chen, S. F. & Goodman, J. (1999). An Empirical Study of Smoothing Techniques for Language Modeling. Computer Speech & Language 13(4). https://doi.org/10.1006/csla.1999.0128
+- Brants, T. et al. (2007). Large Language Models in Machine Translation (Stupid Backoff). EMNLP-CoNLL 2007. https://aclanthology.org/D07-1090/
+- Liu, J. et al. (2024). Infini-gram: Scaling Unbounded n-gram Language Models to a Trillion Tokens. COLM 2024. https://arxiv.org/abs/2401.17377
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module1.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

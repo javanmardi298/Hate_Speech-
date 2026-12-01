@@ -1,0 +1,435 @@
+1
+00:00:04,711 --> 00:00:09,330
+Ask a language model how many r's are in
+"strawberry",
+
+2
+00:00:09,330 --> 00:00:13,179
+and for a long time many models got it
+wrong.
+
+3
+00:00:13,179 --> 00:00:17,456
+That seems absurd for a system that writes
+essays.
+
+4
+00:00:17,913 --> 00:00:23,270
+Until you see the word the way the model
+sees it: not as ten letters,
+
+5
+00:00:23,270 --> 00:00:28,626
+but as a few chunks, and the letters
+inside the chunks are invisible.
+
+6
+00:00:31,307 --> 00:00:37,512
+We've been saying "word" loosely. Models
+actually predict tokens. Today:
+
+7
+00:00:37,512 --> 00:00:43,286
+how text is cut into tokens, why it
+matters far more than it seems,
+
+8
+00:00:43,286 --> 00:00:48,026
+and whether models could do without a
+tokenizer at all.
+
+9
+00:00:49,580 --> 00:00:56,046
+Why not use words? Because no list of
+words is ever complete: names, typos,
+
+10
+00:00:56,046 --> 00:00:59,839
+new terms and other languages keep
+arriving,
+
+11
+00:00:59,839 --> 00:01:04,495
+and an unknown word is a dead end. Why not
+characters?
+
+12
+00:01:04,495 --> 00:01:07,512
+Because sequences become very long,
+
+13
+00:01:07,512 --> 00:01:13,806
+and every prediction carries little
+information. Subwords sit in between.
+
+14
+00:01:13,806 --> 00:01:19,237
+Common words stay whole; rare words split
+into reusable pieces.
+
+15
+00:01:19,600 --> 00:01:24,394
+Our Embeddings series covered subwords
+from the embedding side.
+
+16
+00:01:24,394 --> 00:01:28,351
+Today we look at what they mean for
+language models.
+
+17
+00:01:32,566 --> 00:01:36,114
+The most common method is byte-pair
+encoding,
+
+18
+00:01:36,114 --> 00:01:42,027
+adapted from data compression for language
+by Rico Sennrich and colleagues.
+
+19
+00:01:42,027 --> 00:01:44,629
+Start with individual characters.
+
+20
+00:01:44,629 --> 00:01:49,202
+Count every pair of adjacent symbols in
+the training text,
+
+21
+00:01:49,202 --> 00:01:55,431
+and merge the most frequent pair into a
+new symbol. Repeat, thousands of times,
+
+22
+00:01:55,431 --> 00:01:59,136
+until the vocabulary reaches the size you
+want,
+
+23
+00:01:59,136 --> 00:02:04,655
+typically somewhere between thirty
+thousand and a few hundred thousand
+
+24
+00:02:04,655 --> 00:02:08,755
+tokens. The ordered list of merges is the
+tokenizer.
+
+25
+00:02:09,196 --> 00:02:11,660
+GPT-2 added a clever twist:
+
+26
+00:02:11,660 --> 00:02:18,596
+start not from characters but from the two
+hundred fifty-six possible bytes.
+
+27
+00:02:18,596 --> 00:02:23,889
+Then any text in any language, even emoji,
+can be encoded,
+
+28
+00:02:23,889 --> 00:02:27,083
+and there's never an unknown token.
+
+29
+00:02:28,488 --> 00:02:34,369
+A second method works in the opposite
+direction. Unigram tokenization,
+
+30
+00:02:34,369 --> 00:02:35,629
+from Taku Kudo,
+
+31
+00:02:35,629 --> 00:02:42,266
+starts with a large set of candidate
+pieces and prunes the ones that contribute
+
+32
+00:02:42,266 --> 00:02:48,399
+least to the likelihood of the training
+text. Because it's probabilistic,
+
+33
+00:02:48,399 --> 00:02:55,204
+a word can be segmented in several ways,
+and sampling among them during training,
+
+34
+00:02:55,204 --> 00:03:00,160
+called subword regularization, can make
+models more robust.
+
+35
+00:03:00,160 --> 00:03:06,797
+The SentencePiece toolkit implements both
+methods and treats spaces as ordinary
+
+36
+00:03:06,797 --> 00:03:11,334
+symbols, which suits languages written
+without spaces.
+
+37
+00:03:15,459 --> 00:03:19,088
+Tokenization shapes what a model finds
+easy.
+
+38
+00:03:19,088 --> 00:03:25,440
+Spelling and counting letters are hard
+when letters are hidden inside tokens.
+
+39
+00:03:25,440 --> 00:03:28,739
+Numbers get split into irregular chunks,
+
+40
+00:03:28,739 --> 00:03:34,596
+so the same digit can land in different
+positions in different numbers,
+
+41
+00:03:34,596 --> 00:03:37,813
+which makes arithmetic harder to learn.
+
+42
+00:03:37,813 --> 00:03:42,020
+Even indentation in code can turn into
+many tokens.
+
+43
+00:03:42,020 --> 00:03:47,629
+Many quirks people attribute to
+"reasoning" are really tokenization.
+
+44
+00:03:49,279 --> 00:03:52,589
+And tokenization has a fairness problem.
+
+45
+00:03:52,589 --> 00:03:58,877
+A tokenizer trained mostly on English text
+compresses English well and other
+
+46
+00:03:58,877 --> 00:04:05,249
+languages poorly. Aleksandar Petrov and
+colleagues measured the same content,
+
+47
+00:04:05,249 --> 00:04:07,814
+translated into many languages,
+
+48
+00:04:07,814 --> 00:04:14,599
+and found that some languages needed up to
+fifteen times more tokens than English.
+
+49
+00:04:14,599 --> 00:04:19,977
+That means higher costs when you pay per
+token, slower responses,
+
+50
+00:04:19,977 --> 00:04:25,686
+and less content fitting in the context
+window, for the same message.
+
+51
+00:04:25,686 --> 00:04:32,389
+Phillip Rust and colleagues showed that a
+tokenizer's quality for a language also
+
+52
+00:04:32,389 --> 00:04:36,774
+affects how well a multilingual model
+performs on it.
+
+53
+00:04:38,432 --> 00:04:44,688
+Could we drop tokenizers entirely? ByT5,
+from Linting Xue and colleagues,
+
+54
+00:04:44,688 --> 00:04:51,458
+works directly on bytes, which makes it
+robust to spelling variation and noise,
+
+55
+00:04:51,458 --> 00:04:57,115
+at the cost of much longer sequences. The
+Byte Latent Transformer,
+
+56
+00:04:57,115 --> 00:05:00,971
+from Artidoro Pagnoni and colleagues at
+Meta,
+
+57
+00:05:00,971 --> 00:05:04,656
+groups bytes into patches of variable
+size:
+
+58
+00:05:04,656 --> 00:05:11,512
+long patches where the next byte is easy
+to predict, short ones where it's hard,
+
+59
+00:05:11,512 --> 00:05:14,940
+using the entropy idea from Episode two.
+
+60
+00:05:14,940 --> 00:05:20,768
+The authors report matching a strong
+tokenizer-based model at scale,
+
+61
+00:05:20,768 --> 00:05:22,739
+with better efficiency.
+
+62
+00:05:22,739 --> 00:05:28,652
+Whether such models will replace
+tokenizers in general is still open.
+
+63
+00:05:30,357 --> 00:05:37,133
+A common mistake is to compare models or
+prices in tokens as if tokens were a
+
+64
+00:05:37,133 --> 00:05:43,469
+universal unit. A "token" from one
+tokenizer isn't a token from another,
+
+65
+00:05:43,469 --> 00:05:50,069
+and the same text costs different numbers
+of tokens in different languages.
+
+66
+00:05:50,069 --> 00:05:54,821
+Compare in characters, bytes or words when
+it matters.
+
+67
+00:05:59,910 --> 00:06:04,250
+Let's run byte-pair encoding by hand, on
+five words,
+
+68
+00:06:04,250 --> 00:06:08,341
+with characters instead of bytes for
+readability.
+
+69
+00:06:08,341 --> 00:06:14,935
+Each word ends with an end-of-word marker.
+At every step, count adjacent pairs,
+
+70
+00:06:14,935 --> 00:06:21,195
+merge the most frequent, and print the new
+symbol. Which pair merges first?
+
+71
+00:06:23,699 --> 00:06:30,224
+"L" and "o", from low, lower and lowest.
+Then "low" itself. Then "e" and "r",
+
+72
+00:06:30,224 --> 00:06:37,089
+shared by lower, newer and wider, and then
+"er" with the end marker. Four merges,
+
+73
+00:06:37,089 --> 00:06:43,953
+and the tokenizer has discovered a stem
+and a suffix, with no linguistics at all.
+
+74
+00:06:45,613 --> 00:06:47,996
+Now GPT-2's real tokenizer.
+
+75
+00:06:47,996 --> 00:06:54,616
+We count tokens for the same short
+sentence in English, German and Persian,
+
+76
+00:06:54,616 --> 00:07:01,765
+and for a sum of two numbers. Then we look
+inside "strawberry" and a long number.
+
+77
+00:07:01,765 --> 00:07:05,031
+Which language needs the most tokens?
+
+78
+00:07:07,263 --> 00:07:13,089
+Persian, by far, even though the sentence
+is shorter in characters:
+
+79
+00:07:13,089 --> 00:07:17,263
+GPT-2's tokenizer was trained mostly on
+English,
+
+80
+00:07:17,263 --> 00:07:21,698
+so Persian falls apart into many
+byte-level pieces.
+
+81
+00:07:21,698 --> 00:07:26,655
+And there's "strawberry", in chunks, and
+the long number,
+
+82
+00:07:26,655 --> 00:07:32,568
+split into irregular groups of digits. The
+model never sees the r's,
+
+83
+00:07:32,568 --> 00:07:35,612
+or the individual digits, directly.
+
+84
+00:07:36,925 --> 00:07:41,137
+Let's recap. Language models predict
+subword tokens,
+
+85
+00:07:41,137 --> 00:07:46,644
+built by byte-pair encoding's frequent
+merges or by unigram pruning,
+
+86
+00:07:46,644 --> 00:07:51,180
+with byte-level vocabularies so nothing is
+ever unknown.
+
+87
+00:07:51,180 --> 00:07:56,526
+Tokenization explains many quirks with
+spelling, numbers and code,
+
+88
+00:07:56,526 --> 00:08:02,196
+and it makes some languages several times
+more expensive than English.
+
+89
+00:08:02,196 --> 00:08:08,432
+And byte-level models like ByT5 and the
+Byte Latent Transformer are trying to
+
+90
+00:08:08,432 --> 00:08:13,454
+remove the tokenizer altogether, a
+question that's still open.

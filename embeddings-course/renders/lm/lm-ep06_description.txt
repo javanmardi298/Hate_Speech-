@@ -1,0 +1,30 @@
+By the end of this episode you can trace a decoder-only transformer from token ids to the next-token distribution, explain causal self-attention, multi-head attention, the MLP and the residual stream, explain why transformers train in parallel with teacher forcing, and estimate a model's parameter count from its layers and width.
+
+Chapters
+00:00 Introduction
+00:56 Inside one block
+04:12 Why transformers scale
+06:01 A common mistake
+06:26 Hands-on in Python
+08:13 Recap
+
+Sources (textbooks and papers)
+- Vaswani, A. et al. (2017). Attention Is All You Need. NeurIPS 2017. https://arxiv.org/abs/1706.03762
+- Radford, A. et al. (2018). Improving Language Understanding by Generative Pre-Training (GPT). OpenAI technical report. https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
+- Radford, A. et al. (2019). Language Models are Unsupervised Multitask Learners (GPT-2). OpenAI technical report. https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf
+- Brown, T. et al. (2020). Language Models are Few-Shot Learners (GPT-3). NeurIPS 2020. https://arxiv.org/abs/2005.14165
+- Kaplan, J. et al. (2020). Scaling Laws for Neural Language Models (parameter-count approximation). Preprint. https://arxiv.org/abs/2001.08361
+- Xiong, R. et al. (2020). On Layer Normalization in the Transformer Architecture. ICML 2020. https://arxiv.org/abs/2002.04745
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 7 "Transformers and Pretraining". https://web.stanford.edu/~jurafsky/slp3/
+- Prince, S. J. D. (2023). Understanding Deep Learning, Ch. 12 "Transformers". MIT Press. https://udlbook.github.io/udlbook/
+
+Related episodes: EMB 18 · Transformers in One Picture: How Tokens Become Contextual Vectors · INT 8 · A Mathematical Framework for Transformer Circuits
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module2.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

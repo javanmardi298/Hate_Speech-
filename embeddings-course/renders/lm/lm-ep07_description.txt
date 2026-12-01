@@ -1,0 +1,29 @@
+By the end of this episode you can list the main architectural changes between GPT-2 and today's open models, explain RMSNorm and pre-normalization, explain how rotary position embeddings encode relative position, explain SwiGLU feed-forward layers, and explain how grouped-query attention shrinks the memory needed during generation.
+
+Chapters
+00:00 Introduction
+00:55 Norms and positions
+03:11 Gated MLPs and shared heads
+05:50 A common mistake
+06:17 Hands-on in Python
+07:59 Recap
+
+Sources (textbooks and papers)
+- Zhang, B. & Sennrich, R. (2019). Root Mean Square Layer Normalization. NeurIPS 2019. https://arxiv.org/abs/1910.07467
+- Xiong, R. et al. (2020). On Layer Normalization in the Transformer Architecture. ICML 2020. https://arxiv.org/abs/2002.04745
+- Su, J. et al. (2024). RoFormer: Enhanced Transformer with Rotary Position Embedding. Neurocomputing 568. https://arxiv.org/abs/2104.09864
+- Press, O., Smith, N. A. & Lewis, M. (2022). Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation (ALiBi). ICLR 2022. https://arxiv.org/abs/2108.12409
+- Shazeer, N. (2020). GLU Variants Improve Transformer. Preprint. https://arxiv.org/abs/2002.05202
+- Shazeer, N. (2019). Fast Transformer Decoding: One Write-Head is All You Need (multi-query attention). Preprint. https://arxiv.org/abs/1911.02150
+- Ainslie, J. et al. (2023). GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints. EMNLP 2023. https://arxiv.org/abs/2305.13245
+- Touvron, H. et al. (2023). LLaMA: Open and Efficient Foundation Language Models. Preprint. https://arxiv.org/abs/2302.13971
+- Yang, A. et al. (2025). Qwen3 Technical Report. Preprint. https://arxiv.org/abs/2505.09388
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module2.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

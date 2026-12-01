@@ -1,0 +1,451 @@
+1
+00:00:04,749 --> 00:00:11,001
+Our Shakespeare bigram model from Episode
+one reads a modern sentence,
+
+2
+00:00:11,001 --> 00:00:16,539
+and meets a pair of words it has never
+seen. Probability zero.
+
+3
+00:00:16,539 --> 00:00:20,112
+Multiply by zero anywhere in a sentence,
+
+4
+00:00:20,112 --> 00:00:27,079
+and the whole sentence gets probability
+zero, and perplexity goes to infinity.
+
+5
+00:00:27,462 --> 00:00:31,125
+One unseen pair breaks the entire model.
+
+6
+00:00:31,125 --> 00:00:36,070
+Fixing that problem kept researchers busy
+for decades.
+
+7
+00:00:38,660 --> 00:00:42,374
+Last time we learned to measure models.
+Today,
+
+8
+00:00:42,374 --> 00:00:49,155
+the models that ruled language technology
+from the nineteen-eighties until the early
+
+9
+00:00:49,155 --> 00:00:52,949
+twenty-tens: n-grams, built purely from
+counts,
+
+10
+00:00:52,949 --> 00:00:58,762
+and the clever ways people taught them to
+handle what they'd never seen.
+
+11
+00:01:02,789 --> 00:01:08,537
+An n-gram model makes one simplifying bet,
+the Markov assumption:
+
+12
+00:01:08,537 --> 00:01:13,931
+the next word depends only on the previous
+n minus one words.
+
+13
+00:01:13,931 --> 00:01:17,910
+A bigram looks back one word; a trigram,
+two.
+
+14
+00:01:17,910 --> 00:01:21,447
+Probabilities come straight from counts:
+
+15
+00:01:21,447 --> 00:01:25,691
+how often did these three words appear
+together,
+
+16
+00:01:25,691 --> 00:01:29,582
+divided by how often the first two
+appeared.
+
+17
+00:01:29,925 --> 00:01:33,948
+Longer windows predict better, as Shannon
+saw.
+
+18
+00:01:33,948 --> 00:01:39,195
+But the number of possible n-grams grows
+explosively with n.
+
+19
+00:01:39,195 --> 00:01:42,867
+With a vocabulary of fifty thousand words,
+
+20
+00:01:42,867 --> 00:01:47,415
+there are over a hundred trillion possible
+trigrams.
+
+21
+00:01:47,415 --> 00:01:52,836
+Most will never appear in any corpus, so
+most counts are zero.
+
+22
+00:01:52,836 --> 00:01:55,285
+That's the sparsity problem.
+
+23
+00:01:56,752 --> 00:02:00,850
+The first fix is add-one, or Laplace,
+smoothing:
+
+24
+00:02:00,850 --> 00:02:06,484
+pretend you saw every possible pair one
+extra time. No more zeros.
+
+25
+00:02:06,484 --> 00:02:12,032
+But it's far too generous to the unseen.
+With a large vocabulary,
+
+26
+00:02:12,032 --> 00:02:18,776
+those tens of thousands of extra ones
+steal a big chunk of probability from the
+
+27
+00:02:18,776 --> 00:02:25,691
+pairs you actually observed. It's a fine
+teaching tool and a poor language model.
+
+28
+00:02:29,729 --> 00:02:35,915
+Better ideas share one principle: borrow
+strength from shorter contexts.
+
+29
+00:02:35,915 --> 00:02:41,844
+Interpolation always mixes the trigram,
+bigram and unigram estimates,
+
+30
+00:02:41,844 --> 00:02:44,937
+with weights tuned on held-out text.
+
+31
+00:02:44,937 --> 00:02:49,921
+Backoff uses the longest context that has
+reliable counts,
+
+32
+00:02:49,921 --> 00:02:54,045
+and falls back to shorter ones only when
+needed,
+
+33
+00:02:54,045 --> 00:03:00,489
+after discounting the observed counts a
+little to make room for the unseen.
+
+34
+00:03:02,015 --> 00:03:08,197
+The champion of this era was Kneser-Ney
+smoothing, and its key idea is lovely.
+
+35
+00:03:08,197 --> 00:03:13,270
+When backing off to a unigram, don't ask
+how frequent a word is.
+
+36
+00:03:13,270 --> 00:03:18,739
+Ask how many different words it follows.
+"Francisco" may be frequent,
+
+37
+00:03:18,739 --> 00:03:24,921
+but it almost always comes after "San", so
+it's a poor guess in a new context.
+
+38
+00:03:24,921 --> 00:03:28,012
+"Glasses" follows many different words,
+
+39
+00:03:28,012 --> 00:03:32,530
+so it's a good guess wherever it hasn't
+been seen before.
+
+40
+00:03:32,530 --> 00:03:35,383
+That's the continuation probability.
+
+41
+00:03:35,734 --> 00:03:37,388
+In a careful study,
+
+42
+00:03:37,388 --> 00:03:44,441
+Stanley Chen and Joshua Goodman compared
+smoothing methods across many conditions
+
+43
+00:03:44,441 --> 00:03:51,058
+and found that a modified version of
+Kneser-Ney consistently performed best.
+
+44
+00:03:51,058 --> 00:03:57,414
+It became the standard for speech
+recognition and machine translation for
+
+45
+00:03:57,414 --> 00:03:58,214
+years.
+
+46
+00:03:59,384 --> 00:04:02,806
+Then data got big. In two thousand seven,
+
+47
+00:04:02,806 --> 00:04:09,065
+Thorsten Brants and colleagues at Google
+trained n-gram models on up to two
+
+48
+00:04:09,065 --> 00:04:13,404
+trillion words of web text, for machine
+translation.
+
+49
+00:04:13,404 --> 00:04:17,160
+Proper smoothing was expensive at that
+scale,
+
+50
+00:04:17,160 --> 00:04:22,834
+so they used a deliberately crude method
+they called Stupid Backoff:
+
+51
+00:04:22,834 --> 00:04:25,088
+if a long n-gram is unseen,
+
+52
+00:04:25,088 --> 00:04:30,262
+use the shorter one's relative frequency
+times a fixed factor,
+
+53
+00:04:30,262 --> 00:04:35,269
+without even producing real probabilities.
+As the data grew,
+
+54
+00:04:35,269 --> 00:04:40,109
+it approached the quality of Kneser-Ney.
+With enough data,
+
+55
+00:04:40,109 --> 00:04:42,613
+a simple method can be enough.
+
+56
+00:04:44,082 --> 00:04:49,134
+Counting models had one more revival, in
+twenty twenty-four.
+
+57
+00:04:49,134 --> 00:04:53,007
+Jiacheng Liu and colleagues built
+infini-gram,
+
+58
+00:04:53,007 --> 00:04:59,827
+using a data structure called a suffix
+array over trillions of tokens of training
+
+59
+00:04:59,827 --> 00:05:05,047
+data. It can count any n-gram, of any
+length, in milliseconds.
+
+60
+00:05:05,047 --> 00:05:06,983
+So instead of fixing n,
+
+61
+00:05:06,983 --> 00:05:13,550
+it uses the longest suffix of the context
+that appears anywhere in the corpus:
+
+62
+00:05:13,550 --> 00:05:15,150
+an "infinity-gram".
+
+63
+00:05:15,150 --> 00:05:21,717
+The authors report that combining it with
+neural language models lowered their
+
+64
+00:05:21,717 --> 00:05:27,948
+perplexity, and it has become a tool for
+studying what's in training data,
+
+65
+00:05:27,948 --> 00:05:34,010
+which we'll need for memorization and
+contamination later in the series.
+
+66
+00:05:36,790 --> 00:05:42,163
+A common mistake is to treat n-gram models
+as obsolete history.
+
+67
+00:05:42,163 --> 00:05:45,916
+They're still the strongest simple
+baseline,
+
+68
+00:05:45,916 --> 00:05:50,947
+the clearest way to understand smoothing
+and sparsity, and,
+
+69
+00:05:50,947 --> 00:05:52,994
+at trillion-token scale,
+
+70
+00:05:52,994 --> 00:05:59,476
+a powerful instrument for inspecting the
+data that neural models learn from.
+
+71
+00:06:04,412 --> 00:06:10,818
+Let's see sparsity and add-one smoothing
+with Episode one's Shakespeare counts.
+
+72
+00:06:10,818 --> 00:06:15,927
+The raw estimate is the pair count over
+the first word's count.
+
+73
+00:06:15,927 --> 00:06:19,495
+The add-one estimate adds one to every
+pair,
+
+74
+00:06:19,495 --> 00:06:25,253
+and the vocabulary size to the
+denominator. We compare a frequent pair,
+
+75
+00:06:25,253 --> 00:06:30,362
+"good lord", with one Shakespeare never
+wrote, "good internet".
+
+76
+00:06:30,362 --> 00:06:32,065
+What happens to each?
+
+77
+00:06:34,361 --> 00:06:39,688
+"Good internet" goes from zero to a tiny
+but positive number.
+
+78
+00:06:39,688 --> 00:06:45,538
+But look at "good lord": add-one cuts its
+probability dramatically,
+
+79
+00:06:45,538 --> 00:06:51,040
+because tens of thousands of imaginary
+pairs each took a share.
+
+80
+00:06:51,040 --> 00:06:54,096
+That's why add-one is too generous.
+
+81
+00:06:55,665 --> 00:07:00,482
+Now Kneser-Ney's key idea in four lines.
+For each word,
+
+82
+00:07:00,482 --> 00:07:07,577
+we count how many different words appear
+right before it: its continuation count.
+
+83
+00:07:07,577 --> 00:07:13,970
+Then we compare that with its plain
+frequency, for "lord" and for "york".
+
+84
+00:07:13,970 --> 00:07:20,802
+Which word follows a wider variety of
+words, relative to how often it appears?
+
+85
+00:07:22,973 --> 00:07:28,489
+"Lord" follows a huge variety of words:
+"my lord", "good lord",
+
+86
+00:07:28,489 --> 00:07:34,355
+"dear lord" and many more. "York" is
+frequent in the history plays,
+
+87
+00:07:34,355 --> 00:07:38,645
+but it mostly follows "of", as in "Duke of
+York".
+
+88
+00:07:38,645 --> 00:07:45,386
+So Kneser-Ney would rank "york" much lower
+as a guess in a brand-new context.
+
+89
+00:07:46,801 --> 00:07:53,260
+Let's recap. N-gram models assume the next
+word depends only on a short window,
+
+90
+00:07:53,260 --> 00:07:58,820
+and they suffer from sparsity: most
+possible n-grams are never seen.
+
+91
+00:07:58,820 --> 00:08:02,826
+Smoothing borrows strength from shorter
+contexts,
+
+92
+00:08:02,826 --> 00:08:08,385
+and Kneser-Ney's continuation counts made
+it the long-time champion.
+
+93
+00:08:08,385 --> 00:08:13,455
+And at web scale, crude methods like
+Stupid Backoff caught up,
+
+94
+00:08:13,455 --> 00:08:19,423
+while infini-gram turned counting into a
+tool for studying training data.

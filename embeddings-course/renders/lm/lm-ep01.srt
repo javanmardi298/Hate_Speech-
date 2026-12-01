@@ -1,0 +1,428 @@
+1
+00:00:04,898 --> 00:00:06,934
+The capital of France is...
+
+2
+00:00:07,281 --> 00:00:11,597
+You didn't need to think. "Paris" arrived
+on its own. Now:
+
+3
+00:00:11,597 --> 00:00:16,137
+"The keys to the cabinet..." is? or are?
+You know it's "are",
+
+4
+00:00:16,137 --> 00:00:20,676
+because the thing that's plural is the
+keys, not the cabinet.
+
+5
+00:00:21,107 --> 00:00:26,010
+You just did, twice, the one thing every
+language model does.
+
+6
+00:00:28,465 --> 00:00:31,900
+Welcome to this series on language models.
+
+7
+00:00:31,900 --> 00:00:38,362
+Over twenty-three episodes we'll go from a
+mathematician's guessing game in the
+
+8
+00:00:38,362 --> 00:00:42,451
+nineteen-forties to the reasoning models
+of today.
+
+9
+00:00:42,451 --> 00:00:47,277
+And we start with the definition
+everything else builds on.
+
+10
+00:00:49,028 --> 00:00:54,156
+Here's the central picture of this series.
+We call it the Dice.
+
+11
+00:00:54,156 --> 00:01:00,829
+Give a model some text, and it returns a
+probability for every possible next word:
+
+12
+00:01:00,829 --> 00:01:06,120
+"Paris" very likely, "a" or "the" less so,
+"banana" almost never.
+
+13
+00:01:06,120 --> 00:01:11,654
+Every model we'll meet, from a table of
+counts to a reasoning model,
+
+14
+00:01:11,654 --> 00:01:14,747
+is a way of shaping this distribution.
+
+15
+00:01:18,940 --> 00:01:24,951
+The idea is older than computers. In
+nineteen forty-eight, Claude Shannon,
+
+16
+00:01:24,951 --> 00:01:30,556
+founding information theory, built
+approximations of English by hand.
+
+17
+00:01:30,556 --> 00:01:32,993
+Random letters gave gibberish.
+
+18
+00:01:32,993 --> 00:01:38,679
+Choosing each letter based on the previous
+one looked a little better.
+
+19
+00:01:38,679 --> 00:01:42,334
+Using the previous two letters, better
+still.
+
+20
+00:01:42,334 --> 00:01:48,670
+And choosing each word based on the
+previous word produced strings that almost
+
+21
+00:01:48,670 --> 00:01:50,132
+read like English.
+
+22
+00:01:50,521 --> 00:01:56,522
+More context, better predictions. That's
+the whole field in one experiment.
+
+23
+00:01:58,009 --> 00:02:01,924
+In nineteen fifty-one, Shannon turned it
+into a game.
+
+24
+00:02:01,924 --> 00:02:07,612
+He showed people a text one letter at a
+time and asked them to guess the next
+
+25
+00:02:07,612 --> 00:02:11,157
+letter, counting how many guesses each one
+took.
+
+26
+00:02:11,157 --> 00:02:14,112
+People are extraordinarily good at this,
+
+27
+00:02:14,112 --> 00:02:18,765
+because they know the language and the
+world. From the guesses,
+
+28
+00:02:18,765 --> 00:02:24,675
+Shannon estimated that printed English
+carries only about one bit of information
+
+29
+00:02:24,675 --> 00:02:25,487
+per letter,
+
+30
+00:02:25,487 --> 00:02:31,544
+far less than the nearly five bits you'd
+need to pick among twenty-six letters and
+
+31
+00:02:31,544 --> 00:02:32,874
+a space at random.
+
+32
+00:02:33,292 --> 00:02:36,512
+Keep that number in mind. Next episode,
+
+33
+00:02:36,512 --> 00:02:42,869
+we'll see that a language model's quality
+is measured in exactly these units.
+
+34
+00:02:46,869 --> 00:02:48,459
+Now the definition.
+
+35
+00:02:48,459 --> 00:02:53,813
+A language model assigns a probability to
+any sequence of words.
+
+36
+00:02:53,813 --> 00:02:58,833
+That sounds impossible: there are
+infinitely many sentences.
+
+37
+00:02:58,833 --> 00:03:03,686
+But the chain rule of probability breaks
+the problem down.
+
+38
+00:03:03,686 --> 00:03:09,124
+The probability of "the cat sat" equals
+the probability of "the",
+
+39
+00:03:09,124 --> 00:03:12,722
+times the probability of "cat" given
+"the",
+
+40
+00:03:12,722 --> 00:03:16,654
+times the probability of "sat" given "the
+cat".
+
+41
+00:03:17,063 --> 00:03:22,023
+So a language model is, equivalently, a
+next-word predictor.
+
+42
+00:03:22,023 --> 00:03:26,984
+If you can predict the next word given
+everything before it,
+
+43
+00:03:26,984 --> 00:03:33,432
+you can score any sentence, and you can
+generate new ones, one word at a time.
+
+44
+00:03:35,036 --> 00:03:39,492
+For decades, language models were mostly
+used to score:
+
+45
+00:03:39,492 --> 00:03:44,110
+choosing between candidate outputs in
+speech recognition,
+
+46
+00:03:44,110 --> 00:03:46,946
+translation or spelling correction,
+
+47
+00:03:46,946 --> 00:03:51,564
+by asking which candidate sounds most like
+real language.
+
+48
+00:03:51,564 --> 00:03:56,911
+Today we mostly use them to generate:
+sample a word from the Dice,
+
+49
+00:03:56,911 --> 00:04:01,691
+add it to the text, and repeat. And, as
+Shannon understood,
+
+50
+00:04:01,691 --> 00:04:05,174
+a good predictor is also a good
+compressor,
+
+51
+00:04:05,174 --> 00:04:07,848
+which is next episode's surprise.
+
+52
+00:04:09,173 --> 00:04:14,405
+How does a model produce the Dice? The
+simplest way is counting:
+
+53
+00:04:14,405 --> 00:04:18,900
+how often did "cat" follow "the" in a big
+pile of text?
+
+54
+00:04:18,900 --> 00:04:24,704
+Neural models instead compute a score for
+every word in the vocabulary,
+
+55
+00:04:24,704 --> 00:04:25,930
+called a logit,
+
+56
+00:04:25,930 --> 00:04:31,489
+and a function called softmax turns those
+scores into probabilities:
+
+57
+00:04:31,489 --> 00:04:37,211
+it makes every score positive and rescales
+them so they add up to one.
+
+58
+00:04:37,639 --> 00:04:43,939
+From a table of counts to a model with
+hundreds of billions of parameters,
+
+59
+00:04:43,939 --> 00:04:50,325
+the interface is the same: text in, a
+distribution over the next token out.
+
+60
+00:04:51,979 --> 00:04:58,832
+A common mistake is to imagine a language
+model as a database that looks up stored
+
+61
+00:04:58,832 --> 00:05:03,847
+sentences. It doesn't store a list of
+sentences to retrieve;
+
+62
+00:05:03,847 --> 00:05:09,196
+it computes a distribution from learned
+parameters, and samples.
+
+63
+00:05:09,196 --> 00:05:14,127
+Models can sometimes reproduce training
+text word for word,
+
+64
+00:05:14,127 --> 00:05:19,811
+and Episode twenty-two measures how often.
+But that's a side effect,
+
+65
+00:05:19,811 --> 00:05:21,315
+not the mechanism.
+
+66
+00:05:26,599 --> 00:05:30,449
+Let's build the simplest language model
+there is,
+
+67
+00:05:30,449 --> 00:05:36,029
+from the complete plays of Shakespeare,
+which are in the public domain.
+
+68
+00:05:36,029 --> 00:05:41,451
+Split the text into words, and count every
+pair of neighboring words.
+
+69
+00:05:41,451 --> 00:05:47,423
+The probability of a word given the
+previous one is its count divided by the
+
+70
+00:05:47,423 --> 00:05:51,902
+total count of that previous word. That's
+a bigram model.
+
+71
+00:05:51,902 --> 00:05:55,988
+What does Shakespeare most often write
+after "good"?
+
+72
+00:05:58,605 --> 00:06:01,504
+Something like "lord", "my" or "night".
+
+73
+00:06:01,504 --> 00:06:05,964
+"Good my lord" and "good night" are
+everywhere in the plays.
+
+74
+00:06:05,964 --> 00:06:12,060
+Our five-line model has learned a little
+of Shakespeare's style, and nothing else.
+
+75
+00:06:13,729 --> 00:06:21,004
+Now a neural language model: GPT-2 small,
+released by OpenAI in twenty nineteen,
+
+76
+00:06:21,004 --> 00:06:27,642
+with a hundred and twenty-four million
+parameters. We give it our prompt,
+
+77
+00:06:27,642 --> 00:06:32,188
+take its scores for the next token, apply
+softmax,
+
+78
+00:06:32,188 --> 00:06:36,280
+and print the five most likely
+continuations.
+
+79
+00:06:36,280 --> 00:06:40,463
+How sure is GPT-2 that the next word is
+Paris?
+
+80
+00:06:42,729 --> 00:06:46,159
+Paris should be among the top candidates,
+
+81
+00:06:46,159 --> 00:06:52,265
+but GPT-2 small spreads its bets across
+words like "the" and "a" as well.
+
+82
+00:06:52,265 --> 00:06:57,703
+A small model from twenty nineteen is far
+less sure than you are.
+
+83
+00:06:57,703 --> 00:07:03,642
+Over the coming episodes, we'll see what
+it takes to sharpen that Dice.
+
+84
+00:07:05,193 --> 00:07:10,411
+Let's recap. A language model assigns
+probabilities to sequences,
+
+85
+00:07:10,411 --> 00:07:16,833
+and by the chain rule that's the same as
+predicting the next token given all the
+
+86
+00:07:16,833 --> 00:07:22,694
+previous ones. Shannon showed that more
+context gives better predictions,
+
+87
+00:07:22,694 --> 00:07:28,795
+and that English carries only about one
+bit per letter for a good predictor.
+
+88
+00:07:28,795 --> 00:07:35,217
+And every model, from counts to giant
+networks, has the same interface: text in,
+
+89
+00:07:35,217 --> 00:07:39,151
+a distribution over the next token out,
+the Dice.

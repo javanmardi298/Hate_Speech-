@@ -1,0 +1,27 @@
+By the end of this episode you can define a language model as a probability distribution over sequences, use the chain rule to turn it into next-token prediction, describe Shannon's guessing game, and build a bigram model from counts and read a neural model's next-token distribution.
+
+Chapters
+00:00 Introduction
+01:15 Shannon's guessing game
+02:43 The definition
+04:51 A common mistake
+05:23 Hands-on in Python
+07:04 Recap
+
+Sources (textbooks and papers)
+- Shannon, C. E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal 27(3). https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
+- Shannon, C. E. (1951). Prediction and Entropy of Printed English. Bell System Technical Journal 30(1). https://doi.org/10.1002/j.1538-7305.1951.tb01366.x
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 3 "N-gram Language Models". https://web.stanford.edu/~jurafsky/slp3/
+- Radford, A. et al. (2019). Language Models are Unsupervised Multitask Learners (GPT-2). OpenAI technical report. https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf
+- Zhao, W. X. et al. (2023–2026). A Survey of Large Language Models (Section 1, the four generations of language models). Preprint, v19. https://arxiv.org/abs/2303.18223
+
+Related episodes: EMB 5 · Neural Language Models: Embeddings as Learned Parameters
+
+Practice notebook: <GitHub repository URL>/blob/main/series/lm/notebooks/module1.ipynb
+Series playlist: <series playlist link>
+Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#LanguageModels #LLM #NLP #MachineLearning #DeepLearning

@@ -1,0 +1,436 @@
+1
+00:00:04,760 --> 00:00:11,557
+Two models read "The capital of France
+is", and the true next word is "Paris".
+
+2
+00:00:11,557 --> 00:00:18,180
+Model A gave it ninety percent. Model B
+gave it ten. Obviously A did better.
+
+3
+00:00:18,571 --> 00:00:24,249
+But by how much? And what about a whole
+book, with millions of words,
+
+4
+00:00:24,249 --> 00:00:26,223
+some easy and some hard?
+
+5
+00:00:26,223 --> 00:00:31,654
+We need a single number for how surprised
+a model is by real text.
+
+6
+00:00:33,935 --> 00:00:39,158
+Last time we defined a language model.
+Today we measure one,
+
+7
+00:00:39,158 --> 00:00:45,251
+with the tools Shannon invented:
+surprisal, entropy and cross-entropy,
+
+8
+00:00:45,251 --> 00:00:49,081
+and the number everyone reports,
+perplexity.
+
+9
+00:00:53,123 --> 00:00:59,737
+Start with one event. The surprisal of an
+outcome is minus the logarithm, base two,
+
+10
+00:00:59,737 --> 00:01:05,793
+of its probability, measured in bits. If
+something has probability one half,
+
+11
+00:01:05,793 --> 00:01:11,690
+seeing it is one bit of surprise: like
+learning the result of a coin flip.
+
+12
+00:01:11,690 --> 00:01:17,826
+Probability one eighth: three bits.
+Something you were certain of: zero bits,
+
+13
+00:01:17,826 --> 00:01:22,209
+no surprise at all. Rare events carry more
+information.
+
+14
+00:01:22,624 --> 00:01:29,103
+For Model A, "Paris" at ninety percent is
+about a sixth of a bit. For Model B,
+
+15
+00:01:29,103 --> 00:01:32,176
+at ten percent, it's over three bits.
+
+16
+00:01:33,787 --> 00:01:38,098
+Entropy is the average surprisal of a
+distribution:
+
+17
+00:01:38,098 --> 00:01:44,184
+how uncertain it is before you look. A
+fair coin has one bit of entropy.
+
+18
+00:01:44,184 --> 00:01:48,157
+A fair six-sided die, about two point six
+bits.
+
+19
+00:01:48,157 --> 00:01:54,835
+A distribution where one outcome takes
+almost everything has entropy near zero.
+
+20
+00:01:54,835 --> 00:02:00,922
+Shannon's estimate for English, about one
+bit per letter, is an entropy:
+
+21
+00:02:00,922 --> 00:02:06,078
+the uncertainty left when you already know
+the language well.
+
+22
+00:02:10,232 --> 00:02:13,324
+Now the key quantity. Take real text,
+
+23
+00:02:13,324 --> 00:02:20,092
+and at every position ask the model how
+much probability it gave to the word that
+
+24
+00:02:20,092 --> 00:02:23,685
+actually came next. Average the
+surprisals.
+
+25
+00:02:23,685 --> 00:02:27,863
+That's the cross-entropy of the model on
+the text.
+
+26
+00:02:28,255 --> 00:02:33,737
+It's the training loss of almost every
+language model in this series:
+
+27
+00:02:33,737 --> 00:02:39,854
+lowering cross-entropy is the same as
+raising the probability of the training
+
+28
+00:02:39,854 --> 00:02:45,495
+text, which statisticians call maximum
+likelihood. And there's a floor.
+
+29
+00:02:45,495 --> 00:02:50,738
+Cross-entropy can never go below the true
+entropy of the language;
+
+30
+00:02:50,738 --> 00:02:54,472
+the gap between them, called the KL
+divergence,
+
+31
+00:02:54,472 --> 00:02:58,762
+measures how far the model's beliefs are
+from reality.
+
+32
+00:03:00,086 --> 00:03:06,228
+Cross-entropy in bits is hard to feel. So
+we usually report perplexity:
+
+33
+00:03:06,228 --> 00:03:08,997
+two raised to the cross-entropy.
+
+34
+00:03:08,997 --> 00:03:14,793
+If a model's cross-entropy is about four
+point three bits per word,
+
+35
+00:03:14,793 --> 00:03:21,195
+its perplexity is about twenty, which
+means it's as uncertain, on average,
+
+36
+00:03:21,195 --> 00:03:28,203
+as if it were choosing uniformly among
+twenty equally likely words at every step.
+
+37
+00:03:28,203 --> 00:03:31,404
+Lower perplexity, better predictions.
+
+38
+00:03:31,771 --> 00:03:37,069
+Perplexity is often called the effective
+branching factor of the text,
+
+39
+00:03:37,069 --> 00:03:38,658
+as the model sees it.
+
+40
+00:03:40,352 --> 00:03:44,090
+But there's a trap. Perplexity is per
+token,
+
+41
+00:03:44,090 --> 00:03:48,508
+and different models cut text into
+different tokens.
+
+42
+00:03:48,508 --> 00:03:53,776
+A model whose tokens are longer has fewer,
+harder predictions;
+
+43
+00:03:53,776 --> 00:03:57,684
+one with shorter tokens has more, easier
+ones.
+
+44
+00:03:57,684 --> 00:04:00,828
+Their perplexities aren't comparable.
+
+45
+00:04:01,219 --> 00:04:07,741
+The fix is to normalize by something every
+model shares: the text itself.
+
+46
+00:04:07,741 --> 00:04:10,600
+Bits per byte, or per character,
+
+47
+00:04:10,600 --> 00:04:15,872
+divides the total surprisal by the number
+of bytes of text,
+
+48
+00:04:15,872 --> 00:04:20,518
+so models with any tokenizer can be
+compared fairly.
+
+49
+00:04:22,101 --> 00:04:27,837
+And now the surprise. Shannon proved that,
+given a probability model,
+
+50
+00:04:27,837 --> 00:04:32,659
+you can encode each symbol in about its
+surprisal in bits,
+
+51
+00:04:32,659 --> 00:04:38,895
+and a method called arithmetic coding gets
+close to that limit in practice.
+
+52
+00:04:38,895 --> 00:04:45,712
+So a language model is a compressor: the
+better it predicts, the shorter the code.
+
+53
+00:04:46,133 --> 00:04:51,577
+Grégoire Delétang and colleagues at
+DeepMind took this literally.
+
+54
+00:04:51,577 --> 00:04:57,692
+They used large language models with
+arithmetic coding as general-purpose
+
+55
+00:04:57,692 --> 00:05:00,875
+compressors and found that Chinchilla,
+
+56
+00:05:00,875 --> 00:05:05,063
+a seventy-billion-parameter model trained
+on text,
+
+57
+00:05:05,063 --> 00:05:10,758
+compressed image patches and audio samples
+better than PNG and FLAC,
+
+58
+00:05:10,758 --> 00:05:14,528
+the specialized formats for images and
+audio.
+
+59
+00:05:14,528 --> 00:05:18,967
+Prediction and compression are two sides
+of one coin.
+
+60
+00:05:20,645 --> 00:05:26,092
+A common mistake is to compare
+perplexities between models that use
+
+61
+00:05:26,092 --> 00:05:31,132
+different tokenizers, or that were
+measured on different text.
+
+62
+00:05:31,132 --> 00:05:36,010
+The numbers mean different things. Compare
+on the same data,
+
+63
+00:05:36,010 --> 00:05:39,669
+and use bits per byte when tokenizers
+differ.
+
+64
+00:05:39,669 --> 00:05:45,929
+And remember that lower perplexity doesn't
+always mean better answers to real
+
+65
+00:05:45,929 --> 00:05:50,888
+questions; we'll come back to that in the
+evaluation episode.
+
+66
+00:05:55,820 --> 00:06:02,123
+Let's measure surprisal token by token. We
+run GPT-2 on our sentence,
+
+67
+00:06:02,123 --> 00:06:05,686
+turn its scores into log probabilities,
+
+68
+00:06:05,686 --> 00:06:12,354
+and for each position pick the log
+probability of the token that actually
+
+69
+00:06:12,354 --> 00:06:17,379
+came next. Dividing by the log of two
+converts to bits.
+
+70
+00:06:17,379 --> 00:06:21,124
+Which token will surprise GPT-2 the most?
+
+71
+00:06:23,738 --> 00:06:29,911
+Content words carry the most bits: "keys"
+and "cabinet" are hard to predict,
+
+72
+00:06:29,911 --> 00:06:35,271
+while "the" and "on" are cheap. Notice
+"are": after "the cabinet",
+
+73
+00:06:35,271 --> 00:06:41,281
+a model that tracks the real subject,
+"keys", shouldn't be very surprised.
+
+74
+00:06:41,281 --> 00:06:46,154
+We'll test exactly that kind of grammar in
+Episode thirteen.
+
+75
+00:06:47,921 --> 00:06:53,656
+Now the summary numbers. The mean
+surprisal is the cross-entropy;
+
+76
+00:06:53,656 --> 00:06:58,597
+two to that power is the perplexity. Then
+bits per byte:
+
+77
+00:06:58,597 --> 00:07:04,243
+the total surprisal divided by the number
+of bytes we predicted,
+
+78
+00:07:04,243 --> 00:07:08,655
+leaving out the first token, which had no
+context.
+
+79
+00:07:08,655 --> 00:07:14,831
+What range do you expect for GPT-2's
+perplexity on one short sentence?
+
+80
+00:07:17,167 --> 00:07:22,877
+On a single short sentence, something in
+the tens, or low hundreds;
+
+81
+00:07:22,877 --> 00:07:29,439
+a short text gives a noisy number. Bits
+per byte comes out around one to two.
+
+82
+00:07:29,439 --> 00:07:35,830
+Remember Shannon's estimate of about one
+bit per letter for skilled humans.
+
+83
+00:07:35,830 --> 00:07:38,728
+Small models have room to improve.
+
+84
+00:07:40,478 --> 00:07:46,166
+Let's recap. Surprisal is minus the log
+probability of what happened,
+
+85
+00:07:46,166 --> 00:07:50,700
+and entropy is the average surprisal of a
+distribution.
+
+86
+00:07:50,700 --> 00:07:55,975
+Cross-entropy measures a model's average
+surprisal on real text,
+
+87
+00:07:55,975 --> 00:08:01,498
+it's the standard training loss, and
+perplexity is its exponential:
+
+88
+00:08:01,498 --> 00:08:07,681
+an effective number of choices, comparable
+only with the same tokenization,
+
+89
+00:08:07,681 --> 00:08:14,358
+which is why bits per byte exists. And
+because good prediction gives short codes,
+
+90
+00:08:14,358 --> 00:08:17,820
+every language model is also a compressor.

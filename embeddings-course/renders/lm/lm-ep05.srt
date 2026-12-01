@@ -1,0 +1,427 @@
+1
+00:00:04,742 --> 00:00:11,693
+An n-gram model that has seen "the cat sat
+on the mat" a dozen times knows nothing at
+
+2
+00:00:11,693 --> 00:00:16,355
+all about "the dog sat on the rug". To a
+table of counts,
+
+3
+00:00:16,355 --> 00:00:19,871
+"cat" and "dog" are just different
+strings.
+
+4
+00:00:20,319 --> 00:00:22,212
+You know they're similar,
+
+5
+00:00:22,212 --> 00:00:28,193
+so what you learned about one carries over
+to the other. In two thousand three,
+
+6
+00:00:28,193 --> 00:00:31,221
+a neural network learned to do the same.
+
+7
+00:00:33,970 --> 00:00:38,311
+Module two is about neural language
+models. Today:
+
+8
+00:00:38,311 --> 00:00:44,650
+the first neural language model, the
+recurrent networks that followed it,
+
+9
+00:00:44,650 --> 00:00:51,162
+and the LSTM, which dominated language
+modeling until transformers arrived.
+
+10
+00:00:55,249 --> 00:01:00,372
+Yoshua Bengio and colleagues proposed a
+simple, powerful idea.
+
+11
+00:01:00,372 --> 00:01:05,247
+Map each word to a learned vector of
+numbers: an embedding.
+
+12
+00:01:05,247 --> 00:01:11,197
+To predict the next word, look up the
+vectors of the previous few words,
+
+13
+00:01:11,197 --> 00:01:15,411
+concatenate them, pass them through a
+hidden layer,
+
+14
+00:01:15,411 --> 00:01:21,443
+and finish with a softmax over the
+vocabulary. Train everything together,
+
+15
+00:01:21,443 --> 00:01:26,814
+by gradient descent, to lower the
+cross-entropy from Episode two.
+
+16
+00:01:27,273 --> 00:01:29,779
+The magic is in the vectors.
+
+17
+00:01:29,779 --> 00:01:35,060
+Words used in similar contexts end up with
+similar vectors,
+
+18
+00:01:35,060 --> 00:01:41,416
+so evidence about "the cat sat"
+automatically raises the probability of
+
+19
+00:01:41,416 --> 00:01:48,039
+"the dog sat". The model beat strong
+smoothed n-gram models in perplexity.
+
+20
+00:01:48,039 --> 00:01:55,379
+Its weakness was cost: a softmax over a
+large vocabulary was expensive to compute,
+
+21
+00:01:55,379 --> 00:01:58,154
+and the window was still fixed.
+
+22
+00:02:02,133 --> 00:02:08,599
+Why a fixed window at all? A recurrent
+neural network keeps a running summary,
+
+23
+00:02:08,599 --> 00:02:12,496
+the hidden state, and updates it at every
+word:
+
+24
+00:02:12,496 --> 00:02:19,543
+the new state is a function of the current
+word and the previous state. In principle,
+
+25
+00:02:19,543 --> 00:02:25,263
+information from the very first word can
+flow all the way to the end.
+
+26
+00:02:25,682 --> 00:02:26,849
+In twenty ten,
+
+27
+00:02:26,849 --> 00:02:33,598
+Tomáš Mikolov and colleagues showed that
+recurrent language models cut perplexity
+
+28
+00:02:33,598 --> 00:02:39,431
+dramatically compared with the best
+backoff n-gram models of the time,
+
+29
+00:02:39,431 --> 00:02:46,264
+and improved speech recognition. Neural
+language modeling had arrived in practice.
+
+30
+00:02:47,808 --> 00:02:53,519
+Training a recurrent network means
+unrolling it across the sequence and
+
+31
+00:02:53,519 --> 00:02:57,219
+sending the error backward through every
+step,
+
+32
+00:02:57,219 --> 00:03:02,528
+which is called backpropagation through
+time. And there's a catch,
+
+33
+00:03:02,528 --> 00:03:05,746
+analyzed in the early nineteen-nineties:
+
+34
+00:03:05,746 --> 00:03:10,974
+the error signal is multiplied by a
+similar factor at every step.
+
+35
+00:03:10,974 --> 00:03:17,570
+If that factor is a little less than one,
+the signal vanishes over long distances,
+
+36
+00:03:17,570 --> 00:03:21,753
+and the network can't learn long-range
+dependencies.
+
+37
+00:03:21,753 --> 00:03:25,292
+If it's a little more than one, it
+explodes.
+
+38
+00:03:25,292 --> 00:03:30,762
+Exploding gradients have a simple fix,
+clipping the gradient's size.
+
+39
+00:03:30,762 --> 00:03:33,979
+Vanishing gradients needed a new design.
+
+40
+00:03:35,565 --> 00:03:40,789
+That design was the long short-term memory
+network, the LSTM,
+
+41
+00:03:40,789 --> 00:03:44,557
+from Sepp Hochreiter and Jürgen
+Schmidhuber.
+
+42
+00:03:44,557 --> 00:03:51,151
+Its core is a cell state that runs through
+time with mostly additive updates,
+
+43
+00:03:51,151 --> 00:03:56,204
+so information and gradients can travel
+far without fading.
+
+44
+00:03:56,204 --> 00:04:03,398
+Learned gates decide what to forget, what
+to write, and what to expose at each step.
+
+45
+00:04:03,777 --> 00:04:06,004
+From about twenty fourteen,
+
+46
+00:04:06,004 --> 00:04:11,860
+LSTMs powered state-of-the-art language
+models and machine translation.
+
+47
+00:04:11,860 --> 00:04:18,293
+Sequence-to-sequence models encoded a
+sentence with one LSTM and generated its
+
+48
+00:04:18,293 --> 00:04:22,251
+translation with another. And in twenty
+fifteen,
+
+49
+00:04:22,251 --> 00:04:28,519
+Dzmitry Bahdanau and colleagues let the
+decoder attend back to every encoder
+
+50
+00:04:28,519 --> 00:04:33,715
+state, instead of squeezing the whole
+sentence into one vector.
+
+51
+00:04:33,715 --> 00:04:38,334
+Remember that word, attention. It's next
+episode's star.
+
+52
+00:04:40,038 --> 00:04:44,015
+How far back did LSTM language models
+really look?
+
+53
+00:04:44,015 --> 00:04:50,616
+Urvashi Khandelwal and colleagues tested
+it by shuffling or deleting distant words.
+
+54
+00:04:50,616 --> 00:04:56,978
+They found that LSTM language models used
+about two hundred tokens of context on
+
+55
+00:04:56,978 --> 00:05:03,102
+average, and were sensitive to word order
+only within roughly the last fifty.
+
+56
+00:05:03,102 --> 00:05:09,464
+Sharp nearby, fuzzy far away. And because
+each step depends on the previous one,
+
+57
+00:05:09,464 --> 00:05:13,361
+training can't be parallelized across a
+sequence,
+
+58
+00:05:13,361 --> 00:05:16,781
+which made scaling slow on modern
+hardware.
+
+59
+00:05:18,485 --> 00:05:25,553
+A common mistake is to assume that because
+a recurrent network can carry information
+
+60
+00:05:25,553 --> 00:05:31,106
+forever, it does. In theory the context is
+unbounded; in practice,
+
+61
+00:05:31,106 --> 00:05:35,313
+as Khandelwal's study shows, it's short
+and fuzzy.
+
+62
+00:05:35,313 --> 00:05:42,213
+That gap between theory and practice is a
+theme we'll meet again with long-context
+
+63
+00:05:42,213 --> 00:05:43,307
+transformers.
+
+64
+00:05:48,445 --> 00:05:52,867
+Let's build a small recurrent language
+model ourselves,
+
+65
+00:05:52,867 --> 00:05:58,495
+at the level of characters, on
+Shakespeare. Each character gets an id.
+
+66
+00:05:58,495 --> 00:06:03,400
+The model has three parts: an embedding
+table for characters,
+
+67
+00:06:03,400 --> 00:06:08,707
+an LSTM with a hidden state of a hundred
+and twenty-eight numbers,
+
+68
+00:06:08,707 --> 00:06:15,380
+and a linear layer that turns each hidden
+state into scores for the next character.
+
+69
+00:06:16,702 --> 00:06:23,391
+Now training. Each step samples thirty-two
+random windows of sixty-four characters;
+
+70
+00:06:23,391 --> 00:06:27,823
+the target is the same window shifted by
+one character.
+
+71
+00:06:27,823 --> 00:06:32,416
+We compute the cross-entropy,
+backpropagate through time,
+
+72
+00:06:32,416 --> 00:06:37,574
+and update the weights. We print the loss
+in bits per character,
+
+73
+00:06:37,574 --> 00:06:42,570
+dividing by the natural log of two. Where
+will the loss start,
+
+74
+00:06:42,570 --> 00:06:46,358
+and where will it be after three hundred
+steps?
+
+75
+00:06:49,062 --> 00:06:51,064
+It starts near six bits,
+
+76
+00:06:51,064 --> 00:06:56,569
+which is what you get by guessing
+uniformly among about sixty-five
+
+77
+00:06:56,569 --> 00:07:01,240
+characters. After three hundred quick
+steps on a laptop,
+
+78
+00:07:01,240 --> 00:07:06,996
+it falls to around two or three bits. The
+model has learned spelling,
+
+79
+00:07:06,996 --> 00:07:12,251
+spaces and common words. It's still far
+from Shannon's one bit,
+
+80
+00:07:12,251 --> 00:07:17,256
+and that gap is what bigger models and
+more data will close.
+
+81
+00:07:18,726 --> 00:07:19,697
+Let's recap.
+
+82
+00:07:19,697 --> 00:07:25,604
+Bengio's neural language model replaced
+counts with learned word vectors,
+
+83
+00:07:25,604 --> 00:07:28,193
+so similar words share evidence.
+
+84
+00:07:28,193 --> 00:07:33,614
+Recurrent networks carry a hidden state
+through the whole sequence,
+
+85
+00:07:33,614 --> 00:07:39,278
+but gradients vanish or explode over long
+distances. And LSTMs' gated,
+
+86
+00:07:39,278 --> 00:07:43,161
+additive memory made recurrent models
+practical,
+
+87
+00:07:43,161 --> 00:07:49,634
+yet they still used only a few hundred
+tokens of context and couldn't be trained
+
+88
+00:07:49,634 --> 00:07:53,680
+in parallel, which set the stage for
+transformers.
