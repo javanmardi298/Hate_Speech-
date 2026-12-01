@@ -50,7 +50,7 @@ export const SideLines: React.FC<{ left?: number; top?: number; width?: number; 
 
 /** Small Pipeline strip at the top of a scene, lighting the station of the day. */
 export const MiniPipeline: React.FC<{ active: string | string[]; at?: number; top?: number; stations?: string[]; insert?: { after: string; label: string; at: number } }> = ({ active, at = 0, top = 60, stations, insert }) => (
-  <div style={{ position: "absolute", inset: 0, transform: "scale(0.62)", transformOrigin: "50% 0%" }}>
+  <div style={{ position: "absolute", inset: 0, transform: "scale(0.62)", transformOrigin: "30% 0%" }}>
     <Pipeline active={active} activeAt={at} at={0} top={top} token={false} stations={stations} insert={insert} />
   </div>
 );

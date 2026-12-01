@@ -1,0 +1,402 @@
+{
+  "episode": 11,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1011,
+  "total_sec": 510.36,
+  "speech_sec": 440.68,
+  "words": 877,
+  "wpm": 119.4,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 26.497,
+      "lead_in": 1.183
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 26.497,
+      "end": 44.527,
+      "lead_in": 1.221
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 47.027,
+      "end": 108.423,
+      "lead_in": 1.392
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 108.423,
+      "end": 143.406,
+      "lead_in": 1.089
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 143.406,
+      "end": 194.636,
+      "lead_in": 1.148
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 197.136,
+      "end": 251.291,
+      "lead_in": 1.19
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 251.291,
+      "end": 323.808,
+      "lead_in": 1.056
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 323.808,
+      "end": 347.855,
+      "lead_in": 1.215
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 350.355,
+      "end": 399.256,
+      "lead_in": 1.239
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 399.256,
+      "end": 448.441,
+      "lead_in": 1.42
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 448.441,
+      "end": 477.96,
+      "lead_in": 1.268
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 490.36,
+      "end": 510.36,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.683,
+      "end": 20.266,
+      "text": "Twenty passages in the context. One of them holds the answer, right in the middle, and the model gets it wrong. Move that same passage to the top, change nothing else, and the model gets it right."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 20.266,
+      "end": 20.61
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 20.61,
+      "end": 25.294,
+      "text": "Same evidence. Same question. Only the position changed."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 25.294,
+      "end": 26.197
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 27.718,
+      "end": 44.227,
+      "text": "Module four is about the generator's side of RAG: how the model uses the evidence we hand it. Today, the station between retrieval and generation, where retrieved passages become a context."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 48.419,
+      "end": 78.218,
+      "text": "In twenty twenty-three, Nelson Liu and colleagues ran a clean experiment. They gave models a question and ten, twenty or thirty documents, exactly one of which contained the answer, and moved that document from the first slot to the last. The result was a U-shaped curve. Accuracy was highest when the answer sat at the very beginning or the very end, and lowest in the middle."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 78.218,
+      "end": 78.611
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 78.611,
+      "end": 87.924,
+      "text": "In some settings, a model given the answer in the middle did worse than the same model answering with no documents at all."
+    },
+    {
+      "id": "s03_k04",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 87.924,
+      "end": 88.325
+    },
+    {
+      "id": "s03_k05",
+      "scene": "s03",
+      "type": "speech",
+      "start": 88.325,
+      "end": 108.123,
+      "text": "Newer long-context models flatten the curve, and later work traced part of it to a positional bias in attention that can be partly calibrated away. But the lesson has held up across many models: a long context is not read evenly."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 109.512,
+      "end": 125.146,
+      "text": "The second problem is noise. Freda Shi and colleagues added a single irrelevant sentence to grade-school math problems, and accuracy dropped. Retrieved context is full of such sentences."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 125.146,
+      "end": 125.542
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 125.542,
+      "end": 143.106,
+      "text": "The most dangerous distractors aren't random. They're the near misses: the X2 manual when the question is about the X3, last year's policy next to this year's. They look relevant, so the model leans on them."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 144.554,
+      "end": 166.917,
+      "text": "So does more retrieval help or hurt? Bowen Jin and colleagues found that for many models, answer quality first rises as you add retrieved passages, then falls, and the culprit is hard negatives: plausible but wrong passages that strong retrievers also find."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 166.917,
+      "end": 167.353
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 167.353,
+      "end": 194.336,
+      "text": "One result muddies the water. Florin Cuconasu and colleagues reported that adding random, unrelated documents sometimes improved accuracy, while related distractors hurt. Why that happens, and whether it generalizes, is still debated. What's not debated: related-but-wrong passages are the ones to remove."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 198.326,
+      "end": 232.121,
+      "text": "That gives us a recipe for assembly. First, fewer, better passages: rerank, and drop candidates below a relevance threshold. Second, deduplicate, because near-copies waste tokens and double a passage's weight. Third, set a token budget, and stop adding passages when it's full. Fourth, order deliberately: put the strongest passage first and the second strongest last, where attention is highest, and the weaker ones in the middle."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 232.121,
+      "end": 232.535
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 232.535,
+      "end": 250.991,
+      "text": "And keep each passage intact, with its id, title and date, so the model can cite it and judge its freshness. Group passages from the same document together, in their original order, so the model reads a section as it was written."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 252.347,
+      "end": 301.034,
+      "text": "When passages are long, you can also compress them. Extractive compression keeps only the sentences relevant to the question. Abstractive compression writes a short summary of the passages, focused on the question. RECOMP, from Fangyuan Xu and colleagues, trained small models for both, and taught them a useful trick: when nothing retrieved is relevant, output nothing at all. LongLLMLingua, from Huiqiang Jiang and colleagues, uses a small language model to drop low-information tokens with the question in mind, and the authors report better answers with far fewer tokens."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 301.034,
+      "end": 301.399
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 301.399,
+      "end": 323.508,
+      "text": "Compression trades a little risk of losing a detail for lower cost and less noise, so test it on questions where details matter: numbers, conditions, exceptions. Abstractive summaries also weaken citations, because the summary's words aren't in the source."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 325.023,
+      "end": 346.534,
+      "text": "A common mistake is to fill the context window to its limit \"just in case\". Every extra passage costs money and time, and past a point it lowers accuracy, through noise and through the middle of the U. The best context is the smallest one that contains the answer."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 346.534,
+      "end": 347.555
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 351.594,
+      "end": 372.412,
+      "text": "Let's run a tiny version of the position experiment. Twelve unrelated handbook documents as filler, and the battery safety guide inserted at the start, in the middle, or at the end. Same question each time. Will the middle position give a worse answer?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 372.412,
+      "end": 374.552
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 374.552,
+      "end": 398.956,
+      "text": "With only thirteen short documents, a modern model may get all three right. The effect grows with longer contexts and smaller models. The notebook's longer version uses thirty HotpotQA paragraphs, where the dip is much easier to see. Run it, and trust your measurement over my prediction."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 400.676,
+      "end": 423.402,
+      "text": "Now a context assembler. It walks through the reranked passages, best first, adds each one that fits within a budget of six hundred words, and then orders them: the best at the top, the second best at the bottom, the weakest in the middle. In the printed order, which passage comes last?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 423.402,
+      "end": 426.148
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 426.148,
+      "end": 448.141,
+      "text": "The second best. The best opens the context, the runner-up closes it, and the rest sit in the middle, where a lapse of attention costs least. And because the budget is a number, you can tune it per model: a larger context window buys room, not necessarily accuracy."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 449.709,
+      "end": 477.66,
+      "text": "Let's recap. Models read long contexts unevenly, with the beginning and end favored over the middle. Distractors hurt, and plausible near misses hurt most, so more retrieval can mean worse answers. And good assembly means fewer, deduplicated passages within a budget, ordered deliberately, and compressed when passages are long."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 44.527,
+      "end": 47.027,
+      "title": "Lost in the middle",
+      "subtitle": "Position and noise",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 194.636,
+      "end": 197.136,
+      "title": "Assembling the context",
+      "subtitle": "Budget, order, compression",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 347.855,
+      "end": 350.355,
+      "title": "Hands-on",
+      "subtitle": "Position test and an assembler",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 477.96,
+      "end": 490.36
+    }
+  ]
+}
