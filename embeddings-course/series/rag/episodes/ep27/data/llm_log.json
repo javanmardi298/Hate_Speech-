@@ -173,6 +173,11 @@
       "date": "2026-12-01",
       "prompt_chars": 914,
       "reply": "YES\n\nThe source explicitly states: \"Working from abroad is allowed for up to 30 days a year with approval from HR.\" Therefore, the answer is **YES**."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1088,
+      "reply": "The answer is: You can work from abroad for up to 30 days a year with approval from HR. [travel-policy-2026]"
     }
   ]
 }
