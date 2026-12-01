@@ -8,6 +8,41 @@
       "date": "2026-12-01",
       "prompt_chars": 1462,
       "reply": "The payload of the Lumen Rover X3 is 150 kg. This is specified in the [rover-x3-manual] source. \n\n[id]rover-x3-manual[id]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1189,
+      "reply": "The lidar should be cleaned as part of daily use. According to [x3-quickstart-copy], daily use includes checking that the floor is clear and that the sensors are clean before each shift. Therefore, the lidar should be cleaned daily. \n\nAnswer: Daily. [x3-quickstart-copy]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 733,
+      "reply": "[shipping-faq] states that working from abroad is allowed for up to 30 days a year with approval from HR. Therefore, the answer is: **30 days a year**. [id]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1000,
+      "reply": "According to the [security-contact] source, you should report a security vulnerability to **security@lumen.example**. It also emphasizes that you should include steps to reproduce the vulnerability and that reports are acknowledged within two business days. \n\n[id] security-contact"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1084,
+      "reply": "The question about whether Lumen offers a dental plan is not addressed in the provided sources. The sources discuss warranty terms, shipping times, and robot specifications and error codes. There is no mention of any dental plans or related information. \n\nAnswer: [id]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1577,
+      "reply": "The sources do not provide any information about the lowest temperature for charging a battery. Therefore, the answer cannot be determined from the given sources."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1068,
+      "reply": "The payload of the Lumen Rover X3 is 150 kg. [rover-x3-manual]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 993,
+      "reply": "The lidar should be cleaned every month. [maintenance-table]"
     }
   ]
 }
