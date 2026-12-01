@@ -102,7 +102,7 @@ const Gate: React.FC = () => {
   const verdict = out.find((l) => l.startsWith("PASS") || l.startsWith("BLOCKED")) ?? "";
   const blocked = verdict.startsWith("BLOCKED");
   return (
-    <div style={{ position: "absolute", left: 1230, top: 170, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 170, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 28, color: C.muted, marginBottom: 14 }}>candidate (Friday's change)</div>
       {["recall", "abstain_ok", "p95_s"].filter((k) => k in nums).map((k, i) => <div key={k} style={{ display: "flex", justifyContent: "space-between", marginBottom: 12, padding: "12px 18px", borderRadius: 10, border: `2px solid ${blocked && verdict.includes(k) ? C.negative : C.panelBorder}`, background: C.panel, fontFamily: font.mono, fontSize: 28, color: C.text, opacity: fade(f, a + i * 8, 10) }}><span>{k}</span><span>{nums[k].toFixed(k === "p95_s" ? 1 : 2)}</span></div>)}
       <div style={{ marginTop: 40, display: "inline-block", padding: "16px 30px", borderRadius: 12, background: blocked ? C.negative : C.primary, color: C.background, fontSize: 40, fontWeight: 800, transform: `rotate(-4deg) scale(${lerp(1.5, 1, progress(f, a + 30, 8))})`, opacity: fade(f, a + 30, 6) }}>{verdict}</div>

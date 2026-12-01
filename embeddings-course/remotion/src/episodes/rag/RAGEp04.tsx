@@ -124,7 +124,7 @@ const TwoWays: React.FC = () => {
   const raw = (i > 0 ? out.slice(0, i) : out.slice(0, 3)).join(" ").slice(0, 160);
   const md = (i >= 0 ? out.slice(i) : []).filter((l) => l.includes("|")).slice(0, 5);
   return (
-    <div style={{ position: "absolute", left: 1220, top: 140, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 140, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 28, color: C.muted }}>text layer</div>
       <div style={{ marginTop: 10, padding: "16px 18px", borderRadius: 12, border: `2px solid ${C.negative}`, background: C.panel, fontFamily: font.mono, fontSize: 22, color: C.text, lineHeight: 1.35, opacity: fade(f, a, 12) }}>{raw}</div>
       <div style={{ fontSize: 28, color: C.muted, marginTop: 30 }}>layout-aware (Docling)</div>
@@ -141,7 +141,7 @@ const RowPick: React.FC = () => {
   const lines = full.split("\n").filter((l) => l.startsWith("Maintenance schedule"));
   const chunks = lines.slice(0, 3), best = lines[3];
   return (
-    <div style={{ position: "absolute", left: 1240, top: 200, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 200, width: 480, fontFamily: font.sans }}>
       {chunks.map((c, i) => <div key={i} style={{ marginBottom: 20, padding: "16px 20px", borderRadius: 12, border: `3px solid ${best === c && f > a ? C.primary : C.panelBorder}`, background: best === c && f > a ? `${C.primary}22` : C.panel, fontSize: 26, color: C.text, opacity: fade(f, 10 + i * 8, 10) }}>{c}</div>)}
       <div style={{ marginTop: 30, padding: "14px 20px", borderRadius: 14, border: `3px solid ${C.secondary}`, fontSize: 28, color: C.text, opacity: fade(f, 40, 10) }}>How often should the lidar be cleaned?</div>
     </div>

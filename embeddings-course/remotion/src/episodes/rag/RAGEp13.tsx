@@ -93,7 +93,7 @@ const Cited: React.FC = () => {
   const f = useCurrentFrame();
   const a = useReveal();
   return (
-    <div style={{ position: "absolute", left: 1230, top: 160, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 160, width: 480, fontFamily: font.sans }}>
       {out.slice(0, 6).map((l, i) => {
         const [c, s] = l.split("|");
         const ids = [...c.matchAll(/'([\w-]+)'/g)].map((m) => m[1]);
@@ -114,7 +114,7 @@ const Verified: React.FC = () => {
   const f = useCurrentFrame();
   const a = useReveal();
   return (
-    <div style={{ position: "absolute", left: 1230, top: 180, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 180, width: 480, fontFamily: font.sans }}>
       {out.slice(0, 6).map((l, i) => {
         const ok = l.startsWith("SUPPORTED");
         return <div key={i} style={{ marginBottom: 16, padding: "12px 16px", borderRadius: 12, border: `2px solid ${ok ? C.primary : C.negative}`, background: C.panel, fontSize: 24, color: C.text, opacity: fade(f, a + i * 10, 10) }}><span style={{ fontWeight: 700, color: ok ? C.primary : C.negative, marginRight: 12 }}>{ok ? "SUPPORTED" : "FLAG"}</span>{l.replace(/^(SUPPORTED|FLAG)\s*/, "")}</div>;

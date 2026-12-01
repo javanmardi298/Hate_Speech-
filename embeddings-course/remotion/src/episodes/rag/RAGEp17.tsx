@@ -119,7 +119,7 @@ const S09 = custom((f, at) => (
 const Registry: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <div style={{ position: "absolute", left: 1240, top: 220, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 220, width: 480, fontFamily: font.sans }}>
       {[["search", "top 3 doc ids"], ["read", "400 characters of a doc"], ["purchase_date", "ticket → date"]].map(([n, d], i) => (
         <div key={n} style={{ marginBottom: 24, padding: "18px 22px", borderRadius: 14, border: `3px solid ${C.primary}`, background: C.panel, opacity: fade(f, 20 + i * 25, 10) }}>
           <div style={{ fontFamily: font.mono, fontSize: 30, color: C.text }}>{n}</div>
@@ -136,7 +136,7 @@ const AgentTrace: React.FC = () => {
   const f = useCurrentFrame();
   const a = useReveal();
   return (
-    <div style={{ position: "absolute", left: 1220, top: 160, width: 670, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 160, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 26, color: C.muted, marginBottom: 12 }}>trace · steps {out.length} / 6</div>
       {out.map((l, i) => {
         const fin = l.includes("FINAL");

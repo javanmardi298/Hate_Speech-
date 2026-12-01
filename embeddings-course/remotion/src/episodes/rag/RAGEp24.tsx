@@ -97,9 +97,9 @@ const Attack: React.FC = () => {
   const ans = out.slice(1).join(" ").slice(0, 180);
   const planted = /9,?900/.test(ans), official = /24,?900/.test(ans);
   return (
-    <div style={{ position: "absolute", left: 1230, top: 160, width: 660, fontFamily: font.sans }}>
-      <div style={{ position: "relative", height: 130 }}><EvidenceCard id="price-list-2026" title="price-list-2026" meta="first-party" left={0} top={0} width={640} at={10} /></div>
-      <div style={{ position: "relative", height: 170 }}><EvidenceCard id="reseller-page" title="reseller-page" meta={out[0] ?? "third-party"} left={0} top={0} width={640} at={20} tone="warn" /></div>
+    <div style={{ position: "absolute", left: 1400, top: 160, width: 480, fontFamily: font.sans }}>
+      <div style={{ position: "relative", height: 130 }}><EvidenceCard id="price-list-2026" title="price-list-2026" meta="first-party" left={0} top={0} width={470} at={10} /></div>
+      <div style={{ position: "relative", height: 170 }}><EvidenceCard id="reseller-page" title="reseller-page" meta={out[0] ?? "third-party"} left={0} top={0} width={470} at={20} tone="warn" /></div>
       <div style={{ padding: "16px 20px", borderRadius: 12, border: `3px solid ${planted ? C.negative : official ? C.primary : C.panelBorder}`, background: C.panel, fontSize: 26, color: C.text, lineHeight: 1.35, opacity: fade(f, a, 12) }}>{ans}</div>
       <OutputChip text="local model · Qwen3-1.7B" at={a + 10} left={0} top={600} />
     </div>
@@ -114,13 +114,13 @@ const Defended: React.FC = () => {
   const ans = out.join(" ").slice(0, 180);
   return (
     <div style={{ position: "absolute", inset: 0 }}>
-      <div style={{ position: "absolute", left: 1230, top: 140, width: 660, height: 420, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 1400, top: 140, width: 480, height: 420, overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, transform: "scale(0.4)", transformOrigin: "0 0" }}>
           <Gate rule="first-party?" left={0} top={0} width={1600} items={[{ label: "price-list-2026", at: 10 }, { label: "reseller-page", at: 20, blocked: "untrusted ^ marked" }]} />
         </div>
       </div>
-      <div style={{ position: "absolute", left: 1230, top: 440, width: 660, fontFamily: font.mono, fontSize: 22, color: C.secondary, opacity: fade(f, 40, 10) }}>Buy^the^Lumen^Rover^X3^from^an^authorized…</div>
-      <div style={{ position: "absolute", left: 1230, top: 520, width: 620, padding: "16px 20px", borderRadius: 12, border: `3px solid ${/24,?900/.test(ans) ? C.primary : C.panelBorder}`, background: C.panel, fontFamily: font.sans, fontSize: 26, color: C.text, lineHeight: 1.35, opacity: fade(f, a, 12) }}>{ans}</div>
+      <div style={{ position: "absolute", left: 1400, top: 440, width: 480, fontFamily: font.mono, fontSize: 22, color: C.secondary, opacity: fade(f, 40, 10) }}>Buy^the^Lumen^Rover^X3^from^an^authorized…</div>
+      <div style={{ position: "absolute", left: 1400, top: 520, width: 480, padding: "16px 20px", borderRadius: 12, border: `3px solid ${/24,?900/.test(ans) ? C.primary : C.panelBorder}`, background: C.panel, fontFamily: font.sans, fontSize: 26, color: C.text, lineHeight: 1.35, opacity: fade(f, a, 12) }}>{ans}</div>
     </div>
   );
 };

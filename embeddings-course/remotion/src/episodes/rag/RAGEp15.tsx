@@ -121,7 +121,7 @@ const Routes: React.FC = () => {
   const f = useCurrentFrame();
   const a = useReveal();
   return (
-    <div style={{ position: "absolute", left: 1240, top: 220, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 220, width: 480, fontFamily: font.sans }}>
       {out.map((l, i) => {
         const [lab, q] = l.split("|");
         return <div key={i} style={{ marginBottom: 26, display: "flex", gap: 16, alignItems: "center", opacity: fade(f, a + i * 12, 10) }}>
@@ -141,7 +141,7 @@ const Cascade: React.FC = () => {
   const esc = out.findIndex((l) => l.includes("escalate"));
   const first = (esc > 0 ? out.slice(0, esc) : out.slice(0, 1)).join(" ").slice(0, 170);
   return (
-    <div style={{ position: "absolute", left: 1230, top: 200, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 200, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 26, color: C.muted }}>X2 payload</div>
       <div style={{ marginTop: 8, padding: "16px 20px", borderRadius: 12, border: `2px solid ${C.primary}`, background: C.panel, fontSize: 25, color: C.text, lineHeight: 1.35, opacity: fade(f, a + 20, 12) }}>{first}</div>
       <div style={{ marginTop: 36, fontSize: 26, color: C.muted }}>1998 World Cup</div>

@@ -129,7 +129,7 @@ const Plan: React.FC = () => {
   const f = useCurrentFrame();
   const a = useReveal();
   return (
-    <div style={{ position: "absolute", left: 1230, top: 180, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 180, width: 480, fontFamily: font.sans }}>
       {out.slice(0, 3).map((l, i) => {
         const [sq, ids] = l.slice(1).split("->");
         return <div key={i} style={{ marginBottom: 26, opacity: fade(f, a + i * 15, 10) }}>
@@ -150,7 +150,7 @@ const Report: React.FC = () => {
   const rep = (g > 0 ? out.slice(0, g) : out).join(" ").slice(0, 260);
   const gaps = g >= 0 ? out.slice(g).join(" ").replace(/^GAPS:\s*/, "").slice(0, 120) : "";
   return (
-    <div style={{ position: "absolute", left: 1230, top: 160, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 160, width: 480, fontFamily: font.sans }}>
       <div style={{ padding: "16px 20px", borderRadius: 12, border: `2px solid ${C.primary}`, background: C.panel, fontSize: 23, color: C.text, lineHeight: 1.4, opacity: fade(f, 30, 12) }}>{rep}</div>
       <div style={{ marginTop: 26, fontSize: 26, color: C.muted }}>reflector · gaps</div>
       <div style={{ marginTop: 8, padding: "14px 18px", borderRadius: 12, border: `3px solid ${/NONE/i.test(gaps) ? C.primary : C.secondary}`, background: C.panel, fontSize: 26, color: C.text, opacity: fade(f, a, 12) }}>{gaps}</div>

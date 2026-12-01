@@ -113,7 +113,7 @@ const Lists: React.FC<{ labels: [string, string]; bad: string }> = ({ labels, ba
   const f = useCurrentFrame();
   const a = useReveal();
   return (
-    <div style={{ position: "absolute", left: 1240, top: 180, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 180, width: 480, fontFamily: font.sans }}>
       {out.slice(0, 2).map((l, i) => (
         <div key={i} style={{ marginBottom: 40, opacity: fade(f, a + i * 20, 12) }}>
           <div style={{ fontSize: 30, color: C.muted, marginBottom: 12 }}>{labels[i]}</div>

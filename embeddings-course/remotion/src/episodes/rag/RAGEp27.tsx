@@ -85,7 +85,7 @@ const Journey: React.FC = () => {
   const a = useReveal();
   const rows = out.map((l) => l.match(/^(.+?)\s+R=([\d.]+)\s+A=([\d.]+)/)).filter(Boolean) as RegExpMatchArray[];
   return (
-    <div style={{ position: "absolute", left: 1220, top: 170, width: 670, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 170, width: 480, fontFamily: font.sans }}>
       <div style={{ display: "flex", fontSize: 22, color: C.muted, marginBottom: 10 }}><div style={{ width: 230 }}>system</div><div style={{ width: 210 }}>recall</div><div>abstain ok</div></div>
       {rows.map((m, i) => (
         <div key={i} style={{ display: "flex", alignItems: "center", marginBottom: 14, opacity: fade(f, a + i * 12, 10) }}>
@@ -103,7 +103,7 @@ const Ledger: React.FC = () => {
   const f = useCurrentFrame();
   const a = useReveal();
   return (
-    <div style={{ position: "absolute", left: 1230, top: 180, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 180, width: 480, fontFamily: font.sans }}>
       {out.map((l, i) => {
         const [b, c] = l.split("|");
         const deb = b.trim() === "debated";

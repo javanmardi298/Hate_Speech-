@@ -110,7 +110,7 @@ const Synth: React.FC = () => {
   const a = useReveal();
   const qs = [...out.matchAll(/'q':\s*(['"])(.*?)\1/g)].map((m) => m[2]);
   return (
-    <div style={{ position: "absolute", left: 1240, top: 200, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 200, width: 480, fontFamily: font.sans }}>
       {qs.slice(0, 3).map((q, i) => (
         <div key={i} style={{ marginBottom: 24, padding: "16px 20px", borderRadius: 12, border: `2px solid ${C.panelBorder}`, background: C.panel, opacity: fade(f, a + i * 15, 10) }}>
           <div style={{ fontSize: 26, color: C.text }}>{q}</div>

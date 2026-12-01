@@ -120,7 +120,7 @@ const Hops: React.FC = () => {
   const h1 = (out.find((l) => l.startsWith("hop 1")) ?? "").replace(/^hop 1:\s*/, "").slice(0, 120);
   const h2 = idsIn(out.find((l) => l.startsWith("hop 2")) ?? "");
   return (
-    <div style={{ position: "absolute", left: 1230, top: 140, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 140, width: 480, fontFamily: font.sans }}>
       {[["one shot", one.join(" · ")], ["hop 1 (bridge)", h1], ["hop 2", h2.join(" · ")]].map(([n, t], i) => (
         <div key={n} style={{ marginBottom: 30, opacity: fade(f, a + i * 20, 12) }}>
           <div style={{ fontSize: 26, color: C.muted, marginBottom: 8 }}>{n}</div>
@@ -139,7 +139,7 @@ const Agent: React.FC = () => {
   return (
     <>
     <Loop labels={["think", "search", "read"]} active={Math.floor(f / 40) % 3} cx={1560} cy={340} r={150} fontSize={28} />
-    <div style={{ position: "absolute", left: 1240, top: 160, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 160, width: 480, fontFamily: font.sans }}>
       <div style={{ position: "relative", height: 400 }} />
       <div style={{ padding: "16px 20px", borderRadius: 12, border: `2px solid ${C.primary}`, background: C.panel, fontSize: 28, color: C.text, lineHeight: 1.35, opacity: fade(f, a, 12) }}>{out.join(" ").slice(0, 200)}</div>
     </div>

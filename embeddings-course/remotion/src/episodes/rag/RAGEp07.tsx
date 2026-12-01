@@ -131,7 +131,7 @@ const Disagree: React.FC = () => {
   const f = useCurrentFrame();
   const a = useReveal();
   return (
-    <div style={{ position: "absolute", left: 1230, top: 150, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 150, width: 480, fontFamily: font.sans }}>
       {out.slice(0, 2).map((l, i) => {
         const [q, b, d] = l.split("|");
         return (
@@ -159,9 +159,9 @@ const Fused: React.FC = () => {
   const a = useReveal();
   const ids = idsIn(full).slice(0, 3);
   return (
-    <div style={{ position: "absolute", left: 1250, top: 220, width: 620, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 220, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 28, color: C.muted, marginBottom: 20 }}>hybrid · fused top 3</div>
-      {ids.map((id, i) => <div key={id} style={{ position: "relative", height: 130 }}><EvidenceCard id={id} title={`${i + 1}. ${id}`} meta="RRF" left={0} top={0} width={600} at={a + i * 10} tone={id === "glossary" ? "good" : "normal"} /></div>)}
+      {ids.map((id, i) => <div key={id} style={{ position: "relative", height: 130 }}><EvidenceCard id={id} title={`${i + 1}. ${id}`} meta="RRF" left={0} top={0} width={470} at={a + i * 10} tone={id === "glossary" ? "good" : "normal"} /></div>)}
     </div>
   );
 };

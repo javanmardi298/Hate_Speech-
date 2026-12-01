@@ -126,7 +126,7 @@ const Naive: React.FC = () => {
   const answer = out.slice(0, -1).join(" ").slice(0, 200);
   const used = idsIn(out[out.length - 1] ?? "");
   return (
-    <div style={{ position: "absolute", left: 1240, top: 120, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 120, width: 480, fontFamily: font.sans }}>
       {["Retrieve", "Assemble", "Generate"].map((s, i) => (
         <div key={s} style={{ display: "inline-block", marginRight: 12, padding: "10px 18px", borderRadius: 12, border: `3px solid ${C.primary}`, background: `${C.primary}22`, fontSize: 28, color: C.text, opacity: fade(f, 20 + i * 40, 10) }}>{s}</div>
       ))}
@@ -146,9 +146,9 @@ const Hits: React.FC = () => {
   const m = full.match(/(\d)\/(\d)/);
   const gold = [["How long does EU shipping take?", "shipping-faq"], ["What does E-217 mean on the X3?", "rover-x3-manual"], ["Is two-factor login required?", "it-onboarding"]];
   return (
-    <div style={{ position: "absolute", left: 1240, top: 120, width: 640, fontFamily: font.sans }}>
-      {gold.map(([q, id], i) => <div key={id} style={{ position: "relative", height: 150 }}><EvidenceCard id={id} title={q} meta={id} left={0} top={0} width={620} at={10 + i * 8} fontSize={24} /></div>)}
-      {m && <div style={{ position: "absolute", left: 0, top: 470 }}><div style={{ position: "relative" }}><Scoreboard metrics={[{ name: "retrieval hit rate", value: Number(m[1]) / Number(m[2]), text: `${m[1]}/${m[2]}` }]} left={0} top={0} width={620} height={220} at={a} /></div></div>}
+    <div style={{ position: "absolute", left: 1400, top: 120, width: 480, fontFamily: font.sans }}>
+      {gold.map(([q, id], i) => <div key={id} style={{ position: "relative", height: 150 }}><EvidenceCard id={id} title={q} meta={id} left={0} top={0} width={470} at={10 + i * 8} fontSize={24} /></div>)}
+      {m && <div style={{ position: "absolute", left: 0, top: 470 }}><div style={{ position: "relative" }}><Scoreboard metrics={[{ name: "retrieval hit rate", value: Number(m[1]) / Number(m[2]), text: `${m[1]}/${m[2]}` }]} left={0} top={0} width={470} height={220} at={a} /></div></div>}
     </div>
   );
 };

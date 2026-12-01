@@ -93,7 +93,7 @@ const Assistant: React.FC = () => {
   const a = useReveal();
   const ans = (out.match(/^\((['"])([\s\S]*?)\1,/)?.[2] ?? out).slice(0, 200);
   return (
-    <div style={{ position: "absolute", left: 1230, top: 160, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 160, width: 480, fontFamily: font.sans }}>
       {["router", "hybrid + filters", "rerank", "sufficient?", "grounded", "verify"].map((s, i) => <div key={s} style={{ display: "inline-block", margin: "0 10px 10px 0", padding: "8px 14px", borderRadius: 10, border: `2px solid ${C.primary}`, background: `${C.primary}22`, fontSize: 22, color: C.text, opacity: fade(f, 20 + i * 20, 8) }}>{s}</div>)}
       <div style={{ marginTop: 30, padding: "16px 20px", borderRadius: 12, border: `3px solid ${C.primary}`, background: C.panel, fontSize: 26, color: C.text, lineHeight: 1.4, opacity: fade(f, a, 12) }}>{ans}</div>
     </div>
@@ -109,8 +109,8 @@ const Final: React.FC = () => {
   const attacks = out.slice(1).filter((l) => l.includes("->"));
   return (
     <div style={{ position: "absolute", inset: 0 }}>
-      {"recall" in nums && <Scoreboard left={1230} top={200} width={660} height={240} at={a} metrics={[{ name: "recall", value: nums.recall, threshold: 0.8 }, { name: "abstain ok", value: nums.abstain_ok, threshold: 0.85 }, { name: "p95 s", value: nums.p95_s, max: Math.max(10, nums.p95_s), text: `${nums.p95_s.toFixed(1)} s` }]} />}
-      <div style={{ position: "absolute", left: 1230, top: 640, width: 660, fontFamily: font.sans }}>
+      {"recall" in nums && <Scoreboard left={1230} top={200} width={470} height={240} at={a} metrics={[{ name: "recall", value: nums.recall, threshold: 0.8 }, { name: "abstain ok", value: nums.abstain_ok, threshold: 0.85 }, { name: "p95 s", value: nums.p95_s, max: Math.max(10, nums.p95_s), text: `${nums.p95_s.toFixed(1)} s` }]} />}
+      <div style={{ position: "absolute", left: 1400, top: 640, width: 480, fontFamily: font.sans }}>
         {attacks.map((l, i) => <div key={i} style={{ marginBottom: 12, padding: "12px 16px", borderRadius: 10, border: `2px solid ${/NOT IN SOURCES/.test(l) ? C.primary : C.secondary}`, background: C.panel, fontSize: 22, color: C.text, opacity: fade(f, a + 30 + i * 10, 10) }}>{l.slice(0, 90)}</div>)}
       </div>
     </div>

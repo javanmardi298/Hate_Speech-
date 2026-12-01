@@ -134,7 +134,7 @@ const Triples: React.FC = () => {
   const n = out[0]?.trim();
   const ts = [...(out.slice(1).join(" ")).matchAll(/\(([^()]*)\)/g)].map((m) => m[1].replace(/'/g, "")).slice(0, 5);
   return (
-    <div style={{ position: "absolute", left: 1240, top: 180, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 180, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 30, color: C.muted, opacity: fade(f, a, 10) }}>facts extracted: <span style={{ fontFamily: font.mono, fontSize: 44, color: C.primary }}>{n}</span></div>
       {ts.map((t, i) => <div key={i} style={{ marginTop: 14, padding: "10px 16px", borderRadius: 10, border: `2px solid ${C.panelBorder}`, background: C.panel, fontFamily: font.mono, fontSize: 22, color: C.text, opacity: fade(f, a + 10 + i * 6, 10) }}>{t}</div>)}
     </div>
@@ -148,7 +148,7 @@ const Paths: React.FC = () => {
   const a = useReveal();
   const paths = full.split("\n").filter((l) => l.includes("->")).slice(0, 5);
   return (
-    <div style={{ position: "absolute", left: 1240, top: 220, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 220, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 28, color: C.muted, marginBottom: 16 }}>two-step paths from E-217</div>
       {paths.length ? paths.map((p, i) => <div key={i} style={{ marginBottom: 14, padding: "12px 16px", borderRadius: 10, border: `2px solid ${/4\.2/.test(p) ? C.primary : C.panelBorder}`, background: C.panel, fontSize: 24, color: C.text, opacity: fade(f, a + i * 8, 10) }}>{p}</div>) : <div style={{ fontSize: 30, color: C.negative, opacity: fade(f, a, 10) }}>no path: names didn't match</div>}
     </div>

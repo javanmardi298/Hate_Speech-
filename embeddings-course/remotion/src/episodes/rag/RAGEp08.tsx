@@ -127,7 +127,7 @@ const BeforeAfter: React.FC<{ labels: [string, string]; keys: [string, string]; 
   const top = out.filter((l) => !l.startsWith(keys[0]) && !l.startsWith(keys[1])).join(" ").slice(0, 180);
   const rows = keys.map((k) => out.find((l) => l.startsWith(k)) ?? "");
   return (
-    <div style={{ position: "absolute", left: 1230, top: 150, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 150, width: 480, fontFamily: font.sans }}>
       <div style={{ padding: "16px 20px", borderRadius: 14, border: `3px dashed ${C.secondary}`, background: C.panel, fontSize: 26, color: C.text, lineHeight: 1.35, opacity: fade(f, a, 12) }}>{top}</div>
       {rows.map((r, i) => (
         <div key={i} style={{ marginTop: 30, opacity: fade(f, a + 20 + i * 15, 12) }}>

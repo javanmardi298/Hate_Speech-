@@ -90,7 +90,7 @@ const S07 = custom((f, at) => (
 const Template: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <div style={{ position: "absolute", left: 1240, top: 200, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 200, width: 480, fontFamily: font.sans }}>
       {BLOCKS.slice(1, 5).map(([l, , c], i) => <div key={l} style={{ marginBottom: 18, padding: "16px 20px", borderRadius: 12, border: `3px solid ${c}`, background: C.panel, fontSize: 28, color: C.text, opacity: fade(f, 20 + i * 30, 10) }}>{l}</div>)}
       <div style={{ marginTop: 20, padding: "16px 20px", borderRadius: 12, border: `3px solid ${C.secondary}`, fontFamily: font.mono, fontSize: 30, color: C.secondary, opacity: fade(f, 150, 10) }}>NOT IN SOURCES</div>
     </div>
@@ -106,7 +106,7 @@ const Sufficiency: React.FC = () => {
   for (const l of out) { const m = l.match(/^(True|False)\s*\|\s*(.*)$/); if (m) rows.push([m[1], m[2]]); else if (rows.length) rows[rows.length - 1][1] += " " + l; }
   const qs = ["parental leave", "dental plan"];
   return (
-    <div style={{ position: "absolute", left: 1230, top: 160, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 160, width: 480, fontFamily: font.sans }}>
       {rows.slice(0, 2).map(([s, ans], i) => (
         <div key={i} style={{ marginBottom: 34, opacity: fade(f, a + i * 20, 12) }}>
           <div style={{ display: "flex", gap: 14, alignItems: "center", fontSize: 28, color: C.muted }}>{qs[i]}<span style={{ padding: "4px 14px", borderRadius: 8, background: s === "True" ? C.primary : C.negative, color: C.background, fontWeight: 700, fontSize: 24 }}>{s === "True" ? "YES" : "NO"}</span></div>

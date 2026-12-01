@@ -110,7 +110,7 @@ const S08 = custom((f, at) => {
 const Formulas: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <div style={{ position: "absolute", left: 1240, top: 220, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 220, width: 480, fontFamily: font.sans }}>
       {["recall_at_k", "mrr", "ndcg_at_k"].map((n, i) => <div key={n} style={{ marginBottom: 26, padding: "18px 22px", borderRadius: 14, border: `3px solid ${[C.primary, C.secondary, C.tertiary][i]}`, background: C.panel, fontFamily: font.mono, fontSize: 30, color: C.text, opacity: fade(f, 20 + i * 40, 10) }}>{n}()</div>)}
     </div>
   );
@@ -124,7 +124,7 @@ const Table: React.FC = () => {
   const ex = out[0] ?? "";
   const rows = out.map((l) => l.match(/^(\w+)\s+recall@3=([\d.]+)\s+MRR=([\d.]+)/)).filter(Boolean) as RegExpMatchArray[];
   return (
-    <div style={{ position: "absolute", left: 1230, top: 180, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 180, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 26, color: C.muted }}>worked example (rank 3)</div>
       <div style={{ marginTop: 8, padding: "12px 16px", borderRadius: 10, border: `2px solid ${C.panelBorder}`, background: C.panel, fontFamily: font.mono, fontSize: 26, color: C.text, opacity: fade(f, a, 10) }}>{ex}</div>
       <div style={{ marginTop: 34, display: "flex", fontSize: 26, color: C.muted }}><div style={{ width: 220 }}>retriever</div><div style={{ width: 200 }}>recall@3</div><div>MRR</div></div>

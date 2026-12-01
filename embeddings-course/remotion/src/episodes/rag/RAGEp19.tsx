@@ -103,7 +103,7 @@ const Cost: React.FC = () => {
   const a = useReveal();
   const rows = out.map((l) => { const m = l.match(/([\d,]+) tokens: LC \$([\d.]+) RAG \$([\d.]+)/); return m ? [m[1], Number(m[2]), Number(m[3])] as const : null; }).filter(Boolean) as (readonly [string, number, number])[];
   return (
-    <div style={{ position: "absolute", left: 1230, top: 180, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 180, width: 480, fontFamily: font.sans }}>
       <div style={{ marginBottom: 20 }}><DateStamp at={0} /></div>
       {rows.map(([n, lc, rag], i) => {
         const mx = Math.max(lc, rag);
@@ -126,7 +126,7 @@ const Route: React.FC = () => {
   for (const l of out) { const m = l.match(/^(RAG|LONG)\s*\|\s*(.*)$/); if (m) rows.push([m[1], m[2]]); else if (rows.length) rows[rows.length - 1][1] += " " + l; }
   const qs = ["X3 payload?", "Which documents mention Rotterdam?"];
   return (
-    <div style={{ position: "absolute", left: 1230, top: 180, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 180, width: 480, fontFamily: font.sans }}>
       {rows.slice(0, 2).map(([r, ans], i) => (
         <div key={i} style={{ marginBottom: 34, opacity: fade(f, a + i * 20, 12) }}>
           <div style={{ display: "flex", gap: 12, alignItems: "center", fontSize: 26, color: C.muted }}>{qs[i]}<span style={{ padding: "4px 14px", borderRadius: 8, background: r === "RAG" ? C.primary : C.tertiary, color: C.background, fontWeight: 700, fontSize: 22 }}>{r}</span></div>

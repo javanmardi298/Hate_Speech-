@@ -131,7 +131,7 @@ const Raft: React.FC = () => {
   const ctx = idsIn(ctxPart);
   const hasGold = ctx.includes("warranty");
   return (
-    <div style={{ position: "absolute", left: 1240, top: 160, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 160, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 28, color: C.muted, marginBottom: 14 }}>context (shuffled)</div>
       {ctx.map((id, i) => <div key={id} style={{ marginBottom: 10, padding: "12px 16px", borderRadius: 10, border: `2px solid ${id === "warranty" ? C.secondary : C.panelBorder}`, background: C.panel, fontFamily: font.mono, fontSize: 24, color: C.text, opacity: fade(f, a + i * 6, 10) }}>{id === "warranty" ? "★ " : ""}{id}</div>)}
       <div style={{ marginTop: 20, fontSize: 28, color: hasGold ? C.primary : C.secondary, opacity: fade(f, a + 30, 10) }}>{hasGold ? "golden document present" : "no golden document this time"}</div>
@@ -146,7 +146,7 @@ const Reflect: React.FC = () => {
   const a = useReveal();
   const keep = [...out.matchAll(/'([^']+)'/g)].map((m) => m[1]);
   return (
-    <div style={{ position: "absolute", left: 1240, top: 220, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 220, width: 480, fontFamily: font.sans }}>
       {[["Batteries are covered for 12 months.", "relevant · fully"], ["Shipping is always free.", "irrelevant · no"]].map(([s, tag]) => {
         const kept = keep.includes(s);
         return <div key={s} style={{ marginBottom: 24, padding: "16px 20px", borderRadius: 12, border: `3px solid ${kept && f > a ? C.primary : C.panelBorder}`, background: C.panel, fontSize: 28, color: C.text, opacity: f > a && !kept ? 0.35 : 1 }}>{s}<div style={{ fontSize: 22, color: C.muted, marginTop: 6 }}>{tag}</div></div>;

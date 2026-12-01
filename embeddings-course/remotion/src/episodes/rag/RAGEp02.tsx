@@ -173,7 +173,7 @@ const Mix: React.FC = () => {
   const m = out.match(/55 EUR'?\s*:\s*(?:np\.float64\()?([0-9.]+).*?40 EUR'?\s*:\s*(?:np\.float64\()?([0-9.]+)/);
   const pd = [0.6, 0.3, 0.1], pa = [[0.9, 0.1], [0.2, 0.8], [0.5, 0.5]];
   return (
-    <div style={{ position: "absolute", left: 1240, top: 170, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 170, width: 480, fontFamily: font.sans }}>
       {pd.map((p, i) => (
         <div key={i} style={{ position: "relative", height: 120, opacity: fade(f, 6 + i * 6, 10) }}>
           <div style={{ position: "absolute", left: 0, top: 10, width: 200, padding: "14px 0", textAlign: "center", borderRadius: 12, border: `2px solid ${C.panelBorder}`, background: C.panel, fontSize: 28, color: C.text }}>doc {i + 1} · {p}</div>
@@ -205,7 +205,7 @@ const Posterior: React.FC = () => {
   if (post.length !== 3) return null;
   const prior = [0.6, 0.3, 0.1];
   return (
-    <div style={{ position: "absolute", left: 1260, top: 220, width: 600, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 220, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 28, color: C.muted, marginBottom: 24 }}>retriever share · prior → posterior</div>
       {prior.map((p, i) => {
         const v = lerp(p, post[i], progress(f, a + i * 4, 30));

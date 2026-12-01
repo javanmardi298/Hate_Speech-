@@ -130,7 +130,7 @@ const Cached: React.FC = () => {
   const m = out.match(/\[(\d+),\s*(\d+)\]/);
   if (!m) return null;
   return (
-    <div style={{ position: "absolute", left: 1240, top: 240, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 240, width: 480, fontFamily: font.sans }}>
       {[["first call", m[1], C.secondary], ["second call (cache)", m[2], C.primary]].map(([l, v, c], i) => <div key={l} style={{ marginBottom: 40, opacity: fade(f, a + i * 20, 10) }}><div style={{ fontSize: 28, color: C.muted }}>{l}</div><div style={{ fontFamily: font.mono, fontSize: 60, color: c }}>{v} ms</div></div>)}
       <div style={{ fontSize: 24, color: C.muted, opacity: fade(f, a + 30, 10) }}>key = question + groups + index version</div>
     </div>

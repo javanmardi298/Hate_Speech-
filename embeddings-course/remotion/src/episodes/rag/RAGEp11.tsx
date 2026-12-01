@@ -121,7 +121,7 @@ const Positions: React.FC = () => {
   const f = useCurrentFrame();
   const a = useReveal();
   return (
-    <div style={{ position: "absolute", left: 1240, top: 200, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 200, width: 480, fontFamily: font.sans }}>
       {out.map((l, i) => {
         const [pos, ans] = l.split("|");
         return (
@@ -144,7 +144,7 @@ const Assembled: React.FC = () => {
   const order = idsIn(out.slice(1).join(" "));
   const used = (out.slice(1).join(" ").match(/,\s*(\d+)\)/) ?? [])[1];
   return (
-    <div style={{ position: "absolute", left: 1240, top: 150, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 150, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 26, color: C.muted, marginBottom: 10 }}>assembled order{used ? ` · ${used} words` : ""}</div>
       {order.map((id, i) => {
         const r = ranked.indexOf(id) + 1;

@@ -140,7 +140,7 @@ const Windows: React.FC = () => {
   const a = useReveal();
   if (out.length < 2) return null;
   return (
-    <div style={{ position: "absolute", left: 1240, top: 200, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 200, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 28, color: C.muted }}>chunks: <span style={{ color: C.text, fontFamily: font.mono }}>{out[0]}</span></div>
       <div style={{ marginTop: 20, fontSize: 28, color: C.muted }}>chunk 2</div>
       <div style={{ marginTop: 10, padding: "18px 22px", borderRadius: 14, border: `3px solid ${C.secondary}`, background: C.panel, fontSize: 28, color: C.text, lineHeight: 1.4, opacity: fade(f, a, 12) }}>{out.slice(1).join(" ")}</div>
@@ -156,7 +156,7 @@ const Rounds: React.FC = () => {
   const a = useReveal();
   const res = [...full.matchAll(/(plain|header) -> (\S+)/g)].map((m) => [m[1], m[2]]);
   return (
-    <div style={{ position: "absolute", left: 1260, top: 240, width: 620, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 240, width: 480, fontFamily: font.sans }}>
       {res.map(([n, id], i) => (
         <div key={n} style={{ marginBottom: 40, opacity: fade(f, a + i * 20, 12) }}>
           <div style={{ fontSize: 30, color: C.muted }}>{n === "plain" ? "no headers" : "title prepended"}</div>

@@ -108,7 +108,7 @@ const Reorder: React.FC = () => {
   const first = idsIn(out.find((l) => l.startsWith("first")) ?? "");
   const rr = idsIn(out.find((l) => l.startsWith("rerank")) ?? "");
   return (
-    <div style={{ position: "absolute", left: 1230, top: 180, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 180, width: 480, fontFamily: font.sans }}>
       {[["first stage", first], ["reranked", rr]].map(([n, ids], i) => (
         <div key={n as string} style={{ marginBottom: 36, opacity: fade(f, a + i * 20, 12) }}>
           <div style={{ fontSize: 28, color: C.muted, marginBottom: 10 }}>{n as string}</div>
@@ -127,7 +127,7 @@ const Cost: React.FC = () => {
   const t = out.find((l) => l.startsWith("cross-encoder")) ?? "";
   const order = out.filter((l) => !l.startsWith("cross-encoder")).join(" ").slice(0, 120);
   return (
-    <div style={{ position: "absolute", left: 1240, top: 220, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 220, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 28, color: C.muted }}>⏱ cross-encoder</div>
       <div style={{ marginTop: 10, padding: "16px 20px", borderRadius: 12, border: `2px solid ${C.primary}`, background: C.panel, fontFamily: font.mono, fontSize: 26, color: C.text, opacity: fade(f, 20, 10) }}>{t}</div>
       <div style={{ marginTop: 40, fontSize: 28, color: C.muted }}>LLM listwise order</div>

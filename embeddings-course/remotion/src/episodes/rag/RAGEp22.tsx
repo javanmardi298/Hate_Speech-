@@ -111,9 +111,9 @@ const Faith: React.FC = () => {
   const score = Number(out[0]);
   const items = [...out.slice(1).join(" ").matchAll(/\((['"])(.*?)\1,\s*(True|False)\)/g)].map((m) => [m[2], m[3] === "True"] as const).slice(0, 5);
   return (
-    <div style={{ position: "absolute", left: 1230, top: 170, width: 660, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 170, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 28, color: C.muted }}>faithfulness</div>
-      <div style={{ marginTop: 8, height: 44, width: 600, borderRadius: 10, border: `2px solid ${C.panelBorder}` }}><div style={{ height: 40, width: 596 * (Number.isNaN(score) ? 0 : score) * progress(f, a, 20), borderRadius: 8, background: C.primary }} /></div>
+      <div style={{ marginTop: 8, height: 44, width: 470, borderRadius: 10, border: `2px solid ${C.panelBorder}` }}><div style={{ height: 40, width: 596 * (Number.isNaN(score) ? 0 : score) * progress(f, a, 20), borderRadius: 8, background: C.primary }} /></div>
       <div style={{ marginTop: 6, fontFamily: font.mono, fontSize: 36, color: C.text, opacity: fade(f, a, 10) }}>{out[0]}</div>
       {items.map(([c, ok], i) => <div key={i} style={{ marginTop: 12, padding: "10px 14px", borderRadius: 10, border: `2px solid ${ok ? C.primary : C.negative}`, background: C.panel, fontSize: 22, color: C.text, opacity: fade(f, a + 10 + i * 6, 10) }}>{ok ? "✓" : "✗"} {c.slice(0, 70)}</div>)}
     </div>
@@ -129,7 +129,7 @@ const Pair: React.FC = () => {
   const v2 = (out.find((l) => l.startsWith("good second")) ?? "").split(":").pop()?.trim();
   const consistent = v1 === "1" && v2 === "2";
   return (
-    <div style={{ position: "absolute", left: 1240, top: 220, width: 640, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 220, width: 480, fontFamily: font.sans }}>
       {[["good answer first", v1], ["good answer second", v2]].map(([l, v], i) => <div key={l} style={{ marginBottom: 26, display: "flex", justifyContent: "space-between", padding: "16px 22px", borderRadius: 12, border: `2px solid ${C.panelBorder}`, background: C.panel, fontSize: 28, color: C.text, opacity: fade(f, a + i * 15, 10) }}>{l}<span style={{ fontFamily: font.mono, color: C.secondary }}>→ {v}</span></div>)}
       <div style={{ marginTop: 20, display: "flex", alignItems: "center", gap: 16, fontSize: 30, color: C.text, opacity: fade(f, a + 35, 10) }}><div style={{ width: 36, height: 36, borderRadius: 18, background: consistent ? C.primary : C.secondary }} />{consistent ? "consistent" : "inconsistent"}</div>
     </div>
