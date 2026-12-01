@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 600,
+      "reply": "[\n  [\"Lumen Rover X3\", \"SPECIFICATION\", \"payload 150 kg\"],\n  [\"Lumen Rover X3\", \"SPECIFICATION\", \"battery life 9 hours on a full charge\"],\n  [\"Lumen Rover X3\", \"SPECIFICATION\", \"top speed 2.5 m/s\"],\n  [\"Lumen Rover X3\", \"DAILY_USE\", \"check that the floor is clear and that the sensors are clean before each shift\"],\n  [\"Lumen Rover X3\", \"ERROR_CODE\", \"E-101 means a wheel motor fault; contact service"
+    }
+  ]
+}
