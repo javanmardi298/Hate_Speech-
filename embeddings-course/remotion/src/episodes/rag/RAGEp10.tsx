@@ -7,7 +7,7 @@ import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
 import { Loop } from "../../motifs";
 import { ContextWindow, EvidenceCard } from "../../motifs/rag";
 import { font } from "../../style";
-import { idsIn, usePanelOutput, useReveal, OnScreenText } from "./util";
+import { idsIn, usePanelOutput, usePanelFull, useReveal, OnScreenText } from "./util";
 
 const MAN = "E-217: lidar firmware mismatch", REL = "Firmware 4.2 resolves a lidar firmware mismatch on the X3";
 
@@ -118,7 +118,8 @@ const Hops: React.FC = () => {
   const a = useReveal();
   const one = idsIn(out.find((l) => l.startsWith("one shot")) ?? "");
   const h1 = (out.find((l) => l.startsWith("hop 1")) ?? "").replace(/^hop 1:\s*/, "").slice(0, 120);
-  const h2 = idsIn(out.find((l) => l.startsWith("hop 2")) ?? "");
+  const full = usePanelFull("s09");
+  const h2 = idsIn((full.split("\n").find((l) => l.startsWith("hop 2")) ?? ""));
   return (
     <div style={{ position: "absolute", left: 1400, top: 140, width: 480, fontFamily: font.sans }}>
       {[["one shot", one.join(" · ")], ["hop 1 (bridge)", h1], ["hop 2", h2.join(" · ")]].map(([n, t], i) => (

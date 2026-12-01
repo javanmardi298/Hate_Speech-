@@ -1,0 +1,378 @@
+{
+  "episode": 10,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1010,
+  "total_sec": 496.766,
+  "speech_sec": 427.893,
+  "words": 863,
+  "wpm": 121.0,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 33.236,
+      "lead_in": 1.336
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 33.236,
+      "end": 46.867,
+      "lead_in": 1.042
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 49.367,
+      "end": 117.69,
+      "lead_in": 1.217
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 117.69,
+      "end": 162.976,
+      "lead_in": 1.218
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 165.476,
+      "end": 213.306,
+      "lead_in": 1.102
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 213.306,
+      "end": 277.221,
+      "lead_in": 1.255
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 277.221,
+      "end": 309.687,
+      "lead_in": 1.498
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 309.687,
+      "end": 335.572,
+      "lead_in": 1.073
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 338.072,
+      "end": 389.681,
+      "lead_in": 1.385
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 389.681,
+      "end": 431.769,
+      "lead_in": 1.038
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 431.769,
+      "end": 465.566,
+      "lead_in": 1.276
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 476.766,
+      "end": 496.766,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.836,
+      "end": 27.337,
+      "text": "A customer writes: \"My X3 shows E two-seventeen. What should I install?\" One search finds the manual: E two-seventeen means a lidar firmware mismatch. But which update fixes that? That's in the release notes, and the release notes never mention the error code."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 27.337,
+      "end": 27.78
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 27.78,
+      "end": 32.012,
+      "text": "To find them, you first need the answer to the first question."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 32.012,
+      "end": 32.936
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 34.278,
+      "end": 46.567,
+      "text": "We've built a strong retriever and reranker. Today, the questions that defeat any single search: multi-hop questions, which need retrieval in steps."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 50.584,
+      "end": 69.382,
+      "text": "A multi-hop question needs facts from two or more documents, chained together. The link between them is the bridge: a fact you learn in the first document and need for the second search. Here, the bridge is \"lidar firmware mismatch\"."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 69.382,
+      "end": 69.742
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 69.742,
+      "end": 117.39,
+      "text": "The best-known benchmark is HotpotQA, from Zhilin Yang and colleagues: over a hundred thousand questions written over pairs of Wikipedia paragraphs, each with labeled supporting facts. It comes in two settings. In the distractor setting, the two supporting paragraphs arrive mixed with eight distractors. In the full-wiki setting, the system must find them itself in all of Wikipedia, and that's the one that tests retrieval. Later datasets, like 2WikiMultiHopQA and MuSiQue, were designed to block shortcuts, so a model can't answer from one paragraph by luck."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 118.908,
+      "end": 146.102,
+      "text": "Why does one search fail? Because the second document is similar to the bridge, not to the question. The release notes talk about lidar firmware; the question talks about an error code and installing something. Retrieving more documents in one go rarely fixes this. It mostly adds noise. You need the first answer to write the second query."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 146.102,
+      "end": 146.529
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 146.529,
+      "end": 162.676,
+      "text": "There's a second shape, too: comparison questions, like \"which robot has the longer battery life?\", need two parallel searches, one per robot, rather than a chain. Decomposition handles both shapes."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 166.578,
+      "end": 184.893,
+      "text": "Ofir Press and colleagues measured something they called the compositionality gap: how often a model answers every sub-question correctly, yet still gets the combined question wrong. The gap stayed large as models grew."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 184.893,
+      "end": 185.333
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 185.333,
+      "end": 213.006,
+      "text": "Their fix, Self-Ask, makes the decomposition explicit. The model writes \"follow-up question\", answers it, writes the next follow-up, and only then the final answer. Because each follow-up is a clean, standalone question, a search engine can answer it. And you get an inspectable trail: every follow-up and every intermediate answer is written down."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 214.561,
+      "end": 251.735,
+      "text": "IRCoT, from Harsh Trivedi and colleagues, interleaves retrieval with chain-of-thought reasoning. The model writes one reasoning sentence; that sentence becomes the next search query; the new passages join the context; and the model writes the next sentence. On four multi-hop benchmarks, the authors report gains of up to twenty-one points in retrieval and up to fifteen points in answer quality. Each search is small and targeted, so even a modest retriever can follow the chain."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 251.735,
+      "end": 252.136
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 252.136,
+      "end": 276.921,
+      "text": "Iter-RetGen, from Zhihong Shao and colleagues, uses a simpler loop: generate a full draft answer, use the draft as the next query, and repeat. Different designs, one shared lesson, supported by several studies: for multi-hop questions, what the model has already learned should shape the next search."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 278.719,
+      "end": 308.364,
+      "text": "Iteration has costs. Every hop is another retrieval and another model call, so latency grows. A wrong first hop can derail every later step. And the loop needs a stopping rule: a maximum number of hops, and a clear way for the model to say \"I can answer now\", or \"I can't\". And log every hop: when a multi-hop answer is wrong, the trace shows which step broke."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 308.364,
+      "end": 309.387
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 310.76,
+      "end": 334.279,
+      "text": "A common mistake is to answer multi-hop failures by raising k: retrieve twenty passages instead of five. If the second-hop document doesn't resemble the question, it won't be in the top twenty either, and the extra passages bury the useful ones. Retrieve in steps instead."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 334.279,
+      "end": 335.272
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 339.457,
+      "end": 362.236,
+      "text": "Let's see the gap in code. First, one search with the customer's question. Then two hops: read the best document and ask the model what E two-seventeen means on the X3, and use that answer to write the next query. Will the one-shot search find the firmware release notes?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 362.236,
+      "end": 364.637
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 364.637,
+      "end": 389.381,
+      "text": "It shouldn't. The one-shot list holds the manual and the support ticket, which mention the error code. Hop one returns the bridge, \"lidar firmware mismatch\", and hop two finds the firmware 4.2 release notes. Notice who wrote the winning query: not the customer, but the model's answer to hop one."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 390.719,
+      "end": 415.659,
+      "text": "Now let the model drive. In each round, it sees the question and its notes, and either answers or asks for a search. We run the search, add the best passage to its notes, and loop, at most three times. This is a tiny agent harness, and Episode seventeen builds a real one. How many searches will it need?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 415.659,
+      "end": 418.18
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 418.18,
+      "end": 431.469,
+      "text": "Typically two: one for the error, one for the fix. Then it answers: install firmware 4.2. And if it runs out of hops, it says so, instead of guessing."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 433.045,
+      "end": 465.266,
+      "text": "Let's recap. Multi-hop questions chain facts across documents through a bridge, and the second document often resembles the bridge, not the question. Self-Ask makes the sub-questions explicit, and IRCoT and Iter-RetGen let each reasoning step or draft shape the next search. And iteration needs budgets and stopping rules, because every hop adds cost and a wrong first hop can derail the rest."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 46.867,
+      "end": 49.367,
+      "title": "The bridge",
+      "subtitle": "Why one search fails",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 162.976,
+      "end": 165.476,
+      "title": "Retrieving in steps",
+      "subtitle": "Self-Ask and IRCoT",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 335.572,
+      "end": 338.072,
+      "title": "Hands-on",
+      "subtitle": "Two hops and a tiny loop",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 465.566,
+      "end": 476.766
+    }
+  ]
+}
