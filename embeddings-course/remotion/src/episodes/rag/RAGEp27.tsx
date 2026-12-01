@@ -4,9 +4,9 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, notebookWith, progress } from "../../templates";
-import { DateStamp, EvidenceBadge, OnScreenText } from "../../motifs";
+import { DateStamp, EvidenceBadge } from "../../motifs";
 import { font } from "../../style";
-import { usePanelOutput, useReveal } from "./util";
+import { usePanelOutput, useReveal, OnScreenText } from "./util";
 
 const S01 = custom((f, at) => (
   <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>

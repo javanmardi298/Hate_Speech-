@@ -4,10 +4,9 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { OnScreenText } from "../../motifs";
 import { EvidenceCard } from "../../motifs/rag";
 import { font } from "../../style";
-import { idsIn, usePanelOutput, useReveal, MiniPipeline } from "./util";
+import { idsIn, usePanelOutput, useReveal, MiniPipeline, OnScreenText } from "./util";
 
 const Msg: React.FC<{ f: number; at: number; text: string; user?: boolean; left?: number; top: number; w?: number; dashed?: boolean }> = ({ f, at, text, user, left = 160, top, w = 760, dashed }) => (
   <div style={{ position: "absolute", left, top, width: w, padding: "16px 24px", borderRadius: 18, border: `3px ${dashed ? "dashed" : "solid"} ${user ? C.primary : C.panelBorder}`, background: user ? `${C.primary}22` : C.panel, fontFamily: font.sans, fontSize: 32, color: C.text, opacity: fade(f, at, 10) }}>{text}</div>

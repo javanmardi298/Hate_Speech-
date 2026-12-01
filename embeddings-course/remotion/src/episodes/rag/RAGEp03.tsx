@@ -4,10 +4,9 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { OnScreenText } from "../../motifs";
 import { EvidenceCard, Pipeline, Scoreboard } from "../../motifs/rag";
 import { font } from "../../style";
-import { idsIn, usePanelOutput, usePanelFull, useReveal } from "./util";
+import { idsIn, usePanelOutput, usePanelFull, useReveal, OnScreenText } from "./util";
 
 const Marks: React.FC<{ f: number; at: number; good: number; n?: number; left: number; top: number }> = ({ f, at, good, n = 20, left, top }) => (
   <div style={{ position: "absolute", left, top, width: 560, display: "flex", flexWrap: "wrap", gap: 10 }}>

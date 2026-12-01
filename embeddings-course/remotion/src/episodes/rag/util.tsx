@@ -54,3 +54,10 @@ export const MiniPipeline: React.FC<{ active: string | string[]; at?: number; to
     <Pipeline active={active} activeAt={at} at={0} top={top} token={false} stations={stations} insert={insert} />
   </div>
 );
+
+/** On-screen headline for RAG scenes: the shared OnScreenText, centered near the top. */
+import { OnScreenText as BaseOnScreenText } from "../../motifs";
+import { size } from "../../style";
+export const OnScreenText: React.FC<{ text: string; at: number; top?: number }> = ({ text, at, top = 150 }) => (
+  <BaseOnScreenText text={text} at={at} fontSize={size.heading - 4} style={{ position: "absolute", left: 0, right: 0, top, textAlign: "center" }} />
+);

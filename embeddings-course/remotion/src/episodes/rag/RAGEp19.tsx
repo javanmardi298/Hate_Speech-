@@ -4,9 +4,9 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { DateStamp, OnScreenText } from "../../motifs";
+import { DateStamp } from "../../motifs";
 import { font } from "../../style";
-import { usePanelOutput, useReveal } from "./util";
+import { usePanelOutput, useReveal, OnScreenText } from "./util";
 
 const S01 = custom((f, at) => {
   const steps: [string, number, string][] = [["4K", 120, "a few thousand"], ["128K", 700, "a million"], ["1M tokens", 1600, "a million"]];

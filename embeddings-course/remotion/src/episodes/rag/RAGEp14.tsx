@@ -4,10 +4,9 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { OnScreenText } from "../../motifs";
 import { EvidenceCard } from "../../motifs/rag";
 import { font } from "../../style";
-import { idsIn, usePanelOutput, useReveal } from "./util";
+import { idsIn, usePanelOutput, useReveal, OnScreenText } from "./util";
 
 const Fork: React.FC<{ f: number; left: string; at: number }> = ({ f, left, at }) => (
   <div style={{ position: "absolute", inset: 0, fontFamily: font.sans, opacity: fade(f, at, 12) }}>

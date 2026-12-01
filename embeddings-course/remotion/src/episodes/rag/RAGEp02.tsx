@@ -4,10 +4,10 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { Dial, Library, OnScreenText } from "../../motifs";
+import { Dial, Library } from "../../motifs";
 import { EvidenceCard } from "../../motifs/rag";
 import { font } from "../../style";
-import { usePanelOutput, usePanelFull, useReveal } from "./util";
+import { usePanelOutput, usePanelFull, useReveal, OnScreenText } from "./util";
 
 const Scales: React.FC<{ f: number; at: number; tip: number }> = ({ f, at, tip }) => {
   const t = lerp(0, 9, progress(f, tip, 30));

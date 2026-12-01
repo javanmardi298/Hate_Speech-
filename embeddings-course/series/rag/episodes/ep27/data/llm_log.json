@@ -103,6 +103,76 @@
       "date": "2026-12-01",
       "prompt_chars": 1361,
       "reply": "The lidar should be cleaned monthly. This is stated in the maintenance schedule provided in [maintenance-table], where it is specified that the lidar requires a cleaning every month."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1088,
+      "reply": "The answer is: You can work from abroad for up to 30 days a year with approval from HR. [travel-policy-2026]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1104,
+      "reply": "According to the source [security-contact], you should report a security vulnerability to security@lumen.example. It is recommended to include steps to reproduce the vulnerability. The report should be acknowledged within two business days. \n\nNOT IN SOURCES"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 825,
+      "reply": "NOT IN SOURCES"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1493,
+      "reply": "The lowest temperature for charging a battery is not specified in the sources. The sources mention that charging at freezing temperatures (0 °C) can permanently damage the cells, but they do not state a minimum temperature for charging. Therefore, the answer is:\n\nNOT IN SOURCES"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 146,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1034,
+      "reply": "YES"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1201,
+      "reply": "The payload of the Lumen Rover X3 is 150 kg. This is specified in the source [rover-x3-manual]."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 639,
+      "reply": "YES.\n\nThe claim is fully supported by the passage. The passage explicitly states the specifications of the Lumen Rover X3 warehouse robot, including the payload, battery life, top speed, and error codes. It also includes details about daily use and reset procedures, which are relevant to the claim. The source document (\"rover-x3-manual\") is referenced, and the claim is directly supported by the in"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 154,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1180,
+      "reply": "YES\n\nThe source explicitly states: \"Lidar | cleaning | monthly.\" Therefore, the answer is **YES**."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1361,
+      "reply": "The lidar should be cleaned monthly. This is stated in the maintenance schedule provided in [maintenance-table], where it is specified that the lidar requires a cleaning every month."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 376,
+      "reply": "YES.\n\nThe passage explicitly states: \"Lidar | cleaning | monthly.\" This directly supports the claim that the lidar requires a cleaning every month. Therefore, the claim is fully supported by the passage."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 160,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 914,
+      "reply": "YES\n\nThe source explicitly states: \"Working from abroad is allowed for up to 30 days a year with approval from HR.\" Therefore, the answer is **YES**."
     }
   ]
 }

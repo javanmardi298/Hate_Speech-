@@ -4,10 +4,10 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress, Tex } from "../../templates";
-import { Dial, OnScreenText } from "../../motifs";
+import { Dial } from "../../motifs";
 import { EvidenceCard } from "../../motifs/rag";
 import { font } from "../../style";
-import { idsIn, usePanelFull, usePanelOutput, useReveal, MiniPipeline } from "./util";
+import { idsIn, usePanelFull, usePanelOutput, useReveal, MiniPipeline, OnScreenText } from "./util";
 
 const S01 = custom((f, at) => (
   <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>

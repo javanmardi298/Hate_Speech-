@@ -4,9 +4,9 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { DateStamp, OnScreenText } from "../../motifs";
+import { DateStamp } from "../../motifs";
 import { font } from "../../style";
-import { idsIn, usePanelOutput, useReveal } from "./util";
+import { idsIn, usePanelOutput, useReveal, OnScreenText } from "./util";
 
 const S01 = custom((f, at) => {
   const p = progress(f, at("runs dozens of searches"), 120);

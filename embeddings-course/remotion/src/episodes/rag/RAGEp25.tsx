@@ -4,10 +4,10 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { DateStamp, OnScreenText } from "../../motifs";
+import { DateStamp } from "../../motifs";
 import { Trace } from "../../motifs/rag";
 import { font } from "../../style";
-import { usePanelOutput, useReveal } from "./util";
+import { usePanelOutput, useReveal, OnScreenText } from "./util";
 
 const SPANS = [{ name: "embed", start: 0, end: 20 }, { name: "search", start: 20, end: 50 }, { name: "rerank", start: 50, end: 450, depth: 1 }, { name: "LLM", start: 450, end: 7250, depth: 2, label: "6,800 ms" }];
 

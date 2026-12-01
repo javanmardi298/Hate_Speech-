@@ -4,10 +4,9 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { OnScreenText } from "../../motifs";
 import { EvidenceCard } from "../../motifs/rag";
 import { font } from "../../style";
-import { usePanelOutput, useReveal, MiniPipeline } from "./util";
+import { usePanelOutput, useReveal, MiniPipeline, OnScreenText } from "./util";
 
 const S01 = custom((f, at) => {
   const qs: [string, string][] = [["Thanks, that helped!", "Thanks, that helped"], ["What is the X2's payload?", "A simple lookup"], ["X3 shows E-217 — install what?", "the hard, two-step question"]];

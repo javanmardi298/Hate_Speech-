@@ -3,10 +3,10 @@
 import React from "react";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { Library, OnScreenText } from "../../motifs";
+import { Library } from "../../motifs";
 import { EvidenceCard, Pipeline } from "../../motifs/rag";
 import { font, size } from "../../style";
-import { idsIn, usePanelOutput, useReveal } from "./util";
+import { idsIn, usePanelOutput, usePanelFull, useReveal, OnScreenText } from "./util";
 import { useCurrentFrame } from "remotion";
 
 const Q = "What is the daily meal allowance in Lumen's 2026 travel policy?";
@@ -28,7 +28,7 @@ const S01 = custom((f, at) => {
       </div>
       <div style={{ opacity: progress(f, second, 15) }}>
         <Bubble f={f} text={Q} left={360} top={200} width={1100} at={second} mine />
-        <EvidenceCard id="travel-policy-2026" title="Travel policy 2026" meta="travel-policy-2026 · 2026-03-01" text="The meal allowance on business trips is €55 per day." highlight="€55 per day" left={1000} top={380} width={600} at={second + 10} hiAt={at("Fifty-five euros")} fontSize={26} />
+        <EvidenceCard id="travel-policy-2026" title="Travel policy 2026" meta="2026-03-01" text="The meal allowance on business trips is €55 per day." highlight="€55 per day" left={1000} top={380} width={600} at={second + 10} hiAt={at("Fifty-five euros")} fontSize={26} />
         <Bubble f={f} text="€55 per day [travel-policy-2026]" left={360} top={640} width={620} at={at("Fifty-five euros")} mark="ok" markAt={at("with the source")} />
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 900, textAlign: "center", fontFamily: font.sans, fontSize: 44, color: C.secondary, opacity: fade(f, at("What changed"), 12) }}>Same model. Same question.</div>
@@ -80,7 +80,7 @@ const S05 = custom((f, at) => {
       <Net f={f} at={0} left={660} top={180} />
       {cracks.map(([l, cue], i) => {
         const a = at(cue);
-        const x = [600, 1240, 600, 1240][i], y = [260, 260, 680, 680][i];
+        const x = [330, 1260, 330, 1260][i], y = [260, 260, 640, 640][i];
         return (
           <div key={l} style={{ position: "absolute", left: x, top: y, opacity: fade(f, a, 10) }}>
             <svg width={80} height={70}><path d="M40 0 L28 24 L50 36 L34 70" stroke={C.negative} strokeWidth={6} fill="none" /></svg>
@@ -108,8 +108,8 @@ const S06 = custom((f, at) => {
       <div style={{ position: "absolute", left: 200, top: 830, fontSize: 30, color: C.muted }}>entities, from famous → obscure (schematic)</div>
       <div style={{ position: "absolute", left: 1200, top: 260, fontSize: 32, color: C.secondary, opacity: fade(f, a, 12) }}>model accuracy</div>
       <div style={{ position: "absolute", left: 1200, top: 310, fontSize: 30, color: C.primary, opacity: fade(f, a, 12) }}>bars: how often the web mentions it</div>
-      <div style={{ position: "absolute", left: 1140, top: 640, fontSize: 40, color: C.negative, opacity: fade(f, at("hallucination"), 12) }}>the long tail: hallucinations breed</div>
-      <div style={{ position: "absolute", left: 1140, top: 520, fontSize: 30, color: C.muted, opacity: fade(f, at("bigger helped"), 12) }}>bigger models: mostly the popular side</div>
+      <div style={{ position: "absolute", left: 1140, top: 400, fontSize: 40, color: C.negative, opacity: fade(f, at("hallucination"), 12) }}>the long tail: hallucinations breed</div>
+      <div style={{ position: "absolute", left: 1140, top: 470, fontSize: 30, color: C.muted, opacity: fade(f, at("bigger helped"), 12) }}>bigger models: mostly the popular side</div>
     </div>
   );
 });
@@ -119,16 +119,16 @@ const S07 = custom((f, at) => {
   const fly = at("place them in the model's input");
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
-      <Net f={f} at={0} left={180} top={240} scale={0.75} />
-      <div style={{ opacity: fade(f, lib, 12) }}>
-        <Library cards={Array.from({ length: 12 }, (_, i) => `doc ${i + 1}`)} at={lib} perShelf={4} />
-      </div>
-      <div style={{ position: "absolute", left: 120, top: 160, fontSize: 32, color: C.muted, opacity: fade(f, at("fetch the relevant"), 12) }}>search at question time →</div>
-      {[0, 1, 2].map((i) => (
-        <div key={i} style={{ position: "absolute", left: lerp(1300, 300 + i * 40, progress(f, fly + i * 6, 20)), top: lerp(500, 780 + i * 30, progress(f, fly + i * 6, 20)), width: 220, height: 60, borderRadius: 10, border: `2px solid ${C.secondary}`, background: C.panel, opacity: fade(f, fly + i * 6, 8) }} />
-      ))}
-      <div style={{ position: "absolute", left: 120, top: 960, fontSize: 30, color: C.secondary, opacity: fade(f, at("ideally with citations"), 12) }}>answer [1][2][3] — grounded in what was retrieved</div>
-      <div style={{ position: "absolute", left: 120, top: 100, fontSize: 30, color: C.tertiary, opacity: fade(f, at("non-parametric memory"), 12) }}>non-parametric memory</div>
+      <Net f={f} at={0} left={120} top={260} scale={0.7} />
+      {Array.from({ length: 12 }).map((_, i) => {
+        const pick = [1, 6, 10].indexOf(i);
+        const p = pick >= 0 ? progress(f, fly + pick * 6, 20) : 0;
+        const x0 = 1000 + (i % 4) * 200, y0 = 260 + Math.floor(i / 4) * 150;
+        return <div key={i} style={{ position: "absolute", left: lerp(x0, 560 + pick * 40, p), top: lerp(y0, 640 + pick * 26, p), width: 170, height: 110, borderRadius: 10, border: `2px solid ${pick >= 0 && f > fly ? C.secondary : C.panelBorder}`, background: C.panel, fontSize: 24, color: C.muted, padding: 10, opacity: fade(f, lib + (i % 6) * 3, 10) }}>doc {i + 1}</div>;
+      })}
+      <div style={{ position: "absolute", left: 1000, top: 200, fontSize: 30, color: C.muted, opacity: fade(f, at("fetch the relevant"), 12) }}>search at question time</div>
+      <div style={{ position: "absolute", left: 120, top: 160, fontSize: 32, color: C.tertiary, opacity: fade(f, at("non-parametric memory"), 12) }}>non-parametric memory</div>
+      <div style={{ position: "absolute", left: 560, top: 860, fontSize: 30, color: C.secondary, opacity: fade(f, at("ideally with citations"), 12) }}>answer [1][2][3] — grounded in what was retrieved</div>
     </div>
   );
 });
@@ -154,19 +154,18 @@ const S09 = custom((f, at) => (
 ));
 
 const OpenClosed: React.FC = () => {
-  const out = usePanelOutput();
+  const full = usePanelFull("s10");
   const f = useCurrentFrame();
   const a = useReveal();
-  const text = out.join("\n");
-  const m = text.match(/closed[^:]*:\s*([\s\S]*?)\n\s*open[^:]*:\s*([\s\S]*)/i);
-  const closed = (m?.[1] ?? out[0] ?? "").trim().slice(0, 140);
-  const open = (m?.[2] ?? out.slice(1).join(" ") ?? "").trim().slice(0, 140);
+  const lines = full.trim().split("\n").filter((l) => l.trim());
+  const open = (lines[lines.length - 1] ?? "").slice(0, 140);
+  const closed = (lines[0] ?? "").slice(0, 150) + (lines.length > 2 ? " …" : "");
   return (
-    <div style={{ position: "absolute", left: 1250, top: 180, width: 620, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 180, width: 480, fontFamily: font.sans }}>
       {[["closed book", closed, C.muted], ["open book", open, C.primary]].map(([l, t, c], i) => (
-        <div key={l} style={{ marginBottom: 40 }}>
-          <div style={{ fontSize: 30, color: c as string, marginBottom: 10 }}>{l}</div>
-          <div style={{ minHeight: 120, padding: "18px 22px", borderRadius: 20, border: `3px solid ${c}`, background: C.panel, fontSize: 28, color: C.text, lineHeight: 1.35 }}>
+        <div key={l} style={{ marginBottom: 36 }}>
+          <div style={{ fontSize: 28, color: c as string, marginBottom: 10 }}>{l}</div>
+          <div style={{ minHeight: 100, padding: "16px 20px", borderRadius: 18, border: `3px solid ${c}`, background: C.panel, fontSize: 25, color: C.text, lineHeight: 1.35 }}>
             <span style={{ opacity: fade(f, a + i * 20, 12) }}>{t}</span>
           </div>
         </div>
@@ -182,9 +181,9 @@ const TopTwo: React.FC = () => {
   const a = useReveal();
   const ids = idsIn(out).slice(0, 2);
   return (
-    <div style={{ position: "absolute", left: 1250, top: 200, width: 620 }}>
+    <div style={{ position: "absolute", left: 1400, top: 200, width: 480 }}>
       <div style={{ fontFamily: font.sans, fontSize: 28, color: C.muted, marginBottom: 20, opacity: fade(f, a, 10) }}>top 2 by shared words · real output</div>
-      {ids.map((id, i) => <div key={id} style={{ position: "relative", height: 150 }}><EvidenceCard id={id} title={`${i + 1}. ${id}`} meta={id.endsWith("2024") ? "outdated" : "current"} left={0} top={0} width={600} at={a + i * 12} tone={id.endsWith("2024") ? "warn" : "good"} /></div>)}
+      {ids.map((id, i) => <div key={id} style={{ position: "relative", height: 150 }}><EvidenceCard id={id} title={`${i + 1}. ${id}`} meta={id.endsWith("2024") ? "outdated" : "current"} left={0} top={0} width={470} at={a + i * 12} tone={id.endsWith("2024") ? "warn" : "good"} /></div>)}
     </div>
   );
 };

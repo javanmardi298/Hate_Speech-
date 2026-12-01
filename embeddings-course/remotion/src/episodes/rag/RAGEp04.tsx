@@ -4,10 +4,10 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { DateStamp, Library, OnScreenText } from "../../motifs";
+import { DateStamp, Library } from "../../motifs";
 import { Pipeline } from "../../motifs/rag";
 import { font } from "../../style";
-import { usePanelFull, usePanelOutput, useReveal } from "./util";
+import { usePanelFull, usePanelOutput, useReveal, OnScreenText } from "./util";
 
 const ROWS = [["Wheels", "inspection", "every 6 months"], ["Lidar", "cleaning", "monthly"], ["Battery", "check", "every 3 months"]];
 const Table: React.FC<{ f: number; at: number; left: number; top: number; hi?: number; hiAt?: number }> = ({ f, at, left, top, hi, hiAt = 0 }) => (

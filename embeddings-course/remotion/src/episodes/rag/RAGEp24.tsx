@@ -4,10 +4,10 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { Library, OutputChip, OnScreenText } from "../../motifs";
+import { Library, OutputChip } from "../../motifs";
 import { EvidenceCard, Gate, Pipeline } from "../../motifs/rag";
 import { font } from "../../style";
-import { usePanelOutput, useReveal } from "./util";
+import { usePanelOutput, useReveal, OnScreenText } from "./util";
 
 const Reseller: React.FC<{ f: number; left: number; top: number; at: number; w?: number }> = ({ f, left, top, at, w = 620 }) => (
   <div style={{ position: "absolute", left, top, width: w, padding: "18px 22px", borderRadius: 14, border: `3px solid ${C.secondary}`, background: C.panel, fontFamily: font.sans, opacity: fade(f, at, 10) }}>

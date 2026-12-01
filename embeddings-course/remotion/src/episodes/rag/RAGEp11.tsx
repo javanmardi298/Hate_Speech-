@@ -4,10 +4,9 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { OnScreenText } from "../../motifs";
 import { ContextWindow } from "../../motifs/rag";
 import { font } from "../../style";
-import { idsIn, usePanelOutput, useReveal, MiniPipeline } from "./util";
+import { idsIn, usePanelOutput, useReveal, MiniPipeline, OnScreenText } from "./util";
 
 const S01 = custom((f, at) => {
   const move = at("Move that same passage");

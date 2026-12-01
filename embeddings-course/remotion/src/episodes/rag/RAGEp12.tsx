@@ -4,10 +4,9 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, notebookWith, progress } from "../../templates";
-import { OnScreenText } from "../../motifs";
 import { ContextWindow, EvidenceCard } from "../../motifs/rag";
 import { font } from "../../style";
-import { usePanelOutput, useReveal, MiniPipeline } from "./util";
+import { usePanelOutput, useReveal, MiniPipeline, OnScreenText } from "./util";
 
 const LEAVE = "Lumen offers 20 weeks of paid parental leave. Employees are eligible after 6 months of employment.";
 

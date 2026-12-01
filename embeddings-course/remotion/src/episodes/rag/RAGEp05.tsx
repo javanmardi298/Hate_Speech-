@@ -4,10 +4,9 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { OnScreenText } from "../../motifs";
 import { Pipeline } from "../../motifs/rag";
 import { font } from "../../style";
-import { usePanelFull, usePanelOutput, useReveal } from "./util";
+import { usePanelFull, usePanelOutput, useReveal, OnScreenText } from "./util";
 
 const Card: React.FC<{ f: number; at: number; left: number; top: number; w: number; text: string; c?: string; size?: number }> = ({ f, at, left, top, w, text, c = C.panelBorder, size = 30 }) => (
   <div style={{ position: "absolute", left, top, width: w, padding: "18px 22px", borderRadius: 14, border: `3px solid ${c}`, background: C.panel, fontFamily: font.sans, fontSize: size, color: C.text, lineHeight: 1.35, opacity: fade(f, at, 10) }}>{text}</div>

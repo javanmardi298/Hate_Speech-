@@ -4,10 +4,9 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, notebookWith, progress } from "../../templates";
-import { OnScreenText } from "../../motifs";
 import { EvidenceCard, Pipeline, Scoreboard } from "../../motifs/rag";
 import { font } from "../../style";
-import { usePanelOutput, useReveal } from "./util";
+import { usePanelOutput, useReveal, OnScreenText } from "./util";
 
 const S01 = custom((f, at) => {
   const tone: ("good" | "dim" | "bad")[] = ["good", "dim", "bad"];

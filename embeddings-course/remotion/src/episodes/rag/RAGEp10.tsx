@@ -4,10 +4,10 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, lerp, notebookWith, progress } from "../../templates";
-import { Loop, OnScreenText } from "../../motifs";
+import { Loop } from "../../motifs";
 import { ContextWindow, EvidenceCard } from "../../motifs/rag";
 import { font } from "../../style";
-import { idsIn, usePanelOutput, useReveal } from "./util";
+import { idsIn, usePanelOutput, useReveal, OnScreenText } from "./util";
 
 const MAN = "E-217: lidar firmware mismatch", REL = "Firmware 4.2 resolves a lidar firmware mismatch on the X3";
 
