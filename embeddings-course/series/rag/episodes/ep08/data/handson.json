@@ -1,0 +1,80 @@
+{
+  "episode": 8,
+  "date": "2026-12-01T12:18:57",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s09",
+      "panel": 1,
+      "code": [
+        "history = \"User: Tell me about the Lumen Rover X3.\\nAssistant: ...\"",
+        "follow = \"And how long does its battery last?\"",
+        "rewrite = llm(f\"Rewrite the last question so it stands alone.\\n\"",
+        "              f\"{history}\\nUser: {follow}\\nStandalone question:\")",
+        "print(rewrite)",
+        "print(\"before:\", hybrid(follow, k=2))",
+        "print(\"after: \", hybrid(rewrite, k=2))"
+      ],
+      "status": "ok",
+      "seconds": 70.8,
+      "output": [
+        "How long does the Lumen Rover X3 battery last?",
+        "before: ['warranty', 'rover-x2-manual']",
+        "after:  ['rover-x3-manual', 'reseller-page']"
+      ],
+      "output_trimmed": false,
+      "output_full": "How long does the Lumen Rover X3 battery last?\nbefore: ['warranty', 'rover-x2-manual']\nafter:  ['rover-x3-manual', 'reseller-page']\n",
+      "error": null
+    },
+    {
+      "scene": "s10",
+      "panel": 2,
+      "code": [
+        "q = \"Can I get money back for a taxi to the airport?\"",
+        "hypo = llm(\"Write two sentences of company policy that answer: \" + q)",
+        "print(hypo)",
+        "print(\"query:\", dense_ids(q, 2))",
+        "print(\"HyDE: \", dense_ids(hypo, 2))"
+      ],
+      "status": "ok",
+      "seconds": 186.99,
+      "output": [
+        "1. Employees may request reimbursement for taxi rides to the airport,",
+        "  provided the ride is for business purposes and the cost is reasonable.",
+        "2. All taxi reimbursement requests must be approved by the manager and",
+        "  documented in writing.",
+        "query: ['expenses-policy', 'travel-policy-2024']",
+        "HyDE:  ['expenses-policy', 'travel-policy-2024']"
+      ],
+      "output_trimmed": false,
+      "output_full": "1. Employees may request reimbursement for taxi rides to the airport, provided the ride is for business purposes and the cost is reasonable.  \n2. All taxi reimbursement requests must be approved by the manager and documented in writing.\nquery: ['expenses-policy', 'travel-policy-2024']\nHyDE:  ['expenses-policy', 'travel-policy-2024']\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 12.35,
+    "log": "",
+    "error": null
+  }
+}
