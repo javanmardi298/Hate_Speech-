@@ -24,6 +24,8 @@ import { ragEp20 } from "./RAGEp20";
 import { ragEp21 } from "./RAGEp21";
 import { ragEp22 } from "./RAGEp22";
 import { ragEp23 } from "./RAGEp23";
+import { ragEp24 } from "./RAGEp24";
+import { ragEp25 } from "./RAGEp25";
 
 const placeholder: EpisodeDefinition = {
   scenes: {},
@@ -32,5 +34,5 @@ const placeholder: EpisodeDefinition = {
   thumbnailWords: "",
 };
 
-export const definitions: Record<number, EpisodeDefinition> = { 1: ragEp01, 2: ragEp02, 3: ragEp03, 4: ragEp04, 5: ragEp05, 6: ragEp06, 7: ragEp07, 8: ragEp08, 9: ragEp09, 10: ragEp10, 11: ragEp11, 12: ragEp12, 13: ragEp13, 14: ragEp14, 15: ragEp15, 16: ragEp16, 17: ragEp17, 18: ragEp18, 19: ragEp19, 20: ragEp20, 21: ragEp21, 22: ragEp22, 23: ragEp23 };
+export const definitions: Record<number, EpisodeDefinition> = { 1: ragEp01, 2: ragEp02, 3: ragEp03, 4: ragEp04, 5: ragEp05, 6: ragEp06, 7: ragEp07, 8: ragEp08, 9: ragEp09, 10: ragEp10, 11: ragEp11, 12: ragEp12, 13: ragEp13, 14: ragEp14, 15: ragEp15, 16: ragEp16, 17: ragEp17, 18: ragEp18, 19: ragEp19, 20: ragEp20, 21: ragEp21, 22: ragEp22, 23: ragEp23, 24: ragEp24, 25: ragEp25 };
 export const definitionFor = (n: number): EpisodeDefinition => definitions[n] ?? placeholder;
