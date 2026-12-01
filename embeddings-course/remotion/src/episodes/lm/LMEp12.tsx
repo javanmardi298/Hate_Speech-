@@ -110,12 +110,12 @@ const SideMirage: React.FC = () => {
   const Inner = custom((f, at) => {
     const a = at("At ten to the twenty-three");
     return (
-      <div style={{ position: "absolute", left: 1250, top: 220, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
+      <div style={{ position: "absolute", left: 1390, top: 260, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
         {rows.map((m, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
             <div style={{ width: 80, fontFamily: font.mono, fontSize: 28, color: C.text }}>1e{m[1]}</div>
-            <div style={{ width: lerp(0, 240 * Number(m[2]), progress(f, a + i * 4, 15)), height: 22, borderRadius: 4, background: C.primary }} />
-            <div style={{ width: lerp(0, 240 * Number(m[3]), progress(f, a + i * 4, 15)), height: 22, borderRadius: 4, background: C.secondary }} />
+            <div style={{ width: lerp(0, 200 * Number(m[2]), progress(f, a + i * 4, 15)), height: 22, borderRadius: 4, background: C.primary }} />
+            <div style={{ width: lerp(0, 200 * Number(m[3]), progress(f, a + i * 4, 15)), height: 22, borderRadius: 4, background: C.secondary }} />
           </div>
         ))}
         <div style={{ fontSize: 28, color: C.primary }}>per-token</div><div style={{ fontSize: 28, color: C.secondary }}>exact match</div>
@@ -130,11 +130,11 @@ const SideGpt2: React.FC = () => {
   const Inner = custom((f, at) => {
     const a = at("The log-probability improves");
     return (
-      <div style={{ position: "absolute", left: 1250, top: 230, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
+      <div style={{ position: "absolute", left: 1390, top: 260, width: 500, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
         {rows.map((m, i) => (
           <div key={i} style={{ marginBottom: 30 }}>
-            <div style={{ fontSize: 30, color: C.text }}>{m[1]} · log p {m[2]} · exact {m[3]}/4</div>
-            <div style={{ marginTop: 8, height: 34, width: lerp(0, 600 * (1 - Math.abs(Number(m[2])) / 8), progress(f, a + i * 8, 18)), borderRadius: 8, background: C.primary }} />
+            <div style={{ fontSize: 26, color: C.text }}>{m[1]} · log p {m[2]} · exact {m[3]}/4</div>
+            <div style={{ marginTop: 8, height: 34, width: lerp(0, 440 * (1 - Math.abs(Number(m[2])) / 8), progress(f, a + i * 8, 18)), borderRadius: 8, background: C.primary }} />
           </div>
         ))}
         <div style={{ fontSize: 28, color: C.muted }}>continuous metric moves; exact match doesn't</div>
