@@ -34,7 +34,7 @@ const S01 = custom((f, at) => (
 
 const YEARS = ["2017", "2020", "2021", "2022", "2023"];
 const Timeline: React.FC<{ f: number; lit: number[]; at?: number }> = ({ f, lit, at = 0 }) => (
-  <div style={{ position: "absolute", left: 200, right: 200, top: 900, height: 80, fontFamily: font.sans, opacity: fade(f, at, 12) }}>
+  <div style={{ position: "absolute", left: 600, right: 200, top: 860, height: 80, fontFamily: font.sans, opacity: fade(f, at, 12) }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 20, height: 4, background: C.panelBorder }} />
     {YEARS.map((y, i) => (
       <div key={y} style={{ position: "absolute", left: `${i * 25}%`, top: 0, transform: "translateX(-50%)", textAlign: "center" }}>
@@ -67,7 +67,7 @@ const S04 = custom((f, at) => {
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
       <Timeline f={f} lit={[0, 1]} />
       <div style={{ position: "absolute", left: 140, top: 160, fontFamily: font.mono, fontSize: 44, color: C.text }}>The <span style={{ padding: "4px 14px", borderRadius: 8, background: progress(f, at("fill the blank"), 10) ? `${C.primary}44` : C.panelBorder }}>{f > at("fill the blank") ? "pound" : "[MASK]"}</span> is the currency of the UK.</div>
-      <div style={{ position: "absolute", left: 1150, top: 320, transform: "scale(0.6)", transformOrigin: "0 0" }}><Library cards={Array.from({ length: 12 }, (_, i) => `wiki ${i + 1}`)} at={pull} perShelf={4} /></div>
+      <div style={{ position: "absolute", left: 1080, top: 320, transform: "scale(0.5)", transformOrigin: "0 0" }}><Library cards={Array.from({ length: 12 }, (_, i) => `wiki ${i + 1}`)} at={pull} perShelf={4} /></div>
       <EvidenceCard id="pound-sterling" title="Pound sterling" meta="Wikipedia" text="The pound sterling is the currency of the United Kingdom." left={240} top={360} width={640} at={pull + 20} />
       <svg width={1920} height={1080} style={{ position: "absolute", opacity: fade(f, back, 12) }}>
         <path d="M 520 230 Q 1100 260 1220 340" fill="none" stroke={C.secondary} strokeWidth={6} strokeDasharray="14 10" strokeDashoffset={-f * 2} />
@@ -87,8 +87,8 @@ const S05 = custom((f, at) => {
       <Box f={f} label="question encoder (DPR)" left={100} top={300} w={420} at={at("dense retriever")} />
       <div style={{ position: "absolute", left: 600, top: 240, transform: "scale(0.5)", transformOrigin: "0 0" }}><Library cards={Array.from({ length: 12 }, (_, i) => `p${i}`)} at={at("twenty-one million")} perShelf={4} /></div>
       <div style={{ position: "absolute", left: 600, top: 600, fontSize: 28, color: C.muted, opacity: fade(f, at("twenty-one million"), 12) }}>21M Wikipedia passages</div>
-      {[0, 1, 2, 3].map((i) => <div key={i} style={{ position: "absolute", left: 1130, top: 250 + i * 80, width: 200, height: 60, borderRadius: 10, border: `2px solid ${C.secondary}`, background: C.panel, opacity: fade(f, fan + i * 5, 10), transform: `rotate(${(i - 1.5) * 4 * progress(f, fan, 12)}deg)` }} />)}
-      <Box f={f} label="generator (BART)" left={1420} top={300} w={400} c={C.secondary} at={at("BART")} />
+      {[0, 1, 2, 3].map((i) => <div key={i} style={{ position: "absolute", left: 1200, top: 250 + i * 80, width: 200, height: 60, borderRadius: 10, border: `2px solid ${C.secondary}`, background: C.panel, opacity: fade(f, fan + i * 5, 10), transform: `rotate(${(i - 1.5) * 4 * progress(f, fan, 12)}deg)` }} />)}
+      <Box f={f} label="generator (BART)" left={1480} top={300} w={360} c={C.secondary} at={at("BART")} />
       <div style={{ position: "absolute", left: 100, top: 660, fontSize: 32, color: C.text, opacity: fade(f, at("RAG-Sequence uses"), 12) }}>RAG-Sequence: same documents for the whole answer</div>
       <div style={{ position: "absolute", left: 100, top: 720, fontSize: 32, color: C.text, opacity: fade(f, at("RAG-Token can"), 12) }}>RAG-Token: documents can change per token</div>
       <div style={{ position: "absolute", left: 100, top: 800, fontSize: 30, color: C.primary, opacity: fade(f, at("swap in a newer"), 12) }}>swap the index → knowledge updates, no retraining</div>

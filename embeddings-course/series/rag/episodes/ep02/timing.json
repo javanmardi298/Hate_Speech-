@@ -1,0 +1,424 @@
+{
+  "episode": 2,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1002,
+  "total_sec": 581.61,
+  "speech_sec": 505.115,
+  "words": 946,
+  "wpm": 112.4,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 32.661,
+      "lead_in": 1.26
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 32.661,
+      "end": 51.28,
+      "lead_in": 1.11
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 53.78,
+      "end": 92.877,
+      "lead_in": 1.065
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 92.877,
+      "end": 150.859,
+      "lead_in": 1.313
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 150.859,
+      "end": 229.256,
+      "lead_in": 1.354
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 231.756,
+      "end": 263.735,
+      "lead_in": 1.113
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 263.735,
+      "end": 296.868,
+      "lead_in": 1.394
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 296.868,
+      "end": 326.53,
+      "lead_in": 1.211
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 326.53,
+      "end": 373.565,
+      "lead_in": 1.338
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "start": 373.565,
+      "end": 407.083,
+      "lead_in": 1.081
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 409.583,
+      "end": 465.862,
+      "lead_in": 1.326
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "start": 465.862,
+      "end": 512.066,
+      "lead_in": 1.45
+    },
+    {
+      "id": "s13",
+      "kind": "recap",
+      "start": 512.066,
+      "end": 546.81,
+      "lead_in": 1.262
+    },
+    {
+      "id": "s14",
+      "kind": "end_screen",
+      "start": 561.61,
+      "end": 581.61,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.76,
+      "end": 31.385,
+      "text": "In two thousand twenty-two, a model with eleven billion parameters and access to a library of documents beat a model with five hundred and forty billion parameters on a question-answering benchmark, using only sixty-four examples. Fifty times smaller... and better. How do you wire a library into a neural network?"
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 31.385,
+      "end": 32.361
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 33.771,
+      "end": 50.98,
+      "text": "Last episode, we saw why models need retrieval. Today, the research story: five papers that turned \"look it up\" from a pipeline trick into a learned part of the model, and then, back into a simple prompt."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 54.845,
+      "end": 79.87,
+      "text": "The starting point is open-domain question answering. In twenty seventeen, Danqi Chen and colleagues built DrQA: a classic keyword search over Wikipedia finds a few articles, and a neural reader extracts the answer span. Retriever, then reader. Two separate parts, trained separately."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 79.87,
+      "end": 80.268
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 80.268,
+      "end": 92.577,
+      "text": "The weak link was obvious. If the keyword search missed the right article, the reader never had a chance. Could the retriever learn from the reader's success?"
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 94.19,
+      "end": 128.482,
+      "text": "REALM, from Kelvin Guu and colleagues at Google in twenty twenty, answered yes, and did it during pretraining. The model plays the usual fill-in-the-blank game, but before predicting a masked word, it retrieves documents from Wikipedia and reads them. If a retrieved document helps fill the blank, the retriever is rewarded for having found it. No one labels which document is relevant. The language-modeling loss teaches the retriever."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 128.482,
+      "end": 128.897
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 128.897,
+      "end": 150.559,
+      "text": "Because the retriever keeps changing, the index of document vectors goes stale, so REALM rebuilt it asynchronously during training. On open-domain question answering, REALM beat the previous best systems by four to sixteen points of absolute accuracy."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 152.213,
+      "end": 173.306,
+      "text": "The same year, Patrick Lewis and colleagues at Facebook introduced the model that named the field: RAG. A dense retriever, D-P-R, searches twenty-one million Wikipedia passages. A sequence-to-sequence generator, BART, writes the answer."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 173.306,
+      "end": 173.698
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 173.698,
+      "end": 207.113,
+      "text": "The key move is to treat the retrieved document as a hidden choice and average over it. The model computes the answer's probability under each of the top documents, and weights each by how relevant the retriever thinks it is. RAG-Sequence uses the same documents for the whole answer; RAG-Token can lean on different documents for different words. Training the whole thing end to end improves the query encoder and the generator together."
+    },
+    {
+      "id": "s05_k04",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 207.113,
+      "end": 207.459
+    },
+    {
+      "id": "s05_k05",
+      "scene": "s05",
+      "type": "speech",
+      "start": 207.459,
+      "end": 228.956,
+      "text": "RAG set new results on several open-domain QA benchmarks and produced more specific, more factual text than a model without retrieval. And it showed something practical: swap in a newer document index, and the model's knowledge updates, with no retraining."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 232.869,
+      "end": 263.435,
+      "text": "Next, the reader. Gautier Izacard and Edouard Grave asked: what if the reader could use a hundred passages instead of a few? Their Fusion-in-Decoder encodes each passage together with the question, separately, which is cheap. Then a single decoder attends over all of them at once, so evidence can be combined across passages. Accuracy kept climbing as they added passages."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 265.129,
+      "end": 296.568,
+      "text": "Then DeepMind scaled the library. RETRO, from Sebastian Borgeaud and colleagues, retrieves from a database of two trillion tokens during pretraining, feeding neighbors into the model through a special cross-attention path. A seven-and-a-half-billion-parameter RETRO performed comparably to GPT-3 and Jurassic-1 on the Pile benchmark, with twenty-five times fewer parameters."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 298.079,
+      "end": 325.21,
+      "text": "And that brings us back to the opening. Atlas, from Izacard and colleagues, pre-trained a retriever and a Fusion-in-Decoder reader together. With eleven billion parameters and sixty-four training examples, it reached over forty-two percent on Natural Questions, about three points above a five-hundred-forty-billion-parameter model."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 325.21,
+      "end": 326.23
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 327.868,
+      "end": 362.211,
+      "text": "Then came a twist. In twenty twenty-three, Ori Ram and colleagues showed that you don't have to touch the model at all. Take a frozen language model, retrieve documents, and simply prepend them to its input. They called it in-context RALM, and it gave large gains with no training. REPLUG, from Weijia Shi and colleagues, went one step further: treat the model as a black box, and train only the retriever, using the model's feedback."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "beat",
+      "start": 362.211,
+      "end": 362.642
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 362.642,
+      "end": 373.265,
+      "text": "As instruction-following models got better at reading long inputs, this in-context form became what most people now call RAG."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 374.646,
+      "end": 405.793,
+      "text": "A common mistake is to think RAG means \"paste search results into a chatbot,\" invented after ChatGPT. The original RAG model trained retrieval and generation together, and REALM and RETRO built retrieval into pretraining. In-context RAG is a later simplification. And the older ideas are alive: Episode fourteen shows how training for retrieval comes back."
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "pause",
+      "start": 405.793,
+      "end": 406.783
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 410.909,
+      "end": 433.264,
+      "text": "Let's compute the heart of the RAG model by hand. The retriever found three documents and gives them probabilities: point six, point three, point one. For each document, the generator gives a probability to two possible answers: fifty-five euros or forty euros."
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "beat",
+      "start": 433.264,
+      "end": 433.716
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 433.716,
+      "end": 450.165,
+      "text": "The answer's total probability is a weighted average over documents: each document's vote, weighted by the retriever's confidence. One matrix product does it. Which answer wins, and by how much?"
+    },
+    {
+      "id": "s11_k04",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 450.165,
+      "end": 452.501
+    },
+    {
+      "id": "s11_k05",
+      "scene": "s11",
+      "type": "speech",
+      "start": 452.501,
+      "end": 465.562,
+      "text": "Fifty-five euros, with about point six five, against point three five. The first document strongly supports fifty-five, and the retriever trusts it most."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 467.312,
+      "end": 489.132,
+      "text": "Now suppose fifty-five euros is the correct answer. Which documents deserve credit? Bayes' rule gives the posterior: the retriever's prior, times how well each document explains the correct answer, normalized. Will document one's share go up or down?"
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "predict",
+      "start": 489.132,
+      "end": 491.894
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 491.894,
+      "end": 511.766,
+      "text": "Up, from point six to about point eight three. Training pushes the retriever toward this posterior. That's how REALM and RAG teach a retriever without anyone labeling relevant passages: documents that make the right answer likely get the credit."
+    },
+    {
+      "id": "s13_k01",
+      "scene": "s13",
+      "type": "speech",
+      "start": 513.328,
+      "end": 546.51,
+      "text": "Let's recap. REALM and RAG made retrieval learnable, by treating the retrieved document as a hidden choice and rewarding documents that help produce the right output. Fusion-in-Decoder, RETRO and Atlas showed that reading more evidence, or retrieving from a bigger library, can beat simply growing the model. And in-context retrieval with frozen models made RAG easy to adopt, which is the form we'll build first."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 51.28,
+      "end": 53.78,
+      "title": "Learning to retrieve",
+      "subtitle": "From DrQA to REALM and RAG",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 229.256,
+      "end": 231.756,
+      "title": "More evidence, bigger libraries",
+      "subtitle": "FiD, RETRO and Atlas",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s11",
+      "start": 407.083,
+      "end": 409.583,
+      "title": "Hands-on",
+      "subtitle": "The RAG average, by hand",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 546.81,
+      "end": 561.61
+    }
+  ]
+}
