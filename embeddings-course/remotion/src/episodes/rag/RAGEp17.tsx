@@ -57,7 +57,7 @@ const S05 = custom((f, at) => {
         {[0, 1, 2].map((i) => <React.Fragment key={i}><line x1={500} y1={300 + i * 180} x2={840} y2={520} stroke={C.panelBorder} strokeWidth={4} /><line x1={1080} y1={520} x2={1420} y2={300 + i * 180} stroke={C.panelBorder} strokeWidth={4} /></React.Fragment>)}
       </svg>
       {servers.map((s, i) => <div key={s} style={{ position: "absolute", left: 1420, top: 260 + i * 180, width: 360, padding: "26px 0", textAlign: "center", borderRadius: 14, border: `3px solid ${C.primary}`, background: C.panel, fontSize: 30, color: C.text, opacity: fade(f, at("wrapped once") + i * 6, 10) }}>{s}</div>)}
-      <div style={{ position: "absolute", right: 120, top: 120 }}><DateStamp at={6} /></div>
+      
       <div style={{ position: "absolute", left: 160, top: 900, fontSize: 30, color: C.negative, opacity: fade(f, at("Treat third-party servers"), 12) }}>review third-party servers: descriptions and outputs reach the model</div>
     </div>
   );

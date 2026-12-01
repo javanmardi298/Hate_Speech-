@@ -37,7 +37,7 @@ const S03 = custom((f, at) => (
       return <div key={l} style={{ position: "absolute", left: 790 + Math.cos(ang) * 400 - 110, top: 520 + Math.sin(ang) * 330 - 34, width: 220, padding: "16px 0", textAlign: "center", borderRadius: 14, border: `3px solid ${l === "reflect" ? C.secondary : C.primary}`, background: C.panel, fontSize: 30, color: C.text, opacity: fade(f, at(cue), 10) }}>{l}</div>;
     })}
     {[0, 1, 2].map((k) => <div key={k} style={{ position: "absolute", left: 1400, top: 260 + k * 200, width: 380, padding: "18px 20px", borderRadius: 14, border: `2px solid ${C.panelBorder}`, background: C.panel, fontSize: 26, color: C.muted, opacity: fade(f, at("sub-agents that each pursue") + k * 8, 10) }}>sub-agent {k + 1} · own context → short note</div>)}
-    <div style={{ position: "absolute", right: 120, top: 100 }}><DateStamp at={6} /></div>
+    
   </div>
 ));
 
@@ -93,7 +93,7 @@ const S06 = custom((f, at) => (
       <div style={{ fontSize: 26, color: C.muted, marginTop: 8 }}>real assistant tasks</div>
       {[["humans", 0.92], ["GPT-4 with plugins", 0.15]].map(([l, v], i) => <div key={l as string} style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 22 }}><div style={{ width: 280, fontSize: 26, color: C.text }}>{l as string}</div><div style={{ height: 34, width: 400 * (v as number) * progress(f, at("humans solved") + i * 15, 15), borderRadius: 6, background: i ? C.muted : C.secondary }} /><div style={{ fontFamily: font.mono, fontSize: 24, color: C.text }}>{Math.round((v as number) * 100)}%</div></div>)}
     </div>
-    <div style={{ position: "absolute", right: 120, top: 720 }}><DateStamp at={6} /></div>
+    
     <div style={{ position: "absolute", left: 140, top: 820, fontSize: 30, color: C.muted, opacity: fade(f, at("check the current leaderboards"), 12) }}>scores move fast: check current leaderboards</div>
   </div>
 ));

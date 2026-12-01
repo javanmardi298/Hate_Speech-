@@ -94,7 +94,7 @@ const S08 = custom((f, at) => {
       <div style={{ position: "absolute", left: 160, top: 180, fontSize: 30, color: C.muted }}>cost per query · k = {k5 > 0.5 ? 5 : 10}</div>
       {segs.map(([l, w, c]) => { const el = <div key={l} style={{ position: "absolute", left: x, top: 230, width: w * 14, height: 80, background: c, borderRight: `3px solid ${C.background}`, opacity: fade(f, at("mostly tokens"), 10) }}><div style={{ position: "absolute", top: 90, left: 0, width: 220, fontSize: 22, color: C.text }}>{w > 4 ? l : ""}</div></div>; x += w * 14; return el; })}
       {[["vector DB down → BM25 only", "If the vector database is down"], ["LLM timeout → cached FAQ answer", "If the model times out"], ["else → honest error", "an honest error"]].map(([l, cue], i) => <div key={l} style={{ position: "absolute", left: 160 + i * 60, top: 520 + i * 110, width: 900, padding: "18px 24px", borderRadius: 12, border: `3px solid ${C.secondary}`, background: C.panel, fontSize: 30, color: C.text, opacity: fade(f, at(cue), 10) }}>{l}</div>)}
-      <div style={{ position: "absolute", right: 120, top: 120 }}><DateStamp at={6} /></div>
+      
     </div>
   );
 });

@@ -104,7 +104,7 @@ const Cost: React.FC = () => {
   const rows = out.map((l) => { const m = l.match(/([\d,]+) tokens: LC \$([\d.]+) RAG \$([\d.]+)/); return m ? [m[1], Number(m[2]), Number(m[3])] as const : null; }).filter(Boolean) as (readonly [string, number, number])[];
   return (
     <div style={{ position: "absolute", left: 1400, top: 180, width: 480, fontFamily: font.sans }}>
-      <div style={{ marginBottom: 20 }}><DateStamp at={0} /></div>
+      
       {rows.map(([n, lc, rag], i) => {
         const mx = Math.max(lc, rag);
         return <div key={i} style={{ marginBottom: 40, opacity: fade(f, a + i * 20, 12) }}>

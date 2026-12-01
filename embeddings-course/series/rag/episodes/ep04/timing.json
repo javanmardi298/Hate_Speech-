@@ -1,0 +1,411 @@
+{
+  "episode": 4,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1004,
+  "total_sec": 497.635,
+  "speech_sec": 428.691,
+  "words": 875,
+  "wpm": 122.5,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 36.108,
+      "lead_in": 1.211
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 36.108,
+      "end": 53.094,
+      "lead_in": 1.347
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 55.594,
+      "end": 101.389,
+      "lead_in": 1.254
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 103.889,
+      "end": 201.049,
+      "lead_in": 1.415
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 201.049,
+      "end": 244.048,
+      "lead_in": 1.325
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 244.048,
+      "end": 314.515,
+      "lead_in": 1.358
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 314.515,
+      "end": 341.899,
+      "lead_in": 1.253
+    },
+    {
+      "id": "s08",
+      "kind": "notebook",
+      "start": 344.399,
+      "end": 391.287,
+      "lead_in": 1.072
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 391.287,
+      "end": 428.792,
+      "lead_in": 1.418
+    },
+    {
+      "id": "s10",
+      "kind": "recap",
+      "start": 428.792,
+      "end": 466.435,
+      "lead_in": 1.151
+    },
+    {
+      "id": "s11",
+      "kind": "end_screen",
+      "start": 477.635,
+      "end": 497.635,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.711,
+      "end": 26.551,
+      "text": "Here's a maintenance table from a robot manual. Clear to any human. Now extract its text the simple way, and the columns collapse into one jumbled line. Ask a chatbot built on that text how often to clean the lidar, and it says every six months. Wrong."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 26.551,
+      "end": 27.008
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 27.008,
+      "end": 34.774,
+      "text": "The model was fine. The retriever was fine. The document was broken before either of them saw it."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 34.774,
+      "end": 35.808
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 37.455,
+      "end": 52.794,
+      "text": "Module two is about the offline track: getting documents ready for retrieval. Today we start at the very first station, parsing, where real-world RAG projects most often break."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 56.848,
+      "end": 80.951,
+      "text": "Why is this hard? Because a PDF isn't a text document. It's a set of drawing instructions: put this letter, in this font, at these coordinates on the page. There's no notion of a paragraph, no reading order, and a table is just text that happens to line up, with some lines drawn around it."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 80.951,
+      "end": 81.314
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 81.314,
+      "end": 101.089,
+      "text": "Two columns of text? The file doesn't say which one to read first. A scanned page? There may be no text at all, only a picture of text. And headers and footers repeat on every page, so page numbers can land in the middle of a sentence."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 105.304,
+      "end": 119.448,
+      "text": "There are three families of parsers. The first reads the text layer directly. Libraries like pypdf are fast and free, but they lose layout, and they can't read scans."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 119.448,
+      "end": 119.889
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 119.889,
+      "end": 153.353,
+      "text": "The second family runs a layout-aware pipeline. A vision model first finds the regions on the page: titles, paragraphs, tables, figures, captions. Then it decides the reading order and rebuilds tables cell by cell. Docling, from IBM, works this way and is open source. GROBID is the long-standing specialist for scientific papers, and MinerU and Marker are other open toolkits in this family."
+    },
+    {
+      "id": "s04_k04",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 153.353,
+      "end": 153.718
+    },
+    {
+      "id": "s04_k05",
+      "scene": "s04",
+      "type": "speech",
+      "start": 153.718,
+      "end": 200.749,
+      "text": "The third family skips the rules and reads the page like a person: a vision-language model looks at the page image and writes out clean text, tables and formulas included. Meta's Nougat did this for scientific papers. olmOCR, from the Allen Institute for AI, fine-tuned a seven-billion-parameter model on two hundred sixty thousand pages, and its authors report converting a million pages for about one hundred seventy-six dollars on their own hardware. The trade-off: more compute per page, and a model that can occasionally invent text, where a pipeline would leave a gap."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 202.374,
+      "end": 229.421,
+      "text": "And there's a radical alternative: don't parse at all. ColPali, from Manuel Faysse and colleagues, embeds each page image with a vision-language model. Each patch of the page gets its own vector, and a query is matched against all the patches, in the late-interaction style of ColBERT. Charts, tables and layout come along for free."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 229.421,
+      "end": 229.845
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 229.845,
+      "end": 243.748,
+      "text": "The costs: many vectors per page to store, and the generator still needs to read the page, so you need a model that understands images, or text extracted later."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 245.406,
+      "end": 268.952,
+      "text": "Whatever parser you choose, tables need one more step. A chunk containing just \"monthly\" means nothing. So write each row as a self-contained line: the table's name, the column headers and the cell values together. Now any single row can be retrieved, and still makes sense on its own."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 268.952,
+      "end": 269.389
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 269.389,
+      "end": 298.505,
+      "text": "And check the output, because parsing errors are silent. Sample pages from each document type, compare the parse with the original, and look specifically at reading order, tables, headers and footers. Benchmarks such as olmOCR-Bench, with fourteen hundred difficult PDFs, show how much tools still differ on old scans, tiny fonts and formulas."
+    },
+    {
+      "id": "s06_k04",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 298.505,
+      "end": 298.946
+    },
+    {
+      "id": "s06_k05",
+      "scene": "s06",
+      "type": "speech",
+      "start": 298.946,
+      "end": 313.254,
+      "text": "Finally, keep the page number and a link to the original file with every chunk. When an answer cites a source, the reader can open the exact page and see the table as it was printed."
+    },
+    {
+      "id": "s06_k06",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "pause",
+      "start": 313.254,
+      "end": 314.215
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 315.768,
+      "end": 340.533,
+      "text": "A common mistake is to treat parsing as solved, pick any PDF library, and move on. Remember the first failure point from Episode three: the answer isn't in the knowledge base. Very often it was in the documents, and was lost here. Nothing downstream can retrieve text that parsing scrambled."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 340.533,
+      "end": 341.599
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 345.471,
+      "end": 363.865,
+      "text": "Let's parse the maintenance page from the Lumen handbook two ways. First, pypdf reads the text layer and returns one string. Then Docling converts the same file into a structured document, which we export as Markdown."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "beat",
+      "start": 363.865,
+      "end": 364.208
+    },
+    {
+      "id": "s08_k03",
+      "scene": "s08",
+      "type": "speech",
+      "start": 364.208,
+      "end": 369.298,
+      "text": "Before the outputs appear: which one keeps each table row together?"
+    },
+    {
+      "id": "s08_k04",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "predict",
+      "start": 369.298,
+      "end": 371.538
+    },
+    {
+      "id": "s08_k05",
+      "scene": "s08",
+      "type": "speech",
+      "start": 371.538,
+      "end": 390.987,
+      "text": "Docling. It returns a Markdown table, one row per line, with the headers on top. The plain text layer depends on how the PDF was made; here it loses the row structure, so \"monthly\" is no longer attached to \"lidar\"."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 392.705,
+      "end": 414.499,
+      "text": "Now the second step. Here are the three rows Docling found. We turn each row into a self-contained sentence that carries the table's name and its values, and then retrieve with our word-overlap scorer from Episode one. Which chunk comes back for the lidar question?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 414.499,
+      "end": 416.867
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 416.867,
+      "end": 428.492,
+      "text": "The lidar row: cleaning, monthly. A small fix, but it turns a table from noise into three facts that can each be found and cited on their own."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 429.943,
+      "end": 466.135,
+      "text": "Let's recap. A PDF stores glyphs and positions, not text, so reading order, tables and scans need real parsing. Text-layer extractors are fast, layout-aware pipelines like Docling rebuild structure, vision-language parsers like olmOCR read pages like a person, and ColPali skips parsing by retrieving page images. And whatever you use, serialize tables row by row and check samples, because parsing errors are silent."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 53.094,
+      "end": 55.594,
+      "title": "Why PDFs are hard",
+      "subtitle": "Glyphs and positions, not text",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s04",
+      "start": 101.389,
+      "end": 103.889,
+      "title": "Three families of parsers",
+      "subtitle": "Text layer, layout, vision",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s08",
+      "start": 341.899,
+      "end": 344.399,
+      "title": "Hands-on",
+      "subtitle": "pypdf versus Docling",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 466.435,
+      "end": 477.635
+    }
+  ]
+}

@@ -69,7 +69,7 @@ const S07 = custom((f, at) => (
   <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
     {["RAGAS", "DeepEval", "TruLens", "Phoenix", "Langfuse", "promptfoo", "Inspect", "commercial platforms"].map((t, i) => <div key={t} style={{ position: "absolute", left: 160 + (i % 4) * 420, top: 200 + Math.floor(i / 4) * 140, width: 380, padding: "24px 0", textAlign: "center", borderRadius: 14, border: `2px solid ${C.panelBorder}`, background: C.panel, fontSize: 32, color: C.text, opacity: fade(f, at("open-source options") + i * 5, 10) }}>{t}</div>)}
     <div style={{ position: "absolute", left: 160, top: 560, width: 1100, padding: 26, borderRadius: 16, border: `3px solid ${C.secondary}`, fontSize: 30, color: C.text, lineHeight: 1.6, opacity: fade(f, at("Choose by a few questions"), 12) }}>open standards? · self-host? · CI? · transparent judges?</div>
-    <div style={{ position: "absolute", right: 120, top: 100 }}><DateStamp at={6} /></div>
+    
     <div style={{ position: "absolute", left: 160, top: 820, fontSize: 30, color: C.primary, opacity: fade(f, at("your golden set does that"), 12) }}>your golden set decides the metrics</div>
   </div>
 ));

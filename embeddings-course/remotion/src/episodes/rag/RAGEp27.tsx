@@ -25,7 +25,7 @@ const SHELF: [string, string][] = [["general", "Gao 2023 · Fan 2024 · Wu 2026 
 const S03 = custom((f, at) => (
   <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
     {SHELF.map(([t, n], i) => <div key={t} style={{ position: "absolute", left: 160, top: 170 + i * 130, width: 1500, display: "flex", alignItems: "center", gap: 30, opacity: fade(f, at(["general surveys", "Agentic RAG surveys", "Evaluation surveys", "graph-based RAG", "long context", "engineering and trust"][i]), 10) }}><div style={{ width: 360, padding: "14px 0", textAlign: "center", borderRadius: 30, border: `3px solid ${C.primary}`, fontSize: 30, color: C.text }}>{t}</div><div style={{ fontSize: 28, color: C.muted }}>{n}</div></div>)}
-    <div style={{ position: "absolute", right: 120, top: 80 }}><DateStamp at={6} /></div>
+    
   </div>
 ));
 

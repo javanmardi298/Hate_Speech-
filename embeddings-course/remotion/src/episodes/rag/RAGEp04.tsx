@@ -14,7 +14,7 @@ const Table: React.FC<{ f: number; at: number; left: number; top: number; hi?: n
   <div style={{ position: "absolute", left, top, fontFamily: font.sans, opacity: fade(f, at, 12) }}>
     {[["Component", "Task", "Interval"], ...ROWS].map((r, i) => (
       <div key={i} style={{ display: "flex", borderBottom: `2px solid ${C.panelBorder}`, background: hi === i - 1 && f > hiAt ? `${C.primary}22` : "transparent" }}>
-        {r.map((c, k) => <div key={k} style={{ width: 260, padding: "16px 18px", fontSize: 32, fontWeight: i === 0 ? 700 : 400, color: i === 0 ? C.text : C.muted }}>{c}</div>)}
+        {r.map((c, k) => <div key={k} style={{ width: k === 2 ? 300 : 230, whiteSpace: "nowrap", padding: "16px 18px", fontSize: 32, fontWeight: i === 0 ? 700 : 400, color: i === 0 ? C.text : C.muted }}>{c}</div>)}
       </div>
     ))}
   </div>
@@ -27,7 +27,7 @@ const S01 = custom((f, at) => {
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
       <Table f={f} at={0} left={180} top={140} />
       <div style={{ position: "absolute", left: 180, top: 140, height: 250, width: lerp(0, 780, progress(f, drag, 25)), background: `${C.primary}22` }} />
-      <div style={{ position: "absolute", left: 180, top: 470, width: 1500, padding: "18px 22px", borderRadius: 12, border: `2px dashed ${C.negative}`, fontFamily: font.mono, fontSize: 28, color: C.text, opacity: fade(f, drag + 25, 12) }}>Wheels Lidar Battery inspection cleaning check every 6 months monthly every 3 months</div>
+      <div style={{ position: "absolute", left: 180, top: 500, width: 1500, padding: "18px 22px", borderRadius: 12, border: `2px dashed ${C.negative}`, fontFamily: font.mono, fontSize: 28, color: C.text, opacity: fade(f, drag + 25, 12) }}>Wheels Lidar Battery inspection cleaning check every 6 months monthly every 3 months</div>
       <div style={{ position: "absolute", left: 180, top: 640, padding: "16px 22px", borderRadius: 16, background: `${C.primary}22`, border: `3px solid ${C.primary}`, fontSize: 34, color: C.text, opacity: fade(f, at("how often to clean"), 12) }}>How often should the lidar be cleaned?</div>
       <div style={{ position: "absolute", left: 180, top: 770, padding: "16px 22px", borderRadius: 16, background: C.panel, border: `3px solid ${C.panelBorder}`, fontSize: 34, color: C.text, opacity: fade(f, at("every six months"), 12) }}>Every 6 months <span style={{ color: C.negative, marginLeft: 20 }}>✗</span></div>
       <div style={{ position: "absolute", left: 1100, top: 700, fontSize: 34, color: C.secondary, opacity: fade(f, at("broken before"), 12) }}>broken before retrieval began</div>
@@ -72,7 +72,7 @@ const S04 = custom((f, at) => {
           </div>
         </div>
       ))}
-      <div style={{ position: "absolute", right: 120, top: 80 }}><DateStamp at={6} /></div>
+      
     </div>
   );
 });
@@ -117,18 +117,18 @@ const S07 = custom((f, at) => (
 ));
 
 const TwoWays: React.FC = () => {
-  const out = usePanelOutput();
+  const out = usePanelFull("s08").split("\n");
   const f = useCurrentFrame();
   const a = useReveal();
   const i = out.findIndex((l) => l.trim().startsWith("|") || l.trim().startsWith("#"));
   const raw = (i > 0 ? out.slice(0, i) : out.slice(0, 3)).join(" ").slice(0, 160);
-  const md = (i >= 0 ? out.slice(i) : []).filter((l) => l.includes("|")).slice(0, 5);
+  const md = (i >= 0 ? out.slice(i) : []).filter((l) => l.includes("|") && !/^\|-/.test(l.trim())).slice(0, 4).map((l) => l.replace(/\s{2,}/g, " "));
   return (
     <div style={{ position: "absolute", left: 1400, top: 140, width: 480, fontFamily: font.sans }}>
       <div style={{ fontSize: 28, color: C.muted }}>text layer</div>
       <div style={{ marginTop: 10, padding: "16px 18px", borderRadius: 12, border: `2px solid ${C.negative}`, background: C.panel, fontFamily: font.mono, fontSize: 22, color: C.text, lineHeight: 1.35, opacity: fade(f, a, 12) }}>{raw}</div>
       <div style={{ fontSize: 28, color: C.muted, marginTop: 30 }}>layout-aware (Docling)</div>
-      <div style={{ marginTop: 10, padding: "16px 18px", borderRadius: 12, border: `2px solid ${C.primary}`, background: C.panel, fontFamily: font.mono, fontSize: 20, color: C.text, lineHeight: 1.45, whiteSpace: "pre", overflow: "hidden", opacity: fade(f, a + 20, 12) }}>{md.join("\n")}</div>
+      <div style={{ marginTop: 10, padding: "16px 18px", borderRadius: 12, border: `2px solid ${C.primary}`, background: C.panel, fontFamily: font.mono, fontSize: 17, color: C.text, lineHeight: 1.45, whiteSpace: "pre", overflow: "hidden", opacity: fade(f, a + 20, 12) }}>{md.join("\n")}</div>
     </div>
   );
 };
