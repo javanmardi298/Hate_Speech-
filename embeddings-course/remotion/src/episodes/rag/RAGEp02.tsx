@@ -112,7 +112,7 @@ const S06 = custom((f, at) => {
         {Array.from({ length: 5 }).map((_, i) => <line key={i} x1={680} y1={210 + i * 120} x2={840} y2={450} stroke={C.secondary} strokeWidth={3} />)}
       </svg>
       <Box f={f} label="one decoder" left={840} top={410} w={280} c={C.secondary} at={at("single decoder")} />
-      <div style={{ position: "absolute", left: 1300, top: 220 }}><Dial value={v} min={0} max={100} digits={0} label="passages" at={dialAt} /></div>
+      <Dial value={v} min={0} max={100} digits={0} label="passages" at={dialAt} cx={1430} cy={560} r={170} />
       <div style={{ position: "absolute", left: 1720, top: 700 - lerp(60, 300, progress(f, dialAt, 45)), width: 70, height: lerp(60, 300, progress(f, dialAt, 45)), borderRadius: "8px 8px 0 0", background: C.primary, opacity: fade(f, dialAt, 10) }} />
       <div style={{ position: "absolute", left: 1640, top: 720, width: 240, textAlign: "center", fontSize: 28, color: C.muted, opacity: fade(f, dialAt, 10) }}>accuracy</div>
     </div>

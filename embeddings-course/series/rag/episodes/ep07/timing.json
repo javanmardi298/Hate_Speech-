@@ -1,0 +1,362 @@
+{
+  "episode": 7,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1007,
+  "total_sec": 515.597,
+  "speech_sec": 444.542,
+  "words": 889,
+  "wpm": 120.0,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 29.599,
+      "lead_in": 1.428
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 29.599,
+      "end": 48.008,
+      "lead_in": 1.444
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 50.508,
+      "end": 110.07,
+      "lead_in": 1.371
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 110.07,
+      "end": 171.02,
+      "lead_in": 1.405
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 173.52,
+      "end": 211.326,
+      "lead_in": 1.488
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 211.326,
+      "end": 267.349,
+      "lead_in": 1.279
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 267.349,
+      "end": 303.115,
+      "lead_in": 1.142
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 303.115,
+      "end": 333.107,
+      "lead_in": 1.016
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 335.607,
+      "end": 402.435,
+      "lead_in": 1.094
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 402.435,
+      "end": 449.209,
+      "lead_in": 1.451
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 449.209,
+      "end": 483.197,
+      "lead_in": 1.459
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 495.597,
+      "end": 515.597,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.928,
+      "end": 20.884,
+      "text": "Search for a ticket number, and keyword search finds it instantly. Ask \"where do I charge the robot at night?\", and keyword search stumbles, because the handbook says \"dock\" and \"overnight\", never \"charge\" and \"night\"."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 20.884,
+      "end": 21.32
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 21.32,
+      "end": 28.271,
+      "text": "One method is great at exact matches. The other is great at meaning. Why not use both?"
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 28.271,
+      "end": 29.299
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 31.043,
+      "end": 47.708,
+      "text": "Module three is the online track, starting with the station everything else depends on: retrieval. Today we replace our toy retriever with the real thing, keyword search and dense search, and combine them."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 51.879,
+      "end": 109.77,
+      "text": "Keyword search in practice means BM25, the scoring function behind most search engines for three decades. For each query word, it combines three ingredients. Rarity: a word that appears in few documents, like a product code, carries more weight than a common word. Frequency: a document that uses the word more often scores higher, but with diminishing returns, so the tenth mention adds little. And length: long documents mention everything a little, so their scores are scaled down. Two knobs control the last two ingredients, and the textbook defaults work well almost everywhere. BM25 needs no training, works in any language you can tokenize, and searches millions of documents on a laptop."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 111.475,
+      "end": 143.694,
+      "text": "Dense retrieval, which we built in Episode six, embeds the query and every chunk as vectors and searches by similarity. It understands paraphrases: \"charge at night\" lands near \"dock overnight\". But it's weak exactly where BM25 is strong. Identifiers, part numbers, error codes and rare names carry little meaning for an embedder, and terms it never saw in training can land anywhere."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 143.694,
+      "end": 144.061
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 144.061,
+      "end": 170.72,
+      "text": "The BEIR benchmark made this concrete: across many domains, BM25 was a surprisingly strong baseline, and many dense retrievers lost to it outside the domain they were trained on. Modern embedders have narrowed the gap, but the two methods still fail on different questions. That's the case for combining them."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 175.008,
+      "end": 196.072,
+      "text": "The simplest robust combination is reciprocal rank fusion. Each document earns one over sixty plus its rank in each list, and we add up the earnings. A document ranked high in both lists wins; a document ranked high in just one still gets in."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 196.072,
+      "end": 196.488
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 196.488,
+      "end": 211.026,
+      "text": "Notice what it ignores: the raw scores. BM25 scores and cosine similarities live on completely different scales, and fusion by rank sidesteps the problem."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 212.605,
+      "end": 244.395,
+      "text": "The alternative is to normalize the two sets of scores, for example to the range zero to one, and mix them with a weight. Sebastian Bruch and colleagues analyzed both recipes and found that a tuned weighted mix can beat reciprocal rank fusion, and needs only a small set of labeled queries to tune. Which fusion is best for your data is an open question, so treat it as one more setting to measure."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 244.395,
+      "end": 244.789
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 244.789,
+      "end": 267.049,
+      "text": "There's also a middle path between keywords and vectors: learned sparse retrievers like SPLADE, which keep the word-based index but let a model add related terms and weights. They're worth a look if you need keyword-style infrastructure with some understanding of meaning."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 268.491,
+      "end": 301.694,
+      "text": "One more decision: how many candidates should the first stage return? Retrieval here is about recall: getting the right chunk somewhere into the list. Later stages, reranking in particular, take care of the order. So the first stage often returns fifty or a hundred candidates, and you choose the number by measuring where recall stops improving on your test set. It's cheap to check: log the rank of the correct passage for every test question."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 301.694,
+      "end": 302.815
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 304.131,
+      "end": 331.826,
+      "text": "A common mistake is to replace keyword search with embeddings entirely, because vectors feel more modern. Then the first user who types a part number, an error code or a person's name gets a confident answer about something else. And names and codes are exactly what people type when something is urgent. Hybrid retrieval is the safe default."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 331.826,
+      "end": 332.807
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 336.701,
+      "end": 366.965,
+      "text": "The first panel builds both retrievers over the Lumen Handbook. BM25 with the bm25s library: tokenize, index, retrieve. Dense search with our small embedder: one dot product against every document vector. Then two queries: an exact ticket number, and the paraphrased charging question. On which query will the two retrievers disagree?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 366.965,
+      "end": 369.784
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 369.784,
+      "end": 402.135,
+      "text": "On the charging question. BM25 latches onto words like \"charge\" and \"robot\", and returns battery safety and robot documents. The dense model finds the glossary entry about the dock, which shares no important word with the question. On the ticket number, both succeed here; in a real corpus with thousands of similar tickets, that exact match is where BM25 earns its keep."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 403.886,
+      "end": 423.771,
+      "text": "Now fusion. Each retriever returns its top ten, and reciprocal rank fusion merges them by rank alone. This function, `hybrid`, becomes our standard first stage for the rest of the series. Will the dock entry make the fused top three?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 423.771,
+      "end": 425.987
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 425.987,
+      "end": 448.909,
+      "text": "It should. Because it ranks near the top of the dense list, it collects enough credit to survive the fusion, next to the strongest keyword match. The fused list covers both kinds of relevance, and we didn't have to calibrate a single score. Three lines of logic, and a hard default to beat."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 450.668,
+      "end": 482.897,
+      "text": "Let's recap. BM25 weighs rare words, saturating frequency and document length, and it's unbeatable on exact identifiers. Dense retrieval understands paraphrases but stumbles on codes and unseen terms, so the two fail on different questions. And fusion, by ranks or by a tuned weighted mix, gives a first stage that's robust to both, sized by measuring recall."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 48.008,
+      "end": 50.508,
+      "title": "Keywords: BM25",
+      "subtitle": "Rarity, frequency, length",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 171.02,
+      "end": 173.52,
+      "title": "Fusing two retrievers",
+      "subtitle": "Reciprocal rank fusion",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 333.107,
+      "end": 335.607,
+      "title": "Hands-on",
+      "subtitle": "BM25, dense and hybrid",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 483.197,
+      "end": 495.597
+    }
+  ]
+}

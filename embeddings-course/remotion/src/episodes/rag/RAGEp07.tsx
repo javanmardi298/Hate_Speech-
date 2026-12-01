@@ -105,7 +105,7 @@ const S07 = custom((f, at) => {
       {[["first stage: top 50", 700], ["reranker: top 5", 460], ["context: 3", 260]].map(([l, w], i) => (
         <div key={l as string} style={{ position: "absolute", left: 500 - (w as number) / 2, top: 220 + i * 170, width: w as number, padding: "28px 0", textAlign: "center", borderRadius: 14, border: `3px solid ${[C.primary, C.secondary, C.tertiary][i]}`, background: C.panel, fontSize: 32, color: C.text, opacity: fade(f, d + i * 8, 10) }}>{l}</div>
       ))}
-      <div style={{ position: "absolute", left: 1100, top: 200 }}><Dial value={v} min={0} max={100} digits={0} label="candidates" at={at("stops improving")} /></div>
+      <Dial value={v} min={0} max={100} digits={0} label="candidates" at={at("stops improving")} cx={1250} cy={560} r={170} />
       <div style={{ position: "absolute", left: 1600, top: 800 - 500 * rec, width: 90, height: 500 * rec, borderRadius: "8px 8px 0 0", background: C.primary, opacity: fade(f, at("stops improving"), 10) }} />
       <div style={{ position: "absolute", left: 1560, top: 820, width: 170, textAlign: "center", fontSize: 28, color: C.muted, opacity: fade(f, at("stops improving"), 10) }}>recall</div>
       <div style={{ position: "absolute", left: 160, top: 860, fontSize: 30, color: C.muted, opacity: fade(f, at("log the rank"), 12) }}>log the rank of the correct passage for every test question</div>
