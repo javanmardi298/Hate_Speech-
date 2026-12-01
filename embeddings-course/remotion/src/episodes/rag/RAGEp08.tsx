@@ -76,7 +76,7 @@ const S06 = custom((f, at) => {
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
       <div style={{ position: "absolute", left: 160, top: 560, padding: "18px 24px", borderRadius: 16, border: `3px solid ${C.primary}`, fontSize: 32, color: C.text }}>Can I charge my Rover at minus five degrees?</div>
-      <div style={{ position: "absolute", left: 520, top: lerp(560, 260, progress(f, b, 20)), padding: "18px 24px", borderRadius: 16, border: `3px solid ${C.secondary}`, background: C.panel, fontSize: 32, color: C.text, opacity: fade(f, b, 10) }}>What are the battery charging temperature rules?</div>
+      <div style={{ position: "absolute", left: 160, top: lerp(560, 360, progress(f, b, 20)), padding: "18px 24px", borderRadius: 16, border: `3px solid ${C.secondary}`, background: C.panel, fontSize: 32, color: C.text, opacity: fade(f, b, 10) }}>What are the battery charging temperature rules?</div>
       <EvidenceCard id="battery-safety" title="Battery safety" meta="battery-safety" text="Never charge a battery below 0 °C." highlight="below 0 °C" left={1240} top={240} width={560} at={at("what the documents actually state")} hiAt={at("what the documents actually state") + 10} tone="good" />
       <div style={{ position: "absolute", left: 160, top: 820, fontSize: 30, color: C.muted, opacity: fade(f, at("decomposition"), 12) }}>decomposition: two questions → two retrievals (Episode 10)</div>
     </div>
