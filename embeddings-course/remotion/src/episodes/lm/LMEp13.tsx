@@ -134,9 +134,9 @@ const SidePairs: React.FC = () => {
   const out = usePanelOutput();
   const rows = out.map((l) => l.match(/(True|False) (-?[\d.]+)/)).filter(Boolean) as RegExpMatchArray[];
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1250, top: 240, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1400, top: 260, fontFamily: font.sans }}>
       {rows.map((m, i) => (
-        <div key={i} style={{ marginBottom: 40, padding: 22, width: 600, borderRadius: 14, border: `3px solid ${m[1] === "True" ? C.primary : C.negative}`, opacity: fade(f, at("Very likely in the first") + i * 12, 12) }}>
+        <div key={i} style={{ marginBottom: 40, padding: 22, width: 480, borderRadius: 14, border: `3px solid ${m[1] === "True" ? C.primary : C.negative}`, opacity: fade(f, at("Very likely in the first") + i * 12, 12) }}>
           <div style={{ fontSize: 30, color: C.muted }}>{["keys … are / is", "author … laughs / laugh"][i]}</div>
           <div style={{ fontSize: 40, color: C.text }}>Δ log p = {m[2]} {m[1] === "True" ? "✓" : "✗"}</div>
         </div>
