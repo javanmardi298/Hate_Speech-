@@ -13,6 +13,11 @@
       "date": "2026-12-01",
       "prompt_chars": 362,
       "reply": "[\n  [\"Firmware\", \"releases\", \"Firmware 4.2\"],\n  [\"Firmware\", \"released\", \"May 2026\"],\n  [\"Firmware\", \"updates\", \"lidar module firmware\"],\n  [\"Firmware\", \"resolves\", \"lidar firmware mismatch on the Rover X3\"],\n  [\"Firmware\", \"adds\", \"quiet mode\"],\n  [\"Firmware\", \"quiet mode\", \"lowers motor noise during night shifts\"],\n  [\"Firmware\", \"improves\", \"route planning in narrow aisles\"],\n  [\"Firmware\", \"ap"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 384,
+      "reply": "[\n  [\"customer\", \"reported\", \"error E-217\"],\n  [\"customer\", \"reported\", \"lidar unit replaced\"],\n  [\"support\", \"diagnosed\", \"firmware mismatch\"],\n  [\"support\", \"resolved\", \"updated lidar firmware\"],\n  [\"customer\", \"confirmed\", \"robot is working normally\"]\n]"
     }
   ]
 }

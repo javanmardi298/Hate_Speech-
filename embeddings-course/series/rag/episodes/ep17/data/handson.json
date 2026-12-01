@@ -1,0 +1,76 @@
+{
+  "episode": 17,
+  "date": "2026-12-01T14:10:35",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "def read(a): return by_id.get(a.strip(), {}).get(\"text\", \"no doc\")[:400]",
+        "def nope(a): return \"unknown tool\"",
+        "TOOLS = {\"search\": lambda a: str(hybrid(a, k=3)), \"read\": read,",
+        "         \"purchase_date\": lambda a: customers.get(a.strip(), \"unknown\")}",
+        "SPEC = (\"Tools: search <query>; read <doc id>; purchase_date <ticket>.\"",
+        "        \" Reply one line: TOOL <name> <arg>, or FINAL <answer>.\"",
+        "        f\" Cite doc ids in the final answer. Today is {TODAY}.\")"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "def agent(q, max_steps=6):",
+        "    log = f\"{SPEC}\\nQuestion: {q}\"",
+        "    for step in range(max_steps):",
+        "        reply = llm(log).strip().splitlines()[0]",
+        "        print(step, reply[:70])",
+        "        if reply.startswith(\"FINAL\"): return reply",
+        "        name, _, arg = reply.removeprefix(\"TOOL \").partition(\" \")",
+        "        log += f\"\\n{reply}\\nObservation: {TOOLS.get(name, nope)(arg)}\"",
+        "    return \"Stopped: step budget reached.\"",
+        "agent(\"Is the customer from ticket 1182 still under warranty?\")"
+      ],
+      "status": "ok",
+      "seconds": 125.8,
+      "output": [
+        "0 FINAL <answer> read 1182; the customer is still under warranty."
+      ],
+      "output_trimmed": false,
+      "output_full": "0 FINAL <answer> read 1182; the customer is still under warranty.\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 15.09,
+    "log": "",
+    "error": null
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "episode": 16,
+  "date": "2026-12-01T13:45:11",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s10",
+      "panel": 1,
+      "code": [
+        "import json",
+        "def triples(text):",
+        "    out = llm(\"List facts as JSON [[subject, relation, object], ...].\"",
+        "              f\" Use short names.\\nText: {text}\\nJSON:\")",
+        "    try: return json.loads(out[out.find(\"[\"): out.rfind(\"]\") + 1])",
+        "    except ValueError: return []",
+        "kg = []",
+        "for i in [\"rover-x3-manual\", \"firmware-4-2-notes\", \"ticket-1182\"]:",
+        "    kg += [tuple(t) for t in triples(by_id[i][\"text\"]) if len(t) == 3]",
+        "print(len(kg)); print(kg[:5])"
+      ],
+      "status": "ok",
+      "seconds": 1520.42,
+      "output": [
+        "21",
+        "[('Lumen Rover X3', 'SPECIFICATION', 'payload 150 kg'), ('Lumen Rover",
+        "  X3', 'SPECIFICATION', 'battery life 9 hours on a full charge'),",
+        "  ('Lumen Rover X3', 'SPECIFICATION', 'top speed 2.5 m/s'), ('Lumen",
+        "  Rover X3', 'DAILY_USE', 'check that the floor is clear and that the",
+        "  sensors are clean before each shift'), ('Lumen Rover X3',"
+      ],
+      "output_trimmed": true,
+      "output_full": "21\n[('Lumen Rover X3', 'SPECIFICATION', 'payload 150 kg'), ('Lumen Rover X3', 'SPECIFICATION', 'battery life 9 hours on a full charge'), ('Lumen Rover X3', 'SPECIFICATION', 'top speed 2.5 m/s'), ('Lumen Rover X3', 'DAILY_USE', 'check that the floor is clear and that the sensors are clean before each shift'), ('Lumen Rover X3', 'ERROR_CODE', 'E-101 means a wheel motor fault; contact service')]\n",
+      "error": null
+    },
+    {
+      "scene": "s11",
+      "panel": 2,
+      "code": [
+        "import networkx as nx",
+        "G = nx.Graph()",
+        "for s, r, o in kg: G.add_edge(s.lower(), o.lower(), rel=r)",
+        "start = next((n for n in G if \"e-217\" in n), None)",
+        "if start:",
+        "    for path in nx.single_source_shortest_path(G, start, 2).values():",
+        "        if len(path) == 3: print(\" -> \".join(path))"
+      ],
+      "status": "ok",
+      "seconds": 0.33,
+      "output": [
+        "e-217 means lidar firmware mismatch: the lidar module and the main",
+        "  controller run incompatible firmware versions -> lumen rover x3 ->",
+        "  payload 150 kg",
+        "e-217 means lidar firmware mismatch: the lidar module and the main",
+        "  controller run incompatible firmware versions -> lumen rover x3 ->",
+        "  battery life 9 hours on a full charge"
+      ],
+      "output_trimmed": true,
+      "output_full": "e-217 means lidar firmware mismatch: the lidar module and the main controller run incompatible firmware versions -> lumen rover x3 -> payload 150 kg\ne-217 means lidar firmware mismatch: the lidar module and the main controller run incompatible firmware versions -> lumen rover x3 -> battery life 9 hours on a full charge\ne-217 means lidar firmware mismatch: the lidar module and the main controller run incompatible firmware versions -> lumen rover x3 -> top speed 2.5 m/s\ne-217 means lidar firmware mismatch: the lidar module and the main controller run incompatible firmware versions -> lumen rover x3 -> check that the floor is clear and that the sensors are clean before each shift\ne-217 means lidar firmware mismatch: the lidar module and the main controller run incompatible firmware versions -> lumen rover x3 -> e-101 means a wheel motor fault; contact service\ne-217 means lidar firmware mismatch: the lidar module and the main controller run incompatible firmware versions -> lumen rover x3 -> e-305 means low battery\ne-217 means lidar firmware mismatch: the lidar module and the main controller run incompatible firmware versions -> lumen rover x3 -> hold the power button for 10 seconds until the status light turns blue\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 0.0,
+    "log": "",
+    "error": null
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 122,
+      "reply": "1. What are Lumen's rules for charging batteries?  \n2. What are Lumen's rules for storing batteries?  \n3. What is Lumen's warranty policy for batteries?"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 783,
+      "reply": "The sources do not provide specific information about Lumen's rules for charging batteries. Therefore, the answer is:\n\nNOT IN SOURCES"
+    }
+  ]
+}
