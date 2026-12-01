@@ -1,0 +1,378 @@
+{
+  "episode": 18,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1018,
+  "total_sec": 537.397,
+  "speech_sec": 467.971,
+  "words": 914,
+  "wpm": 117.2,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 32.746,
+      "lead_in": 1.197
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 32.746,
+      "end": 47.084,
+      "lead_in": 1.338
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 49.584,
+      "end": 121.334,
+      "lead_in": 1.393
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 121.334,
+      "end": 173.212,
+      "lead_in": 1.093
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 175.712,
+      "end": 247.204,
+      "lead_in": 1.263
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 247.204,
+      "end": 302.938,
+      "lead_in": 1.108
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 302.938,
+      "end": 336.8,
+      "lead_in": 1.057
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 336.8,
+      "end": 370.505,
+      "lead_in": 1.396
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 373.005,
+      "end": 427.327,
+      "lead_in": 1.336
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 427.327,
+      "end": 470.164,
+      "lead_in": 1.193
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 470.164,
+      "end": 506.197,
+      "lead_in": 1.45
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 517.397,
+      "end": 537.397,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.697,
+      "end": 24.122,
+      "text": "Ask a deep research agent a hard question, and it doesn't answer in seconds. It plans, runs dozens of searches, reads hundreds of pages, notices gaps, searches again, and minutes later delivers a report with citations."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 24.122,
+      "end": 24.555
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 24.555,
+      "end": 31.383,
+      "text": "Under the hood, it's the same RAG ideas from this series, assembled into one long loop."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 31.383,
+      "end": 32.446
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 34.084,
+      "end": 46.784,
+      "text": "Last episode we built an agent harness. Today, its most ambitious use, deep research, and a new way to build it: training the model itself to search."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 50.977,
+      "end": 87.042,
+      "text": "Deep research systems from OpenAI, Google, Perplexity, Anthropic and others share a common architecture, which a survey by Yuxuan Huang and colleagues describes in detail. A planner breaks the task into sub-questions. A searcher queries the web or private sources. A reader fetches pages and extracts what matters. A reflector checks for gaps and contradictions and decides the next searches. And a writer synthesizes a report with citations."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 87.042,
+      "end": 87.42
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 87.42,
+      "end": 107.78,
+      "text": "Many systems split the work across agents: a lead agent that plans, and sub-agents that each pursue one thread in parallel, with their own clean context, and report back in condensed form, the sub-agent tactic from Episode seventeen."
+    },
+    {
+      "id": "s03_k04",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 107.78,
+      "end": 108.208
+    },
+    {
+      "id": "s03_k05",
+      "scene": "s03",
+      "type": "speech",
+      "start": 108.208,
+      "end": 121.034,
+      "text": "The reflector is what separates research from search: it notices that two sources disagree, or that a sub-question is still open, and sends the searcher back out."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 122.427,
+      "end": 172.912,
+      "text": "Anthropic's engineering team published unusually concrete numbers for its own system. On their internal research evaluation, a lead agent with parallel sub-agents outperformed a single agent by about ninety percent. On the BrowseComp benchmark, they found that token usage alone explained about eighty percent of the variance in performance. Running searches in parallel also cut research time on complex queries sharply, by their account. The catch: such systems use roughly fifteen times as many tokens as a chat. Deep research spends compute to buy thoroughness, which only pays when the question is worth it."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 176.975,
+      "end": 208.888,
+      "text": "Prompting a general model to act as a researcher works, but there's another route: train the model to search. Search-R1, from Bowen Jin and colleagues, uses reinforcement learning. The model reasons, and when it wants information it emits a search query between special tags. The search engine's results are inserted into its stream, and it continues. The only reward is whether the final answer is correct."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 208.888,
+      "end": 209.317
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 209.317,
+      "end": 246.904,
+      "text": "One detail matters: the retrieved text is masked out of the training loss, so the model learns when and what to search, not to imitate the search results. The reward is deliberately simple, a match with the gold answer, which keeps training cheap but favors short factual answers over long reports. The authors report substantial gains over standard RAG baselines on several question-answering benchmarks, and a wave of similar methods followed, including some trained against the live web."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 248.312,
+      "end": 276.312,
+      "text": "How do we measure research ability? BrowseComp, from OpenAI, has twelve hundred sixty-six questions whose answers are hard to find but easy to verify, like a specific detail buried across several sources. At release, a browsing-enabled chat model solved almost none, while OpenAI's deep research agent solved about half."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 276.312,
+      "end": 276.742
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 276.742,
+      "end": 302.638,
+      "text": "GAIA, from Grégoire Mialon and colleagues, tests real-world assistant tasks that combine browsing, reasoning and tools. When it was published, humans solved ninety-two percent, while GPT-4 with plugins solved fifteen. Scores like these move quickly, so check the current leaderboards rather than these numbers."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 303.995,
+      "end": 335.437,
+      "text": "Evaluating the reports is harder still. A report can be long, fluent and well structured, and still contain unsupported claims, misattributed citations, or facts from low-quality pages. How reliable today's research reports are, claim by claim, is not settled, and published evaluations are still young. Everything from Episode thirteen applies here, at a larger scale."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 335.437,
+      "end": 336.5
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 338.196,
+      "end": 369.122,
+      "text": "A common mistake is to trust a report because it's long and full of citations. Spot-check the claims that matter most, look at the quality of the sources, and prefer systems that show supporting quotes. A deep research agent inherits every weakness of the web it reads. And check the dates: a research agent may happily mix a statistic from twenty nineteen with one from twenty twenty-six."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 369.122,
+      "end": 370.205
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 374.341,
+      "end": 402.571,
+      "text": "Let's build a miniature deep research loop over our handbook. The task: summarize Lumen's rules for batteries, covering charging, storage and warranty. First, the planner: the model splits the task into three search questions. Then, for each sub-question, we retrieve, rerank, and write a grounded note. Which documents will the three sub-questions find?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 402.571,
+      "end": 404.804
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 404.804,
+      "end": 427.027,
+      "text": "The battery safety guide for charging and storage, and the warranty policy for the last one. Each note is grounded and cited, just as in Episode twelve. A real planner would also choose sources and a stopping rule; ours is fixed at three questions to keep it visible."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 428.52,
+      "end": 446.482,
+      "text": "Then the writer and the reflector. The writer turns the notes into a five-sentence report, keeping every citation. The reflector compares the report with the task and lists anything missing. Will the reflector find a gap?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 446.482,
+      "end": 449.044
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 449.044,
+      "end": 469.864,
+      "text": "If all three notes found their answers, it should say none. If one sub-question came back NOT IN SOURCES, the gap appears, and a real system would plan another round of searches. That loop, plan, search, write, reflect, is deep research in miniature."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 471.614,
+      "end": 505.897,
+      "text": "Let's recap. Deep research agents plan, search, read, reflect and write, often with parallel sub-agents, and spend many more tokens to buy thoroughness. Reinforcement learning can train a model to decide when and what to search, as Search-R1 does, with only the final answer as reward. And benchmarks like BrowseComp and GAIA show fast progress, while the reliability of long reports still has to be checked claim by claim."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 47.084,
+      "end": 49.584,
+      "title": "How deep research works",
+      "subtitle": "Plan, search, read, reflect, write",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 173.212,
+      "end": 175.712,
+      "title": "Training models to search",
+      "subtitle": "Search-R1 and benchmarks",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 370.505,
+      "end": 373.005,
+      "title": "Hands-on",
+      "subtitle": "A miniature research loop",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 506.197,
+      "end": 517.397
+    }
+  ]
+}
