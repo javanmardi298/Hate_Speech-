@@ -1,0 +1,35 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Introduction",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "Optimizers and schedules",
+      "role": "beat1"
+    },
+    {
+      "scene": "s06",
+      "title": "Stability at scale",
+      "role": "beat2"
+    },
+    {
+      "scene": "s10",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s11",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s13",
+      "title": "Recap",
+      "role": "recap"
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "episode": 8,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1008,
+  "total_sec": 590.688,
+  "speech_sec": 516.104,
+  "words": 986,
+  "wpm": 114.6,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 34.471,
+      "lead_in": 1.26
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 34.471,
+      "end": 47.332,
+      "lead_in": 1.354
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 49.832,
+      "end": 101.872,
+      "lead_in": 1.463
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 101.872,
+      "end": 140.089,
+      "lead_in": 1.331
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 140.089,
+      "end": 196.381,
+      "lead_in": 1.414
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 198.881,
+      "end": 243.749,
+      "lead_in": 1.296
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 243.749,
+      "end": 302.885,
+      "lead_in": 1.056
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 302.885,
+      "end": 360.803,
+      "lead_in": 1.006
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 360.803,
+      "end": 396.322,
+      "lead_in": 1.395
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "start": 396.322,
+      "end": 423.518,
+      "lead_in": 1.111
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 426.018,
+      "end": 471.899,
+      "lead_in": 1.02
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "start": 471.899,
+      "end": 517.259,
+      "lead_in": 1.052
+    },
+    {
+      "id": "s13",
+      "kind": "recap",
+      "start": 517.259,
+      "end": 555.888,
+      "lead_in": 1.175
+    },
+    {
+      "id": "s14",
+      "kind": "end_screen",
+      "start": 570.688,
+      "end": 590.688,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.76,
+      "end": 22.126,
+      "text": "Weeks into training a large model, the loss curve has been falling smoothly. Then, without warning, it spikes. The model may recover, or it may not, and every hour on thousands of GPUs costs a fortune."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 22.126,
+      "end": 22.581
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 22.581,
+      "end": 33.219,
+      "text": "Training large language models is as much careful engineering as it is mathematics. Today: the recipes that keep it on track."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 33.219,
+      "end": 34.171
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 35.825,
+      "end": 47.032,
+      "text": "Module three is about training at scale: optimization today, data next, and the scaling laws that tie them together in Episode ten."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 51.295,
+      "end": 72.8,
+      "text": "Training is the loop you've seen before: predict, compare with the truth, nudge every parameter downhill along its gradient. Plain gradient descent uses one step size for everything, which works badly when some directions are steep and others nearly flat."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 72.8,
+      "end": 73.146
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 73.146,
+      "end": 101.572,
+      "text": "Adam, from Diederik Kingma and Jimmy Ba, keeps two running averages for every parameter: of its recent gradients, and of their squares. Dividing one by the square root of the other gives each parameter its own step size, so steep and shallow directions move at similar, sensible rates. The price is memory: two extra numbers for every parameter."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 103.203,
+      "end": 139.789,
+      "text": "There's a subtle fix that nearly every language model now uses. Models are usually regularized with weight decay, which gently pulls weights toward zero. Ilya Loshchilov and Frank Hutter showed that in Adam, mixing weight decay into the gradient lets the adaptive scaling distort it. Their AdamW applies the decay separately, directly to the weights. It's a small change that improved generalization, and it became the default optimizer for training transformers."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 141.503,
+      "end": 170.744,
+      "text": "Just as important is the learning-rate schedule: how big the steps are over time. Almost every run starts with a warmup, growing the learning rate from near zero over the first few thousand steps, because large steps on an untrained model can blow it up. After that, the classic choice is cosine decay: a smooth curve down to a small value by the end of training."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 170.744,
+      "end": 171.189
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 171.189,
+      "end": 196.081,
+      "text": "A newer alternative, warmup-stable-decay, keeps the learning rate constant for most of training and decays it sharply only at the end. Its advantage is flexibility: you can branch off and decay at any point to get a finished checkpoint, and keep training the main run, without deciding the total length in advance."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 200.177,
+      "end": 243.449,
+      "text": "Here's a costly problem: the best learning rate depends on the model's size. In a standard setup, it tends to shrink as models get wider, so settings tuned on a small model don't transfer. Greg Yang, Edward Hu and colleagues derived a different way of scaling initializations and learning rates with width, the maximal update parametrization, or mu-P, under which the best settings stay roughly stable as width grows. Tune on a small model, then transfer to a large one: that saves enormous amounts of compute."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 244.805,
+      "end": 272.698,
+      "text": "Two more ingredients keep big runs fast and stable. Mixed precision does most arithmetic in sixteen-bit numbers, which are faster and smaller, while keeping a thirty-two-bit master copy of the weights for accurate updates. The bfloat16 format has the same range as thirty-two-bit floats, which avoids many overflow problems."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 272.698,
+      "end": 273.079
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 273.079,
+      "end": 302.585,
+      "text": "And loss spikes have known causes. Mitchell Wortsman and colleagues reproduced the instabilities of large runs in small models and traced some to attention scores and output scores growing too large. Normalizing queries and keys, and adding a small penalty on large output scores, helped. Gradient clipping, from Episode five, remains a standard safety net."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 303.891,
+      "end": 360.503,
+      "text": "Finally, a model with billions of parameters doesn't fit on one GPU, so the work is split. Data parallelism gives each GPU a copy of the model and a different slice of the batch, then averages their gradients. ZeRO, from Samyam Rajbhandari and colleagues, removes the duplicated copies by sharding the optimizer states, gradients and weights across GPUs, an idea now built into PyTorch as fully sharded data parallelism. Tensor parallelism, popularized by Megatron-LM, splits individual weight matrices across GPUs, and pipeline parallelism puts different layers on different GPUs. Frontier runs combine all of them."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 362.198,
+      "end": 395.074,
+      "text": "Optimizers are still evolving. Muon, for example, orthogonalizes each weight matrix's momentum before updating it. Jingyuan Liu and colleagues scaled it to large language models and report clearly better compute efficiency than AdamW. Independent comparisons are still accumulating, so whether Muon, or another newcomer, will replace AdamW as the default is an open question."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 395.074,
+      "end": 396.022
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 397.433,
+      "end": 422.324,
+      "text": "A common mistake is to copy hyperparameters from a small experiment straight to a much larger model, especially the learning rate, and then blame the data or the architecture when training diverges. Retune, use a parametrization like mu-P that transfers, or scale the learning rate down deliberately."
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "pause",
+      "start": 422.324,
+      "end": 423.218
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 427.038,
+      "end": 446.232,
+      "text": "Let's watch AdamW on a tiny problem: two weights, one and minus two, and a bowl-shaped loss, so their gradients are two and minus four. The second gradient is twice as big. After the first step, which weight moves further?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 446.232,
+      "end": 448.464
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 448.464,
+      "end": 471.599,
+      "text": "Neither: both move by about the learning rate, a tenth, in opposite directions, plus a tiny pull toward zero from weight decay. Adam's per-parameter scaling normalizes the step size. That's why it copes with gradients that differ wildly in scale across a large model."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 472.951,
+      "end": 494.21,
+      "text": "Now the two schedules, for a thousand-step run with a hundred steps of warmup. Cosine decays smoothly; warmup-stable-decay holds its peak until the last hundred steps, then drops linearly. At step six hundred, which schedule has the larger learning rate?"
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "predict",
+      "start": 494.21,
+      "end": 496.508
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 496.508,
+      "end": 516.959,
+      "text": "Warmup-stable-decay, still at its peak of three times ten to the minus four, while cosine has already fallen by more than half. Then, in its final hundred steps, it drops quickly. That late, short decay is where much of its loss improvement shows up."
+    },
+    {
+      "id": "s13_k01",
+      "scene": "s13",
+      "type": "speech",
+      "start": 518.434,
+      "end": 555.588,
+      "text": "Let's recap. AdamW gives every parameter its own step size and applies weight decay correctly, and warmup followed by cosine or warmup-stable-decay schedules keeps training on track. Mu-P lets hyperparameters tuned on small models transfer to large ones, while mixed precision, normalization tricks and gradient clipping fight instability. And parallelism, data, tensor, pipeline and sharded, makes models that don't fit on one GPU trainable at all."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 47.332,
+      "end": 49.832,
+      "title": "Optimizers and schedules",
+      "subtitle": "AdamW, warmup, cosine and WSD",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 196.381,
+      "end": 198.881,
+      "title": "Stability at scale",
+      "subtitle": "μP, mixed precision and parallelism",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s11",
+      "start": 423.518,
+      "end": 426.018,
+      "title": "Hands-on",
+      "subtitle": "AdamW steps and two schedules",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 555.888,
+      "end": 570.688
+    }
+  ]
+}

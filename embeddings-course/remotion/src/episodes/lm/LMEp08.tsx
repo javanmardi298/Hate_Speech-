@@ -90,15 +90,15 @@ const S05 = custom((f, at) => <Sched f={f} at={at} />);
 
 const S06 = custom((f, at) => {
   const mu = at("maximal update parametrization");
-  const curve = (min: number, k: number) => Array.from({ length: 30 }, (_, i) => { const x = i / 29; return `${k + x * 640},${700 - 300 * Math.exp(-((x - min) ** 2) / 0.03)}`; }).join(" ");
+  const curve = (min: number, k: number) => Array.from({ length: 30 }, (_, i) => { const x = i / 29; return `${k + x * 640},${400 + 380 * Math.exp(-((x - min) ** 2) / 0.03)}`; }).join(" ");
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
       {[0, 1].map((p) => (
         <React.Fragment key={p}>
           <div style={{ position: "absolute", left: 180 + p * 820, top: 200, fontSize: 40, fontWeight: 700, color: p ? C.primary : C.muted, opacity: fade(f, p ? mu : 0, 12) }}>{p ? "with μP" : "standard"}</div>
           <svg width={1920} height={1080} style={{ position: "absolute", opacity: fade(f, p ? mu : at("depends on the model's size"), 12) }}>
-            <polyline points={curve(0.6, 180 + p * 820)} fill="none" stroke={C.secondary} strokeWidth={4} transform={`scale(1,-1) translate(0,-1400)`} />
-            <polyline points={curve(p ? 0.6 : 0.3, 180 + p * 820)} fill="none" stroke={C.tertiary} strokeWidth={4} transform={`scale(1,-1) translate(0,-1400)`} />
+            <polyline points={curve(0.6, 180 + p * 820)} fill="none" stroke={C.secondary} strokeWidth={4} />
+            <polyline points={curve(p ? 0.6 : 0.3, 180 + p * 820)} fill="none" stroke={C.tertiary} strokeWidth={4} />
           </svg>
         </React.Fragment>
       ))}
@@ -163,7 +163,7 @@ const S09 = custom((f, at) => (
 
 const S10 = statement([{ text: "A small model's learning rate won't transfer.", at: 0 }, { text: "retune · μP · scale it down", at: "Retune", color: "primary", size: size.label + 4 }]);
 
-const S12 = notebookWith(custom((f, at) => <div style={{ position: "absolute", left: -120, top: 30, width: 1920, height: 1080, transform: "scale(0.55)", transformOrigin: "1900px 0px", opacity: fade(f, at("Warmup-stable-decay, still"), 12) }}><Sched f={f + 1000} at={() => 0} /></div>), { width: 1150 });
+const S12 = notebookWith(custom((f, at) => <div style={{ position: "absolute", left: 1136, top: 120, width: 1920, height: 1080, transform: "scale(0.4)", transformOrigin: "0px 0px", opacity: fade(f, at("Warmup-stable-decay, still"), 12) }}><Sched f={f + 1000} at={() => 0} /></div>), { width: 1150 });
 
 export const lmEp08: EpisodeDefinition = {
   scenes: { s01: S01, s03: S03, s04: S04, s05: S05, s06: S06, s07: S07, s08: S08, s09: S09, s10: S10, s12: S12 },
