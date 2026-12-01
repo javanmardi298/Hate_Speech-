@@ -58,6 +58,36 @@
       "date": "2026-12-01",
       "prompt_chars": 154,
       "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1180,
+      "reply": "YES\n\nThe source explicitly states: \"Lidar | cleaning | monthly.\" This directly answers the question about how often the lidar should be cleaned."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1361,
+      "reply": "The lidar should be cleaned monthly. This is stated in the maintenance schedule provided in [maintenance-table], where it is specified that the lidar requires a cleaning every month."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 376,
+      "reply": "YES.\n\nThe passage explicitly states: \"Lidar | cleaning | monthly.\" This directly supports the claim that the lidar requires a cleaning every month. Therefore, the claim is fully supported by the passage."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 160,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 914,
+      "reply": "YES\n\nThe source explicitly states: \"Working from abroad is allowed for up to 30 days a year with approval from HR.\" Therefore, the answer is **YES**."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1088,
+      "reply": "The answer is: You can work from abroad for up to 30 days a year with approval from HR. [parental-leave]"
     }
   ]
 }

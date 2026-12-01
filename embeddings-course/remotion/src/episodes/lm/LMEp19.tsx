@@ -127,11 +127,11 @@ const SideVotes: React.FC = () => {
   const out = usePanelOutput();
   const rows = out.map((l) => l.match(/^(\d+) samples: ([\d.]+)/)).filter(Boolean) as RegExpMatchArray[];
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1250, top: 240, fontFamily: font.sans, opacity: fade(f, at("Far more"), 12) }}>
+    <div style={{ position: "absolute", left: 1400, top: 320, fontFamily: font.sans, opacity: fade(f, at("Far more"), 12) }}>
       {rows.map((m, i) => (
         <div key={i} style={{ marginBottom: 30 }}>
-          <div style={{ fontSize: 32, color: C.text }}>{m[1]} vote{m[1] === "1" ? "" : "s"} · {Math.round(Number(m[2]) * 100)}%</div>
-          <div style={{ marginTop: 8, height: 36, width: lerp(0, 600 * Number(m[2]), progress(f, at("Far more") + i * 8, 18)), borderRadius: 8, background: C.primary }} />
+          <div style={{ fontSize: 28, color: C.text }}>{m[1]} vote{m[1] === "1" ? "" : "s"} · {Math.round(Number(m[2]) * 100)}%</div>
+          <div style={{ marginTop: 8, height: 36, width: lerp(0, 440 * Number(m[2]), progress(f, at("Far more") + i * 8, 18)), borderRadius: 8, background: C.primary }} />
         </div>
       ))}
     </div>
@@ -142,14 +142,14 @@ const SideThink: React.FC = () => {
   const out = usePanelOutput();
   const rows = out.map((l) => l.match(/^(True|False) (\d+) tokens \| (.*)$/)).filter(Boolean) as RegExpMatchArray[];
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1250, top: 230, fontFamily: font.sans }}>
+    <div style={{ position: "absolute", left: 1420, top: 360, fontFamily: font.sans }}>
       {rows.map((m, i) => (
         <div key={i} style={{ marginBottom: 30, width: 620, opacity: fade(f, at("Typically tens") + i * 10, 12) }}>
-          <div style={{ fontSize: 32, color: C.text }}>thinking {m[1] === "True" ? "on" : "off"} · {m[2]} tokens</div>
-          <div style={{ marginTop: 8, height: 34, width: lerp(0, Math.min(600, 600 * Number(m[2]) / 1500) + 8, progress(f, at("Typically tens") + i * 10, 18)), borderRadius: 8, background: m[1] === "True" ? C.secondary : C.primary }} />
+          <div style={{ fontSize: 28, color: C.text }}>thinking {m[1] === "True" ? "on" : "off"} · {m[2]} tokens</div>
+          <div style={{ marginTop: 8, height: 34, width: lerp(0, Math.min(440, 440 * Number(m[2]) / 1500) + 8, progress(f, at("Typically tens") + i * 10, 18)), borderRadius: 8, background: m[1] === "True" ? C.secondary : C.primary }} />
         </div>
       ))}
-      <OutputChip text="Qwen3-0.6B · T 0.6, top-p 0.95, top-k 20" at={at("Typically tens") + 20} left={0} top={260} />
+      <OutputChip text="Qwen3-0.6B · T 0.6, top-p 0.95, top-k 20" at={at("Typically tens") + 20} left={0} top={260}  />
     </div>
   ));
   return rows.length ? <Inner /> : null;
