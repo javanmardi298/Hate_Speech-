@@ -43,6 +43,26 @@
       "date": "2026-12-01",
       "prompt_chars": 993,
       "reply": "The lidar should be cleaned every month. [maintenance-table]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 733,
+      "reply": "[expenses-policy] states that working from abroad is allowed for up to 30 days a year with approval from HR. Therefore, the answer is: **30 days a year**. [id]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1000,
+      "reply": "[security-contact]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 713,
+      "reply": "Based on the provided sources, there is no information indicating that Lumen Robotics offers a dental plan. The sources discuss warranty terms, pricing, and company history, but none mention any dental benefits or plans. Therefore, the answer is:\n\n[no]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1165,
+      "reply": "The lowest temperature for charging a battery is 0 °C. [battery-safety]"
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Introduction",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "How benchmarks work",
+      "role": "beat1"
+    },
+    {
+      "scene": "s07",
+      "title": "When scores mislead",
+      "role": "beat2"
+    },
+    {
+      "scene": "s11",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s12",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s14",
+      "title": "Recap",
+      "role": "recap"
+    }
+  ]
+}

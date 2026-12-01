@@ -124,16 +124,16 @@ const SideMC: React.FC = () => {
   const out = usePanelOutput();
   const rows = out.map((l) => l.match(/^'(.+?)'\s+total\s+(-?[\d.]+)\s+per token\s+(-?[\d.]+)/)).filter(Boolean) as RegExpMatchArray[];
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1240, top: 230, fontFamily: font.sans, opacity: fade(f, at("The short one"), 12) }}>
+    <div style={{ position: "absolute", left: 1420, top: 300, fontFamily: font.sans, opacity: fade(f, at("The short one"), 12) }}>
       {rows.map((m, i) => (
         <div key={i} style={{ marginBottom: 26 }}>
           <div style={{ fontSize: 30, color: C.text }}>{m[1].trim()}</div>
           <div style={{ display: "flex", gap: 10, marginTop: 6 }}>
-            <div style={{ height: 26, width: lerp(0, 40 * Math.abs(Number(m[2])), progress(f, at("The short one") + i * 6, 15)), background: C.secondary, borderRadius: 6 }} />
+            <div style={{ height: 26, width: lerp(0, 32 * Math.abs(Number(m[2])), progress(f, at("The short one") + i * 6, 15)), background: C.secondary, borderRadius: 6 }} />
             <div style={{ fontFamily: font.mono, fontSize: 24, color: C.muted }}>{m[2]} total</div>
           </div>
           <div style={{ display: "flex", gap: 10, marginTop: 4 }}>
-            <div style={{ height: 26, width: lerp(0, 40 * Math.abs(Number(m[3])), progress(f, at("dividing by length") + i * 6, 15)), background: C.primary, borderRadius: 6 }} />
+            <div style={{ height: 26, width: lerp(0, 32 * Math.abs(Number(m[3])), progress(f, at("dividing by length") + i * 6, 15)), background: C.primary, borderRadius: 6 }} />
             <div style={{ fontFamily: font.mono, fontSize: 24, color: C.muted }}>{m[3]} per token</div>
           </div>
         </div>
@@ -147,11 +147,11 @@ const SideOverlap: React.FC = () => {
   const out = usePanelOutput();
   const rows = out.map((l) => l.match(/^(\w+) (\d+)\/(\d+)/)).filter(Boolean) as RegExpMatchArray[];
   const Inner = custom((f, at) => (
-    <div style={{ position: "absolute", left: 1260, top: 260, fontFamily: font.sans, opacity: fade(f, at("All of them for the leaked"), 12) }}>
+    <div style={{ position: "absolute", left: 1420, top: 360, fontFamily: font.sans, opacity: fade(f, at("All of them for the leaked"), 12) }}>
       {rows.map((m, i) => (
         <div key={i} style={{ marginBottom: 34 }}>
-          <div style={{ fontSize: 32, color: C.text }}>{m[1]} · {m[2]}/{m[3]} 13-grams seen</div>
-          <div style={{ marginTop: 8, display: "flex", gap: 3 }}>{Array.from({ length: Number(m[3]) }).map((_, k) => <div key={k} style={{ width: Math.max(4, 560 / Number(m[3]) - 3), height: 34, borderRadius: 3, background: k < Number(m[2]) ? C.primary : C.panelBorder }} />)}</div>
+          <div style={{ fontSize: 28, color: C.text }}>{m[1]} · {m[2]}/{m[3]} 13-grams seen</div>
+          <div style={{ marginTop: 8, display: "flex", gap: 3 }}>{Array.from({ length: Number(m[3]) }).map((_, k) => <div key={k} style={{ width: Math.max(4, 440 / Number(m[3]) - 3), height: 34, borderRadius: 3, background: k < Number(m[2]) ? C.primary : C.panelBorder }} />)}</div>
         </div>
       ))}
     </div>

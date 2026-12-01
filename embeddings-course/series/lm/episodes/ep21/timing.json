@@ -1,0 +1,351 @@
+{
+  "episode": 21,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1021,
+  "total_sec": 623.752,
+  "speech_sec": 549.428,
+  "words": 1039,
+  "wpm": 113.5,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 27.772,
+      "lead_in": 1.266
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 27.772,
+      "end": 38.394,
+      "lead_in": 1.126
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 40.894,
+      "end": 86.598,
+      "lead_in": 1.204
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 86.598,
+      "end": 151.371,
+      "lead_in": 1.215
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 151.371,
+      "end": 186.171,
+      "lead_in": 1.205
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 186.171,
+      "end": 237.504,
+      "lead_in": 1.054
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 240.004,
+      "end": 276.385,
+      "lead_in": 1.406
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 276.385,
+      "end": 330.988,
+      "lead_in": 1.129
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 330.988,
+      "end": 375.94,
+      "lead_in": 1.212
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "start": 375.94,
+      "end": 410.185,
+      "lead_in": 1.359
+    },
+    {
+      "id": "s11",
+      "kind": "scene",
+      "start": 410.185,
+      "end": 436.715,
+      "lead_in": 1.454
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "start": 439.215,
+      "end": 495.392,
+      "lead_in": 1.323
+    },
+    {
+      "id": "s13",
+      "kind": "notebook",
+      "start": 495.392,
+      "end": 549.959,
+      "lead_in": 1.299
+    },
+    {
+      "id": "s14",
+      "kind": "recap",
+      "start": 549.959,
+      "end": 588.752,
+      "lead_in": 1.049
+    },
+    {
+      "id": "s15",
+      "kind": "end_screen",
+      "start": 603.752,
+      "end": 623.752,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.766,
+      "end": 23.382,
+      "text": "A model scores ninety percent on a famous math test. Researchers write fresh questions in exactly the same style, at exactly the same difficulty, and its score drops. Same skills, same difficulty, a different number."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 23.382,
+      "end": 23.743
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 23.743,
+      "end": 26.548,
+      "text": "So what was the first test really measuring?"
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 26.548,
+      "end": 27.472
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 28.898,
+      "end": 38.094,
+      "text": "Module seven is about measuring and understanding language models. Today: benchmarks, and the many ways they break."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 42.098,
+      "end": 86.298,
+      "text": "Most benchmarks are scored in one of three ways. Multiple-choice tests compare the probabilities a model gives each option, or ask it to name a letter. Generation tasks extract the model's final answer and compare it with a reference, for example by exact match. And code benchmarks run the generated program against unit tests. The best-known multiple-choice test, MMLU, from Dan Hendrycks and colleagues, covers fifty-seven subjects, from elementary math to law. When it appeared in 2020, GPT-3 scored about forty-four percent."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 87.813,
+      "end": 151.071,
+      "text": "Benchmarks have a life cycle: hard at first, then saturated. Frontier models now score above ninety percent on MMLU, so newer tests aim higher. MMLU-Pro adds harder, reasoning-heavy questions with ten options instead of four. GPQA, from David Rein and colleagues, has 448 expert-written science questions: PhD experts in the field reached about sixty-five percent, while skilled non-experts with unrestricted web access reached only thirty-four. Humanity's Last Exam, written by nearly a thousand subject experts and later published in Nature, has 2,500 questions at the frontier of human knowledge. At its release in early 2025, the best models scored under ten percent. Scores have risen quickly since."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 152.576,
+      "end": 185.871,
+      "text": "Benchmarks also contain mistakes. Aryo Gema and colleagues had experts re-annotate 5,700 MMLU questions and estimated that about six and a half percent contain errors, such as wrong answer keys, with far higher rates in some subjects. Re-scoring on the corrected questions changed the model rankings. When models differ by a point or two, label noise of that size matters."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 187.225,
+      "end": 237.204,
+      "text": "A single accuracy number hides trade-offs. HELM, from Percy Liang and colleagues, evaluated dozens of models across many scenarios and seven metrics, including calibration, robustness and toxicity, all under the same conditions. Another approach asks people directly. Chatbot Arena, from Wei-Lin Chiang and colleagues, shows a user two anonymous models' answers to their own prompt, collects a vote, and fits the same Bradley–Terry model we met with reward models to hundreds of thousands of votes. It measures what users prefer, which isn't always what's correct."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 241.41,
+      "end": 276.085,
+      "text": "Leaderboards can be distorted even when everyone follows the rules. Shivalika Singh and colleagues found that a few providers tested many private variants on Chatbot Arena before release and published only the best; one provider tested twenty-seven. Picking the best of many noisy scores inflates the result. They also estimated that the top two providers had each received about a fifth of all the Arena's data, which lets them tune to it."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 277.514,
+      "end": 330.688,
+      "text": "The deepest problem is contamination: test questions, or close copies, end up in the training data, because benchmarks are published on the same web that models are trained on. Oscar Sainz and colleagues argued that contamination must be measured for each benchmark and model, not assumed away. The cold open was a real study: Hugh Zhang and colleagues wrote 1,250 new problems matching a popular grade-school math benchmark. Some model families scored up to eight points lower on the new problems, and the drop correlated with how readily the models could reproduce the original test questions. Frontier models showed little sign of this overfitting."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 332.2,
+      "end": 375.64,
+      "text": "How can you detect contamination when the training data is secret? Yonatan Oren and colleagues devised a clever statistical test: a model that saw a test set during training will assign higher likelihood to its examples in their published order than to random shuffles, while for an unseen set every order looks the same. Weijia Shi and colleagues proposed Min-K% probability: average the log-probabilities of a text's least likely tokens, since text seen in training contains fewer surprises. Both give evidence, not proof, as next episode shows."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 377.299,
+      "end": 409.885,
+      "text": "Then there are the details. Stella Biderman and colleagues, who maintain the widely used lm-evaluation-harness, summarized lessons from years of evaluations: small choices, like the prompt format, the number of examples, or how answers are extracted and scored, can change results substantially. Their advice is to share the exact evaluation code and settings with every number you report."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 411.639,
+      "end": 435.559,
+      "text": "A common mistake is to read a benchmark score as a fact about a model. It's a measurement, with noise, label errors, possible contamination and many hidden choices. Compare models only under identical settings, report uncertainty, and check your own task with your own fresh data."
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "pause",
+      "start": 435.559,
+      "end": 436.415
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 440.538,
+      "end": 466.186,
+      "text": "Let's score a multiple-choice question the way many benchmarks do. For each option, we add up the log-probabilities Qwen3 gives the option's tokens after the question, and we also divide by the number of tokens. Two options are correct: \"Jupiter\" and \"the planet Jupiter\". Which one gets the higher total score?"
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "predict",
+      "start": 466.186,
+      "end": 468.483
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 468.483,
+      "end": 495.092,
+      "text": "The short one. Every extra token adds a negative log-probability, so longer answers lose on the total even when they're right; dividing by length removes much of that penalty. Evaluation tools often report both versions, and they can rank models differently, which is exactly why you must say which one you used."
+    },
+    {
+      "id": "s13_k01",
+      "scene": "s13",
+      "type": "speech",
+      "start": 496.691,
+      "end": 525.967,
+      "text": "Now a simple contamination check, of the kind early model reports used: look for long word sequences shared between test items and training data. We treat the Shakespeare corpus as training data and build two test items: one copied straight from it, and one written fresh today. How many of each item's thirteen-word sequences appear in the training text?"
+    },
+    {
+      "id": "s13_k02",
+      "scene": "s13",
+      "type": "silence",
+      "kind": "predict",
+      "start": 525.967,
+      "end": 528.352
+    },
+    {
+      "id": "s13_k03",
+      "scene": "s13",
+      "type": "speech",
+      "start": 528.352,
+      "end": 549.659,
+      "text": "All of them for the leaked item, none for the fresh one. Overlap checks are cheap and convincing, but they need access to the training data, and they miss paraphrased or translated copies. That's why black-box tests like Oren's and Min-K% exist."
+    },
+    {
+      "id": "s14_k01",
+      "scene": "s14",
+      "type": "speech",
+      "start": 551.008,
+      "end": 588.452,
+      "text": "Let's recap. Benchmarks are scored by option probabilities, matched answers or unit tests, and they saturate, contain label errors, and are sensitive to details like prompt format and length normalization. Arenas and leaderboards measure preferences, and selective reporting can distort them. And contamination, detected by overlap checks, fresh look-alike test sets, or black-box tests like ordering and Min-K%, can inflate scores, so a score is a measurement, not a fact."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 38.394,
+      "end": 40.894,
+      "title": "How benchmarks work",
+      "subtitle": "Scoring, saturation and label errors",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s07",
+      "start": 237.504,
+      "end": 240.004,
+      "title": "When scores mislead",
+      "subtitle": "Leaderboards, contamination and hidden choices",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s12",
+      "start": 436.715,
+      "end": 439.215,
+      "title": "Hands-on",
+      "subtitle": "Scoring options and checking overlap",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 588.752,
+      "end": 603.752
+    }
+  ]
+}
