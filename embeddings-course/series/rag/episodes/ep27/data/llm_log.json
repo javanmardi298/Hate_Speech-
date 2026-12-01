@@ -108,6 +108,16 @@
       "date": "2026-12-01",
       "prompt_chars": 1088,
       "reply": "The answer is: You can work from abroad for up to 30 days a year with approval from HR. [parental-leave]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1104,
+      "reply": "According to the source [security-contact], you should report a security vulnerability to security@lumen.example. It is recommended to include steps to reproduce the vulnerability. The report should be acknowledged within two business days. \n\nNOT IN SOURCES"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 825,
+      "reply": "NOT IN SOURCES"
     }
   ]
 }

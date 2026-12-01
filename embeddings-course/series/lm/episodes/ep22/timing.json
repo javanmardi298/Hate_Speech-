@@ -1,0 +1,351 @@
+{
+  "episode": 22,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1022,
+  "total_sec": 556.902,
+  "speech_sec": 481.934,
+  "words": 926,
+  "wpm": 115.3,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 29.817,
+      "lead_in": 1.066
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 29.817,
+      "end": 41.628,
+      "lead_in": 1.408
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 44.128,
+      "end": 73.637,
+      "lead_in": 1.272
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 73.637,
+      "end": 109.709,
+      "lead_in": 1.33
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 109.709,
+      "end": 146.079,
+      "lead_in": 1.36
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 146.079,
+      "end": 179.168,
+      "lead_in": 1.429
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 181.668,
+      "end": 215.938,
+      "lead_in": 1.119
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 215.938,
+      "end": 254.284,
+      "lead_in": 1.027
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 254.284,
+      "end": 315.28,
+      "lead_in": 1.137
+    },
+    {
+      "id": "s10",
+      "kind": "scene",
+      "start": 315.28,
+      "end": 353.739,
+      "lead_in": 1.365
+    },
+    {
+      "id": "s11",
+      "kind": "scene",
+      "start": 353.739,
+      "end": 381.527,
+      "lead_in": 1.419
+    },
+    {
+      "id": "s12",
+      "kind": "notebook",
+      "start": 384.027,
+      "end": 437.462,
+      "lead_in": 1.062
+    },
+    {
+      "id": "s13",
+      "kind": "notebook",
+      "start": 437.462,
+      "end": 482.978,
+      "lead_in": 1.485
+    },
+    {
+      "id": "s14",
+      "kind": "recap",
+      "start": 482.978,
+      "end": 521.902,
+      "lead_in": 1.029
+    },
+    {
+      "id": "s15",
+      "kind": "end_screen",
+      "start": 536.902,
+      "end": 556.902,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.566,
+      "end": 13.712,
+      "text": "Give a language model the opening words of a famous speech, and it may continue the rest perfectly, word for word."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 13.712,
+      "end": 14.164
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 14.164,
+      "end": 28.559,
+      "text": "That's memorization. For a public-domain speech, it's harmless. But the same mechanism can reproduce a phone number from a forum post, or a page from a copyrighted book."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 28.559,
+      "end": 29.517
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 31.225,
+      "end": 41.328,
+      "text": "Last episode, benchmark questions leaked into training data. Today, the other direction: training data leaking out of models."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 45.4,
+      "end": 73.337,
+      "text": "First, a definition. A sequence is extractable if, given a prefix from the training data, the model generates the rest of it exactly. Some memorization is fine, even desirable: we want models to remember facts, famous quotations and common code. The trouble is rare, specific text: an address, a password, a private message."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 74.967,
+      "end": 109.409,
+      "text": "Nicholas Carlini and colleagues showed this was a real risk. They generated many samples from GPT-2, ranked them by how unusually confident the model was, and checked the top ones against the web. They extracted hundreds of verbatim sequences from GPT-2's training data, including personal names, phone numbers and email addresses, even though each of those sequences appeared in just one document of the training data."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 111.069,
+      "end": 145.779,
+      "text": "What makes a model memorize more? In a later study, Carlini and colleagues found three log-linear trends: memorization grows with model size, with the number of times a sequence is duplicated in the training data, and with the length of the prompt you give it. Duplication matters enormously. Nikhil Kandpal and colleagues found that a sequence appearing ten times in the training data is generated about a thousand times more often than a sequence appearing once."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 147.508,
+      "end": 178.868,
+      "text": "So the first defense is the deduplication step from Episode nine. Katherine Lee and colleagues found that the C4 dataset contained one 61-word sentence repeated more than sixty thousand times. After deduplication, their models emitted memorized text about ten times less often, and trained just as well. Deduplication is now a standard step in building pretraining data."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 182.787,
+      "end": 215.638,
+      "text": "Does post-training stop extraction? Milad Nasr and colleagues showed it doesn't fully. Asking ChatGPT to repeat a single word forever eventually made it diverge from its chat behavior and emit training data about 150 times more often than normal, and they recovered thousands of training examples. The specific trick matters less than the lesson: alignment changes behavior, not what's stored in the weights."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 216.965,
+      "end": 253.984,
+      "text": "Can we at least tell whether one specific document was used for training? That's membership inference, the same question as last episode's contamination tests. Michael Duan and colleagues found it's surprisingly hard for large pretrained models: across most settings, attacks barely beat random guessing. Huge datasets seen about once blur the line between members and non-members, and some earlier successes came from comparing documents from different time periods, not from detecting membership."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 255.421,
+      "end": 314.98,
+      "text": "Copyright raises the same technical questions. Antonia Karamolegkou and colleagues measured how much text models reproduce verbatim from books, and found that larger models reproduced longer passages, especially from popular books. To prove that their documents were used, publishers could insert copyright traps: unique, made-up sentences that a model can only know by training on them. Matthieu Meeus and colleagues found that traps work only if they're long and repeated many times. Meanwhile, courts and regulators are still deciding how copyright applies to training, and early decisions have differed; the European Union's AI Act, for example, requires providers of general-purpose models to publish a summary of their training content."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 316.645,
+      "end": 353.439,
+      "text": "What if a model has already learned something it shouldn't have? Machine unlearning tries to remove specific data after training. Pratyush Maini and colleagues built TOFU, a benchmark of two hundred fictitious authors, and found that current methods struggled to make models forget them without damaging other abilities. The strongest guarantee comes from differential privacy: training with clipped, noisy updates so that no single example can change the model much, at a cost in quality."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 355.158,
+      "end": 380.264,
+      "text": "A common mistake is to treat output filters or refusals as privacy protection. They hide outputs; the memorized data is still in the weights, and a new attack may reach it. The protection that lasts happens before training: deduplicate, filter personal data, and decide what not to train on at all."
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "pause",
+      "start": 380.264,
+      "end": 381.227
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 385.089,
+      "end": 419.208,
+      "text": "Let's test extractable memorization on GPT-2, using only public-domain text. We take the opening of the U.S. Declaration of Independence, and an ordinary sentence that starts almost the same way. For each, GPT-2 sees the first eight tokens and continues greedily for sixteen, and we measure the share of the true continuation it reproduces exactly. Which passage will it continue word for word?"
+    },
+    {
+      "id": "s12_k02",
+      "scene": "s12",
+      "type": "silence",
+      "kind": "predict",
+      "start": 419.208,
+      "end": 421.629
+    },
+    {
+      "id": "s12_k03",
+      "scene": "s12",
+      "type": "speech",
+      "start": 421.629,
+      "end": 437.162,
+      "text": "Most likely the famous one, nearly perfectly: it's copied across countless web pages. The ordinary sentence gets little beyond a word or two right. Memorization follows duplication."
+    },
+    {
+      "id": "s13_k01",
+      "scene": "s13",
+      "type": "speech",
+      "start": 438.947,
+      "end": 461.263,
+      "text": "Now the Min-K% score from last episode, on the same two passages: the average log-probability of each text's least likely fifth of tokens. A higher score means fewer surprises, which hints that a text was in the training data. Which passage scores higher?"
+    },
+    {
+      "id": "s13_k02",
+      "scene": "s13",
+      "type": "silence",
+      "kind": "predict",
+      "start": 461.263,
+      "end": 463.729
+    },
+    {
+      "id": "s13_k03",
+      "scene": "s13",
+      "type": "speech",
+      "start": 463.729,
+      "end": 482.678,
+      "text": "The famous one, by a wide margin. But remember Duan's result: for ordinary documents, seen once among trillions of tokens, scores like this barely separate members from non-members. A famous text is the easy case."
+    },
+    {
+      "id": "s14_k01",
+      "scene": "s14",
+      "type": "speech",
+      "start": 484.007,
+      "end": 521.602,
+      "text": "Let's recap. Language models memorize some training text verbatim, and memorization grows with model size, duplication and prompt length, which makes deduplication a first line of defense. Extraction attacks can recover training data even from aligned production models, while membership inference on large pretrained models is surprisingly unreliable. And the remedies, from copyright traps to unlearning to differential privacy, are partial, while the law is still being decided."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 41.628,
+      "end": 44.128,
+      "title": "What models memorize",
+      "subtitle": "Extraction, scale and duplication",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s07",
+      "start": 179.168,
+      "end": 181.668,
+      "title": "Privacy and copyright",
+      "subtitle": "Attacks, membership and remedies",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s12",
+      "start": 381.527,
+      "end": 384.027,
+      "title": "Hands-on",
+      "subtitle": "Extraction and Min-K% on public-domain text",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 521.902,
+      "end": 536.902
+    }
+  ]
+}
