@@ -193,6 +193,31 @@
       "date": "2026-12-01",
       "prompt_chars": 163,
       "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 696,
+      "reply": "YES\n\nThe question asks where to report a security vulnerability, and the source explicitly states: \"Report security vulnerabilities to security@lumen.example. Please include steps to reproduce.\" Therefore, the source contains enough information to answer the question."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 864,
+      "reply": "According to the source [security-contact], you should report a security vulnerability to security@lumen.example. It specifies that reports should include steps to reproduce and that the organization acknowledges reports within two business days. \n\nTherefore, the answer is:\n\n[security-contact] Report security vulnerabilities to security@lumen.example. Please include steps to reproduce. We acknowle"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 328,
+      "reply": "YES.\n\nThe passage explicitly states: \"Report security vulnerabilities to security@lumen.example. Please include steps to reproduce. We acknowledge reports within two business days.\" This directly supports the claim that the source [security-contact] advises reporting vulnerabilities to security@lumen.example. The claim is fully supported by the passage."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 319,
+      "reply": "YES.\n\nThe claim is fully supported by the passage. The passage explicitly states: \"Report security vulnerabilities to security@lumen.example. Please include steps to reproduce. We acknowledge reports within two business days.\" This directly matches the claim: \"Report security vulnerabilities to security@lumen.example.\""
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 147,
+      "reply": "COMPLEX"
     }
   ]
 }
