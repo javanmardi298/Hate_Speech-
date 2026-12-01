@@ -8,6 +8,11 @@
       "date": "2026-12-01",
       "prompt_chars": 141,
       "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1029,
+      "reply": "YES"
     }
   ]
 }
