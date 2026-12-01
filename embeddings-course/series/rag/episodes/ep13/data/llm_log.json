@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "temperature": 0.0,
+  "seed": 7,
+  "decoding": "greedy, thinking off",
+  "calls": [
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 952,
+      "reply": "The warranty covers manufacturing defects in materials and workmanship, and it is covered for 24 months from the date of purchase. \n\nSource: [warranty]"
+    }
+  ]
+}

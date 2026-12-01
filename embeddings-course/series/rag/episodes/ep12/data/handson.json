@@ -1,0 +1,83 @@
+{
+  "episode": 12,
+  "date": "2026-12-01T13:16:42",
+  "quick_run": false,
+  "python": "3.13.18",
+  "device": "cpu",
+  "requirements_sha": "951f6951fed0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0",
+    "transformers": "5.3.0",
+    "sentence-transformers": "5.3.0",
+    "gensim": "4.4.0",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0",
+    "faiss-cpu": "1.16.0",
+    "bm25s": "0.3.17",
+    "datasets": "5.2.0",
+    "tokenizers": "0.22.2",
+    "mteb": "2.27.26",
+    "pylate": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "panels": [
+    {
+      "scene": "s08",
+      "panel": 1,
+      "code": [
+        "TEMPLATE = \"\"\"Answer the question using only the sources.",
+        "- Quote numbers and conditions exactly. Cite sources like [id].",
+        "- If the sources do not contain the answer, reply exactly:",
+        "  NOT IN SOURCES",
+        "Sources:",
+        "{ctx}",
+        "Question: {q}\"\"\"",
+        "def grounded(q, ids):",
+        "    ctx = \"\\n\".join(f\"[{i}] {by_id[i]['text']}\" for i in ids)",
+        "    return llm(TEMPLATE.format(ctx=ctx, q=q))"
+      ],
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [],
+      "output_trimmed": false,
+      "output_full": "",
+      "error": null
+    },
+    {
+      "scene": "s09",
+      "panel": 2,
+      "code": [
+        "def sufficient(q, ids):",
+        "    ctx = \"\\n\".join(by_id[i][\"text\"] for i in ids)",
+        "    v = llm(f\"Do the sources contain enough to answer the question?\\n\"",
+        "            f\"{ctx}\\nQuestion: {q}\\nReply YES or NO.\")",
+        "    return v.strip().upper().startswith(\"YES\")",
+        "for q in [\"I started 3 months ago. Can I take paid parental leave now?\",",
+        "          \"Does Lumen offer a dental plan?\"]:",
+        "    ids = rerank(q, hybrid(q, k=10))",
+        "    print(sufficient(q, ids), \"|\", grounded(q, ids))"
+      ],
+      "status": "ok",
+      "seconds": 663.26,
+      "output": [
+        "False | Based on the information provided, the answer is:",
+        "NOT IN SOURCES",
+        "The sources do not provide information about eligibility for paid",
+        "  parental leave based on the length of employment. The source about",
+        "  parental-leave states that employees are eligible after 6 months of",
+        "  employment, but it does not specify whether eligibility is based on"
+      ],
+      "output_trimmed": true,
+      "output_full": "False | Based on the information provided, the answer is:\n\nNOT IN SOURCES\n\nThe sources do not provide information about eligibility for paid parental leave based on the length of employment. The source about parental-leave states that employees are eligible after 6 months of employment, but it does not specify whether eligibility is based on the time of employment or the time since starting the job. Therefore, the answer cannot be determined from the given sources.\nFalse | NOT IN SOURCES\n",
+      "error": null
+    }
+  ],
+  "setup": {
+    "status": "ok",
+    "seconds": 17.49,
+    "log": "",
+    "error": null
+  }
+}

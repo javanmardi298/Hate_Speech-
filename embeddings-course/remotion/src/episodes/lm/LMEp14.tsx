@@ -145,11 +145,11 @@ const SideKept: React.FC = () => {
   const Inner = custom((f, at) => {
     const a = at("Top-p, probably by far");
     return (
-      <div style={{ position: "absolute", left: 1250, top: 230, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
+      <div style={{ position: "absolute", left: 1420, top: 260, fontFamily: font.sans, opacity: fade(f, a, 12) }}>
         {[["top-k", m![1], C.muted], ["top-p 0.9", m![2], C.primary], ["min-p 0.1", m![3], C.secondary]].map(([l, v, c], i) => (
           <div key={l} style={{ marginBottom: 30 }}>
-            <div style={{ fontSize: 34, color: C.text }}>{l} · keeps {v}</div>
-            <div style={{ marginTop: 8, height: 36, width: lerp(0, 40 + 560 * (Math.log10(Number(v)) / Math.log10(2000)), progress(f, a + i * 8, 18)), borderRadius: 8, background: c }} />
+            <div style={{ fontSize: 30, color: C.text }}>{l} · keeps {v}</div>
+            <div style={{ marginTop: 8, height: 36, width: lerp(0, 30 + 420 * (Math.log10(Number(v)) / Math.log10(2000)), progress(f, a + i * 8, 18)), borderRadius: 8, background: c }} />
           </div>
         ))}
         <div style={{ fontSize: 28, color: C.muted }}>tokens kept (log scale) · GPT-2</div>
