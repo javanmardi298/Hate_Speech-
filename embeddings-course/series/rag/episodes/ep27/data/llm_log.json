@@ -218,6 +218,16 @@
       "date": "2026-12-01",
       "prompt_chars": 147,
       "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 650,
+      "reply": "NO.\n\nThe information provided does not mention anything about a dental plan. The text discusses paid parental leave, employment eligibility, pricing, and service plans, but not dental benefits. Therefore, there is insufficient information to answer the question."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 170,
+      "reply": "COMPLEX"
     }
   ]
 }

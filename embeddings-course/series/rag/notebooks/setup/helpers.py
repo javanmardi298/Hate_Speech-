@@ -240,12 +240,14 @@ def _llm_model():
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         tok = AutoTokenizer.from_pretrained(GEN_MODEL)
-        model = AutoModelForCausalLM.from_pretrained(GEN_MODEL, torch_dtype=torch.bfloat16).eval()
+        torch.set_num_threads(int(os.environ.get("RAG_THREADS", "2")))
+        dtype = torch.float32 if os.environ.get("RAG_FP32") else torch.bfloat16
+        model = AutoModelForCausalLM.from_pretrained(GEN_MODEL, torch_dtype=dtype).eval()
         _LLM["m"], _LLM["t"] = model, tok
     return _LLM["m"], _LLM["t"]
 
 
-def llm(prompt, model=GEN_MODEL, temperature=0.0, seed=7, max_new_tokens=320, **kw):
+def llm(prompt, model=GEN_MODEL, temperature=0.0, seed=7, max_new_tokens=int(os.environ.get("RAG_MAX_NEW", "320")), **kw):
     """Same signature as the notebook's OpenAI-compatible helper (guide 3.F). In this build it runs the
     generator locally with transformers: greedy decoding (temperature 0), Qwen3 thinking switched off.
     Every call is logged to data/llm_log.json (model, temperature, seed, date; bible 3.9 item 16)."""
