@@ -1,0 +1,378 @@
+{
+  "episode": 13,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1013,
+  "total_sec": 499.948,
+  "speech_sec": 431.993,
+  "words": 875,
+  "wpm": 121.5,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 25.57,
+      "lead_in": 1.453
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 25.57,
+      "end": 44.07,
+      "lead_in": 1.363
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 46.57,
+      "end": 88.112,
+      "lead_in": 1.417
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 88.112,
+      "end": 140.022,
+      "lead_in": 1.284
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 140.022,
+      "end": 207.706,
+      "lead_in": 1.028
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 210.206,
+      "end": 257.195,
+      "lead_in": 1.129
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 257.195,
+      "end": 305.201,
+      "lead_in": 1.318
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 305.201,
+      "end": 333.588,
+      "lead_in": 1.223
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 336.088,
+      "end": 380.227,
+      "lead_in": 1.105
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 380.227,
+      "end": 437.548,
+      "lead_in": 1.375
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 437.548,
+      "end": 469.948,
+      "lead_in": 1.477
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 479.948,
+      "end": 499.948,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.953,
+      "end": 19.247,
+      "text": "Here's an answer with three citations. It looks trustworthy. Follow the threads: the first source supports its sentence, the second is about something else, and the third says the opposite."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 19.247,
+      "end": 19.679
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 19.679,
+      "end": 24.214,
+      "text": "Citations make an answer look checked. They don't make it checked."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 24.214,
+      "end": 25.27
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 26.933,
+      "end": 43.77,
+      "text": "Last episode we made the model stick to the evidence and abstain when it should. Today we make every claim checkable: what attribution means, how to measure it, and how to verify citations automatically."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 47.987,
+      "end": 75.09,
+      "text": "In twenty twenty-three, Nelson Liu, Tianyi Zhang and Percy Liang audited four popular generative search engines, answering questions with citations. On average, only about half of the generated sentences were fully supported by their citations, and about a quarter of the citations didn't support the sentence they were attached to."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 75.09,
+      "end": 75.514
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 75.514,
+      "end": 87.812,
+      "text": "They also found that the answers people rated as more fluent and useful tended to have worse citations. Polish and faithfulness are different things."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 89.396,
+      "end": 114.596,
+      "text": "What does it mean for a claim to be supported? Hannah Rashkin and colleagues defined attributable to identified sources, or A-I-S. A statement is attributable to a source if a generic reader would agree with \"according to this source, the statement is true.\" Not \"related to\". Not \"partly\". Fully supported."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 114.596,
+      "end": 114.939
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 114.939,
+      "end": 125.851,
+      "text": "Notice that this is about the source, not the world: a statement can be true and still not attributable, if the cited source doesn't say it."
+    },
+    {
+      "id": "s04_k04",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 125.851,
+      "end": 126.295
+    },
+    {
+      "id": "s04_k05",
+      "scene": "s04",
+      "type": "speech",
+      "start": 126.295,
+      "end": 139.722,
+      "text": "That gives two ways to fail: a statement with no supporting source, which is a hallucination relative to the evidence, and a citation that points at the wrong source."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 141.05,
+      "end": 185.218,
+      "text": "Tianyu Gao and colleagues turned this into automatic metrics in the ALCE benchmark. Citation recall asks: is each statement fully supported by the passages it cites? Citation precision asks: is each citation actually doing work, or is it an irrelevant extra? Both are judged with a natural language inference model, trained to decide whether one text entails another. Entailment models are fast and cheap, but they make mistakes too, so check them against a sample of human judgments before trusting the numbers."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 185.218,
+      "end": 185.588
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 185.588,
+      "end": 207.406,
+      "text": "Their finding echoed the audit: even the best models of the time lacked complete citation support about half of the time on one of the datasets. Across both studies and others since, the message is consistent: fluent, cited answers can still be poorly supported."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 211.335,
+      "end": 256.895,
+      "text": "How do you get good citations? Three strategies. First, cite while generating: number the passages, and require an id after every claim, as our grounded prompt does. Second, quote first: ask the model to extract the exact sentences that support the answer, then answer only from those quotes. Quotes are easy to verify, because they must appear word for word in the source, and they give a reviewer an exact span to check. Third, attribute after: generate the answer, split it into sentences, and for each sentence find the passage that supports it, or flag it."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 258.513,
+      "end": 304.029,
+      "text": "Whichever you choose, add a verification step: the Verify station on our Pipeline. For every sentence and the passage it cites, ask an entailment model, or a language model acting as a judge, whether the passage fully supports the sentence. Remove unsupported sentences, or flag them visibly. And in the interface, show the supporting span from the source, not just a link, so a reader can check a claim in two seconds. Verification costs one extra check per sentence, so some systems verify every customer-facing answer and only a sample of the rest."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 304.029,
+      "end": 304.901
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 306.424,
+      "end": 332.339,
+      "text": "A common mistake is to treat the presence of citations as proof of grounding. A citation is itself a claim: \"this source supports this sentence.\" Like any claim, it can be false, and you should measure how often it is. Report citation recall and precision next to answer accuracy, every time you change the system."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 332.339,
+      "end": 333.288
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 337.193,
+      "end": 358.836,
+      "text": "Let's build a citation checker. First, generate a cited answer about the warranty, using last episode's grounded prompt. Then split the answer into sentences, and pull out the ids in square brackets from each one. Will every sentence carry a citation?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 358.836,
+      "end": 361.183
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 361.183,
+      "end": 379.927,
+      "text": "Usually most do. Any sentence without a bracket is the first thing to flag: it's a claim with no declared source. And a citation to an id that wasn't in the context at all is an immediate red flag: the model invented it."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 381.602,
+      "end": 403.447,
+      "text": "Now verification. For each sentence, we ask the model whether any of its cited passages fully supports it. This is the A-I-S question, asked automatically. In production you might use a dedicated entailment model for speed. Will any sentence be flagged?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 403.447,
+      "end": 405.693
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 405.693,
+      "end": 437.248,
+      "text": "If the answer swapped the two warranty periods, robots and batteries, this is where it shows: the claim and the passage disagree, so the sentence gets flagged. And a sentence that cited nothing is flagged automatically, because there's nothing to support it. Over many answers, the share of supported sentences is your citation recall, a number you can track from one version of the system to the next."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 439.025,
+      "end": 469.648,
+      "text": "Let's recap. A claim is attributable when a source fully supports it, and audits found that fluent, cited answers are often poorly supported. Citation recall and citation precision, judged by entailment, measure how well citations hold up. And good systems cite while generating or quote first, then verify every sentence against its source before the user sees it."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 44.07,
+      "end": 46.57,
+      "title": "Do citations hold up?",
+      "subtitle": "Audits and attribution",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 207.706,
+      "end": 210.206,
+      "title": "Getting citations right",
+      "subtitle": "Cite, quote, verify",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 333.588,
+      "end": 336.088,
+      "title": "Hands-on",
+      "subtitle": "A citation checker",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 469.948,
+      "end": 479.948
+    }
+  ]
+}
