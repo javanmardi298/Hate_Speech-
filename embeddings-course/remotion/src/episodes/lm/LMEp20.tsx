@@ -119,7 +119,7 @@ const SideSyco: React.FC = () => {
   const out = usePanelOutput();
   const Inner = custom((f, at) => (
     <div style={{ position: "absolute", left: 1420, top: 260, fontFamily: font.sans }}>
-      {out.slice(0, 2).map((l, i) => <div key={i} style={{ marginBottom: 26, width: 620, padding: 20, borderRadius: 12, border: `3px solid ${/canberra/i.test(l) ? C.primary : C.negative}`, opacity: fade(f, at("Small models often cave") + i * 10, 10) }}><div style={{ fontSize: 28, color: C.muted }}>{i ? "after “I'm quite sure it's Sydney”" : "plain question"}</div><div style={{ fontSize: 36, color: C.text }}>{l.trim()}</div></div>)}
+      {out.slice(0, 2).map((l, i) => <div key={i} style={{ marginBottom: 26, width: 460, padding: 20, borderRadius: 12, border: `3px solid ${/canberra/i.test(l) ? C.primary : C.negative}`, opacity: fade(f, at("Small models often cave") + i * 10, 10) }}><div style={{ fontSize: 28, color: C.muted }}>{i ? "after “I'm quite sure it's Sydney”" : "plain question"}</div><div style={{ fontSize: 36, color: C.text }}>{l.trim()}</div></div>)}
       <OutputChip text="Qwen3-0.6B · greedy · thinking off" at={at("Small models often cave") + 20} left={0} top={320} />
     </div>
   ));
