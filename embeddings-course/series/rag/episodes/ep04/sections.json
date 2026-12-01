@@ -1,0 +1,1 @@
+{"approved": false, "sections": [{"scene": "s03", "title": "Why PDFs are hard", "subtitle": "Glyphs and positions, not text"}, {"scene": "s04", "title": "Three families of parsers", "subtitle": "Text layer, layout, vision"}, {"scene": "s08", "title": "Hands-on", "subtitle": "pypdf versus Docling"}]}

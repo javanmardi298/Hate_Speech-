@@ -1,0 +1,1 @@
+{"approved": false, "sections": [{"scene": "s03", "title": "Two-stage retrieval", "subtitle": "Recall first, then precision"}, {"scene": "s05", "title": "LLM rerankers", "subtitle": "Pointwise, pairwise, listwise"}, {"scene": "s08", "title": "Hands-on", "subtitle": "A cross-encoder and its cost"}]}

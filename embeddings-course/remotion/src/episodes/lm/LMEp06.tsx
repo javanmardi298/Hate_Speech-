@@ -111,7 +111,7 @@ const S07 = custom((f, at) => {
           <div style={{ position: "absolute", left: 130 + i * 190, top: 460, width: 130, height: 220, borderRadius: 10, border: `2px solid ${C.panelBorder}`, background: C.panel, opacity: fade(f, at("single forward pass"), 12) }}>
             {[0.6, 0.3, 0.15].map((v, k) => <div key={k} style={{ margin: "14px 10px 0", height: 22, width: 110 * v, borderRadius: 4, background: k === 0 ? C.primary : C.muted }} />)}
           </div>
-          {i < sent.length - 1 && <div style={{ position: "absolute", left: 130 + i * 190, top: 700, width: 130, textAlign: "center", fontSize: 30, color: C.primary, opacity: fade(f, at("average cross-entropy"), 12) }}>{sent[i + 1]} ✓</div>}
+          {i < sent.length - 1 && <div style={{ position: "absolute", left: 130 + i * 190, top: 700, width: 130, textAlign: "center", fontSize: 24, whiteSpace: "nowrap", color: C.primary, opacity: fade(f, at("average cross-entropy"), 12) }}>{sent[i + 1]} ✓</div>}
         </React.Fragment>
       ))}
       <div style={{ position: "absolute", left: 0, right: 0, top: 300, textAlign: "center", fontSize: 46, color: C.secondary, opacity: fade(f, at("single forward pass"), 12) }}>one pass, every position</div>
@@ -124,8 +124,8 @@ const S08 = custom((f, at) => (
   <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 130, textAlign: "center", fontFamily: font.mono, fontSize: 48, color: C.secondary, opacity: fade(f, at("rule of thumb"), 12) }}>parameters ≈ 12 × layers × width²</div>
     <div style={{ position: "absolute", left: 300, top: 600, width: 160, height: 240, borderRadius: 10, border: `3px solid ${C.primary}`, background: `${C.primary}22`, opacity: fade(f, at("GPT-2 small:"), 12) }} />
-    <div style={{ position: "absolute", left: 200, top: 860, width: 400, textAlign: "center", fontSize: 32, color: C.text, opacity: fade(f, at("GPT-2 small:"), 12) }}>GPT-2 small: 12 layers, width 768</div>
-    <div style={{ position: "absolute", left: 200, top: 910, width: 400, textAlign: "center", fontSize: 30, color: C.muted, opacity: fade(f, at("eighty-five million"), 12) }}>≈ 85M in blocks</div>
+    <div style={{ position: "absolute", left: 80, top: 860, width: 640, textAlign: "center", fontSize: 32, color: C.text, opacity: fade(f, at("GPT-2 small:"), 12) }}>GPT-2 small: 12 layers, width 768</div>
+    <div style={{ position: "absolute", left: 80, top: 910, width: 640, textAlign: "center", fontSize: 30, color: C.muted, opacity: fade(f, at("eighty-five million"), 12) }}>≈ 85M in blocks</div>
     <div style={{ position: "absolute", left: 1150, top: 240, width: 480, height: 600, borderRadius: 14, border: `3px solid ${C.tertiary}`, background: `${C.tertiary}22`, opacity: fade(f, at("GPT-3"), 12) }} />
     <div style={{ position: "absolute", left: 1090, top: 860, width: 600, textAlign: "center", fontSize: 32, color: C.text, opacity: fade(f, at("GPT-3"), 12) }}>GPT-3: 96 layers, width 12,288</div>
     <div style={{ position: "absolute", left: 1090, top: 910, width: 600, textAlign: "center", fontSize: 30, color: C.muted, opacity: fade(f, at("hundred seventy-four billion"), 12) }}>≈ 174B by the formula · 175B reported</div>
