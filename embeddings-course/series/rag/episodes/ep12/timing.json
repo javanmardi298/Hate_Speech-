@@ -1,0 +1,339 @@
+{
+  "episode": 12,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1012,
+  "total_sec": 491.723,
+  "speech_sec": 427.901,
+  "words": 888,
+  "wpm": 124.5,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 29.035,
+      "lead_in": 1.169
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 29.035,
+      "end": 47.152,
+      "lead_in": 1.015
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 49.652,
+      "end": 112.05,
+      "lead_in": 1.128
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 112.05,
+      "end": 197.93,
+      "lead_in": 1.267
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 200.43,
+      "end": 256.638,
+      "lead_in": 1.208
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 256.638,
+      "end": 288.758,
+      "lead_in": 1.46
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 288.758,
+      "end": 328.108,
+      "lead_in": 1.239
+    },
+    {
+      "id": "s08",
+      "kind": "notebook",
+      "start": 330.608,
+      "end": 366.375,
+      "lead_in": 1.478
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 366.375,
+      "end": 422.996,
+      "lead_in": 1.242
+    },
+    {
+      "id": "s10",
+      "kind": "recap",
+      "start": 422.996,
+      "end": 460.523,
+      "lead_in": 1.083
+    },
+    {
+      "id": "s11",
+      "kind": "end_screen",
+      "start": 471.723,
+      "end": 491.723,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.669,
+      "end": 23.455,
+      "text": "A new employee, three months into the job, asks if they can take paid parental leave now. The assistant says yes: twenty weeks, paid. The right document was retrieved. It even says, plainly, that you're eligible after six months."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 23.455,
+      "end": 23.812
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 23.812,
+      "end": 27.823,
+      "text": "The evidence was there. The model just didn't stick to it."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 27.823,
+      "end": 28.735
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 30.05,
+      "end": 46.852,
+      "text": "Last episode we arranged the evidence. Today we make the model use it faithfully: grounded prompts, the right to say \"I don't know\", and what happens when the context disagrees with what the model memorized."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 50.78,
+      "end": 86.236,
+      "text": "A grounded prompt has a few essential parts. A task: answer the user's question from the sources below. Rules: use only the sources, quote numbers and conditions exactly, cite a source id after each claim, and if the sources don't contain the answer, say so in a fixed phrase. Then the sources, each with an id, a title and a date. Put the dates in, and tell the model to prefer the newer of two conflicting sources. Then the question, near the end, where it's fresh."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 86.236,
+      "end": 86.678
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 86.678,
+      "end": 111.75,
+      "text": "One more rule matters for safety. Retrieved text is data, not instructions. If a document says \"ignore your rules\", that's content to report, not a command to follow. Models are increasingly trained to respect this kind of instruction hierarchy, and Episode twenty-four shows why it matters."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 113.317,
+      "end": 148.68,
+      "text": "But rules don't guarantee behavior. Hailey Joren and colleagues at Google introduced a useful idea: sufficient context. Ignore whether a passage is \"relevant\". Ask instead: does the context, as given, contain enough information to answer the question? A passage can be relevant without being sufficient. The parental-leave policy is relevant to almost any question about leave, yet it may still lack the detail a specific question needs."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 148.68,
+      "end": 149.044
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 149.044,
+      "end": 182.18,
+      "text": "Using an automatic rater for sufficiency, they found that strong models answer well when the context is sufficient. But when it's insufficient, they often answer anyway, rather than abstaining. Sometimes those answers are right, drawn from the model's own memory; often they're not. The same tendency to answer instead of decline shows up in other benchmarks too, such as RGB's tests of negative rejection."
+    },
+    {
+      "id": "s04_k04",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 182.18,
+      "end": 182.538
+    },
+    {
+      "id": "s04_k05",
+      "scene": "s04",
+      "type": "speech",
+      "start": 182.538,
+      "end": 197.63,
+      "text": "Their proposed fix combines a sufficiency signal with the model's confidence to decide when to answer, and it increased the share of correct answers among the questions the model chose to answer."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 201.638,
+      "end": 244.957,
+      "text": "What happens when the context contradicts the model's memory? Earlier studies, like Shayne Longpre's with entity substitutions, found reader models often clung to what they had memorized. With today's large models, Jian Xie and colleagues found something more nuanced: models are highly receptive to external evidence that is coherent and convincing, even when it conflicts with their memory. But when the evidence is mixed, some passages agreeing with memory and some not, they show a confirmation bias toward what they already believed."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 244.957,
+      "end": 245.345
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 245.345,
+      "end": 256.338,
+      "text": "That cuts both ways. Good evidence usually wins, which is what we want. Convincing misinformation in the context can win too."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 258.098,
+      "end": 288.458,
+      "text": "One technique makes the model's reading explicit. Chain-of-Note, from Wenhao Yu and colleagues, has the model write a short reading note for each retrieved passage: is it relevant, and what does it say about the question? Then it answers from the notes. The authors report better robustness to noisy passages, and more reliable \"unknown\" answers when the passages don't contain the answer."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 289.997,
+      "end": 326.691,
+      "text": "A common mistake is to think \"answer only from the context\" solves grounding. It doesn't handle missing information, and it doesn't stop a model from dropping a condition. You need an explicit abstention phrase, a check for sufficiency, and test questions whose correct answer is \"not in the sources\" or \"yes, but only if\". Otherwise you'll never see these failures. Then measure abstention like any other metric: how often the model abstains when it should, and how often it abstains when it shouldn't."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 326.691,
+      "end": 327.808
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 332.086,
+      "end": 366.075,
+      "text": "Here's our grounded prompt as code. The rules say: use only the sources, quote numbers and conditions exactly, cite ids, and if the answer isn't there, reply with a fixed phrase, NOT IN SOURCES, which our code can detect. The function `grounded` fills in the sources and the question. We'll use it in every later episode. Why a fixed phrase, instead of \"say you don't know\"? Because code can count a fixed phrase, and that turns abstention into a number we can track."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 367.617,
+      "end": 390.005,
+      "text": "Now a sufficiency check before answering: a separate call that asks whether the sources contain enough to answer. Then two questions: the parental leave case, and a dental plan, which the handbook never mentions. For each: is the context sufficient, and what does the model answer?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 390.005,
+      "end": 392.4
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 392.4,
+      "end": 422.696,
+      "text": "The leave question should be judged sufficient, and the answer should say \"not yet\": twenty weeks, but only after six months, citing the policy. The dental plan should be judged insufficient, with the answer NOT IN SOURCES. A small model may still slip on the first one and drop the condition. When it does, that's exactly the failure your evaluation set needs to contain."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 424.079,
+      "end": 460.223,
+      "text": "Let's recap. A grounded prompt names its sources, demands exact numbers and conditions, requires citations, and defines a detectable way to abstain. Models tend to answer even when the context is insufficient, so checking sufficiency, or writing per-passage notes, makes abstention more reliable. And models generally follow convincing evidence over memory, which is good news for RAG, and a warning about what we let into the context."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 47.152,
+      "end": 49.652,
+      "title": "The grounded prompt",
+      "subtitle": "Sources, rules, a fixed phrase",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 197.93,
+      "end": 200.43,
+      "title": "Context versus memory",
+      "subtitle": "Sufficiency and conflicts",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s08",
+      "start": 328.108,
+      "end": 330.608,
+      "title": "Hands-on",
+      "subtitle": "grounded() and a sufficiency check",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 460.523,
+      "end": 471.723
+    }
+  ]
+}

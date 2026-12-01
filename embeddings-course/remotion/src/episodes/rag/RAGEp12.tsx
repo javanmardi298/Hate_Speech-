@@ -6,7 +6,7 @@ import type { EpisodeDefinition } from "../Episode";
 import { C, custom, fade, notebookWith, progress } from "../../templates";
 import { ContextWindow, EvidenceCard } from "../../motifs/rag";
 import { font } from "../../style";
-import { usePanelOutput, useReveal, MiniPipeline, OnScreenText } from "./util";
+import { usePanelFull, useReveal, MiniPipeline, OnScreenText } from "./util";
 
 const LEAVE = "Lumen offers 20 weeks of paid parental leave. Employees are eligible after 6 months of employment.";
 
@@ -99,7 +99,7 @@ const Template: React.FC = () => {
 const S08 = notebookWith(Template, { width: 1150 });
 
 const Sufficiency: React.FC = () => {
-  const out = usePanelOutput();
+  const out = usePanelFull("s09").split("\n").filter((l) => l.trim());
   const f = useCurrentFrame();
   const a = useReveal();
   const rows: [string, string][] = [];
