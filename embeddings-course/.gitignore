@@ -17,3 +17,5 @@ __pycache__/
 # series audio (same rule as episodes/ above)
 series/*/episodes/*/audio/
 series/*/episodes/*/narration*.wav
+remotion/public/lm/
+remotion/public/rag/
