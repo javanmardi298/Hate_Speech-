@@ -28,6 +28,51 @@
       "date": "2026-12-01",
       "prompt_chars": 831,
       "reply": "The warranty on batteries for Lumen robots is 12 months. This is stated in the source [warranty]."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 963,
+      "reply": "The charging station in which a Rover parks overnight is referred to as a **dock**. This is explicitly stated in the glossary source:  \n\n[glossary] Dock: the charging station in which a Rover parks overnight. [id]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1061,
+      "reply": "E-217 means lidar obstruction: remove dust or objects blocking the lidar window and restart. [rover-x2-manual]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 757,
+      "reply": "NOT IN SOURCES"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 774,
+      "reply": "The EU shipping delivery time is 10–15 business days from order confirmation. This is stated in the source [shipping-faq]."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1152,
+      "reply": "The error code E-217 on the X3 means lidar obstruction: remove dust or objects blocking the lidar window and restart. This is stated in the source [x3-quickstart-copy]."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 776,
+      "reply": "Yes, two-factor authentication is mandatory for all accounts. [it-onboarding]"
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 931,
+      "reply": "The meal allowance per day on business trips is €40 per day under the 2024 policy, and €55 per day under the 2026 policy. \n\n[travel-policy-2024] states that the meal allowance on business trips is €40 per day.  \n[travel-policy-2026] states that the meal allowance on business trips is €55 per day."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 692,
+      "reply": "The warranty on batteries for Lumen robots is 12 months. This is stated in the source [warranty]."
+    },
+    {
+      "date": "2026-12-01",
+      "prompt_chars": 1287,
+      "reply": "NOT IN SOURCES"
     }
   ]
 }
