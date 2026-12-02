@@ -1,0 +1,394 @@
+{
+  "episode": 20,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1020,
+  "total_sec": 533.654,
+  "speech_sec": 464.681,
+  "words": 900,
+  "wpm": 116.2,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 30.467,
+      "lead_in": 1.056
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 30.467,
+      "end": 45.279,
+      "lead_in": 1.09
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 47.779,
+      "end": 94.653,
+      "lead_in": 1.39
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 94.653,
+      "end": 182.726,
+      "lead_in": 1.182
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 182.726,
+      "end": 228.906,
+      "lead_in": 1.154
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 231.406,
+      "end": 301.663,
+      "lead_in": 1.205
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 301.663,
+      "end": 334.265,
+      "lead_in": 1.372
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 334.265,
+      "end": 357.912,
+      "lead_in": 1.293
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 360.412,
+      "end": 416.468,
+      "lead_in": 1.077
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 416.468,
+      "end": 467.652,
+      "lead_in": 1.262
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 467.652,
+      "end": 502.454,
+      "lead_in": 1.0
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 513.654,
+      "end": 533.654,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.556,
+      "end": 11.468,
+      "text": "Two RAG systems. Both score eighty-two percent. Same number, same dashboard."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 11.468,
+      "end": 11.863
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 11.863,
+      "end": 29.195,
+      "text": "Open them up: one retrieves well but ignores its evidence; the other uses its evidence faithfully but retrieves the wrong passages. They need opposite fixes, and the single number can't tell you which is which."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 29.195,
+      "end": 30.167
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 31.557,
+      "end": 44.979,
+      "text": "Module six builds the evaluation harness, the frame that tells you whether anything you've built actually works. Today: a map of what to measure, station by station."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 49.169,
+      "end": 87.865,
+      "text": "Two recent surveys of RAG evaluation organize the field in a similar way, and three distinctions matter most. Component evaluation measures each station, while end-to-end evaluation measures the final answer. Offline evaluation uses a fixed test set; online evaluation watches live traffic. And reference-based metrics compare with a known correct answer or passage, while reference-free metrics judge an answer without one, for example by checking it against the retrieved context."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 87.865,
+      "end": 88.277
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 88.277,
+      "end": 94.353,
+      "text": "A good harness uses all of them, because each catches problems the others miss."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 95.835,
+      "end": 129.424,
+      "text": "Start with retrieval. Recall at k asks: of the relevant passages, what fraction appears in the top k? With one relevant passage per question, it's simply the hit rate. Precision at k asks the reverse: what fraction of the top k is relevant? Mean reciprocal rank looks at where the first relevant passage lands: one over its rank, averaged over questions, so rank one scores one, rank two scores a half, rank three a third."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 129.424,
+      "end": 129.827
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 129.827,
+      "end": 156.958,
+      "text": "And nDCG at k, normalized discounted cumulative gain, rewards relevant passages more the higher they appear, with a logarithmic discount by position, and it handles graded relevance: \"perfect\", \"partly useful\", \"irrelevant\". It's normalized by the best possible ordering, so a perfect ranking scores one."
+    },
+    {
+      "id": "s04_k04",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 156.958,
+      "end": 157.331
+    },
+    {
+      "id": "s04_k05",
+      "scene": "s04",
+      "type": "speech",
+      "start": 157.331,
+      "end": 182.426,
+      "text": "For RAG, first-stage retrieval is mainly about recall at a generous k; what enters the context is about precision and nDCG at small k. So report recall for the first stage, nDCG or MRR for the final ranking, and always at the k your system actually uses."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 183.88,
+      "end": 228.606,
+      "text": "But \"relevant\" according to whom? A passage a human calls relevant may not help the model, and vice versa. Alireza Salemi and Hamed Zamani proposed eRAG: give the generator each retrieved document on its own, check whether its answer is correct, and use that as the document's relevance label. Then compute the usual retrieval metrics on those labels. Their scores correlated better with the full system's downstream performance than standard relevance labels did, and were far cheaper to compute than end-to-end runs."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 232.611,
+      "end": 267.65,
+      "text": "Now the generator. Correctness compares the answer with a reference: exact match or token overlap for short answers, and a judge or key facts for long ones. Faithfulness, also called groundedness, asks whether every claim in the answer is supported by the retrieved context. Answer relevance asks whether it addresses the question at all. Together with context relevance, these form what the TruLens project calls the RAG triad."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 267.65,
+      "end": 268.044
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 268.044,
+      "end": 286.518,
+      "text": "Add citation recall and precision from Episode thirteen, and abstention: how often the system correctly says \"not in the sources\" on unanswerable questions, and how often it wrongly refuses answerable ones."
+    },
+    {
+      "id": "s06_k04",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 286.518,
+      "end": 286.863
+    },
+    {
+      "id": "s06_k05",
+      "scene": "s06",
+      "type": "speech",
+      "start": 286.863,
+      "end": 301.363,
+      "text": "And never forget the system metrics: latency, at the median and at the ninety-fifth percentile, because an average hides the slow tail that users remember, and cost per query."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 303.035,
+      "end": 333.06,
+      "text": "Note that faithfulness and correctness are different. An answer can be perfectly faithful to an outdated policy, and wrong. Or correct, from the model's memory, and unsupported by any source. You need both measures to tell these cases apart. Some teams also track context recall: whether the retrieved context contains every fact the reference answer needs."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 333.06,
+      "end": 333.965
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 335.558,
+      "end": 356.725,
+      "text": "A common mistake is to report one end-to-end score. It tells you whether the system got worse, never where. Measure each station, and slice the results by question type, so a regression in multi-hop questions isn't averaged away by easy lookups."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 356.725,
+      "end": 357.612
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 361.489,
+      "end": 398.945,
+      "text": "Let's write the three retrieval metrics. Recall at k: the share of gold documents found in the top k. MRR: one over the rank of the first gold document, or zero if none is found. And nDCG at k, with binary relevance: a gain of one for each gold document, discounted by the log of its position, divided by the best possible score. Here's a quick test: if the only relevant document is at rank three, what are recall at three, MRR and nDCG at three?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 398.945,
+      "end": 401.656
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 401.656,
+      "end": 416.168,
+      "text": "Recall is one: it was found. MRR is one third. And nDCG is one half, because one over log base two of four is a half. Same list, three different stories."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 417.73,
+      "end": 438.523,
+      "text": "The first lines check our worked example. Then the real test: our three retrievers from Episode seven, run on the Lumen gold set, which now holds thirty answerable questions with their relevant documents. Which retriever will have the best MRR?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 438.523,
+      "end": 441.118
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 441.118,
+      "end": 467.352,
+      "text": "Usually hybrid, with BM25 and dense each winning on different questions. But look at the gap between recall and MRR: when recall is high and MRR is lower, the right document is found but not ranked first, and that's a job for the reranker, not the retriever. This is what component metrics are for."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 468.652,
+      "end": 502.154,
+      "text": "Let's recap. A harness measures each station and the whole, offline and online, with and without references, because one number hides where things broke. Recall, MRR and nDCG describe retrieval, and eRAG grounds relevance in what actually helps the generator. And generation needs correctness, faithfulness, answer relevance, citation quality and abstention, plus latency and cost, measured side by side."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 45.279,
+      "end": 47.779,
+      "title": "A map of evaluation",
+      "subtitle": "Component, offline, reference",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 228.906,
+      "end": 231.406,
+      "title": "Measuring generation",
+      "subtitle": "Correctness, faithfulness, triad",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 357.912,
+      "end": 360.412,
+      "title": "Hands-on",
+      "subtitle": "Recall, MRR and nDCG",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 502.454,
+      "end": 513.654
+    }
+  ]
+}

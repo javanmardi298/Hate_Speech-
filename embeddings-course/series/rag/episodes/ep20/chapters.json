@@ -1,0 +1,35 @@
+{
+  "approved": false,
+  "chapters": [
+    {
+      "scene": "s01",
+      "title": "Introduction",
+      "role": "cold_open"
+    },
+    {
+      "scene": "s03",
+      "title": "A map of evaluation",
+      "role": "beat1"
+    },
+    {
+      "scene": "s06",
+      "title": "Measuring generation",
+      "role": "beat2"
+    },
+    {
+      "scene": "s08",
+      "title": "A common mistake",
+      "role": "mistake"
+    },
+    {
+      "scene": "s09",
+      "title": "Hands-on in Python",
+      "role": "handson"
+    },
+    {
+      "scene": "s11",
+      "title": "Recap",
+      "role": "recap"
+    }
+  ]
+}
