@@ -1,0 +1,29 @@
+By the end of this episode you can explain what makes RAG "agentic", describe the ReAct loop, list the parts of an agent harness (loop, tools, MCP, memory, context engineering, budgets, permissions and tracing), explain the main context-engineering strategies, and decide when a fixed workflow is the better choice.
+
+Chapters
+00:00 Introduction
+00:49 The agent loop
+03:39 Context, budgets, permissions
+05:56 A common mistake
+06:27 Hands-on in Python
+08:01 Recap
+
+Sources (textbooks and papers)
+- Yao, S. et al. (2023). ReAct: Synergizing Reasoning and Acting in Language Models. ICLR 2023. https://arxiv.org/abs/2210.03629
+- Singh, A. et al. (2025). Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG. Preprint. https://arxiv.org/abs/2501.09136
+- Li, Y. et al. (2025). Towards Agentic RAG with Deep Reasoning: A Survey of RAG-Reasoning Systems in LLMs. Preprint. https://arxiv.org/abs/2507.09477
+- Anthropic (2025). Effective Context Engineering for AI Agents. Engineering blog post. https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- Anthropic (2024). Building Effective Agents. Engineering blog post. https://www.anthropic.com/engineering/building-effective-agents
+- Model Context Protocol, official specification and documentation. https://modelcontextprotocol.io
+- Schick, T. et al. (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. NeurIPS 2023. https://arxiv.org/abs/2302.04761
+
+Related episodes: LM 19 · Reasoning Models and Test-Time Compute
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module5.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

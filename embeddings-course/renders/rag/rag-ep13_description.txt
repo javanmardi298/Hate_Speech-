@@ -1,0 +1,25 @@
+By the end of this episode you can define attribution to identified sources, explain citation recall and citation precision, describe generation-time citation, post-hoc attribution and verification, and build a simple citation checker.
+
+Chapters
+00:00 Introduction
+00:44 Do citations hold up?
+03:28 Getting citations right
+05:05 A common mistake
+05:34 Hands-on in Python
+07:18 Recap
+
+Sources (textbooks and papers)
+- Rashkin, H. et al. (2023). Measuring Attribution in Natural Language Generation Models. Computational Linguistics 49(4). https://arxiv.org/abs/2112.12870
+- Gao, T. et al. (2023). Enabling Large Language Models to Generate Text with Citations (ALCE). EMNLP 2023. https://arxiv.org/abs/2305.14627
+- Liu, N. F., Zhang, T. & Liang, P. (2023). Evaluating Verifiability in Generative Search Engines. Findings of EMNLP 2023. https://arxiv.org/abs/2304.09848
+- Honovich, O. et al. (2022). TRUE: Re-evaluating Factual Consistency Evaluation. NAACL 2022. https://arxiv.org/abs/2204.04991
+- Gao, Y. et al. (2023). Retrieval-Augmented Generation for Large Language Models: A Survey (section on generation and verification). Preprint. https://arxiv.org/abs/2312.10997
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module4.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

@@ -1,0 +1,417 @@
+1
+00:00:04,836 --> 00:00:09,055
+A customer writes: "My X3 shows E
+two-seventeen.
+
+2
+00:00:09,055 --> 00:00:13,625
+What should I install?" One search finds
+the manual:
+
+3
+00:00:13,625 --> 00:00:20,393
+E two-seventeen means a lidar firmware
+mismatch. But which update fixes that?
+
+4
+00:00:20,393 --> 00:00:22,854
+That's in the release notes,
+
+5
+00:00:22,854 --> 00:00:27,337
+and the release notes never mention the
+error code.
+
+6
+00:00:27,780 --> 00:00:32,012
+To find them, you first need the answer to
+the first question.
+
+7
+00:00:34,278 --> 00:00:38,571
+We've built a strong retriever and
+reranker. Today,
+
+8
+00:00:38,571 --> 00:00:44,042
+the questions that defeat any single
+search: multi-hop questions,
+
+9
+00:00:44,042 --> 00:00:46,567
+which need retrieval in steps.
+
+10
+00:00:50,584 --> 00:00:56,959
+A multi-hop question needs facts from two
+or more documents, chained together.
+
+11
+00:00:56,959 --> 00:00:59,901
+The link between them is the bridge:
+
+12
+00:00:59,901 --> 00:01:06,113
+a fact you learn in the first document and
+need for the second search. Here,
+
+13
+00:01:06,113 --> 00:01:09,382
+the bridge is "lidar firmware mismatch".
+
+14
+00:01:09,742 --> 00:01:15,773
+The best-known benchmark is HotpotQA, from
+Zhilin Yang and colleagues:
+
+15
+00:01:15,773 --> 00:01:22,408
+over a hundred thousand questions written
+over pairs of Wikipedia paragraphs,
+
+16
+00:01:22,408 --> 00:01:27,664
+each with labeled supporting facts. It
+comes in two settings.
+
+17
+00:01:27,664 --> 00:01:29,904
+In the distractor setting,
+
+18
+00:01:29,904 --> 00:01:35,591
+the two supporting paragraphs arrive mixed
+with eight distractors.
+
+19
+00:01:35,591 --> 00:01:42,398
+In the full-wiki setting, the system must
+find them itself in all of Wikipedia,
+
+20
+00:01:42,398 --> 00:01:47,223
+and that's the one that tests retrieval.
+Later datasets,
+
+21
+00:01:47,223 --> 00:01:52,996
+like 2WikiMultiHopQA and MuSiQue, were
+designed to block shortcuts,
+
+22
+00:01:52,996 --> 00:01:57,390
+so a model can't answer from one paragraph
+by luck.
+
+23
+00:01:58,908 --> 00:02:05,302
+Why does one search fail? Because the
+second document is similar to the bridge,
+
+24
+00:02:05,302 --> 00:02:10,563
+not to the question. The release notes
+talk about lidar firmware;
+
+25
+00:02:10,563 --> 00:02:15,742
+the question talks about an error code and
+installing something.
+
+26
+00:02:15,742 --> 00:02:21,893
+Retrieving more documents in one go rarely
+fixes this. It mostly adds noise.
+
+27
+00:02:21,893 --> 00:02:26,102
+You need the first answer to write the
+second query.
+
+28
+00:02:26,529 --> 00:02:30,648
+There's a second shape, too: comparison
+questions,
+
+29
+00:02:30,648 --> 00:02:36,909
+like "which robot has the longer battery
+life?", need two parallel searches,
+
+30
+00:02:36,909 --> 00:02:42,676
+one per robot, rather than a chain.
+Decomposition handles both shapes.
+
+31
+00:02:46,578 --> 00:02:53,107
+Ofir Press and colleagues measured
+something they called the compositionality
+
+32
+00:02:53,107 --> 00:02:58,194
+gap: how often a model answers every
+sub-question correctly,
+
+33
+00:02:58,194 --> 00:03:01,840
+yet still gets the combined question
+wrong.
+
+34
+00:03:01,840 --> 00:03:04,893
+The gap stayed large as models grew.
+
+35
+00:03:05,333 --> 00:03:09,690
+Their fix, Self-Ask, makes the
+decomposition explicit.
+
+36
+00:03:09,690 --> 00:03:15,902
+The model writes "follow-up question",
+answers it, writes the next follow-up,
+
+37
+00:03:15,902 --> 00:03:21,227
+and only then the final answer. Because
+each follow-up is a clean,
+
+38
+00:03:21,227 --> 00:03:25,341
+standalone question, a search engine can
+answer it.
+
+39
+00:03:25,341 --> 00:03:28,004
+And you get an inspectable trail:
+
+40
+00:03:28,004 --> 00:03:33,006
+every follow-up and every intermediate
+answer is written down.
+
+41
+00:03:34,561 --> 00:03:37,783
+IRCoT, from Harsh Trivedi and colleagues,
+
+42
+00:03:37,783 --> 00:03:42,027
+interleaves retrieval with
+chain-of-thought reasoning.
+
+43
+00:03:42,027 --> 00:03:45,171
+The model writes one reasoning sentence;
+
+44
+00:03:45,171 --> 00:03:51,380
+that sentence becomes the next search
+query; the new passages join the context;
+
+45
+00:03:51,380 --> 00:03:56,803
+and the model writes the next sentence. On
+four multi-hop benchmarks,
+
+46
+00:03:56,803 --> 00:04:02,618
+the authors report gains of up to
+twenty-one points in retrieval and up to
+
+47
+00:04:02,618 --> 00:04:07,963
+fifteen points in answer quality. Each
+search is small and targeted,
+
+48
+00:04:07,963 --> 00:04:11,735
+so even a modest retriever can follow the
+chain.
+
+49
+00:04:12,136 --> 00:04:17,746
+Iter-RetGen, from Zhihong Shao and
+colleagues, uses a simpler loop:
+
+50
+00:04:17,746 --> 00:04:23,942
+generate a full draft answer, use the
+draft as the next query, and repeat.
+
+51
+00:04:23,942 --> 00:04:29,552
+Different designs, one shared lesson,
+supported by several studies:
+
+52
+00:04:29,552 --> 00:04:31,562
+for multi-hop questions,
+
+53
+00:04:31,562 --> 00:04:36,921
+what the model has already learned should
+shape the next search.
+
+54
+00:04:38,719 --> 00:04:44,982
+Iteration has costs. Every hop is another
+retrieval and another model call,
+
+55
+00:04:44,982 --> 00:04:50,326
+so latency grows. A wrong first hop can
+derail every later step.
+
+56
+00:04:50,326 --> 00:04:55,420
+And the loop needs a stopping rule: a
+maximum number of hops,
+
+57
+00:04:55,420 --> 00:05:01,266
+and a clear way for the model to say "I
+can answer now", or "I can't".
+
+58
+00:05:01,266 --> 00:05:05,608
+And log every hop: when a multi-hop answer
+is wrong,
+
+59
+00:05:05,608 --> 00:05:08,364
+the trace shows which step broke.
+
+60
+00:05:10,760 --> 00:05:16,201
+A common mistake is to answer multi-hop
+failures by raising k:
+
+61
+00:05:16,201 --> 00:05:19,799
+retrieve twenty passages instead of five.
+
+62
+00:05:19,799 --> 00:05:24,801
+If the second-hop document doesn't
+resemble the question,
+
+63
+00:05:24,801 --> 00:05:31,997
+it won't be in the top twenty either, and
+the extra passages bury the useful ones.
+
+64
+00:05:31,997 --> 00:05:34,279
+Retrieve in steps instead.
+
+65
+00:05:39,457 --> 00:05:45,770
+Let's see the gap in code. First, one
+search with the customer's question.
+
+66
+00:05:45,770 --> 00:05:46,965
+Then two hops:
+
+67
+00:05:46,965 --> 00:05:53,619
+read the best document and ask the model
+what E two-seventeen means on the X3,
+
+68
+00:05:53,619 --> 00:05:57,373
+and use that answer to write the next
+query.
+
+69
+00:05:57,373 --> 00:06:02,236
+Will the one-shot search find the firmware
+release notes?
+
+70
+00:06:04,637 --> 00:06:10,738
+It shouldn't. The one-shot list holds the
+manual and the support ticket,
+
+71
+00:06:10,738 --> 00:06:15,568
+which mention the error code. Hop one
+returns the bridge,
+
+72
+00:06:15,568 --> 00:06:22,009
+"lidar firmware mismatch", and hop two
+finds the firmware 4.2 release notes.
+
+73
+00:06:22,009 --> 00:06:26,500
+Notice who wrote the winning query: not
+the customer,
+
+74
+00:06:26,500 --> 00:06:29,381
+but the model's answer to hop one.
+
+75
+00:06:30,719 --> 00:06:36,954
+Now let the model drive. In each round, it
+sees the question and its notes,
+
+76
+00:06:36,954 --> 00:06:41,859
+and either answers or asks for a search.
+We run the search,
+
+77
+00:06:41,859 --> 00:06:47,263
+add the best passage to its notes, and
+loop, at most three times.
+
+78
+00:06:47,263 --> 00:06:53,082
+This is a tiny agent harness, and Episode
+seventeen builds a real one.
+
+79
+00:06:53,082 --> 00:06:55,659
+How many searches will it need?
+
+80
+00:06:58,180 --> 00:07:04,156
+Typically two: one for the error, one for
+the fix. Then it answers:
+
+81
+00:07:04,156 --> 00:07:11,469
+install firmware 4.2. And if it runs out
+of hops, it says so, instead of guessing.
+
+82
+00:07:13,045 --> 00:07:19,605
+Let's recap. Multi-hop questions chain
+facts across documents through a bridge,
+
+83
+00:07:19,605 --> 00:07:25,335
+and the second document often resembles
+the bridge, not the question.
+
+84
+00:07:25,335 --> 00:07:28,823
+Self-Ask makes the sub-questions explicit,
+
+85
+00:07:28,823 --> 00:07:34,886
+and IRCoT and Iter-RetGen let each
+reasoning step or draft shape the next
+
+86
+00:07:34,886 --> 00:07:39,453
+search. And iteration needs budgets and
+stopping rules,
+
+87
+00:07:39,453 --> 00:07:45,266
+because every hop adds cost and a wrong
+first hop can derail the rest.

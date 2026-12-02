@@ -1,0 +1,452 @@
+1
+00:00:04,697 --> 00:00:11,532
+Ask a deep research agent a hard question,
+and it doesn't answer in seconds.
+
+2
+00:00:11,532 --> 00:00:18,097
+It plans, runs dozens of searches, reads
+hundreds of pages, notices gaps,
+
+3
+00:00:18,097 --> 00:00:24,122
+searches again, and minutes later delivers
+a report with citations.
+
+4
+00:00:24,555 --> 00:00:29,081
+Under the hood, it's the same RAG ideas
+from this series,
+
+5
+00:00:29,081 --> 00:00:31,383
+assembled into one long loop.
+
+6
+00:00:34,084 --> 00:00:40,091
+Last episode we built an agent harness.
+Today, its most ambitious use,
+
+7
+00:00:40,091 --> 00:00:46,784
+deep research, and a new way to build it:
+training the model itself to search.
+
+8
+00:00:50,977 --> 00:00:55,454
+Deep research systems from OpenAI, Google,
+Perplexity,
+
+9
+00:00:55,454 --> 00:00:59,517
+Anthropic and others share a common
+architecture,
+
+10
+00:00:59,517 --> 00:01:04,988
+which a survey by Yuxuan Huang and
+colleagues describes in detail.
+
+11
+00:01:04,988 --> 00:01:08,719
+A planner breaks the task into
+sub-questions.
+
+12
+00:01:08,719 --> 00:01:12,533
+A searcher queries the web or private
+sources.
+
+13
+00:01:12,533 --> 00:01:16,596
+A reader fetches pages and extracts what
+matters.
+
+14
+00:01:16,596 --> 00:01:22,150
+A reflector checks for gaps and
+contradictions and decides the next
+
+15
+00:01:22,150 --> 00:01:27,042
+searches. And a writer synthesizes a
+report with citations.
+
+16
+00:01:27,420 --> 00:01:33,325
+Many systems split the work across agents:
+a lead agent that plans,
+
+17
+00:01:33,325 --> 00:01:40,817
+and sub-agents that each pursue one thread
+in parallel, with their own clean context,
+
+18
+00:01:40,817 --> 00:01:47,780
+and report back in condensed form, the
+sub-agent tactic from Episode seventeen.
+
+19
+00:01:48,208 --> 00:01:52,457
+The reflector is what separates research
+from search:
+
+20
+00:01:52,457 --> 00:01:58,469
+it notices that two sources disagree, or
+that a sub-question is still open,
+
+21
+00:01:58,469 --> 00:02:01,034
+and sends the searcher back out.
+
+22
+00:02:02,427 --> 00:02:08,884
+Anthropic's engineering team published
+unusually concrete numbers for its own
+
+23
+00:02:08,884 --> 00:02:12,742
+system. On their internal research
+evaluation,
+
+24
+00:02:12,742 --> 00:02:18,948
+a lead agent with parallel sub-agents
+outperformed a single agent by about
+
+25
+00:02:18,948 --> 00:02:22,638
+ninety percent. On the BrowseComp
+benchmark,
+
+26
+00:02:22,638 --> 00:02:28,592
+they found that token usage alone
+explained about eighty percent of the
+
+27
+00:02:28,592 --> 00:02:30,605
+variance in performance.
+
+28
+00:02:30,605 --> 00:02:37,230
+Running searches in parallel also cut
+research time on complex queries sharply,
+
+29
+00:02:37,230 --> 00:02:39,578
+by their account. The catch:
+
+30
+00:02:39,578 --> 00:02:44,945
+such systems use roughly fifteen times as
+many tokens as a chat.
+
+31
+00:02:44,945 --> 00:02:49,054
+Deep research spends compute to buy
+thoroughness,
+
+32
+00:02:49,054 --> 00:02:52,912
+which only pays when the question is worth
+it.
+
+33
+00:02:56,975 --> 00:03:01,341
+Prompting a general model to act as a
+researcher works,
+
+34
+00:03:01,341 --> 00:03:06,422
+but there's another route: train the model
+to search. Search-R1,
+
+35
+00:03:06,422 --> 00:03:12,614
+from Bowen Jin and colleagues, uses
+reinforcement learning. The model reasons,
+
+36
+00:03:12,614 --> 00:03:18,568
+and when it wants information it emits a
+search query between special tags.
+
+37
+00:03:18,568 --> 00:03:24,522
+The search engine's results are inserted
+into its stream, and it continues.
+
+38
+00:03:24,522 --> 00:03:28,888
+The only reward is whether the final
+answer is correct.
+
+39
+00:03:29,317 --> 00:03:35,064
+One detail matters: the retrieved text is
+masked out of the training loss,
+
+40
+00:03:35,064 --> 00:03:41,199
+so the model learns when and what to
+search, not to imitate the search results.
+
+41
+00:03:41,199 --> 00:03:46,169
+The reward is deliberately simple, a match
+with the gold answer,
+
+42
+00:03:46,169 --> 00:03:52,226
+which keeps training cheap but favors
+short factual answers over long reports.
+
+43
+00:03:52,226 --> 00:03:58,051
+The authors report substantial gains over
+standard RAG baselines on several
+
+44
+00:03:58,051 --> 00:04:03,487
+question-answering benchmarks, and a wave
+of similar methods followed,
+
+45
+00:04:03,487 --> 00:04:06,904
+including some trained against the live
+web.
+
+46
+00:04:08,312 --> 00:04:13,628
+How do we measure research ability?
+BrowseComp, from OpenAI,
+
+47
+00:04:13,628 --> 00:04:20,806
+has twelve hundred sixty-six questions
+whose answers are hard to find but easy to
+
+48
+00:04:20,806 --> 00:04:27,274
+verify, like a specific detail buried
+across several sources. At release,
+
+49
+00:04:27,274 --> 00:04:31,616
+a browsing-enabled chat model solved
+almost none,
+
+50
+00:04:31,616 --> 00:04:36,312
+while OpenAI's deep research agent solved
+about half.
+
+51
+00:04:36,742 --> 00:04:40,296
+GAIA, from Grégoire Mialon and colleagues,
+
+52
+00:04:40,296 --> 00:04:46,728
+tests real-world assistant tasks that
+combine browsing, reasoning and tools.
+
+53
+00:04:46,728 --> 00:04:51,467
+When it was published, humans solved
+ninety-two percent,
+
+54
+00:04:51,467 --> 00:04:57,560
+while GPT-4 with plugins solved fifteen.
+Scores like these move quickly,
+
+55
+00:04:57,560 --> 00:05:02,638
+so check the current leaderboards rather
+than these numbers.
+
+56
+00:05:03,995 --> 00:05:09,264
+Evaluating the reports is harder still. A
+report can be long,
+
+57
+00:05:09,264 --> 00:05:14,879
+fluent and well structured, and still
+contain unsupported claims,
+
+58
+00:05:14,879 --> 00:05:19,802
+misattributed citations, or facts from
+low-quality pages.
+
+59
+00:05:19,802 --> 00:05:26,194
+How reliable today's research reports are,
+claim by claim, is not settled,
+
+60
+00:05:26,194 --> 00:05:29,822
+and published evaluations are still young.
+
+61
+00:05:29,822 --> 00:05:35,437
+Everything from Episode thirteen applies
+here, at a larger scale.
+
+62
+00:05:38,196 --> 00:05:44,494
+A common mistake is to trust a report
+because it's long and full of citations.
+
+63
+00:05:44,494 --> 00:05:50,550
+Spot-check the claims that matter most,
+look at the quality of the sources,
+
+64
+00:05:50,550 --> 00:05:54,345
+and prefer systems that show supporting
+quotes.
+
+65
+00:05:54,345 --> 00:05:59,675
+A deep research agent inherits every
+weakness of the web it reads.
+
+66
+00:05:59,675 --> 00:06:01,290
+And check the dates:
+
+67
+00:06:01,290 --> 00:06:07,265
+a research agent may happily mix a
+statistic from twenty nineteen with one
+
+68
+00:06:07,265 --> 00:06:09,122
+from twenty twenty-six.
+
+69
+00:06:14,341 --> 00:06:20,068
+Let's build a miniature deep research loop
+over our handbook. The task:
+
+70
+00:06:20,068 --> 00:06:26,440
+summarize Lumen's rules for batteries,
+covering charging, storage and warranty.
+
+71
+00:06:26,440 --> 00:06:32,892
+First, the planner: the model splits the
+task into three search questions. Then,
+
+72
+00:06:32,892 --> 00:06:38,538
+for each sub-question, we retrieve,
+rerank, and write a grounded note.
+
+73
+00:06:38,538 --> 00:06:42,571
+Which documents will the three
+sub-questions find?
+
+74
+00:06:44,804 --> 00:06:49,029
+The battery safety guide for charging and
+storage,
+
+75
+00:06:49,029 --> 00:06:55,282
+and the warranty policy for the last one.
+Each note is grounded and cited,
+
+76
+00:06:55,282 --> 00:06:57,479
+just as in Episode twelve.
+
+77
+00:06:57,479 --> 00:07:02,633
+A real planner would also choose sources
+and a stopping rule;
+
+78
+00:07:02,633 --> 00:07:07,027
+ours is fixed at three questions to keep
+it visible.
+
+79
+00:07:08,520 --> 00:07:11,334
+Then the writer and the reflector.
+
+80
+00:07:11,334 --> 00:07:15,887
+The writer turns the notes into a
+five-sentence report,
+
+81
+00:07:15,887 --> 00:07:17,791
+keeping every citation.
+
+82
+00:07:17,791 --> 00:07:23,999
+The reflector compares the report with the
+task and lists anything missing.
+
+83
+00:07:23,999 --> 00:07:26,482
+Will the reflector find a gap?
+
+84
+00:07:29,044 --> 00:07:34,017
+If all three notes found their answers, it
+should say none.
+
+85
+00:07:34,017 --> 00:07:39,243
+If one sub-question came back NOT IN
+SOURCES, the gap appears,
+
+86
+00:07:39,243 --> 00:07:45,987
+and a real system would plan another round
+of searches. That loop, plan, search,
+
+87
+00:07:45,987 --> 00:07:49,864
+write, reflect, is deep research in
+miniature.
+
+88
+00:07:51,614 --> 00:07:57,519
+Let's recap. Deep research agents plan,
+search, read, reflect and write,
+
+89
+00:07:57,519 --> 00:08:03,999
+often with parallel sub-agents, and spend
+many more tokens to buy thoroughness.
+
+90
+00:08:03,999 --> 00:08:10,150
+Reinforcement learning can train a model
+to decide when and what to search,
+
+91
+00:08:10,150 --> 00:08:14,743
+as Search-R1 does, with only the final
+answer as reward.
+
+92
+00:08:14,743 --> 00:08:19,582
+And benchmarks like BrowseComp and GAIA
+show fast progress,
+
+93
+00:08:19,582 --> 00:08:25,897
+while the reliability of long reports
+still has to be checked claim by claim.

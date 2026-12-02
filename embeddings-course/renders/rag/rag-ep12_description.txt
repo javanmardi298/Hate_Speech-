@@ -1,0 +1,26 @@
+By the end of this episode you can write a grounded prompt with sources, citation format and an abstention rule, explain what "sufficient context" means and why models answer when they shouldn't, describe how models handle conflicts between context and memory, and add a sufficiency check before answering.
+
+Chapters
+00:00 Introduction
+00:47 The grounded prompt
+03:18 Context versus memory
+04:49 A common mistake
+05:28 Hands-on in Python
+07:03 Recap
+
+Sources (textbooks and papers)
+- Joren, H. et al. (2025). Sufficient Context: A New Lens on Retrieval Augmented Generation Systems. ICLR 2025. https://arxiv.org/abs/2411.06037
+- Xie, J. et al. (2024). Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior of Large Language Models in Knowledge Conflicts. ICLR 2024. https://arxiv.org/abs/2305.13300
+- Longpre, S. et al. (2021). Entity-Based Knowledge Conflicts in Question Answering. EMNLP 2021. https://arxiv.org/abs/2109.05052
+- Yu, W. et al. (2024). Chain-of-Note: Enhancing Robustness in Retrieval-Augmented Language Models. EMNLP 2024. https://arxiv.org/abs/2311.09210
+- Chen, J. et al. (2024). Benchmarking Large Language Models in Retrieval-Augmented Generation (RGB). AAAI 2024. https://arxiv.org/abs/2309.01431
+- Wallace, E. et al. (2024). The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions. Preprint. https://arxiv.org/abs/2404.13208
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module4.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

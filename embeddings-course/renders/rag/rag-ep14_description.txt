@@ -1,0 +1,28 @@
+By the end of this episode you can explain why general models aren't trained to read noisy retrieved context, describe RA-DIT, Self-RAG and RAFT, summarize the evidence on fine-tuning versus retrieval for injecting knowledge, and decide what to fine-tune and what to retrieve.
+
+Chapters
+00:00 Introduction
+00:42 Training for RAG
+03:55 Fine-tune or retrieve?
+05:35 A common mistake
+06:06 Hands-on in Python
+07:58 Recap
+
+Sources (textbooks and papers)
+- Lin, X. V. et al. (2024). RA-DIT: Retrieval-Augmented Dual Instruction Tuning. ICLR 2024. https://arxiv.org/abs/2310.01352
+- Asai, A. et al. (2024). Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection. ICLR 2024. https://arxiv.org/abs/2310.11511
+- Zhang, T. et al. (2024). RAFT: Adapting Language Model to Domain Specific RAG. COLM 2024. https://arxiv.org/abs/2403.10131
+- Ovadia, O. et al. (2024). Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs. EMNLP 2024. https://arxiv.org/abs/2312.05934
+- Gekhman, Z. et al. (2024). Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations? EMNLP 2024. https://arxiv.org/abs/2405.05904
+- Jurafsky & Martin, SLP3 (Aug 2026), Ch. 8 "Post-training". https://web.stanford.edu/~jurafsky/slp3/
+
+Related episodes: LM 18 · Instruction Tuning and RLHF
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module4.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

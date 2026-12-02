@@ -1,0 +1,27 @@
+By the end of this episode you can describe the U-shaped position effect in long contexts, explain how distracting passages hurt answers, assemble a context with a token budget and a deliberate order, and explain extractive and abstractive compression.
+
+Chapters
+00:00 Introduction
+00:45 Lost in the middle
+03:15 Assembling the context
+05:24 A common mistake
+05:48 Hands-on in Python
+07:28 Recap
+
+Sources (textbooks and papers)
+- Liu, N. F. et al. (2024). Lost in the Middle: How Language Models Use Long Contexts. TACL 12. https://arxiv.org/abs/2307.03172
+- Hsieh, C.-Y. et al. (2024). Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization. Findings of ACL 2024. https://arxiv.org/abs/2406.16008
+- Shi, F. et al. (2023). Large Language Models Can Be Easily Distracted by Irrelevant Context. ICML 2023. https://arxiv.org/abs/2302.00093
+- Cuconasu, F. et al. (2024). The Power of Noise: Redefining Retrieval for RAG Systems. SIGIR 2024. https://arxiv.org/abs/2401.14887
+- Jin, B. et al. (2025). Long-Context LLMs Meet RAG: Overcoming Challenges for Long Inputs in RAG. ICLR 2025. https://arxiv.org/abs/2410.05983
+- Xu, F., Shi, W. & Choi, E. (2024). RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation. ICLR 2024. https://arxiv.org/abs/2310.04408
+- Jiang, H. et al. (2024). LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression. ACL 2024. https://arxiv.org/abs/2310.06839
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module4.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

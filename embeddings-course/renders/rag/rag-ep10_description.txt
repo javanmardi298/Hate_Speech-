@@ -1,0 +1,26 @@
+By the end of this episode you can define a multi-hop question and its bridge entity, explain why one round of retrieval often fails on it, describe Self-Ask, IRCoT and Iter-RetGen, and build a bounded search-and-reason loop.
+
+Chapters
+00:00 Introduction
+00:47 The bridge
+02:43 Retrieving in steps
+05:10 A common mistake
+05:36 Hands-on in Python
+07:12 Recap
+
+Sources (textbooks and papers)
+- Yang, Z. et al. (2018). HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering. EMNLP 2018. https://arxiv.org/abs/1809.09600
+- Ho, X. et al. (2020). Constructing a Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps (2WikiMultiHopQA). COLING 2020. https://arxiv.org/abs/2011.01060
+- Trivedi, H. et al. (2022). MuSiQue: Multihop Questions via Single-hop Question Composition. TACL. https://arxiv.org/abs/2108.00573
+- Press, O. et al. (2023). Measuring and Narrowing the Compositionality Gap in Language Models (Self-Ask). Findings of EMNLP 2023. https://arxiv.org/abs/2210.03350
+- Trivedi, H. et al. (2023). Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions (IRCoT). ACL 2023. https://arxiv.org/abs/2212.10509
+- Shao, Z. et al. (2023). Enhancing Retrieval-Augmented Large Language Models with Iterative Retrieval-Generation Synergy (Iter-RetGen). Findings of EMNLP 2023. https://arxiv.org/abs/2305.15294
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module3.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

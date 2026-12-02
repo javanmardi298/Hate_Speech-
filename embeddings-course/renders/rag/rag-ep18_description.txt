@@ -1,0 +1,28 @@
+By the end of this episode you can describe the architecture of a deep research agent, explain how reinforcement learning trains a model to search (Search-R1), describe the BrowseComp and GAIA benchmarks, and list the main ways research reports fail and how to check them.
+
+Chapters
+00:00 Introduction
+00:47 How deep research works
+02:53 Training models to search
+05:37 A common mistake
+06:11 Hands-on in Python
+07:50 Recap
+
+Sources (textbooks and papers)
+- Huang, Y. et al. (2025). Deep Research Agents: A Systematic Examination and Roadmap. Preprint. https://arxiv.org/abs/2506.18096
+- Jin, B. et al. (2025). Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning. Preprint. https://arxiv.org/abs/2503.09516
+- Wei, J. et al. (2025). BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents. Preprint. https://arxiv.org/abs/2504.12516
+- Mialon, G. et al. (2024). GAIA: A Benchmark for General AI Assistants. ICLR 2024. https://arxiv.org/abs/2311.12983
+- Anthropic (2025). How We Built Our Multi-Agent Research System. Engineering blog post. https://www.anthropic.com/engineering/multi-agent-research-system
+- Liang, J. et al. (2025). Reasoning RAG via System 1 or System 2: A Survey on Reasoning Agentic Retrieval-Augmented Generation for Industry Challenges. Preprint. https://arxiv.org/abs/2506.10408
+
+Related episodes: LM 19 · Reasoning Models and Test-Time Compute
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module5.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

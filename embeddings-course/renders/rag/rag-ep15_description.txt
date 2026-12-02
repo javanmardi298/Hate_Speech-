@@ -1,0 +1,26 @@
+By the end of this episode you can explain why retrieving for every query wastes time and can hurt answers, name the signals that tell a system when to retrieve, describe FLARE, Adaptive-RAG and Corrective RAG, and build a small router with an escalation path.
+
+Chapters
+00:00 Introduction
+00:45 Four signals
+02:38 Adaptive systems
+05:10 A common mistake
+05:42 Hands-on in Python
+07:40 Recap
+
+Sources (textbooks and papers)
+- Jiang, Z. et al. (2023). Active Retrieval Augmented Generation (FLARE). EMNLP 2023. https://arxiv.org/abs/2305.06983
+- Jeong, S. et al. (2024). Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity. NAACL 2024. https://arxiv.org/abs/2403.14403
+- Yan, S.-Q. et al. (2024). Corrective Retrieval Augmented Generation. Preprint. https://arxiv.org/abs/2401.15884
+- Mallen, A. et al. (2023). When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories. ACL 2023. https://arxiv.org/abs/2212.10511
+- Asai, A. et al. (2024). Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection. ICLR 2024. https://arxiv.org/abs/2310.11511
+- Xiong, M. et al. (2024). Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs. ICLR 2024. https://arxiv.org/abs/2306.13063
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module5.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

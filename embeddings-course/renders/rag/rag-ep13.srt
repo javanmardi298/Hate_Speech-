@@ -1,0 +1,429 @@
+1
+00:00:04,953 --> 00:00:11,068
+Here's an answer with three citations. It
+looks trustworthy. Follow the threads:
+
+2
+00:00:11,068 --> 00:00:16,801
+the first source supports its sentence,
+the second is about something else,
+
+3
+00:00:16,801 --> 00:00:19,247
+and the third says the opposite.
+
+4
+00:00:19,679 --> 00:00:24,214
+Citations make an answer look checked.
+They don't make it checked.
+
+5
+00:00:26,933 --> 00:00:33,634
+Last episode we made the model stick to
+the evidence and abstain when it should.
+
+6
+00:00:33,634 --> 00:00:40,252
+Today we make every claim checkable: what
+attribution means, how to measure it,
+
+7
+00:00:40,252 --> 00:00:43,770
+and how to verify citations automatically.
+
+8
+00:00:47,987 --> 00:00:50,888
+In twenty twenty-three, Nelson Liu,
+
+9
+00:00:50,888 --> 00:00:57,187
+Tianyi Zhang and Percy Liang audited four
+popular generative search engines,
+
+10
+00:00:57,187 --> 00:01:01,083
+answering questions with citations. On
+average,
+
+11
+00:01:01,083 --> 00:01:07,962
+only about half of the generated sentences
+were fully supported by their citations,
+
+12
+00:01:07,962 --> 00:01:14,095
+and about a quarter of the citations
+didn't support the sentence they were
+
+13
+00:01:14,095 --> 00:01:15,090
+attached to.
+
+14
+00:01:15,514 --> 00:01:22,245
+They also found that the answers people
+rated as more fluent and useful tended to
+
+15
+00:01:22,245 --> 00:01:27,812
+have worse citations. Polish and
+faithfulness are different things.
+
+16
+00:01:29,396 --> 00:01:33,234
+What does it mean for a claim to be
+supported?
+
+17
+00:01:33,234 --> 00:01:39,326
+Hannah Rashkin and colleagues defined
+attributable to identified sources,
+
+18
+00:01:39,326 --> 00:01:40,077
+or A-I-S.
+
+19
+00:01:40,077 --> 00:01:46,419
+A statement is attributable to a source if
+a generic reader would agree with
+
+20
+00:01:46,419 --> 00:01:53,261
+"according to this source, the statement
+is true." Not "related to". Not "partly".
+
+21
+00:01:53,261 --> 00:01:54,596
+Fully supported.
+
+22
+00:01:54,939 --> 00:01:59,051
+Notice that this is about the source, not
+the world:
+
+23
+00:01:59,051 --> 00:02:03,083
+a statement can be true and still not
+attributable,
+
+24
+00:02:03,083 --> 00:02:05,851
+if the cited source doesn't say it.
+
+25
+00:02:06,295 --> 00:02:11,780
+That gives two ways to fail: a statement
+with no supporting source,
+
+26
+00:02:11,780 --> 00:02:15,874
+which is a hallucination relative to the
+evidence,
+
+27
+00:02:15,874 --> 00:02:19,722
+and a citation that points at the wrong
+source.
+
+28
+00:02:21,050 --> 00:02:28,309
+Tianyu Gao and colleagues turned this into
+automatic metrics in the ALCE benchmark.
+
+29
+00:02:28,309 --> 00:02:35,394
+Citation recall asks: is each statement
+fully supported by the passages it cites?
+
+30
+00:02:35,394 --> 00:02:40,816
+Citation precision asks: is each citation
+actually doing work,
+
+31
+00:02:40,816 --> 00:02:43,353
+or is it an irrelevant extra?
+
+32
+00:02:43,353 --> 00:02:48,250
+Both are judged with a natural language
+inference model,
+
+33
+00:02:48,250 --> 00:02:52,711
+trained to decide whether one text entails
+another.
+
+34
+00:02:52,711 --> 00:02:58,396
+Entailment models are fast and cheap, but
+they make mistakes too,
+
+35
+00:02:58,396 --> 00:03:05,218
+so check them against a sample of human
+judgments before trusting the numbers.
+
+36
+00:03:05,588 --> 00:03:08,199
+Their finding echoed the audit:
+
+37
+00:03:08,199 --> 00:03:14,854
+even the best models of the time lacked
+complete citation support about half of
+
+38
+00:03:14,854 --> 00:03:20,751
+the time on one of the datasets. Across
+both studies and others since,
+
+39
+00:03:20,751 --> 00:03:27,406
+the message is consistent: fluent, cited
+answers can still be poorly supported.
+
+40
+00:03:31,335 --> 00:03:37,761
+How do you get good citations? Three
+strategies. First, cite while generating:
+
+41
+00:03:37,761 --> 00:03:42,457
+number the passages, and require an id
+after every claim,
+
+42
+00:03:42,457 --> 00:03:46,494
+as our grounded prompt does. Second, quote
+first:
+
+43
+00:03:46,494 --> 00:03:52,179
+ask the model to extract the exact
+sentences that support the answer,
+
+44
+00:03:52,179 --> 00:03:57,287
+then answer only from those quotes. Quotes
+are easy to verify,
+
+45
+00:03:57,287 --> 00:04:01,653
+because they must appear word for word in
+the source,
+
+46
+00:04:01,653 --> 00:04:07,585
+and they give a reviewer an exact span to
+check. Third, attribute after:
+
+47
+00:04:07,585 --> 00:04:11,293
+generate the answer, split it into
+sentences,
+
+48
+00:04:11,293 --> 00:04:16,895
+and for each sentence find the passage
+that supports it, or flag it.
+
+49
+00:04:18,513 --> 00:04:25,399
+Whichever you choose, add a verification
+step: the Verify station on our Pipeline.
+
+50
+00:04:25,399 --> 00:04:31,194
+For every sentence and the passage it
+cites, ask an entailment model,
+
+51
+00:04:31,194 --> 00:04:34,385
+or a language model acting as a judge,
+
+52
+00:04:34,385 --> 00:04:40,935
+whether the passage fully supports the
+sentence. Remove unsupported sentences,
+
+53
+00:04:40,935 --> 00:04:44,546
+or flag them visibly. And in the
+interface,
+
+54
+00:04:44,546 --> 00:04:49,417
+show the supporting span from the source,
+not just a link,
+
+55
+00:04:49,417 --> 00:04:53,196
+so a reader can check a claim in two
+seconds.
+
+56
+00:04:53,196 --> 00:04:57,227
+Verification costs one extra check per
+sentence,
+
+57
+00:04:57,227 --> 00:05:03,021
+so some systems verify every
+customer-facing answer and only a sample
+
+58
+00:05:03,021 --> 00:05:04,029
+of the rest.
+
+59
+00:05:06,424 --> 00:05:12,861
+A common mistake is to treat the presence
+of citations as proof of grounding.
+
+60
+00:05:12,861 --> 00:05:19,799
+A citation is itself a claim: "this source
+supports this sentence." Like any claim,
+
+61
+00:05:19,799 --> 00:05:24,481
+it can be false, and you should measure
+how often it is.
+
+62
+00:05:24,481 --> 00:05:29,580
+Report citation recall and precision next
+to answer accuracy,
+
+63
+00:05:29,580 --> 00:05:32,339
+every time you change the system.
+
+64
+00:05:37,193 --> 00:05:40,523
+Let's build a citation checker. First,
+
+65
+00:05:40,523 --> 00:05:44,291
+generate a cited answer about the
+warranty,
+
+66
+00:05:44,291 --> 00:05:50,862
+using last episode's grounded prompt. Then
+split the answer into sentences,
+
+67
+00:05:50,862 --> 00:05:55,594
+and pull out the ids in square brackets
+from each one.
+
+68
+00:05:55,594 --> 00:05:58,836
+Will every sentence carry a citation?
+
+69
+00:06:01,183 --> 00:06:07,661
+Usually most do. Any sentence without a
+bracket is the first thing to flag:
+
+70
+00:06:07,661 --> 00:06:10,857
+it's a claim with no declared source.
+
+71
+00:06:10,857 --> 00:06:18,027
+And a citation to an id that wasn't in the
+context at all is an immediate red flag:
+
+72
+00:06:18,027 --> 00:06:19,927
+the model invented it.
+
+73
+00:06:21,602 --> 00:06:24,760
+Now verification. For each sentence,
+
+74
+00:06:24,760 --> 00:06:30,814
+we ask the model whether any of its cited
+passages fully supports it.
+
+75
+00:06:30,814 --> 00:06:35,025
+This is the A-I-S question, asked
+automatically.
+
+76
+00:06:35,025 --> 00:06:40,903
+In production you might use a dedicated
+entailment model for speed.
+
+77
+00:06:40,903 --> 00:06:43,447
+Will any sentence be flagged?
+
+78
+00:06:45,693 --> 00:06:51,191
+If the answer swapped the two warranty
+periods, robots and batteries,
+
+79
+00:06:51,191 --> 00:06:55,893
+this is where it shows: the claim and the
+passage disagree,
+
+80
+00:06:55,893 --> 00:06:58,203
+so the sentence gets flagged.
+
+81
+00:06:58,203 --> 00:07:02,905
+And a sentence that cited nothing is
+flagged automatically,
+
+82
+00:07:02,905 --> 00:07:07,447
+because there's nothing to support it.
+Over many answers,
+
+83
+00:07:07,447 --> 00:07:11,989
+the share of supported sentences is your
+citation recall,
+
+84
+00:07:11,989 --> 00:07:17,248
+a number you can track from one version of
+the system to the next.
+
+85
+00:07:19,025 --> 00:07:24,894
+Let's recap. A claim is attributable when
+a source fully supports it,
+
+86
+00:07:24,894 --> 00:07:30,934
+and audits found that fluent, cited
+answers are often poorly supported.
+
+87
+00:07:30,934 --> 00:07:36,123
+Citation recall and citation precision,
+judged by entailment,
+
+88
+00:07:36,123 --> 00:07:39,100
+measure how well citations hold up.
+
+89
+00:07:39,100 --> 00:07:43,694
+And good systems cite while generating or
+quote first,
+
+90
+00:07:43,694 --> 00:07:49,648
+then verify every sentence against its
+source before the user sees it.

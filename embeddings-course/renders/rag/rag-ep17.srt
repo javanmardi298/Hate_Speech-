@@ -1,0 +1,474 @@
+1
+00:00:04,741 --> 00:00:10,385
+"Is the customer from ticket
+eleven-eighty-two still under warranty?"
+
+2
+00:00:10,385 --> 00:00:16,357
+To answer, you need the ticket, a purchase
+date from a customer database,
+
+3
+00:00:16,357 --> 00:00:21,756
+the warranty policy, and today's date. No
+single search does that,
+
+4
+00:00:21,756 --> 00:00:26,255
+and no fixed pipeline knows which of these
+to do first.
+
+5
+00:00:26,671 --> 00:00:31,875
+Something has to plan, act, look at the
+result, and decide what's next.
+
+6
+00:00:34,129 --> 00:00:40,638
+Last time we added graphs. Today, the
+biggest step in this module: agentic RAG,
+
+7
+00:00:40,638 --> 00:00:47,065
+where the model chooses its own actions,
+and the harness that keeps it useful,
+
+8
+00:00:47,065 --> 00:00:48,466
+safe and bounded.
+
+9
+00:00:52,422 --> 00:00:57,677
+In a pipeline, the code decides every
+step. In an agentic system,
+
+10
+00:00:57,677 --> 00:01:02,448
+the model decides: which tool to call,
+with what arguments,
+
+11
+00:01:02,448 --> 00:01:05,116
+and when it has enough to answer.
+
+12
+00:01:05,491 --> 00:01:10,374
+The classic pattern is ReAct, from Shunyu
+Yao and colleagues:
+
+13
+00:01:10,374 --> 00:01:15,818
+the model alternates between a thought, an
+action, such as a search,
+
+14
+00:01:15,818 --> 00:01:20,301
+and an observation, the tool's result,
+until it answers.
+
+15
+00:01:20,301 --> 00:01:25,825
+On question answering and fact checking
+with a simple Wikipedia tool,
+
+16
+00:01:25,825 --> 00:01:31,989
+interleaving reasoning with actions made
+answers more grounded than reasoning
+
+17
+00:01:31,989 --> 00:01:35,832
+alone. And the thoughts make the agent
+readable:
+
+18
+00:01:35,832 --> 00:01:38,794
+you can see why it chose each action.
+
+19
+00:01:38,794 --> 00:01:42,797
+Today's models are trained to call tools
+natively,
+
+20
+00:01:42,797 --> 00:01:47,760
+by emitting structured requests that match
+each tool's schema.
+
+21
+00:01:49,442 --> 00:01:54,355
+Episode three promised an agent harness.
+Here are its parts.
+
+22
+00:01:54,812 --> 00:02:00,911
+The loop calls the model, runs the tools
+it requests, appends the results,
+
+23
+00:02:00,911 --> 00:02:04,538
+and repeats until a final answer or a
+limit.
+
+24
+00:02:04,879 --> 00:02:11,530
+The tools each have a name, a description
+and a schema for their arguments.
+
+25
+00:02:11,530 --> 00:02:17,206
+Tool design matters more than people
+expect: clear descriptions,
+
+26
+00:02:17,206 --> 00:02:21,020
+few overlapping tools, and compact
+results.
+
+27
+00:02:21,020 --> 00:02:27,849
+A tool that returns ten thousand tokens of
+raw text is a tool that floods the
+
+28
+00:02:27,849 --> 00:02:28,649
+context.
+
+29
+00:02:28,932 --> 00:02:35,341
+Memory comes in two kinds: short-term, the
+working transcript, and long-term,
+
+30
+00:02:35,341 --> 00:02:40,418
+notes and facts stored outside the model
+and retrieved later,
+
+31
+00:02:40,418 --> 00:02:43,914
+which is RAG over the agent's own history.
+
+32
+00:02:45,453 --> 00:02:51,639
+How do tools connect to the model? The
+Model Context Protocol, or M-C-P,
+
+33
+00:02:51,639 --> 00:02:57,740
+is an open standard introduced by
+Anthropic in late twenty twenty-four.
+
+34
+00:02:57,740 --> 00:03:04,270
+A data source or tool is wrapped once as
+an MCP server, which exposes tools,
+
+35
+00:03:04,270 --> 00:03:10,714
+resources and prompts, and any MCP-capable
+application can use it. For RAG,
+
+36
+00:03:10,714 --> 00:03:13,464
+that means your handbook search,
+
+37
+00:03:13,464 --> 00:03:18,791
+your ticket system and your database can
+each become a server,
+
+38
+00:03:18,791 --> 00:03:24,720
+reusable across assistants, instead of
+custom glue code in every app.
+
+39
+00:03:24,720 --> 00:03:28,672
+Treat third-party servers like any
+dependency,
+
+40
+00:03:28,672 --> 00:03:31,421
+and review what they can access,
+
+41
+00:03:31,421 --> 00:03:37,866
+because a tool's description and its
+outputs flow straight into the model's
+
+42
+00:03:37,866 --> 00:03:38,666
+context.
+
+43
+00:03:42,787 --> 00:03:46,134
+The next part is context engineering:
+
+44
+00:03:46,134 --> 00:03:52,013
+managing what goes into the model's
+limited context at each step.
+
+45
+00:03:52,013 --> 00:03:58,525
+Anthropic's engineering team describes
+context as a finite resource with
+
+46
+00:03:58,525 --> 00:04:05,128
+diminishing returns: as it fills, the
+model's recall of details degrades,
+
+47
+00:04:05,128 --> 00:04:10,284
+which echoes the long-context research of
+Episode eleven.
+
+48
+00:04:10,700 --> 00:04:17,323
+Their main tactics: keep tool results
+compact. Load information just in time,
+
+49
+00:04:17,323 --> 00:04:23,859
+keeping references like file paths or
+document ids and fetching content only
+
+50
+00:04:23,859 --> 00:04:28,332
+when needed. Compact the history when it
+grows long,
+
+51
+00:04:28,332 --> 00:04:31,342
+replacing old turns with a summary.
+
+52
+00:04:31,342 --> 00:04:36,158
+Let the agent take structured notes
+outside its context.
+
+53
+00:04:36,158 --> 00:04:41,319
+And hand sub-tasks to sub-agents with
+clean context windows,
+
+54
+00:04:41,319 --> 00:04:44,501
+which return only condensed findings.
+
+55
+00:04:46,113 --> 00:04:50,490
+The last parts keep agents safe and
+affordable. Budgets:
+
+56
+00:04:50,490 --> 00:04:56,742
+a maximum number of steps, tokens and
+seconds, plus loop detection. Permissions:
+
+57
+00:04:56,742 --> 00:05:02,838
+read-only tools by default, and human
+approval for anything with side effects,
+
+58
+00:05:02,838 --> 00:05:08,778
+like sending an email or changing a
+record. Tool outputs are untrusted data,
+
+59
+00:05:08,778 --> 00:05:14,796
+so treat them as you treat retrieved text.
+And tracing: record every thought,
+
+60
+00:05:14,796 --> 00:05:18,704
+call and result, because when an agent
+goes wrong,
+
+61
+00:05:18,704 --> 00:05:21,752
+the trace is the only way to see where.
+
+62
+00:05:23,341 --> 00:05:26,000
+Do you always need an agent? No.
+
+63
+00:05:26,000 --> 00:05:31,649
+Anthropic's guide to building agents draws
+a useful line: workflows,
+
+64
+00:05:31,649 --> 00:05:37,548
+where code orchestrates model calls along
+predefined paths, and agents,
+
+65
+00:05:37,548 --> 00:05:40,871
+where the model directs its own process.
+
+66
+00:05:40,871 --> 00:05:47,185
+Their advice is to use the simplest design
+that works. Agents trade latency,
+
+67
+00:05:47,185 --> 00:05:50,508
+cost and predictability for flexibility,
+
+68
+00:05:50,508 --> 00:05:55,161
+which pays off when the steps can't be
+known in advance.
+
+69
+00:05:57,754 --> 00:06:03,017
+A common mistake is to give an agent many
+overlapping tools,
+
+70
+00:06:03,017 --> 00:06:09,509
+no step limit and write access from day
+one. It wanders, repeats searches,
+
+71
+00:06:09,509 --> 00:06:14,947
+runs up costs, and occasionally does
+something you can't undo.
+
+72
+00:06:14,947 --> 00:06:20,825
+Start with a few read-only tools, a strict
+budget and full tracing,
+
+73
+00:06:20,825 --> 00:06:25,474
+then widen its powers as your evaluations
+justify it.
+
+74
+00:06:30,301 --> 00:06:36,072
+Let's build a minimal agent harness,
+without any framework. First, the tools:
+
+75
+00:06:36,072 --> 00:06:39,295
+search the handbook, read a document by
+id,
+
+76
+00:06:39,295 --> 00:06:43,492
+and look up a customer's purchase date by
+ticket number,
+
+77
+00:06:43,492 --> 00:06:47,090
+from a tiny table that stands in for a
+database.
+
+78
+00:06:47,090 --> 00:06:53,011
+Then a short specification telling the
+model how to call a tool, how to finish,
+
+79
+00:06:53,011 --> 00:06:57,733
+and today's date, because "still under
+warranty" depends on it.
+
+80
+00:06:57,733 --> 00:07:01,480
+Notice how small each tool's output is:
+three ids,
+
+81
+00:07:01,480 --> 00:07:06,277
+or four hundred characters of text, never
+a whole document dump.
+
+82
+00:07:08,069 --> 00:07:10,085
+And the loop. Each step,
+
+83
+00:07:10,085 --> 00:07:16,723
+the model sees the transcript and replies
+with one tool call or a final answer.
+
+84
+00:07:16,723 --> 00:07:22,856
+We run the tool, append the observation,
+and go again, at most six times.
+
+85
+00:07:22,856 --> 00:07:26,216
+Every step is printed: that's our trace.
+
+86
+00:07:26,216 --> 00:07:30,417
+How many tool calls will it make before
+answering?
+
+87
+00:07:33,020 --> 00:07:36,887
+Usually three or four: look up the
+purchase date,
+
+88
+00:07:36,887 --> 00:07:41,384
+search for the warranty policy, read it,
+and then answer.
+
+89
+00:07:41,384 --> 00:07:47,697
+Bought in March twenty twenty-five, with
+twenty-four months of cover for robots:
+
+90
+00:07:47,697 --> 00:07:52,826
+still under warranty, citing the policy.
+If it runs out of steps,
+
+91
+00:07:52,826 --> 00:07:57,798
+it says so instead of inventing an answer.
+Eight lines of loop,
+
+92
+00:07:57,798 --> 00:08:01,033
+and every part of the harness is visible.
+
+93
+00:08:02,459 --> 00:08:08,730
+Let's recap. In agentic RAG the model
+chooses its own actions in a think, act,
+
+94
+00:08:08,730 --> 00:08:14,358
+observe loop, as in ReAct. The agent
+harness around it supplies tools,
+
+95
+00:08:14,358 --> 00:08:20,710
+standard connections through MCP, memory,
+careful context engineering, budgets,
+
+96
+00:08:20,710 --> 00:08:22,640
+permissions and tracing.
+
+97
+00:08:22,640 --> 00:08:28,911
+And agents are worth their cost only when
+the steps can't be fixed in advance,
+
+98
+00:08:28,911 --> 00:08:35,021
+so start with a workflow, and when you do
+build an agent, keep it read-only,
+
+99
+00:08:35,021 --> 00:08:36,549
+bounded and traced.

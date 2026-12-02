@@ -1,0 +1,461 @@
+1
+00:00:04,552 --> 00:00:08,618
+"Thanks, that helped!" triggers a vector
+search,
+
+2
+00:00:08,618 --> 00:00:12,516
+a reranker and three passages of robot
+manual.
+
+3
+00:00:12,516 --> 00:00:17,768
+A simple lookup gets exactly the same
+treatment. And the hard,
+
+4
+00:00:17,768 --> 00:00:22,004
+two-step question gets only one search,
+and fails.
+
+5
+00:00:22,380 --> 00:00:27,579
+One fixed recipe for every question: too
+much for the easy ones,
+
+6
+00:00:27,579 --> 00:00:29,935
+too little for the hard ones.
+
+7
+00:00:32,608 --> 00:00:36,602
+Module five is about systems that make
+decisions.
+
+8
+00:00:36,602 --> 00:00:42,961
+We start with the first decision of all:
+should we retrieve for this question,
+
+9
+00:00:42,961 --> 00:00:44,591
+and if so, how much?
+
+10
+00:00:48,750 --> 00:00:54,338
+There are four useful signals. First, how
+rare the knowledge is.
+
+11
+00:00:54,338 --> 00:00:58,529
+Remember Mallen and colleagues from
+Episode one:
+
+12
+00:00:58,529 --> 00:01:04,117
+models answer questions about popular
+entities well from memory,
+
+13
+00:01:04,117 --> 00:01:09,705
+so retrieving only for rare ones improved
+accuracy and cut cost.
+
+14
+00:01:10,136 --> 00:01:13,128
+Second, the model's own uncertainty,
+
+15
+00:01:13,128 --> 00:01:17,698
+visible in low probabilities on the words
+it generates.
+
+16
+00:01:18,086 --> 00:01:23,096
+Third, the question's complexity:
+chit-chat, a single lookup,
+
+17
+00:01:23,096 --> 00:01:24,410
+or several hops.
+
+18
+00:01:24,802 --> 00:01:31,293
+And fourth, the quality of what retrieval
+returns. If the best passage is weak,
+
+19
+00:01:31,293 --> 00:01:33,594
+more of the same won't help.
+
+20
+00:01:34,014 --> 00:01:36,637
+All four are cheap to compute.
+
+21
+00:01:36,637 --> 00:01:43,893
+Popularity can be estimated from how often
+an entity appears in your logs or on the
+
+22
+00:01:43,893 --> 00:01:49,663
+web. Uncertainty comes free with the
+model's output probabilities.
+
+23
+00:01:49,663 --> 00:01:53,772
+Complexity can be judged by a small
+classifier.
+
+24
+00:01:53,772 --> 00:01:58,930
+And quality comes from reranker scores you
+already compute.
+
+25
+00:02:00,383 --> 00:02:03,625
+FLARE, from Zhengbao Jiang and colleagues,
+
+26
+00:02:03,625 --> 00:02:07,329
+uses the uncertainty signal during long
+answers.
+
+27
+00:02:07,329 --> 00:02:13,581
+The model drafts its next sentence. If any
+word in the draft has low probability,
+
+28
+00:02:13,581 --> 00:02:16,359
+that's a sign the model is guessing.
+
+29
+00:02:16,359 --> 00:02:21,067
+So the system turns the draft into a
+search query, retrieves,
+
+30
+00:02:21,067 --> 00:02:25,004
+and regenerates the sentence with the new
+evidence.
+
+31
+00:02:25,004 --> 00:02:30,869
+Retrieval happens only where the model is
+unsure, at the moment it's unsure.
+
+32
+00:02:30,869 --> 00:02:33,648
+It suits long answers, like reports,
+
+33
+00:02:33,648 --> 00:02:37,507
+where different sentences need different
+evidence.
+
+34
+00:02:41,674 --> 00:02:48,278
+Adaptive-RAG, from Soyeong Jeong and
+colleagues, uses the complexity signal.
+
+35
+00:02:48,278 --> 00:02:53,143
+A small classifier predicts, for each
+incoming question,
+
+36
+00:02:53,143 --> 00:02:57,488
+whether it needs no retrieval, a single
+retrieval,
+
+37
+00:02:57,488 --> 00:03:02,267
+or an iterative multi-step strategy like
+Episode ten's.
+
+38
+00:03:02,267 --> 00:03:08,784
+The training labels come from simply
+observing which strategy answered each
+
+39
+00:03:08,784 --> 00:03:11,217
+training question correctly.
+
+40
+00:03:11,217 --> 00:03:17,994
+The result is a system that spends heavily
+only on the questions that need it,
+
+41
+00:03:17,994 --> 00:03:22,252
+and the classifier is tiny next to the
+generator,
+
+42
+00:03:22,252 --> 00:03:25,032
+so routing costs almost nothing.
+
+43
+00:03:26,644 --> 00:03:32,439
+Corrective RAG, from Shi-Qi Yan and
+colleagues, uses the fourth signal:
+
+44
+00:03:32,439 --> 00:03:38,479
+retrieval quality. A lightweight evaluator
+scores the retrieved documents.
+
+45
+00:03:38,479 --> 00:03:42,234
+If they look correct, the system refines
+them,
+
+46
+00:03:42,234 --> 00:03:47,213
+keeping only the relevant strips of text.
+If they look wrong,
+
+47
+00:03:47,213 --> 00:03:52,927
+it discards them and falls back to another
+source, such as web search.
+
+48
+00:03:52,927 --> 00:03:55,294
+If it's unsure, it does both.
+
+49
+00:03:55,635 --> 00:03:58,665
+And Self-RAG, from Episode fourteen,
+
+50
+00:03:58,665 --> 00:04:02,790
+learned a version of the first decision
+directly:
+
+51
+00:04:02,790 --> 00:04:09,103
+its "retrieve" token lets the model ask
+for evidence only when it needs it.
+
+52
+00:04:10,856 --> 00:04:16,042
+Put together, these ideas give a practical
+design: a cascade.
+
+53
+00:04:16,042 --> 00:04:20,547
+A cheap router sends chit-chat straight to
+the model,
+
+54
+00:04:20,547 --> 00:04:25,733
+simple questions to one round of hybrid
+search and reranking,
+
+55
+00:04:25,733 --> 00:04:32,449
+and complex ones to a multi-step loop.
+Then a quality gate checks the evidence,
+
+56
+00:04:32,449 --> 00:04:37,040
+using the reranker's top score or a
+sufficiency check.
+
+57
+00:04:37,040 --> 00:04:43,246
+If the evidence is weak, escalate: rewrite
+and retry, try another source,
+
+58
+00:04:43,246 --> 00:04:49,111
+or abstain honestly. Log every routing
+decision and every escalation:
+
+59
+00:04:49,111 --> 00:04:53,532
+their rates are health signals for the
+whole system.
+
+60
+00:04:53,885 --> 00:04:55,887
+Across several studies,
+
+61
+00:04:55,887 --> 00:05:01,718
+this kind of adaptivity has saved
+substantial cost without lowering
+
+62
+00:05:01,718 --> 00:05:04,677
+accuracy, and sometimes raised it,
+
+63
+00:05:04,677 --> 00:05:09,290
+by keeping irrelevant passages out of easy
+questions.
+
+64
+00:05:10,796 --> 00:05:17,005
+A common mistake is to let the model's
+stated confidence decide everything:
+
+65
+00:05:17,005 --> 00:05:24,041
+"are you sure you know this?" Models asked
+to state their confidence in words tend to
+
+66
+00:05:24,041 --> 00:05:28,429
+be overconfident, as Miao Xiong and
+colleagues found.
+
+67
+00:05:28,429 --> 00:05:32,899
+Prefer signals you can measure, like
+retrieval scores,
+
+68
+00:05:32,899 --> 00:05:36,458
+sufficiency checks and token
+probabilities,
+
+69
+00:05:36,458 --> 00:05:40,432
+and tune every threshold on your
+evaluation set.
+
+70
+00:05:45,437 --> 00:05:48,994
+Let's build the cascade. First, a router:
+
+71
+00:05:48,994 --> 00:05:54,981
+one short model call that labels a
+question as chat, a simple lookup,
+
+72
+00:05:54,981 --> 00:06:00,708
+or a complex one. If the reply is
+malformed, we default to simple,
+
+73
+00:06:00,708 --> 00:06:06,434
+the safe middle. Which label will each of
+our three questions get?
+
+74
+00:06:08,807 --> 00:06:12,452
+Chat for the thanks, simple for the
+payload,
+
+75
+00:06:12,452 --> 00:06:18,583
+complex for the two-step error question. A
+small model is a decent router;
+
+76
+00:06:18,583 --> 00:06:22,228
+a fine-tuned classifier, as in
+Adaptive-RAG,
+
+77
+00:06:22,228 --> 00:06:27,033
+would be cheaper and steadier. Watch the
+borderline cases,
+
+78
+00:06:27,033 --> 00:06:32,750
+like "what's new in firmware 4.2?", which
+could be simple or complex:
+
+79
+00:06:32,750 --> 00:06:39,129
+send those down the cheaper path first,
+and escalate if the evidence is weak.
+
+80
+00:06:40,752 --> 00:06:45,304
+Now the whole cascade. Chat goes straight
+to the model.
+
+81
+00:06:45,304 --> 00:06:49,442
+Complex questions go to Episode ten's
+search loop.
+
+82
+00:06:49,442 --> 00:06:53,994
+Simple ones get hybrid search, and then a
+quality gate:
+
+83
+00:06:53,994 --> 00:07:00,697
+if the reranker's best score is below a
+threshold, we don't pretend; we escalate.
+
+84
+00:07:00,697 --> 00:07:06,408
+What happens to a question about the
+nineteen ninety-eight World Cup?
+
+85
+00:07:08,706 --> 00:07:14,729
+The handbook has nothing on football, so
+the best reranker score stays low,
+
+86
+00:07:14,729 --> 00:07:19,949
+and the system escalates instead of
+answering from weak evidence.
+
+87
+00:07:19,949 --> 00:07:25,089
+The payload question passes the gate and
+gets a grounded answer:
+
+88
+00:07:25,089 --> 00:07:30,952
+one hundred twenty kilograms, with its
+source. The threshold is the knob:
+
+89
+00:07:30,952 --> 00:07:36,172
+set it too high, and answerable questions
+get escalated; too low,
+
+90
+00:07:36,172 --> 00:07:39,545
+and the system answers from weak evidence.
+
+91
+00:07:40,961 --> 00:07:41,982
+Let's recap.
+
+92
+00:07:41,982 --> 00:07:49,216
+Retrieving the same way for every question
+wastes money on easy ones and shortchanges
+
+93
+00:07:49,216 --> 00:07:56,110
+hard ones. Rarity, uncertainty, complexity
+and retrieval quality are the signals,
+
+94
+00:07:56,110 --> 00:08:03,004
+and FLARE, Adaptive-RAG and Corrective RAG
+each turn one of them into a decision.
+
+95
+00:08:03,004 --> 00:08:09,813
+And a practical system is a cascade with a
+quality gate and an honest escalation
+
+96
+00:08:09,813 --> 00:08:14,153
+path, with thresholds tuned on your
+evaluation set.
