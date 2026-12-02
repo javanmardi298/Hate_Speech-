@@ -1,0 +1,331 @@
+{
+  "episode": 19,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1019,
+  "total_sec": 510.42,
+  "speech_sec": 445.252,
+  "words": 898,
+  "wpm": 121.0,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 24.893,
+      "lead_in": 1.017
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 24.893,
+      "end": 39.403,
+      "lead_in": 1.223
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 41.903,
+      "end": 115.642,
+      "lead_in": 1.493
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 115.642,
+      "end": 180.417,
+      "lead_in": 1.114
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 182.917,
+      "end": 251.188,
+      "lead_in": 1.147
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 251.188,
+      "end": 297.86,
+      "lead_in": 1.188
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 297.86,
+      "end": 319.955,
+      "lead_in": 1.113
+    },
+    {
+      "id": "s08",
+      "kind": "notebook",
+      "start": 322.455,
+      "end": 390.82,
+      "lead_in": 1.326
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 390.82,
+      "end": 448.27,
+      "lead_in": 1.092
+    },
+    {
+      "id": "s10",
+      "kind": "recap",
+      "start": 448.27,
+      "end": 480.42,
+      "lead_in": 1.405
+    },
+    {
+      "id": "s11",
+      "kind": "end_screen",
+      "start": 490.42,
+      "end": 510.42,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.517,
+      "end": 14.984,
+      "text": "Context windows grew from a few thousand tokens to a million and more. The whole handbook fits. A whole shelf of manuals fits."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 14.984,
+      "end": 15.35
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 15.35,
+      "end": 23.51,
+      "text": "So why build an index, chunk documents and tune a retriever? Why not paste everything into the prompt?"
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 23.51,
+      "end": 24.593
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 26.116,
+      "end": 39.103,
+      "text": "Today we end Module five with the question every RAG team gets asked. When is long context enough, when is retrieval better, and when should you use both?"
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 43.396,
+      "end": 87.148,
+      "text": "First: a long context window isn't the same as reading it well. The popular \"needle in a haystack\" test hides one sentence in a long text and asks for it back, and most models pass easily. RULER, from Cheng-Ping Hsieh and colleagues, made the test harder: multiple needles, tracing variables through the text, counting and aggregating, and question answering. Almost all models degraded as length grew, and of the models that claimed at least thirty-two thousand tokens, only about half performed satisfactorily at that length."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 87.148,
+      "end": 87.607
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 87.607,
+      "end": 115.342,
+      "text": "A recent survey of long-context modeling devotes a section to exactly this gap between supported and effective length. The number on the box is the size of the room, not how well the model reads in it. Effective length also depends on the task: finding one fact is easier than combining many, so test with tasks that look like yours."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 116.756,
+      "end": 163.137,
+      "text": "What happens in direct comparisons? Zhuowan Li and colleagues compared the two on long-document benchmarks. When given enough resources, long-context prompting achieved better average quality than RAG. But RAG was far cheaper. So they proposed Self-Route: first try RAG, and let the model judge whether the retrieved chunks are enough to answer; if not, fall back to the full long context. Most questions were answered by the cheap path, and quality stayed close to long context. The judgment step costs little, because the model only answers \"can I answer from this?\" before deciding."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 163.137,
+      "end": 163.572
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 163.572,
+      "end": 180.117,
+      "text": "Results depend heavily on the task, the model and the retriever, and as we saw in Episode eleven, long inputs bring their own distraction problems. So \"which is better\" has no single answer."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 184.064,
+      "end": 250.888,
+      "text": "Beyond quality, the practical differences are large. Cost: long context pays for every token on every query; RAG pays for a few thousand. Prompt caching softens this when the same long prefix repeats, but not for a corpus that changes. Latency: reading a million tokens takes time before the first word appears. Scale: most company knowledge doesn't fit in any window. Freshness and access control: with retrieval, each query sees the current documents and only the ones this user may read; with long context, you rebuild a per-user prompt. Debugging: in RAG, you can inspect what was retrieved; in long context, everything was \"available\", so it's harder to see why the model missed something. And privacy: a long-context prompt sends the whole corpus to the model on every call, which matters for sensitive data."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 252.376,
+      "end": 296.624,
+      "text": "The best designs often combine them. Use retrieval to select, and long context to read: retrieve whole sections or documents instead of tiny chunks, and let a long-context model read them generously. Or route, like Self-Route: cheap RAG first, long context when the evidence isn't enough. For a single long document, such as one contract or one paper, long context alone is often the simplest right answer. And models themselves can be trained to cope better with retrieved passages and their distractors, as Jin and colleagues proposed."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "pause",
+      "start": 296.624,
+      "end": 297.56
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 298.973,
+      "end": 318.774,
+      "text": "A common mistake is to treat this as a war, and to trust a model's advertised window as its reading ability. Measure both approaches on your own evaluation set, including cost and latency, and expect the best answer to be a mix."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 318.774,
+      "end": 319.655
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 323.781,
+      "end": 356.137,
+      "text": "Let's do the cost arithmetic. We estimate our handbook's size in tokens, and compare it with a two-million-token company wiki. We use an illustrative price of three dollars per million input tokens; real prices vary by provider and change often. Long context sends the whole corpus with every query; RAG sends about two thousand retrieved tokens. For our tiny handbook, which approach is cheaper?"
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "predict",
+      "start": 356.137,
+      "end": 358.569
+    },
+    {
+      "id": "s08_k03",
+      "scene": "s08",
+      "type": "speech",
+      "start": 358.569,
+      "end": 390.52,
+      "text": "Surprise: they're about the same. The whole handbook is only a couple of thousand tokens, so pasting it in costs no more than retrieval. For the big wiki, long context costs a thousand times more per query, and wouldn't fit in most windows anyway. Corpus size decides the economics. And latency grows with input length too, so even at equal cost, the shorter prompt answers faster."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 391.912,
+      "end": 414.056,
+      "text": "Now a simple Self-Route. Try RAG first, with our grounded prompt. If the answer is NOT IN SOURCES, fall back to sending the whole handbook. In a real system, \"the whole corpus\" means only the documents this user is allowed to read. Which route will each question take?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 414.056,
+      "end": 416.514
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 416.514,
+      "end": 447.97,
+      "text": "The payload question stays on the cheap RAG path. The second question asks which documents mention a city, an aggregation across the corpus that retrieval handles poorly, so it likely falls back to long context, which can scan everything. Two questions, two different right tools. In production, log which route each question took: the share of fallbacks shows where retrieval needs work."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 449.675,
+      "end": 480.12,
+      "text": "Let's recap. A model's advertised context length is not its effective reading ability, as RULER showed. Long context can beat RAG on quality when resources allow, while RAG wins on cost, scale, freshness, access control and debuggability. And the strongest designs combine them: retrieve to select, read long, and route between paths by measured need."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 39.403,
+      "end": 41.903,
+      "title": "Effective context length",
+      "subtitle": "What RULER showed",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 180.417,
+      "end": 182.917,
+      "title": "Practical trade-offs",
+      "subtitle": "Cost, scale, freshness, control",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s08",
+      "start": 319.955,
+      "end": 322.455,
+      "title": "Hands-on",
+      "subtitle": "Cost arithmetic and Self-Route",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 480.42,
+      "end": 490.42
+    }
+  ]
+}
