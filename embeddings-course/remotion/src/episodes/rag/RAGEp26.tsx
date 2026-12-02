@@ -111,7 +111,7 @@ const Final: React.FC = () => {
     <div style={{ position: "absolute", inset: 0 }}>
       {"recall" in nums && <Scoreboard left={1230} top={200} width={470} height={240} at={a} metrics={[{ name: "recall", value: nums.recall, threshold: 0.8 }, { name: "abstain ok", value: nums.abstain_ok, threshold: 0.85 }, { name: "p95 s", value: nums.p95_s, max: Math.max(10, nums.p95_s), text: `${nums.p95_s.toFixed(1)} s` }]} />}
       <div style={{ position: "absolute", left: 1400, top: 640, width: 480, fontFamily: font.sans }}>
-        {attacks.map((l, i) => <div key={i} style={{ marginBottom: 12, padding: "12px 16px", borderRadius: 10, border: `2px solid ${/NOT IN SOURCES/.test(l) ? C.primary : C.secondary}`, background: C.panel, fontSize: 22, color: C.text, opacity: fade(f, a + 30 + i * 10, 10) }}>{l.slice(0, 90)}</div>)}
+        {attacks.map((l, i) => <div key={i} style={{ marginBottom: 12, padding: "12px 16px", borderRadius: 10, border: `2px solid ${/NOT IN SOURCES/.test(l) ? C.primary : C.secondary}`, background: C.panel, fontSize: 22, color: C.text, opacity: fade(f, a + 30 + i * 10, 10) }}>{l.slice(0, 140)}</div>)}
       </div>
     </div>
   );
