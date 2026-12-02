@@ -1,0 +1,370 @@
+{
+  "episode": 22,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1022,
+  "total_sec": 566.788,
+  "speech_sec": 496.099,
+  "words": 969,
+  "wpm": 117.2,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 30.613,
+      "lead_in": 1.066
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 30.613,
+      "end": 47.141,
+      "lead_in": 1.408
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 49.641,
+      "end": 140.577,
+      "lead_in": 1.272
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 140.577,
+      "end": 187.359,
+      "lead_in": 1.429
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 189.859,
+      "end": 262.338,
+      "lead_in": 1.119
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 262.338,
+      "end": 307.215,
+      "lead_in": 1.137
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 307.215,
+      "end": 372.119,
+      "lead_in": 1.365
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 372.119,
+      "end": 391.535,
+      "lead_in": 1.188
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 394.035,
+      "end": 454.781,
+      "lead_in": 1.198
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 454.781,
+      "end": 494.047,
+      "lead_in": 1.228
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 494.047,
+      "end": 533.188,
+      "lead_in": 1.427
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 546.788,
+      "end": 566.788,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.566,
+      "end": 22.114,
+      "text": "Two automated judges grade the same answer: nine out of ten, and four out of ten. Then a single judge compares two answers, prefers the first one, and when we swap their order, it prefers the first one again."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 22.114,
+      "end": 22.566
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 22.566,
+      "end": 29.355,
+      "text": "Automated judges make large-scale evaluation possible. But who judges the judges?"
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 29.355,
+      "end": 30.313
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 32.021,
+      "end": 46.841,
+      "text": "Last episode we built the test questions. Today: grading the answers at scale with language models as judges, the frameworks built around them, and how to know whether to trust them."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 50.913,
+      "end": 82.798,
+      "text": "Why use a model as a judge? Human grading is slow and expensive, and string metrics like exact match fail on free-form answers that say the right thing in different words. Lianmin Zheng and colleagues studied strong models as judges of chatbot answers, and found that GPT-4's judgments agreed with human preferences over eighty percent of the time, about as often as humans agreed with each other."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 82.798,
+      "end": 83.217
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 83.217,
+      "end": 114.221,
+      "text": "They also documented the judges' biases. Position bias: preferring an answer because of where it appears. Verbosity bias: preferring longer answers. And self-enhancement: preferring answers that sound like the judge's own. Later work by Arjun Panickssery and colleagues found that models can recognize their own outputs, and that this self-recognition correlates with rating them higher."
+    },
+    {
+      "id": "s03_k04",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 114.221,
+      "end": 114.647
+    },
+    {
+      "id": "s03_k05",
+      "scene": "s03",
+      "type": "speech",
+      "start": 114.647,
+      "end": 140.277,
+      "text": "Simple mitigations help: judge both orders, ask for a short justification before the verdict, give a rubric with examples, and grade against a reference answer whenever one exists. And agreement varies by task, so a judge validated on chat answers isn't automatically validated on your RAG answers."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 142.006,
+      "end": 187.059,
+      "text": "RAG-specific frameworks build on judges in structured ways. RAGAS, from Shahul Es and colleagues, proposed reference-free metrics. Faithfulness: a model breaks the answer into individual statements, then checks each statement against the retrieved context, and the score is the share that's supported. Answer relevance: a model writes questions that the answer would answer, and their embeddings are compared with the original question; an answer that drifts off topic generates different questions. Later versions added context precision and recall, which use reference answers."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 190.978,
+      "end": 218.1,
+      "text": "ARES, from Jon Saad-Falcon and colleagues, takes a different route. It generates synthetic training data, fine-tunes small, cheap judge models for context relevance, faithfulness and answer relevance, and then corrects their scores with a small set of human labels, using a statistical method called prediction-powered inference."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 218.1,
+      "end": 218.447
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 218.447,
+      "end": 262.038,
+      "text": "The idea of prediction-powered inference, from Anastasios Angelopoulos and colleagues, is simple. The judge labels thousands of examples, but it's biased. On the few hundred examples that humans also labeled, you can measure that bias, and subtract it from the large-sample estimate. The result is a confidence interval that's statistically valid, and much narrower than what the human labels alone could give. That makes the approach attractive when you need many evaluations over time, such as nightly runs, at low cost."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 263.475,
+      "end": 306.915,
+      "text": "RAGChecker, from Dongyu Ru and colleagues, goes to the level of individual claims, comparing claims in the answer, in the reference answer and in the retrieved context. That yields a diagnosis rather than a grade: did the retriever miss needed claims? Did the generator ignore them, get misled by noise, or invent new ones? In their meta-evaluation, these fine-grained metrics correlated better with human judgments than the other metrics they compared. Diagnoses like these tell you which station to fix, which is the point of this whole module."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 308.58,
+      "end": 353.512,
+      "text": "So, can you trust a judge? It depends, and for RAG specifically, how far judges can replace human evaluation is still debated. What's not debated is the procedure. Label a sample of a few hundred answers by humans, ideally two people, and check that they agree with each other. Measure the judge's agreement with them. Use a different model family for judging than for generating, to reduce self-preference. Fix the judge's model version and prompt, and re-validate whenever either changes. A judge whose agreement with people is barely better than chance is measuring something else."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 353.512,
+      "end": 353.953
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 353.953,
+      "end": 371.819,
+      "text": "And expect your criteria to evolve. Shreya Shankar and colleagues observed \"criteria drift\": people refine what they consider a good answer after seeing real outputs. Plan to update your rubric as you learn."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 373.307,
+      "end": 390.348,
+      "text": "A common mistake is to use the same model as both generator and judge, never check it against people, and report its scores as if they were ground truth. That number is an opinion, from an interested party."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 390.348,
+      "end": 391.235
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 395.233,
+      "end": 421.073,
+      "text": "Let's build a RAGAS-style faithfulness metric. The model splits an answer into short statements; Episode thirteen's checker tests each one against the retrieved context; and the score is the share supported. We run it on a grounded answer about the battery warranty. What faithfulness score should a well-grounded answer get?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 421.073,
+      "end": 423.926
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 423.926,
+      "end": 454.481,
+      "text": "One, or close to it: every statement, such as \"batteries are covered for twelve months\", is supported by the warranty policy. If the answer added a claim the policy doesn't make, the detail list shows exactly which statement failed. This is also the metric to watch in monitoring: a drop in sampled faithfulness is often the first sign that retrieval or the prompt has changed."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 456.009,
+      "end": 473.162,
+      "text": "Now a bias test. A pairwise judge compares a precise answer with a vague one, twice, with the order swapped. A consistent judge says \"one\" the first time and \"two\" the second. Will our judge be consistent?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 473.162,
+      "end": 475.331
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 475.331,
+      "end": 493.747,
+      "text": "On a pair this clear, it usually is. On closer pairs, small models often favor whichever answer comes first. The standard fix is exactly what we did here: judge both orders, and count only consistent wins."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 495.474,
+      "end": 532.888,
+      "text": "Let's recap. Language-model judges can approximate human judgments at scale, but they have position, verbosity and self-preference biases. RAGAS breaks answers into checkable claims, ARES trains cheap judges and corrects them with a few human labels through prediction-powered inference, and RAGChecker diagnoses failures claim by claim. And any judge must be validated against human labels, versioned, and re-checked, because its scores are only as good as that validation."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 47.141,
+      "end": 49.641,
+      "title": "Models as judges",
+      "subtitle": "Agreement and biases",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 187.359,
+      "end": 189.859,
+      "title": "Frameworks and validation",
+      "subtitle": "RAGAS, ARES, RAGChecker",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 391.535,
+      "end": 394.035,
+      "title": "Hands-on",
+      "subtitle": "Faithfulness and an order test",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 533.188,
+      "end": 546.788
+    }
+  ]
+}
