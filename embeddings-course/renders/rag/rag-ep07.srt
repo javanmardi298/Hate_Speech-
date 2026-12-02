@@ -1,0 +1,433 @@
+1
+00:00:04,928 --> 00:00:09,803
+Search for a ticket number, and keyword
+search finds it instantly.
+
+2
+00:00:09,803 --> 00:00:15,196
+Ask "where do I charge the robot at
+night?", and keyword search stumbles,
+
+3
+00:00:15,196 --> 00:00:20,884
+because the handbook says "dock" and
+"overnight", never "charge" and "night".
+
+4
+00:00:21,320 --> 00:00:26,881
+One method is great at exact matches. The
+other is great at meaning.
+
+5
+00:00:26,881 --> 00:00:28,271
+Why not use both?
+
+6
+00:00:31,043 --> 00:00:33,765
+Module three is the online track,
+
+7
+00:00:33,765 --> 00:00:39,046
+starting with the station everything else
+depends on: retrieval.
+
+8
+00:00:39,046 --> 00:00:43,583
+Today we replace our toy retriever with
+the real thing,
+
+9
+00:00:43,583 --> 00:00:47,708
+keyword search and dense search, and
+combine them.
+
+10
+00:00:51,879 --> 00:00:55,095
+Keyword search in practice means BM25,
+
+11
+00:00:55,095 --> 00:01:00,681
+the scoring function behind most search
+engines for three decades.
+
+12
+00:01:00,681 --> 00:01:05,675
+For each query word, it combines three
+ingredients. Rarity:
+
+13
+00:01:05,675 --> 00:01:10,584
+a word that appears in few documents, like
+a product code,
+
+14
+00:01:10,584 --> 00:01:14,815
+carries more weight than a common word.
+Frequency:
+
+15
+00:01:14,815 --> 00:01:19,470
+a document that uses the word more often
+scores higher,
+
+16
+00:01:19,470 --> 00:01:25,818
+but with diminishing returns, so the tenth
+mention adds little. And length:
+
+17
+00:01:25,818 --> 00:01:32,250
+long documents mention everything a
+little, so their scores are scaled down.
+
+18
+00:01:32,250 --> 00:01:35,890
+Two knobs control the last two
+ingredients,
+
+19
+00:01:35,890 --> 00:01:42,491
+and the textbook defaults work well almost
+everywhere. BM25 needs no training,
+
+20
+00:01:42,491 --> 00:01:45,792
+works in any language you can tokenize,
+
+21
+00:01:45,792 --> 00:01:49,770
+and searches millions of documents on a
+laptop.
+
+22
+00:01:51,475 --> 00:01:55,470
+Dense retrieval, which we built in Episode
+six,
+
+23
+00:01:55,470 --> 00:02:01,506
+embeds the query and every chunk as
+vectors and searches by similarity.
+
+24
+00:02:01,506 --> 00:02:07,797
+It understands paraphrases: "charge at
+night" lands near "dock overnight".
+
+25
+00:02:07,797 --> 00:02:13,748
+But it's weak exactly where BM25 is
+strong. Identifiers, part numbers,
+
+26
+00:02:13,748 --> 00:02:19,188
+error codes and rare names carry little
+meaning for an embedder,
+
+27
+00:02:19,188 --> 00:02:23,694
+and terms it never saw in training can
+land anywhere.
+
+28
+00:02:24,061 --> 00:02:29,235
+The BEIR benchmark made this concrete:
+across many domains,
+
+29
+00:02:29,235 --> 00:02:32,743
+BM25 was a surprisingly strong baseline,
+
+30
+00:02:32,743 --> 00:02:39,495
+and many dense retrievers lost to it
+outside the domain they were trained on.
+
+31
+00:02:39,495 --> 00:02:42,915
+Modern embedders have narrowed the gap,
+
+32
+00:02:42,915 --> 00:02:47,651
+but the two methods still fail on
+different questions.
+
+33
+00:02:47,651 --> 00:02:50,720
+That's the case for combining them.
+
+34
+00:02:55,008 --> 00:03:00,120
+The simplest robust combination is
+reciprocal rank fusion.
+
+35
+00:03:00,120 --> 00:03:05,584
+Each document earns one over sixty plus
+its rank in each list,
+
+36
+00:03:05,584 --> 00:03:11,753
+and we add up the earnings. A document
+ranked high in both lists wins;
+
+37
+00:03:11,753 --> 00:03:16,072
+a document ranked high in just one still
+gets in.
+
+38
+00:03:16,488 --> 00:03:20,218
+Notice what it ignores: the raw scores.
+
+39
+00:03:20,218 --> 00:03:27,105
+BM25 scores and cosine similarities live
+on completely different scales,
+
+40
+00:03:27,105 --> 00:03:31,026
+and fusion by rank sidesteps the problem.
+
+41
+00:03:32,605 --> 00:03:37,065
+The alternative is to normalize the two
+sets of scores,
+
+42
+00:03:37,065 --> 00:03:42,337
+for example to the range zero to one, and
+mix them with a weight.
+
+43
+00:03:42,337 --> 00:03:48,419
+Sebastian Bruch and colleagues analyzed
+both recipes and found that a tuned
+
+44
+00:03:48,419 --> 00:03:52,068
+weighted mix can beat reciprocal rank
+fusion,
+
+45
+00:03:52,068 --> 00:03:56,448
+and needs only a small set of labeled
+queries to tune.
+
+46
+00:03:56,448 --> 00:04:00,908
+Which fusion is best for your data is an
+open question,
+
+47
+00:04:00,908 --> 00:04:04,395
+so treat it as one more setting to
+measure.
+
+48
+00:04:04,789 --> 00:04:09,440
+There's also a middle path between
+keywords and vectors:
+
+49
+00:04:09,440 --> 00:04:12,597
+learned sparse retrievers like SPLADE,
+
+50
+00:04:12,597 --> 00:04:19,075
+which keep the word-based index but let a
+model add related terms and weights.
+
+51
+00:04:19,075 --> 00:04:24,973
+They're worth a look if you need
+keyword-style infrastructure with some
+
+52
+00:04:24,973 --> 00:04:27,049
+understanding of meaning.
+
+53
+00:04:28,491 --> 00:04:33,710
+One more decision: how many candidates
+should the first stage return?
+
+54
+00:04:33,710 --> 00:04:39,760
+Retrieval here is about recall: getting
+the right chunk somewhere into the list.
+
+55
+00:04:39,760 --> 00:04:44,450
+Later stages, reranking in particular,
+take care of the order.
+
+56
+00:04:44,450 --> 00:04:49,215
+So the first stage often returns fifty or
+a hundred candidates,
+
+57
+00:04:49,215 --> 00:04:55,265
+and you choose the number by measuring
+where recall stops improving on your test
+
+58
+00:04:55,265 --> 00:04:57,156
+set. It's cheap to check:
+
+59
+00:04:57,156 --> 00:05:01,694
+log the rank of the correct passage for
+every test question.
+
+60
+00:05:04,131 --> 00:05:09,949
+A common mistake is to replace keyword
+search with embeddings entirely,
+
+61
+00:05:09,949 --> 00:05:16,340
+because vectors feel more modern. Then the
+first user who types a part number,
+
+62
+00:05:16,340 --> 00:05:22,731
+an error code or a person's name gets a
+confident answer about something else.
+
+63
+00:05:22,731 --> 00:05:28,794
+And names and codes are exactly what
+people type when something is urgent.
+
+64
+00:05:28,794 --> 00:05:31,826
+Hybrid retrieval is the safe default.
+
+65
+00:05:36,701 --> 00:05:42,479
+The first panel builds both retrievers
+over the Lumen Handbook.
+
+66
+00:05:42,479 --> 00:05:47,523
+BM25 with the bm25s library: tokenize,
+index, retrieve.
+
+67
+00:05:47,523 --> 00:05:55,226
+Dense search with our small embedder: one
+dot product against every document vector.
+
+68
+00:05:55,226 --> 00:06:02,563
+Then two queries: an exact ticket number,
+and the paraphrased charging question.
+
+69
+00:06:02,563 --> 00:06:06,965
+On which query will the two retrievers
+disagree?
+
+70
+00:06:09,784 --> 00:06:16,502
+On the charging question. BM25 latches
+onto words like "charge" and "robot",
+
+71
+00:06:16,502 --> 00:06:20,656
+and returns battery safety and robot
+documents.
+
+72
+00:06:20,656 --> 00:06:25,606
+The dense model finds the glossary entry
+about the dock,
+
+73
+00:06:25,606 --> 00:06:31,882
+which shares no important word with the
+question. On the ticket number,
+
+74
+00:06:31,882 --> 00:06:38,069
+both succeed here; in a real corpus with
+thousands of similar tickets,
+
+75
+00:06:38,069 --> 00:06:42,135
+that exact match is where BM25 earns its
+keep.
+
+76
+00:06:43,886 --> 00:06:47,949
+Now fusion. Each retriever returns its top
+ten,
+
+77
+00:06:47,949 --> 00:06:54,693
+and reciprocal rank fusion merges them by
+rank alone. This function, `hybrid`,
+
+78
+00:06:54,693 --> 00:06:59,880
+becomes our standard first stage for the
+rest of the series.
+
+79
+00:06:59,880 --> 00:07:03,771
+Will the dock entry make the fused top
+three?
+
+80
+00:07:05,987 --> 00:07:10,716
+It should. Because it ranks near the top
+of the dense list,
+
+81
+00:07:10,716 --> 00:07:14,563
+it collects enough credit to survive the
+fusion,
+
+82
+00:07:14,563 --> 00:07:21,215
+next to the strongest keyword match. The
+fused list covers both kinds of relevance,
+
+83
+00:07:21,215 --> 00:07:26,745
+and we didn't have to calibrate a single
+score. Three lines of logic,
+
+84
+00:07:26,745 --> 00:07:28,909
+and a hard default to beat.
+
+85
+00:07:30,668 --> 00:07:37,769
+Let's recap. BM25 weighs rare words,
+saturating frequency and document length,
+
+86
+00:07:37,769 --> 00:07:41,502
+and it's unbeatable on exact identifiers.
+
+87
+00:07:41,502 --> 00:07:48,694
+Dense retrieval understands paraphrases
+but stumbles on codes and unseen terms,
+
+88
+00:07:48,694 --> 00:07:53,338
+so the two fail on different questions.
+And fusion,
+
+89
+00:07:53,338 --> 00:08:00,530
+by ranks or by a tuned weighted mix, gives
+a first stage that's robust to both,
+
+90
+00:08:00,530 --> 00:08:02,897
+sized by measuring recall.

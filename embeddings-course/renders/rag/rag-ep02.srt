@@ -1,0 +1,491 @@
+1
+00:00:04,760 --> 00:00:07,079
+In two thousand twenty-two,
+
+2
+00:00:07,079 --> 00:00:14,122
+a model with eleven billion parameters and
+access to a library of documents beat a
+
+3
+00:00:14,122 --> 00:00:20,649
+model with five hundred and forty billion
+parameters on a question-answering
+
+4
+00:00:20,649 --> 00:00:27,262
+benchmark, using only sixty-four examples.
+Fifty times smaller... and better.
+
+5
+00:00:27,262 --> 00:00:31,385
+How do you wire a library into a neural
+network?
+
+6
+00:00:33,771 --> 00:00:40,075
+Last episode, we saw why models need
+retrieval. Today, the research story:
+
+7
+00:00:40,075 --> 00:00:46,976
+five papers that turned "look it up" from
+a pipeline trick into a learned part of
+
+8
+00:00:46,976 --> 00:00:50,980
+the model, and then, back into a simple
+prompt.
+
+9
+00:00:54,845 --> 00:01:01,459
+The starting point is open-domain question
+answering. In twenty seventeen,
+
+10
+00:01:01,459 --> 00:01:04,766
+Danqi Chen and colleagues built DrQA:
+
+11
+00:01:04,766 --> 00:01:10,218
+a classic keyword search over Wikipedia
+finds a few articles,
+
+12
+00:01:10,218 --> 00:01:16,384
+and a neural reader extracts the answer
+span. Retriever, then reader.
+
+13
+00:01:16,384 --> 00:01:19,870
+Two separate parts, trained separately.
+
+14
+00:01:20,268 --> 00:01:26,070
+The weak link was obvious. If the keyword
+search missed the right article,
+
+15
+00:01:26,070 --> 00:01:32,577
+the reader never had a chance. Could the
+retriever learn from the reader's success?
+
+16
+00:01:34,190 --> 00:01:40,505
+REALM, from Kelvin Guu and colleagues at
+Google in twenty twenty, answered yes,
+
+17
+00:01:40,505 --> 00:01:46,900
+and did it during pretraining. The model
+plays the usual fill-in-the-blank game,
+
+18
+00:01:46,900 --> 00:01:49,777
+but before predicting a masked word,
+
+19
+00:01:49,777 --> 00:01:54,014
+it retrieves documents from Wikipedia and
+reads them.
+
+20
+00:01:54,014 --> 00:01:57,611
+If a retrieved document helps fill the
+blank,
+
+21
+00:01:57,611 --> 00:02:01,288
+the retriever is rewarded for having found
+it.
+
+22
+00:02:01,288 --> 00:02:04,565
+No one labels which document is relevant.
+
+23
+00:02:04,565 --> 00:02:08,482
+The language-modeling loss teaches the
+retriever.
+
+24
+00:02:08,897 --> 00:02:15,825
+Because the retriever keeps changing, the
+index of document vectors goes stale,
+
+25
+00:02:15,825 --> 00:02:20,298
+so REALM rebuilt it asynchronously during
+training.
+
+26
+00:02:20,298 --> 00:02:23,280
+On open-domain question answering,
+
+27
+00:02:23,280 --> 00:02:29,770
+REALM beat the previous best systems by
+four to sixteen points of absolute
+
+28
+00:02:29,770 --> 00:02:30,570
+accuracy.
+
+29
+00:02:32,213 --> 00:02:33,480
+The same year,
+
+30
+00:02:33,480 --> 00:02:40,994
+Patrick Lewis and colleagues at Facebook
+introduced the model that named the field:
+
+31
+00:02:40,994 --> 00:02:48,055
+RAG. A dense retriever, D-P-R, searches
+twenty-one million Wikipedia passages.
+
+32
+00:02:48,055 --> 00:02:53,306
+A sequence-to-sequence generator, BART,
+writes the answer.
+
+33
+00:02:53,698 --> 00:02:59,745
+The key move is to treat the retrieved
+document as a hidden choice and average
+
+34
+00:02:59,745 --> 00:03:00,365
+over it.
+
+35
+00:03:00,365 --> 00:03:05,405
+The model computes the answer's
+probability under each of the top
+
+36
+00:03:05,405 --> 00:03:10,909
+documents, and weights each by how
+relevant the retriever thinks it is.
+
+37
+00:03:10,909 --> 00:03:15,406
+RAG-Sequence uses the same documents for
+the whole answer;
+
+38
+00:03:15,406 --> 00:03:20,213
+RAG-Token can lean on different documents
+for different words.
+
+39
+00:03:20,213 --> 00:03:25,640
+Training the whole thing end to end
+improves the query encoder and the
+
+40
+00:03:25,640 --> 00:03:27,113
+generator together.
+
+41
+00:03:27,459 --> 00:03:34,596
+RAG set new results on several open-domain
+QA benchmarks and produced more specific,
+
+42
+00:03:34,596 --> 00:03:38,760
+more factual text than a model without
+retrieval.
+
+43
+00:03:38,760 --> 00:03:44,368
+And it showed something practical: swap in
+a newer document index,
+
+44
+00:03:44,368 --> 00:03:48,956
+and the model's knowledge updates, with no
+retraining.
+
+45
+00:03:52,869 --> 00:03:57,686
+Next, the reader. Gautier Izacard and
+Edouard Grave asked:
+
+46
+00:03:57,686 --> 00:04:03,085
+what if the reader could use a hundred
+passages instead of a few?
+
+47
+00:04:03,085 --> 00:04:09,066
+Their Fusion-in-Decoder encodes each
+passage together with the question,
+
+48
+00:04:09,066 --> 00:04:15,960
+separately, which is cheap. Then a single
+decoder attends over all of them at once,
+
+49
+00:04:15,960 --> 00:04:19,614
+so evidence can be combined across
+passages.
+
+50
+00:04:19,614 --> 00:04:23,435
+Accuracy kept climbing as they added
+passages.
+
+51
+00:04:25,129 --> 00:04:31,927
+Then DeepMind scaled the library. RETRO,
+from Sebastian Borgeaud and colleagues,
+
+52
+00:04:31,927 --> 00:04:37,705
+retrieves from a database of two trillion
+tokens during pretraining,
+
+53
+00:04:37,705 --> 00:04:43,822
+feeding neighbors into the model through a
+special cross-attention path.
+
+54
+00:04:43,822 --> 00:04:50,280
+A seven-and-a-half-billion-parameter RETRO
+performed comparably to GPT-3 and
+
+55
+00:04:50,280 --> 00:04:56,568
+Jurassic-1 on the Pile benchmark, with
+twenty-five times fewer parameters.
+
+56
+00:04:58,079 --> 00:05:04,302
+And that brings us back to the opening.
+Atlas, from Izacard and colleagues,
+
+57
+00:05:04,302 --> 00:05:09,612
+pre-trained a retriever and a
+Fusion-in-Decoder reader together.
+
+58
+00:05:09,612 --> 00:05:14,922
+With eleven billion parameters and
+sixty-four training examples,
+
+59
+00:05:14,922 --> 00:05:19,485
+it reached over forty-two percent on
+Natural Questions,
+
+60
+00:05:19,485 --> 00:05:24,712
+about three points above a
+five-hundred-forty-billion-parameter
+
+61
+00:05:24,712 --> 00:05:25,512
+model.
+
+62
+00:05:27,868 --> 00:05:31,238
+Then came a twist. In twenty twenty-three,
+
+63
+00:05:31,238 --> 00:05:37,336
+Ori Ram and colleagues showed that you
+don't have to touch the model at all.
+
+64
+00:05:37,336 --> 00:05:41,268
+Take a frozen language model, retrieve
+documents,
+
+65
+00:05:41,268 --> 00:05:46,805
+and simply prepend them to its input. They
+called it in-context RALM,
+
+66
+00:05:46,805 --> 00:05:53,304
+and it gave large gains with no training.
+REPLUG, from Weijia Shi and colleagues,
+
+67
+00:05:53,304 --> 00:06:00,045
+went one step further: treat the model as
+a black box, and train only the retriever,
+
+68
+00:06:00,045 --> 00:06:02,211
+using the model's feedback.
+
+69
+00:06:02,642 --> 00:06:08,296
+As instruction-following models got better
+at reading long inputs,
+
+70
+00:06:08,296 --> 00:06:13,265
+this in-context form became what most
+people now call RAG.
+
+71
+00:06:14,646 --> 00:06:21,479
+A common mistake is to think RAG means
+"paste search results into a chatbot,"
+
+72
+00:06:21,479 --> 00:06:23,520
+invented after ChatGPT.
+
+73
+00:06:23,520 --> 00:06:29,288
+The original RAG model trained retrieval
+and generation together,
+
+74
+00:06:29,288 --> 00:06:33,991
+and REALM and RETRO built retrieval into
+pretraining.
+
+75
+00:06:33,991 --> 00:06:40,380
+In-context RAG is a later simplification.
+And the older ideas are alive:
+
+76
+00:06:40,380 --> 00:06:45,793
+Episode fourteen shows how training for
+retrieval comes back.
+
+77
+00:06:50,909 --> 00:06:55,171
+Let's compute the heart of the RAG model
+by hand.
+
+78
+00:06:55,171 --> 00:07:01,782
+The retriever found three documents and
+gives them probabilities: point six,
+
+79
+00:07:01,782 --> 00:07:05,435
+point three, point one. For each document,
+
+80
+00:07:05,435 --> 00:07:10,480
+the generator gives a probability to two
+possible answers:
+
+81
+00:07:10,480 --> 00:07:13,264
+fifty-five euros or forty euros.
+
+82
+00:07:13,716 --> 00:07:19,542
+The answer's total probability is a
+weighted average over documents:
+
+83
+00:07:19,542 --> 00:07:24,768
+each document's vote, weighted by the
+retriever's confidence.
+
+84
+00:07:24,768 --> 00:07:30,165
+One matrix product does it. Which answer
+wins, and by how much?
+
+85
+00:07:32,501 --> 00:07:38,556
+Fifty-five euros, with about point six
+five, against point three five.
+
+86
+00:07:38,556 --> 00:07:42,708
+The first document strongly supports
+fifty-five,
+
+87
+00:07:42,708 --> 00:07:45,562
+and the retriever trusts it most.
+
+88
+00:07:47,312 --> 00:07:51,817
+Now suppose fifty-five euros is the
+correct answer.
+
+89
+00:07:51,817 --> 00:07:57,471
+Which documents deserve credit? Bayes'
+rule gives the posterior:
+
+90
+00:07:57,471 --> 00:08:04,538
+the retriever's prior, times how well each
+document explains the correct answer,
+
+91
+00:08:04,538 --> 00:08:09,132
+normalized. Will document one's share go
+up or down?
+
+92
+00:08:11,894 --> 00:08:15,671
+Up, from point six to about point eight
+three.
+
+93
+00:08:15,671 --> 00:08:19,941
+Training pushes the retriever toward this
+posterior.
+
+94
+00:08:19,941 --> 00:08:26,921
+That's how REALM and RAG teach a retriever
+without anyone labeling relevant passages:
+
+95
+00:08:26,921 --> 00:08:31,766
+documents that make the right answer
+likely get the credit.
+
+96
+00:08:33,328 --> 00:08:37,567
+Let's recap. REALM and RAG made retrieval
+learnable,
+
+97
+00:08:37,567 --> 00:08:44,253
+by treating the retrieved document as a
+hidden choice and rewarding documents that
+
+98
+00:08:44,253 --> 00:08:48,248
+help produce the right output.
+Fusion-in-Decoder,
+
+99
+00:08:48,248 --> 00:08:52,324
+RETRO and Atlas showed that reading more
+evidence,
+
+100
+00:08:52,324 --> 00:08:58,113
+or retrieving from a bigger library, can
+beat simply growing the model.
+
+101
+00:08:58,113 --> 00:09:03,575
+And in-context retrieval with frozen
+models made RAG easy to adopt,
+
+102
+00:09:03,575 --> 00:09:06,510
+which is the form we'll build first.

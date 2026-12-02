@@ -1,0 +1,28 @@
+By the end of this episode you can explain why extracting text from a PDF is hard, compare text-layer extractors, layout-aware pipelines and vision-language parsers, describe how ColPali retrieves page images directly, and turn a table into chunks that stay meaningful on their own.
+
+Chapters
+00:00 Introduction
+00:53 Why PDFs are hard
+01:41 Three families of parsers
+05:15 A common mistake
+05:42 Hands-on in Python
+07:09 Recap
+
+Sources (textbooks and papers)
+- Auer, C. et al. (2024). Docling Technical Report. Preprint. https://arxiv.org/abs/2408.09869
+- Poznanski, J. et al. (2025). olmOCR: Unlocking Trillions of Tokens in PDFs with Vision Language Models. Preprint. https://arxiv.org/abs/2502.18443
+- Blecher, L. et al. (2024). Nougat: Neural Optical Understanding for Academic Documents. ICLR 2024. https://arxiv.org/abs/2308.13418
+- Faysse, M. et al. (2025). ColPali: Efficient Document Retrieval with Vision Language Models. ICLR 2025. https://arxiv.org/abs/2407.01449
+- Wang, B. et al. (2024). MinerU: An Open-Source Solution for Precise Document Content Extraction. Preprint. https://arxiv.org/abs/2409.18839
+- GROBID, official documentation and repository. https://github.com/kermitt2/grobid
+
+Related episodes: EMB 24 · Late Interaction and Learned Sparse: ColBERT and SPLADE
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module2.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

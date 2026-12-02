@@ -1,0 +1,396 @@
+1
+00:00:04,749 --> 00:00:10,506
+Two teams build the same document chatbot.
+The first ships in a week,
+
+2
+00:00:10,506 --> 00:00:13,426
+and a month later nobody trusts it.
+
+3
+00:00:13,426 --> 00:00:18,683
+The second spends its first days writing
+twenty test questions,
+
+4
+00:00:18,683 --> 00:00:24,106
+ships a little later, and keeps improving.
+Which team was faster?
+
+5
+00:00:25,064 --> 00:00:30,911
+Today: the anatomy of a RAG system, and
+the part most tutorials skip.
+
+6
+00:00:32,572 --> 00:00:37,625
+We've seen why retrieval matters and where
+the idea came from.
+
+7
+00:00:37,625 --> 00:00:43,574
+Now let's take a working system apart:
+every station, how each one fails,
+
+8
+00:00:43,574 --> 00:00:47,323
+and the three harnesses that hold it
+together.
+
+9
+00:00:51,346 --> 00:00:57,642
+A RAG system runs on two tracks. The
+offline track prepares the knowledge,
+
+10
+00:00:57,642 --> 00:01:02,918
+ahead of time. Load the documents, parse
+them into clean text,
+
+11
+00:01:02,918 --> 00:01:07,342
+cut them into chunks, turn each chunk into
+a vector,
+
+12
+00:01:07,342 --> 00:01:13,724
+and store everything in an index, with
+metadata like dates and permissions.
+
+13
+00:01:14,118 --> 00:01:19,291
+The online track runs for every question.
+The query arrives.
+
+14
+00:01:19,291 --> 00:01:25,758
+Retrieval fetches the top k chunks from
+the corpus; we write that R k of q.
+
+15
+00:01:25,758 --> 00:01:32,655
+Assembly orders and trims them into a
+context, c. The model generates an answer,
+
+16
+00:01:32,655 --> 00:01:32,828
+y.
+
+17
+00:01:32,828 --> 00:01:38,949
+A verification step checks the answer
+against the evidence and attaches
+
+18
+00:01:38,949 --> 00:01:45,071
+citations. And everything is logged, so we
+can measure and debug later.
+
+19
+00:01:45,414 --> 00:01:50,124
+Here's our notation card for the series.
+Keep it in mind;
+
+20
+00:01:50,124 --> 00:01:53,594
+we'll extend it when we get to evaluation.
+
+21
+00:01:55,061 --> 00:02:00,467
+The most cited survey of the field, by
+Yunfan Gao and colleagues,
+
+22
+00:02:00,467 --> 00:02:06,704
+sorts RAG systems into three stages of
+maturity. Naive RAG is the simplest:
+
+23
+00:02:06,704 --> 00:02:12,359
+index, retrieve, generate. Advanced RAG
+adds steps before retrieval,
+
+24
+00:02:12,359 --> 00:02:15,603
+like rewriting the query, and after it,
+
+25
+00:02:15,603 --> 00:02:19,179
+like reranking and compressing the
+results.
+
+26
+00:02:19,179 --> 00:02:23,753
+Modular RAG breaks the pipeline into
+swappable modules,
+
+27
+00:02:23,753 --> 00:02:29,408
+with routing between sources and loops
+that retrieve more than once.
+
+28
+00:02:29,805 --> 00:02:36,981
+This series follows the same path: naive
+today, advanced in Modules two to four,
+
+29
+00:02:36,981 --> 00:02:40,120
+modular and agentic in Module five.
+
+30
+00:02:44,146 --> 00:02:46,211
+And every station can fail.
+
+31
+00:02:46,211 --> 00:02:52,635
+Scott Barnett and colleagues studied three
+real RAG deployments and catalogued seven
+
+32
+00:02:52,635 --> 00:02:58,295
+failure points. One: the answer isn't in
+the documents at all. Two: it is,
+
+33
+00:02:58,295 --> 00:03:02,654
+but retrieval ranked it too low. Three: it
+was retrieved,
+
+34
+00:03:02,654 --> 00:03:07,778
+but cut when the context was assembled.
+Four: it reached the model,
+
+35
+00:03:07,778 --> 00:03:14,202
+but the model didn't extract it. Five: the
+answer came out in the wrong format. Six:
+
+36
+00:03:14,202 --> 00:03:18,791
+it was too vague, or too specific. Seven:
+it was incomplete.
+
+37
+00:03:19,142 --> 00:03:23,068
+Notice that only some of these are the
+model's fault.
+
+38
+00:03:23,068 --> 00:03:25,734
+Most live in the pipeline around it.
+
+39
+00:03:27,182 --> 00:03:32,032
+That's why this series talks about
+harnesses. In software,
+
+40
+00:03:32,032 --> 00:03:37,968
+a test harness is the frame that runs code
+under controlled conditions.
+
+41
+00:03:37,968 --> 00:03:40,393
+Here the model is the engine,
+
+42
+00:03:40,393 --> 00:03:47,500
+and the harnesses are everything around it
+that makes it useful, safe and measurable.
+
+43
+00:03:47,881 --> 00:03:54,666
+The application harness is the code path
+from question to answer: retrieval calls,
+
+44
+00:03:54,666 --> 00:04:00,871
+the prompt template, the citation format,
+guardrails, timeouts and logging.
+
+45
+00:04:01,319 --> 00:04:07,916
+The agent harness appears when the model
+decides its own next step: the loop,
+
+46
+00:04:07,916 --> 00:04:14,599
+the tools it may call, its memory, and how
+its context is managed and trimmed.
+
+47
+00:04:14,599 --> 00:04:16,227
+That's Module five.
+
+48
+00:04:16,653 --> 00:04:21,727
+And the evaluation harness is how you know
+any of it works:
+
+49
+00:04:21,727 --> 00:04:27,662
+a set of test questions with known
+answers, metrics for each station,
+
+50
+00:04:27,662 --> 00:04:32,908
+automated judges checked against humans,
+traces of every run,
+
+51
+00:04:32,908 --> 00:04:39,187
+and gates that block a change that makes
+things worse. That's Module six.
+
+52
+00:04:41,623 --> 00:04:47,728
+A common mistake is to tune the prompt
+until a few demo questions look good,
+
+53
+00:04:47,728 --> 00:04:53,271
+and call it done. Every change helps some
+questions and hurts others,
+
+54
+00:04:53,271 --> 00:04:58,091
+and without a fixed test set you can't see
+the ones it hurt.
+
+55
+00:04:58,091 --> 00:05:04,517
+That's what happened to the first team.
+Start the evaluation harness on day one,
+
+56
+00:05:04,517 --> 00:05:05,963
+even if it's tiny.
+
+57
+00:05:10,951 --> 00:05:14,897
+Let's build the naive pipeline in eight
+lines.
+
+58
+00:05:14,897 --> 00:05:21,417
+Retrieve the top three documents with last
+episode's word-overlap retriever.
+
+59
+00:05:21,417 --> 00:05:27,765
+Assemble them into a context, each labeled
+with its id in square brackets,
+
+60
+00:05:27,765 --> 00:05:32,054
+so the model can cite it. Then a prompt
+that says:
+
+61
+00:05:32,054 --> 00:05:36,086
+answer using only these sources, and cite
+them.
+
+62
+00:05:36,086 --> 00:05:40,547
+The function returns the answer and the
+ids it used.
+
+63
+00:05:40,894 --> 00:05:46,386
+We ask how long shipping to the EU takes.
+Which source should the answer cite?
+
+64
+00:05:48,683 --> 00:05:55,043
+The shipping FAQ: ten to fifteen business
+days, with its id in brackets.
+
+65
+00:05:55,043 --> 00:05:58,400
+This function, `rag`, is our baseline.
+
+66
+00:05:58,400 --> 00:06:05,202
+Every later episode improves one of its
+stations and measures the difference.
+
+67
+00:06:06,782 --> 00:06:12,515
+And here is the smallest possible
+evaluation harness: three questions,
+
+68
+00:06:12,515 --> 00:06:17,594
+each with the document that should be
+retrieved. For each one,
+
+69
+00:06:17,594 --> 00:06:22,754
+we check whether the right document made
+it into the top three.
+
+70
+00:06:22,754 --> 00:06:26,849
+How many of the three will our toy
+retriever find?
+
+71
+00:06:28,975 --> 00:06:33,863
+Probably all three, or two. The likely
+miss is the last one.
+
+72
+00:06:33,863 --> 00:06:37,203
+The question says "login" and "required",
+
+73
+00:06:37,203 --> 00:06:42,987
+while the handbook says "authentication"
+and "mandatory". Same meaning,
+
+74
+00:06:42,987 --> 00:06:46,490
+different words, so word overlap
+struggles.
+
+75
+00:06:46,490 --> 00:06:52,437
+That's a failure point you can now see,
+and a number you can now improve.
+
+76
+00:06:53,933 --> 00:06:54,915
+Let's recap.
+
+77
+00:06:54,915 --> 00:07:01,546
+A RAG system has an offline track that
+prepares the knowledge and an online track
+
+78
+00:07:01,546 --> 00:07:07,604
+that answers each question, and failures
+can hide at every station. Naive,
+
+79
+00:07:07,604 --> 00:07:12,516
+Advanced and Modular RAG describe
+increasing sophistication,
+
+80
+00:07:12,516 --> 00:07:18,165
+and this series climbs that ladder. And
+three harnesses make it real:
+
+81
+00:07:18,165 --> 00:07:23,896
+the application harness runs it, the agent
+harness lets the model act,
+
+82
+00:07:23,896 --> 00:07:29,053
+and the evaluation harness tells you
+whether any change helped.

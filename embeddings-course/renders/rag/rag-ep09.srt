@@ -1,0 +1,431 @@
+1
+00:00:04,590 --> 00:00:10,565
+Retrieval found the right passage. It's in
+the list, at position seven.
+
+2
+00:00:10,565 --> 00:00:17,046
+But the context only has room for three
+passages, so the model never sees it,
+
+3
+00:00:17,046 --> 00:00:19,739
+and answers from the wrong ones.
+
+4
+00:00:20,137 --> 00:00:26,702
+A reranker reads the ten candidates more
+carefully and moves position seven to the
+
+5
+00:00:26,702 --> 00:00:27,502
+top.
+
+6
+00:00:29,456 --> 00:00:36,194
+Last time we improved the query. Today we
+improve the order of what comes back,
+
+7
+00:00:36,194 --> 00:00:42,677
+with rerankers: the second stage that
+turns good recall into good precision.
+
+8
+00:00:46,937 --> 00:00:53,404
+Search systems have long worked in stages.
+The first stage must be fast,
+
+9
+00:00:53,404 --> 00:00:59,152
+because it scans the whole collection, so
+it uses cheap scoring:
+
+10
+00:00:59,152 --> 00:01:03,284
+BM25 and vector similarity. Its job is
+recall,
+
+11
+00:01:03,284 --> 00:01:09,391
+getting the right passage somewhere into
+the top fifty or a hundred.
+
+12
+00:01:09,836 --> 00:01:13,678
+The second stage only sees those
+candidates,
+
+13
+00:01:13,678 --> 00:01:19,442
+so it can afford an expensive model that
+reads each one carefully.
+
+14
+00:01:19,442 --> 00:01:25,031
+Its job is precision: putting the best
+passages at the very top,
+
+15
+00:01:25,031 --> 00:01:28,349
+where the context window can use them.
+
+16
+00:01:29,900 --> 00:01:34,473
+The difference is in how the model reads.
+A bi-encoder,
+
+17
+00:01:34,473 --> 00:01:41,124
+the kind used for dense retrieval, encodes
+the query and the passage separately.
+
+18
+00:01:41,124 --> 00:01:45,032
+That's why passages can be embedded in
+advance.
+
+19
+00:01:45,032 --> 00:01:50,769
+But it also means the query and the
+passage never look at each other.
+
+20
+00:01:51,207 --> 00:01:57,338
+A cross-encoder reads the query and the
+passage together, in one input,
+
+21
+00:01:57,338 --> 00:02:01,915
+so every query word can attend to every
+passage word.
+
+22
+00:02:01,915 --> 00:02:08,651
+It notices that "unheated warehouse in
+winter" is about charging temperatures,
+
+23
+00:02:08,651 --> 00:02:14,782
+or that a passage mentions the X2 when the
+question asked about the X3.
+
+24
+00:02:14,782 --> 00:02:18,927
+The price is one full model pass for every
+pair,
+
+25
+00:02:18,927 --> 00:02:24,368
+which is fine for fifty candidates and
+impossible for millions.
+
+26
+00:02:24,368 --> 00:02:31,276
+The cross-encoder in our notebook has
+under three hundred million parameters and
+
+27
+00:02:31,276 --> 00:02:33,694
+runs comfortably on one GPU.
+
+28
+00:02:34,131 --> 00:02:40,914
+Rodrigo Nogueira and Kyunghyun Cho showed
+in twenty nineteen that a BERT
+
+29
+00:02:40,914 --> 00:02:47,603
+cross-encoder reranking BM25's results
+gave large gains on the MS MARCO
+
+30
+00:02:47,603 --> 00:02:52,879
+benchmark. Later, monoT5 recast reranking
+as generation:
+
+31
+00:02:52,879 --> 00:02:59,003
+given a query and a passage, the model
+answers "true" or "false",
+
+32
+00:02:59,003 --> 00:03:03,525
+and the probability of "true" becomes the
+score.
+
+33
+00:03:07,432 --> 00:03:13,100
+Large language models can rerank too, in
+three styles. Pointwise:
+
+34
+00:03:13,100 --> 00:03:19,378
+score each passage on its own. Pairwise:
+compare two passages at a time.
+
+35
+00:03:19,378 --> 00:03:26,266
+Or listwise: show the model the whole
+numbered list and ask for the best order.
+
+36
+00:03:26,617 --> 00:03:33,664
+Weiwei Sun and colleagues showed with
+RankGPT that listwise reranking with GPT-4
+
+37
+00:03:33,664 --> 00:03:38,509
+could beat supervised rerankers on
+standard benchmarks,
+
+38
+00:03:38,509 --> 00:03:44,058
+using a sliding window to handle lists
+longer than the context.
+
+39
+00:03:44,058 --> 00:03:49,079
+They also distilled that skill into a much
+smaller model,
+
+40
+00:03:49,079 --> 00:03:54,012
+and open listwise rerankers such as
+RankZephyr followed.
+
+41
+00:03:54,376 --> 00:03:55,497
+Two cautions.
+
+42
+00:03:55,497 --> 00:04:01,964
+Listwise prompts can be sensitive to the
+order you present the passages in,
+
+43
+00:04:01,964 --> 00:04:05,413
+so the model may favor what comes first;
+
+44
+00:04:05,413 --> 00:04:11,966
+one remedy is to rerank twice with the
+passages shuffled and combine the two
+
+45
+00:04:11,966 --> 00:04:17,398
+orders. And a large model per query adds
+real latency and cost.
+
+46
+00:04:17,398 --> 00:04:23,692
+For most RAG systems, a dedicated
+cross-encoder is the efficient default;
+
+47
+00:04:23,692 --> 00:04:27,831
+LLM reranking is a tool for the hardest
+queries.
+
+48
+00:04:29,423 --> 00:04:35,453
+Reranking also gives you a useful number:
+a relevance score per passage.
+
+49
+00:04:35,453 --> 00:04:36,793
+Set a threshold,
+
+50
+00:04:36,793 --> 00:04:42,907
+and you can drop candidates that are
+clearly irrelevant instead of always
+
+51
+00:04:42,907 --> 00:04:46,592
+filling the context with exactly k
+passages.
+
+52
+00:04:46,592 --> 00:04:51,868
+That helps when the honest answer is "the
+documents don't say",
+
+53
+00:04:51,868 --> 00:04:58,149
+which is Episode twelve's topic. Calibrate
+that threshold on your test set,
+
+54
+00:04:58,149 --> 00:05:02,337
+because raw reranker scores are not
+probabilities.
+
+55
+00:05:04,769 --> 00:05:08,826
+A common mistake is to rerank too few
+candidates.
+
+56
+00:05:08,826 --> 00:05:13,214
+If the right passage isn't in the first
+stage's list,
+
+57
+00:05:13,214 --> 00:05:15,698
+no reranker can bring it back.
+
+58
+00:05:15,698 --> 00:05:21,824
+The opposite mistake is reranking hundreds
+and blowing the latency budget.
+
+59
+00:05:21,824 --> 00:05:26,212
+Measure the first stage's recall at
+different depths,
+
+60
+00:05:26,212 --> 00:05:29,938
+and rerank up to where recall stops
+climbing.
+
+61
+00:05:35,097 --> 00:05:40,578
+Let's add a reranker to our pipeline. We
+load an open cross-encoder,
+
+62
+00:05:40,578 --> 00:05:45,413
+and write `rerank`: score every pair of
+query and candidate,
+
+63
+00:05:45,413 --> 00:05:47,348
+and keep the best three.
+
+64
+00:05:47,348 --> 00:05:53,554
+Our question asks about storing batteries
+in an unheated warehouse in winter.
+
+65
+00:05:53,554 --> 00:05:57,825
+The handbook's answer is in the battery
+safety guide,
+
+66
+00:05:57,825 --> 00:06:01,613
+which talks about temperatures, not
+warehouses.
+
+67
+00:06:01,613 --> 00:06:05,079
+Will the reranker put battery safety
+first?
+
+68
+00:06:07,552 --> 00:06:13,765
+It should. The cross-encoder reads the
+question and each passage together,
+
+69
+00:06:13,765 --> 00:06:19,643
+and connects "unheated warehouse in
+winter" with storage temperatures.
+
+70
+00:06:19,643 --> 00:06:25,268
+If the first stage already had it on top,
+the reranker confirms it.
+
+71
+00:06:25,268 --> 00:06:30,893
+What matters is how often it fixes the
+order across many questions,
+
+72
+00:06:30,893 --> 00:06:34,084
+which our evaluation set will tell us.
+
+73
+00:06:35,639 --> 00:06:42,036
+The second panel measures what reranking
+costs, then tries the listwise style.
+
+74
+00:06:42,036 --> 00:06:45,644
+First, a stopwatch around the
+cross-encoder.
+
+75
+00:06:45,644 --> 00:06:51,138
+Then we number the ten candidates, show
+them to our language model,
+
+76
+00:06:51,138 --> 00:06:53,352
+and ask for the best order.
+
+77
+00:06:53,352 --> 00:06:59,995
+Does the language model agree with the
+cross-encoder about which passage is best?
+
+78
+00:07:02,221 --> 00:07:07,143
+Usually, on a question this clear. But
+compare the costs:
+
+79
+00:07:07,143 --> 00:07:11,115
+the cross-encoder is a small, dedicated
+model,
+
+80
+00:07:11,115 --> 00:07:17,246
+and the listwise call sends all ten
+passages through a much larger one.
+
+81
+00:07:17,246 --> 00:07:24,241
+On hard, ambiguous questions the larger
+model can be worth it. On most questions,
+
+82
+00:07:24,241 --> 00:07:25,041
+it's not.
+
+83
+00:07:26,616 --> 00:07:31,821
+Let's recap. Retrieval is staged: a fast
+first stage for recall,
+
+84
+00:07:31,821 --> 00:07:35,155
+then a reranker for precision at the top.
+
+85
+00:07:35,155 --> 00:07:39,303
+Cross-encoders read the query and passage
+together,
+
+86
+00:07:39,303 --> 00:07:45,728
+which makes them far more precise than
+bi-encoders and far too slow for a whole
+
+87
+00:07:45,728 --> 00:07:49,957
+collection. And language models can rerank
+listwise,
+
+88
+00:07:49,957 --> 00:07:55,081
+but cost and order sensitivity make them a
+tool for hard cases,
+
+89
+00:07:55,081 --> 00:07:59,879
+while the right candidate depth is set by
+measuring recall.

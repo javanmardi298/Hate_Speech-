@@ -1,0 +1,31 @@
+By the end of this episode you can trace the main research line from retriever-reader QA to in-context RAG, explain how REALM and RAG train a retriever without labeled passages, describe what FiD, RETRO and Atlas each changed, and explain why most systems today use retrieval "in context".
+
+Chapters
+00:00 Introduction
+00:51 Learning to retrieve
+03:49 More evidence, bigger libraries
+06:14 A common mistake
+06:47 Hands-on in Python
+08:32 Recap
+
+Sources (textbooks and papers)
+- Chen, D. et al. (2017). Reading Wikipedia to Answer Open-Domain Questions. ACL 2017. https://arxiv.org/abs/1704.00051
+- Guu, K. et al. (2020). REALM: Retrieval-Augmented Language Model Pre-Training. ICML 2020. https://arxiv.org/abs/2002.08909
+- Lewis, P. et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS 2020. https://arxiv.org/abs/2005.11401
+- Izacard, G. & Grave, E. (2021). Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering (Fusion-in-Decoder). EACL 2021. https://arxiv.org/abs/2007.01282
+- Borgeaud, S. et al. (2022). Improving Language Models by Retrieving from Trillions of Tokens (RETRO). ICML 2022. https://arxiv.org/abs/2112.04426
+- Izacard, G. et al. (2023). Atlas: Few-shot Learning with Retrieval Augmented Language Models. JMLR 24. https://arxiv.org/abs/2208.03299
+- Ram, O. et al. (2023). In-Context Retrieval-Augmented Language Models. TACL. https://arxiv.org/abs/2302.00083
+- Shi, W. et al. (2024). REPLUG: Retrieval-Augmented Black-Box Language Models. NAACL 2024. https://arxiv.org/abs/2301.12652
+- Khandelwal, U. et al. (2020). Generalization through Memorization: Nearest Neighbor Language Models. ICLR 2020. https://arxiv.org/abs/1911.00172 (background: memory as nearest neighbors)
+
+Related episodes: EMB 23 · Dense Retrieval: Bi-encoders, Cross-encoders, DPR and Contriever
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module1.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

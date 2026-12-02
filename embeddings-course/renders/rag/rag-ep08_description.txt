@@ -1,0 +1,25 @@
+By the end of this episode you can explain why user questions make poor search queries, rewrite conversational follow-ups into standalone queries, explain how HyDE and multi-query retrieval work, describe step-back prompting, decomposition and routing, and say when not to transform a query.
+
+Chapters
+00:00 Introduction
+00:48 Fixing the query
+03:45 Step-back and routing
+05:08 A common mistake
+05:38 Hands-on in Python
+07:13 Recap
+
+Sources (textbooks and papers)
+- Ma, X. et al. (2023). Query Rewriting for Retrieval-Augmented Large Language Models. EMNLP 2023. https://arxiv.org/abs/2305.14283
+- Gao, L., Ma, X., Lin, J. & Callan, J. (2023). Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE). ACL 2023. https://arxiv.org/abs/2212.10496
+- Wang, L., Yang, N. & Wei, F. (2023). Query2doc: Query Expansion with Large Language Models. EMNLP 2023. https://arxiv.org/abs/2303.07678
+- Zheng, H. S. et al. (2024). Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models. ICLR 2024. https://arxiv.org/abs/2310.06117
+- Manning, Raghavan & Schütze (2008). Introduction to Information Retrieval, Ch. 9 "Relevance feedback and query expansion". https://nlp.stanford.edu/IR-book/
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module3.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

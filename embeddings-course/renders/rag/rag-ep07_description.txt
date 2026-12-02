@@ -1,0 +1,29 @@
+By the end of this episode you can explain the three ingredients of BM25, say where keyword search and dense retrieval each fail, combine them with reciprocal rank fusion or a weighted score fusion, and decide how many candidates the first stage should return.
+
+Chapters
+00:00 Introduction
+00:48 Keywords: BM25
+02:51 Fusing two retrievers
+05:03 A common mistake
+05:33 Hands-on in Python
+07:29 Recap
+
+Sources (textbooks and papers)
+- Robertson, S. & Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in IR 3(4). https://doi.org/10.1561/1500000019
+- Thakur, N. et al. (2021). BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models. NeurIPS 2021 Datasets and Benchmarks. https://arxiv.org/abs/2104.08663
+- Cormack, G., Clarke, C. & Büttcher, S. (2009). Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. SIGIR 2009. https://doi.org/10.1145/1571941.1572114
+- Bruch, S., Gai, S. & Ingber, A. (2023). An Analysis of Fusion Functions for Hybrid Retrieval. ACM Transactions on Information Systems. https://arxiv.org/abs/2210.11934
+- Formal, T. et al. (2021). SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking. SIGIR 2021. https://arxiv.org/abs/2107.05720
+- Lù, X. H. (2024). BM25S: Orders of Magnitude Faster Lexical Search via Eager Sparse Scoring. Preprint. https://arxiv.org/abs/2407.03618
+- Manning, Raghavan & Schütze (2008). Introduction to Information Retrieval, Ch. 6 and 11.4.3. https://nlp.stanford.edu/IR-book/
+
+Related episodes: EMB 23 · Dense Retrieval: Bi-encoders, Cross-encoders, DPR and Contriever · EMB 24 · Late Interaction and Learned Sparse: ColBERT and SPLADE
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module3.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

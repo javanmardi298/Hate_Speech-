@@ -1,0 +1,420 @@
+1
+00:00:04,711 --> 00:00:10,611
+Here's a maintenance table from a robot
+manual. Clear to any human.
+
+2
+00:00:10,611 --> 00:00:13,782
+Now extract its text the simple way,
+
+3
+00:00:13,782 --> 00:00:17,921
+and the columns collapse into one jumbled
+line.
+
+4
+00:00:17,921 --> 00:00:23,381
+Ask a chatbot built on that text how often
+to clean the lidar,
+
+5
+00:00:23,381 --> 00:00:26,551
+and it says every six months. Wrong.
+
+6
+00:00:27,008 --> 00:00:30,487
+The model was fine. The retriever was
+fine.
+
+7
+00:00:30,487 --> 00:00:34,774
+The document was broken before either of
+them saw it.
+
+8
+00:00:37,455 --> 00:00:44,243
+Module two is about the offline track:
+getting documents ready for retrieval.
+
+9
+00:00:44,243 --> 00:00:48,651
+Today we start at the very first station,
+parsing,
+
+10
+00:00:48,651 --> 00:00:52,794
+where real-world RAG projects most often
+break.
+
+11
+00:00:56,848 --> 00:01:01,399
+Why is this hard? Because a PDF isn't a
+text document.
+
+12
+00:01:01,399 --> 00:01:06,961
+It's a set of drawing instructions: put
+this letter, in this font,
+
+13
+00:01:06,961 --> 00:01:12,608
+at these coordinates on the page. There's
+no notion of a paragraph,
+
+14
+00:01:12,608 --> 00:01:18,254
+no reading order, and a table is just text
+that happens to line up,
+
+15
+00:01:18,254 --> 00:01:20,951
+with some lines drawn around it.
+
+16
+00:01:21,314 --> 00:01:28,303
+Two columns of text? The file doesn't say
+which one to read first. A scanned page?
+
+17
+00:01:28,303 --> 00:01:32,736
+There may be no text at all, only a
+picture of text.
+
+18
+00:01:32,736 --> 00:01:36,571
+And headers and footers repeat on every
+page,
+
+19
+00:01:36,571 --> 00:01:41,089
+so page numbers can land in the middle of
+a sentence.
+
+20
+00:01:45,304 --> 00:01:51,945
+There are three families of parsers. The
+first reads the text layer directly.
+
+21
+00:01:51,945 --> 00:01:57,206
+Libraries like pypdf are fast and free,
+but they lose layout,
+
+22
+00:01:57,206 --> 00:01:59,448
+and they can't read scans.
+
+23
+00:01:59,889 --> 00:02:03,964
+The second family runs a layout-aware
+pipeline.
+
+24
+00:02:03,964 --> 00:02:10,812
+A vision model first finds the regions on
+the page: titles, paragraphs, tables,
+
+25
+00:02:10,812 --> 00:02:12,373
+figures, captions.
+
+26
+00:02:12,373 --> 00:02:18,962
+Then it decides the reading order and
+rebuilds tables cell by cell. Docling,
+
+27
+00:02:18,962 --> 00:02:22,776
+from IBM, works this way and is open
+source.
+
+28
+00:02:22,776 --> 00:02:28,065
+GROBID is the long-standing specialist for
+scientific papers,
+
+29
+00:02:28,065 --> 00:02:33,353
+and MinerU and Marker are other open
+toolkits in this family.
+
+30
+00:02:33,718 --> 00:02:39,193
+The third family skips the rules and reads
+the page like a person:
+
+31
+00:02:39,193 --> 00:02:45,331
+a vision-language model looks at the page
+image and writes out clean text,
+
+32
+00:02:45,331 --> 00:02:51,552
+tables and formulas included. Meta's
+Nougat did this for scientific papers.
+
+33
+00:02:51,552 --> 00:02:54,870
+olmOCR, from the Allen Institute for AI,
+
+34
+00:02:54,870 --> 00:03:01,422
+fine-tuned a seven-billion-parameter model
+on two hundred sixty thousand pages,
+
+35
+00:03:01,422 --> 00:03:07,312
+and its authors report converting a
+million pages for about one hundred
+
+36
+00:03:07,312 --> 00:03:13,947
+seventy-six dollars on their own hardware.
+The trade-off: more compute per page,
+
+37
+00:03:13,947 --> 00:03:20,749
+and a model that can occasionally invent
+text, where a pipeline would leave a gap.
+
+38
+00:03:22,374 --> 00:03:27,601
+And there's a radical alternative: don't
+parse at all. ColPali,
+
+39
+00:03:27,601 --> 00:03:30,422
+from Manuel Faysse and colleagues,
+
+40
+00:03:30,422 --> 00:03:34,736
+embeds each page image with a
+vision-language model.
+
+41
+00:03:34,736 --> 00:03:38,304
+Each patch of the page gets its own
+vector,
+
+42
+00:03:38,304 --> 00:03:42,203
+and a query is matched against all the
+patches,
+
+43
+00:03:42,203 --> 00:03:46,268
+in the late-interaction style of ColBERT.
+Charts,
+
+44
+00:03:46,268 --> 00:03:49,421
+tables and layout come along for free.
+
+45
+00:03:49,845 --> 00:03:53,541
+The costs: many vectors per page to store,
+
+46
+00:03:53,541 --> 00:03:57,676
+and the generator still needs to read the
+page,
+
+47
+00:03:57,676 --> 00:04:03,748
+so you need a model that understands
+images, or text extracted later.
+
+48
+00:04:05,406 --> 00:04:09,931
+Whatever parser you choose, tables need
+one more step.
+
+49
+00:04:09,931 --> 00:04:13,953
+A chunk containing just "monthly" means
+nothing.
+
+50
+00:04:13,953 --> 00:04:19,064
+So write each row as a self-contained
+line: the table's name,
+
+51
+00:04:19,064 --> 00:04:23,086
+the column headers and the cell values
+together.
+
+52
+00:04:23,086 --> 00:04:28,952
+Now any single row can be retrieved, and
+still makes sense on its own.
+
+53
+00:04:29,389 --> 00:04:34,199
+And check the output, because parsing
+errors are silent.
+
+54
+00:04:34,199 --> 00:04:40,554
+Sample pages from each document type,
+compare the parse with the original,
+
+55
+00:04:40,554 --> 00:04:46,395
+and look specifically at reading order,
+tables, headers and footers.
+
+56
+00:04:46,395 --> 00:04:52,407
+Benchmarks such as olmOCR-Bench, with
+fourteen hundred difficult PDFs,
+
+57
+00:04:52,407 --> 00:04:58,505
+show how much tools still differ on old
+scans, tiny fonts and formulas.
+
+58
+00:04:58,946 --> 00:05:05,226
+Finally, keep the page number and a link
+to the original file with every chunk.
+
+59
+00:05:05,226 --> 00:05:07,610
+When an answer cites a source,
+
+60
+00:05:07,610 --> 00:05:13,254
+the reader can open the exact page and see
+the table as it was printed.
+
+61
+00:05:15,768 --> 00:05:22,819
+A common mistake is to treat parsing as
+solved, pick any PDF library, and move on.
+
+62
+00:05:22,819 --> 00:05:27,291
+Remember the first failure point from
+Episode three:
+
+63
+00:05:27,291 --> 00:05:33,740
+the answer isn't in the knowledge base.
+Very often it was in the documents,
+
+64
+00:05:33,740 --> 00:05:40,533
+and was lost here. Nothing downstream can
+retrieve text that parsing scrambled.
+
+65
+00:05:45,471 --> 00:05:51,746
+Let's parse the maintenance page from the
+Lumen handbook two ways. First,
+
+66
+00:05:51,746 --> 00:05:56,043
+pypdf reads the text layer and returns one
+string.
+
+67
+00:05:56,043 --> 00:06:01,458
+Then Docling converts the same file into a
+structured document,
+
+68
+00:06:01,458 --> 00:06:03,865
+which we export as Markdown.
+
+69
+00:06:04,208 --> 00:06:09,298
+Before the outputs appear: which one keeps
+each table row together?
+
+70
+00:06:11,538 --> 00:06:18,912
+Docling. It returns a Markdown table, one
+row per line, with the headers on top.
+
+71
+00:06:18,912 --> 00:06:23,797
+The plain text layer depends on how the
+PDF was made;
+
+72
+00:06:23,797 --> 00:06:26,747
+here it loses the row structure,
+
+73
+00:06:26,747 --> 00:06:30,987
+so "monthly" is no longer attached to
+"lidar".
+
+74
+00:06:32,705 --> 00:06:37,613
+Now the second step. Here are the three
+rows Docling found.
+
+75
+00:06:37,613 --> 00:06:44,351
+We turn each row into a self-contained
+sentence that carries the table's name and
+
+76
+00:06:44,351 --> 00:06:50,673
+its values, and then retrieve with our
+word-overlap scorer from Episode one.
+
+77
+00:06:50,673 --> 00:06:54,499
+Which chunk comes back for the lidar
+question?
+
+78
+00:06:56,867 --> 00:07:00,687
+The lidar row: cleaning, monthly. A small
+fix,
+
+79
+00:07:00,687 --> 00:07:07,662
+but it turns a table from noise into three
+facts that can each be found and cited on
+
+80
+00:07:07,662 --> 00:07:08,492
+their own.
+
+81
+00:07:09,943 --> 00:07:16,547
+Let's recap. A PDF stores glyphs and
+positions, not text, so reading order,
+
+82
+00:07:16,547 --> 00:07:22,447
+tables and scans need real parsing.
+Text-layer extractors are fast,
+
+83
+00:07:22,447 --> 00:07:27,202
+layout-aware pipelines like Docling
+rebuild structure,
+
+84
+00:07:27,202 --> 00:07:32,574
+vision-language parsers like olmOCR read
+pages like a person,
+
+85
+00:07:32,574 --> 00:07:39,090
+and ColPali skips parsing by retrieving
+page images. And whatever you use,
+
+86
+00:07:39,090 --> 00:07:43,141
+serialize tables row by row and check
+samples,
+
+87
+00:07:43,141 --> 00:07:46,135
+because parsing errors are silent.

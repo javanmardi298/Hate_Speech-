@@ -1,0 +1,27 @@
+By the end of this episode you can attach useful metadata to chunks, choose between pre-filtering and post-filtering, explain why access control must happen at retrieval time rather than in the prompt, handle outdated versions, and describe parent-child retrieval and RAPTOR's summary tree.
+
+Chapters
+00:00 Introduction
+00:44 Metadata and filters
+02:22 Access control and freshness
+05:36 A common mistake
+05:55 Hands-on in Python
+07:24 Recap
+
+Sources (textbooks and papers)
+- Manning, Raghavan & Schütze (2008). Introduction to Information Retrieval, Ch. 6.1 "Parametric and zone indexes". https://nlp.stanford.edu/IR-book/
+- Zeng, S. et al. (2024). The Good and The Bad: Exploring Privacy Issues in Retrieval-Augmented Generation (RAG). Findings of ACL 2024. https://arxiv.org/abs/2402.16893
+- Sarthi, P. et al. (2024). RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval. ICLR 2024. https://arxiv.org/abs/2401.18059
+- Gao, Y. et al. (2023). Retrieval-Augmented Generation for Large Language Models: A Survey (sections on indexing and metadata). Preprint. https://arxiv.org/abs/2312.10997
+- Wampler, D., Nielson, D. & Seddighi, A. (2026). Engineering the RAG Stack (sections on governance and trust). Preprint. https://arxiv.org/abs/2601.05264
+
+Related episodes: EMB 25 · Vector Search at Scale: ANN, HNSW and Product Quantization
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module2.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

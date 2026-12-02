@@ -1,0 +1,430 @@
+1
+00:00:04,742 --> 00:00:09,584
+Here's a page from a robot manual, split
+into two chunks.
+
+2
+00:00:09,584 --> 00:00:15,784
+The first chunk ends with "Error E
+two-seventeen means..." and the second
+
+3
+00:00:15,784 --> 00:00:21,305
+begins with the answer. Ask what E
+two-seventeen means on the X3,
+
+4
+00:00:21,305 --> 00:00:24,873
+and neither chunk answers it alone. Worse:
+
+5
+00:00:24,873 --> 00:00:29,205
+the second chunk never says which robot
+it's about.
+
+6
+00:00:31,895 --> 00:00:36,307
+Last episode we turned messy files into
+clean text.
+
+7
+00:00:36,307 --> 00:00:42,536
+Today we cut that text into pieces for
+retrieval: how big, where to cut,
+
+8
+00:00:42,536 --> 00:00:46,948
+and how to keep each piece from losing its
+meaning.
+
+9
+00:00:51,186 --> 00:00:58,157
+Why chunk at all? Three reasons. Embedding
+models accept a limited number of tokens.
+
+10
+00:00:58,157 --> 00:01:03,385
+A single vector for a long document blurs
+many topics together,
+
+11
+00:01:03,385 --> 00:01:09,526
+so it matches nothing precisely. And the
+generator's context has a budget:
+
+12
+00:01:09,526 --> 00:01:15,999
+we want to send the paragraph that answers
+the question, not the whole manual.
+
+13
+00:01:15,999 --> 00:01:21,974
+Chunks are also what we cite, so they set
+how precise a citation can be.
+
+14
+00:01:23,561 --> 00:01:28,303
+Chunk size is a trade-off. Small chunks
+match precisely,
+
+15
+00:01:28,303 --> 00:01:33,383
+but they lose their surroundings. Large
+chunks keep context,
+
+16
+00:01:33,383 --> 00:01:36,516
+but their vectors average many ideas,
+
+17
+00:01:36,516 --> 00:01:40,919
+and they bring more irrelevant text into
+the prompt.
+
+18
+00:01:41,378 --> 00:01:47,290
+Tong Chen and colleagues tested the
+extreme: retrieving propositions,
+
+19
+00:01:47,290 --> 00:01:53,374
+short self-contained facts written out by
+a model, instead of passages.
+
+20
+00:01:53,374 --> 00:01:58,515
+In their experiments, propositions
+improved dense retrieval,
+
+21
+00:01:58,515 --> 00:02:03,399
+especially for models used outside their
+training domain.
+
+22
+00:02:03,399 --> 00:02:09,997
+The general lesson holds widely: the unit
+you retrieve changes what you find.
+
+23
+00:02:11,476 --> 00:02:17,055
+There are four main ways to cut.
+Fixed-size chunking counts tokens,
+
+24
+00:02:17,055 --> 00:02:18,554
+say three hundred,
+
+25
+00:02:18,554 --> 00:02:25,133
+with some overlap between neighbors so a
+fact on a boundary appears whole in at
+
+26
+00:02:25,133 --> 00:02:30,713
+least one chunk. Overlap costs storage and
+creates near-duplicates,
+
+27
+00:02:30,713 --> 00:02:37,458
+so keep it modest. And count tokens with
+the embedder's own tokenizer, not words,
+
+28
+00:02:37,458 --> 00:02:42,371
+so no chunk is silently cut off at the
+model's input limit.
+
+29
+00:02:42,790 --> 00:02:48,939
+Structure-aware chunking cuts at the
+document's own boundaries: headings,
+
+30
+00:02:48,939 --> 00:02:51,718
+sections, paragraphs, list items,
+
+31
+00:02:51,718 --> 00:02:56,603
+falling back to sentences only when a
+section is too long.
+
+32
+00:02:56,603 --> 00:03:01,657
+It's usually the best first choice for
+manuals and policies.
+
+33
+00:03:02,056 --> 00:03:08,747
+Semantic chunking embeds every sentence
+and cuts where the topic seems to shift,
+
+34
+00:03:08,747 --> 00:03:14,100
+where the similarity between neighbors
+drops. It sounds smarter,
+
+35
+00:03:14,100 --> 00:03:15,940
+but evidence is mixed.
+
+36
+00:03:15,940 --> 00:03:22,381
+Renyi Qu and colleagues found that its
+extra computation was not justified by
+
+37
+00:03:22,381 --> 00:03:26,312
+consistent gains over simple fixed-size
+chunks.
+
+38
+00:03:26,721 --> 00:03:32,801
+And proposition chunking, as we saw,
+rewrites text into atomic facts,
+
+39
+00:03:32,801 --> 00:03:36,325
+at the cost of a model call per passage.
+
+40
+00:03:40,287 --> 00:03:46,241
+Even a perfect cut leaves a deeper
+problem: chunks lose their context.
+
+41
+00:03:46,241 --> 00:03:52,450
+"It must not be charged below zero
+degrees." What is "it"? Which product?
+
+42
+00:03:52,450 --> 00:03:57,978
+Which document? The embedder can only
+encode what's in the chunk.
+
+43
+00:03:58,415 --> 00:04:04,583
+The cheapest fix is to prepend the
+document's title and section headings to
+
+44
+00:04:04,583 --> 00:04:08,860
+every chunk. A stronger fix is contextual
+retrieval,
+
+45
+00:04:08,860 --> 00:04:12,560
+described by Anthropic in twenty
+twenty-four:
+
+46
+00:04:12,560 --> 00:04:19,140
+a language model reads the whole document
+and writes a short note for each chunk
+
+47
+00:04:19,140 --> 00:04:20,538
+that situates it,
+
+48
+00:04:20,538 --> 00:04:26,953
+and the note is prepended before the chunk
+is embedded and indexed for keyword
+
+49
+00:04:26,953 --> 00:04:27,528
+search.
+
+50
+00:04:27,528 --> 00:04:34,190
+The authors report that this cut failed
+retrievals among the top twenty chunks by
+
+51
+00:04:34,190 --> 00:04:38,055
+thirty-five percent with contextual
+embeddings,
+
+52
+00:04:38,055 --> 00:04:42,825
+forty-nine percent when keyword search
+used the notes too,
+
+53
+00:04:42,825 --> 00:04:46,526
+and sixty-seven percent with reranking
+added.
+
+54
+00:04:48,230 --> 00:04:53,010
+A third fix changes the order of
+operations. Late chunking,
+
+55
+00:04:53,010 --> 00:04:56,817
+from Michael Günther and colleagues at
+Jina AI,
+
+56
+00:04:56,817 --> 00:05:02,164
+runs a long-context embedding model over
+the whole document first,
+
+57
+00:05:02,164 --> 00:05:07,754
+and only then pools the token vectors
+inside each chunk's boundaries.
+
+58
+00:05:07,754 --> 00:05:12,858
+Every chunk vector was computed while
+seeing the full document,
+
+59
+00:05:12,858 --> 00:05:15,856
+so "it" already knows it's a battery.
+
+60
+00:05:15,856 --> 00:05:19,582
+It needs an embedder with a long input
+window,
+
+61
+00:05:19,582 --> 00:05:24,281
+and it helps only within a document, not
+across documents.
+
+62
+00:05:26,919 --> 00:05:32,873
+A common mistake is to copy a chunk size
+from a tutorial and never test it.
+
+63
+00:05:32,873 --> 00:05:38,827
+The right size depends on your documents,
+your embedder and your questions.
+
+64
+00:05:38,827 --> 00:05:44,304
+Pick two or three candidates and measure
+recall on your own test set.
+
+65
+00:05:44,304 --> 00:05:50,496
+That takes an afternoon, and it's one of
+the highest-value experiments in RAG.
+
+66
+00:05:50,496 --> 00:05:54,227
+And repeat it whenever you change the
+embedder,
+
+67
+00:05:54,227 --> 00:05:58,911
+because a size that suited one model may
+not suit the next.
+
+68
+00:06:03,960 --> 00:06:09,215
+Here's a fixed-size chunker in four lines:
+split into words,
+
+69
+00:06:09,215 --> 00:06:14,208
+step forward by size minus overlap, and
+join each window.
+
+70
+00:06:14,208 --> 00:06:20,777
+We cut the X3 manual into windows of forty
+words with ten words of overlap,
+
+71
+00:06:20,777 --> 00:06:27,522
+and print the second chunk. Does the
+second chunk say which robot it's about?
+
+72
+00:06:29,902 --> 00:06:32,684
+Most likely not. In this manual,
+
+73
+00:06:32,684 --> 00:06:37,205
+the product name appears only in the first
+sentence,
+
+74
+00:06:37,205 --> 00:06:40,161
+so every later chunk is anonymous.
+
+75
+00:06:41,509 --> 00:06:47,983
+Now both manuals: the X2 and the X3 each
+use error code E two-seventeen,
+
+76
+00:06:47,983 --> 00:06:51,490
+with different meanings. We chunk both,
+
+77
+00:06:51,490 --> 00:06:57,695
+once plain and once with the document
+title prepended to every chunk,
+
+78
+00:06:57,695 --> 00:07:03,270
+and we ask the embedder which chunk best
+matches our question.
+
+79
+00:07:03,270 --> 00:07:06,148
+Which manual wins in each round?
+
+80
+00:07:08,447 --> 00:07:14,923
+Without headers, nothing in either error
+chunk says which robot it describes,
+
+81
+00:07:14,923 --> 00:07:21,903
+so the choice between the manuals is close
+to a coin flip. With the title in front,
+
+82
+00:07:21,903 --> 00:07:28,547
+the X3 chunk wins. One line of code, and
+the chunk carries its context with it.
+
+83
+00:07:29,995 --> 00:07:34,552
+Let's recap. Chunking trades precision
+against context,
+
+84
+00:07:34,552 --> 00:07:38,529
+and the unit you retrieve changes what you
+find.
+
+85
+00:07:38,529 --> 00:07:42,257
+Structure-aware chunking is a strong
+default,
+
+86
+00:07:42,257 --> 00:07:46,068
+semantic chunking's benefits are
+inconsistent,
+
+87
+00:07:46,068 --> 00:07:50,460
+and the best size is something you
+measure, not copy.
+
+88
+00:07:50,460 --> 00:07:55,348
+And chunks lose context, which you can
+restore with titles,
+
+89
+00:07:55,348 --> 00:07:58,165
+contextual notes or late chunking.

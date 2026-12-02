@@ -1,0 +1,28 @@
+By the end of this episode you can explain the retrieve-then-rerank design, contrast bi-encoders with cross-encoders, describe pointwise and listwise LLM reranking, estimate the latency cost of reranking, and choose how many candidates to rerank.
+
+Chapters
+00:00 Introduction
+00:43 Two-stage retrieval
+03:04 LLM rerankers
+05:04 A common mistake
+05:31 Hands-on in Python
+07:25 Recap
+
+Sources (textbooks and papers)
+- Nogueira, R. & Cho, K. (2019). Passage Re-ranking with BERT. Preprint. https://arxiv.org/abs/1901.04085
+- Nogueira, R. et al. (2020). Document Ranking with a Pretrained Sequence-to-Sequence Model (monoT5). Findings of EMNLP 2020. https://arxiv.org/abs/2003.06713
+- Sun, W. et al. (2023). Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents (RankGPT). EMNLP 2023. https://arxiv.org/abs/2304.09542
+- Pradeep, R. et al. (2023). RankZephyr: Effective and Robust Zero-Shot Listwise Reranking is a Breeze! Preprint. https://arxiv.org/abs/2312.02724
+- Khattab, O. & Zaharia, M. (2020). ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT. SIGIR 2020. https://arxiv.org/abs/2004.12832
+- Lin, J., Nogueira, R. & Yates, A. (2021). Pretrained Transformers for Text Ranking: BERT and Beyond, Ch. 3. Morgan & Claypool. https://arxiv.org/abs/2010.06467
+
+Related episodes: EMB 21 · Sentence-BERT: Siamese Networks for Similarity
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module3.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

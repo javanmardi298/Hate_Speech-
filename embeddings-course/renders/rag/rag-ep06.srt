@@ -1,0 +1,419 @@
+1
+00:00:04,673 --> 00:00:11,883
+A staff member asks the company assistant
+about salary bands. It answers, helpfully,
+
+2
+00:00:11,883 --> 00:00:18,492
+in detail... from a document only HR was
+supposed to see. Nothing was hacked.
+
+3
+00:00:18,492 --> 00:00:23,127
+The retriever simply found the most
+relevant document,
+
+4
+00:00:23,127 --> 00:00:26,045
+and nobody told it who was asking.
+
+5
+00:00:28,270 --> 00:00:31,149
+Today we finish the offline track.
+
+6
+00:00:31,149 --> 00:00:36,398
+Metadata turns a pile of chunks into
+something you can filter,
+
+7
+00:00:36,398 --> 00:00:38,430
+secure and keep current.
+
+8
+00:00:38,430 --> 00:00:44,018
+And hierarchies let you retrieve at more
+than one level of detail.
+
+9
+00:00:48,283 --> 00:00:53,254
+Metadata is everything you know about a
+chunk besides its text:
+
+10
+00:00:53,254 --> 00:00:59,173
+which document it came from, which product
+it covers, its date and version,
+
+11
+00:00:59,173 --> 00:01:05,643
+whether it's current or superseded, which
+section it sits in, and who may read it.
+
+12
+00:01:05,643 --> 00:01:10,299
+Classic information retrieval calls these
+fields and zones,
+
+13
+00:01:10,299 --> 00:01:14,481
+and search engines have filtered on them
+for decades.
+
+14
+00:01:14,860 --> 00:01:17,317
+Where does metadata come from?
+
+15
+00:01:17,317 --> 00:01:23,706
+The best source is the system the document
+lives in: the file store, the wiki,
+
+16
+00:01:23,706 --> 00:01:29,276
+the ticket system. Structure gives more:
+headings, tables and dates.
+
+17
+00:01:29,276 --> 00:01:34,109
+And a language model can extract fields
+like product names,
+
+18
+00:01:34,109 --> 00:01:37,303
+as long as you validate what it writes.
+
+19
+00:01:38,603 --> 00:01:43,779
+Filters let you say "only the X3", or
+"only current policies".
+
+20
+00:01:43,779 --> 00:01:46,534
+There are two ways to apply them.
+
+21
+00:01:46,534 --> 00:01:52,461
+Pre-filtering restricts the candidates
+first, then searches among them.
+
+22
+00:01:52,461 --> 00:01:59,139
+Post-filtering searches everything, then
+drops the results that fail the filter.
+
+23
+00:01:59,504 --> 00:02:04,368
+Post-filtering is simple, but when the
+filter is selective,
+
+24
+00:02:04,368 --> 00:02:10,386
+it can leave you with almost nothing: ask
+for the top five, discard four,
+
+25
+00:02:10,386 --> 00:02:12,942
+and you've retrieved one chunk.
+
+26
+00:02:12,942 --> 00:02:18,219
+Vector databases now support filtering
+inside the search itself,
+
+27
+00:02:18,219 --> 00:02:21,846
+and for selective filters you should use
+it.
+
+28
+00:02:25,905 --> 00:02:27,471
+Now, access control.
+
+29
+00:02:27,471 --> 00:02:33,032
+The tempting shortcut is to retrieve
+everything and instruct the model:
+
+30
+00:02:33,032 --> 00:02:37,496
+"don't reveal confidential documents."
+That doesn't work.
+
+31
+00:02:37,496 --> 00:02:42,195
+Anything you place in the model's context
+can come back out,
+
+32
+00:02:42,195 --> 00:02:47,363
+through a clever question, a jailbreak or
+an injected instruction,
+
+33
+00:02:47,363 --> 00:02:50,183
+as we'll see in Episode twenty-four.
+
+34
+00:02:50,183 --> 00:02:56,135
+Shenglai Zeng and colleagues showed that
+RAG systems can be prompted to leak
+
+35
+00:02:56,135 --> 00:03:01,147
+passages from their retrieval database,
+sometimes word for word.
+
+36
+00:03:01,579 --> 00:03:03,140
+The rule is simple:
+
+37
+00:03:03,140 --> 00:03:08,563
+the retriever only ever searches what the
+user is allowed to read.
+
+38
+00:03:08,563 --> 00:03:14,478
+Mirror each document's permissions from
+its source system into metadata,
+
+39
+00:03:14,478 --> 00:03:20,722
+and apply them as a mandatory filter on
+every query. For separate customers,
+
+40
+00:03:20,722 --> 00:03:22,448
+use separate indexes,
+
+41
+00:03:22,448 --> 00:03:28,199
+or a tenant filter that the code always
+adds and no prompt can remove.
+
+42
+00:03:28,199 --> 00:03:34,443
+And log which documents each answer used,
+so an audit can show who saw what.
+
+43
+00:03:35,897 --> 00:03:38,455
+Metadata also solves freshness.
+
+44
+00:03:38,455 --> 00:03:44,065
+Your knowledge base will hold outdated
+versions: last year's policy,
+
+45
+00:03:44,065 --> 00:03:48,438
+an old manual. Mark versions and status at
+ingestion,
+
+46
+00:03:48,438 --> 00:03:54,048
+filter or down-rank superseded documents,
+and for news-like content,
+
+47
+00:03:54,048 --> 00:03:59,906
+boost recent dates. Store an effective
+date as well as a creation date:
+
+48
+00:03:59,906 --> 00:04:04,362
+a policy written in January may only apply
+from March.
+
+49
+00:04:04,362 --> 00:04:09,147
+And make deletions propagate everywhere,
+including caches.
+
+50
+00:04:09,147 --> 00:04:14,510
+If a document is withdrawn, it must
+disappear from the index too.
+
+51
+00:04:15,886 --> 00:04:21,070
+Finally, hierarchies. Some questions need
+a precise sentence.
+
+52
+00:04:21,070 --> 00:04:26,510
+Others need a whole section, or a summary
+of an entire document.
+
+53
+00:04:26,510 --> 00:04:31,779
+One trick is parent-child retrieval:
+search over small chunks,
+
+54
+00:04:31,779 --> 00:04:38,748
+which match precisely, but return their
+parent section, which carries the context.
+
+55
+00:04:39,096 --> 00:04:44,041
+RAPTOR, from Parth Sarthi and colleagues,
+goes further.
+
+56
+00:04:44,041 --> 00:04:50,246
+It clusters chunks by similarity, has a
+model summarize each cluster,
+
+57
+00:04:50,246 --> 00:04:55,281
+then clusters and summarizes the
+summaries, recursively,
+
+58
+00:04:55,281 --> 00:05:01,126
+building a tree from details up to an
+overview. At question time,
+
+59
+00:05:01,126 --> 00:05:03,913
+it searches all levels at once,
+
+60
+00:05:03,913 --> 00:05:10,747
+so a broad question can match a summary
+while a detailed one matches a leaf.
+
+61
+00:05:10,747 --> 00:05:15,063
+On a long-document question-answering
+benchmark,
+
+62
+00:05:15,063 --> 00:05:22,077
+the authors report that RAPTOR with GPT-4
+improved the best previous result by
+
+63
+00:05:22,077 --> 00:05:27,742
+twenty points of absolute accuracy. The
+price is indexing cost:
+
+64
+00:05:27,742 --> 00:05:34,935
+every summary is a model call, and the
+tree must be updated as documents change.
+
+65
+00:05:37,501 --> 00:05:44,001
+A common mistake is to enforce permissions
+with instructions in the prompt.
+
+66
+00:05:44,001 --> 00:05:49,375
+Instructions are requests, not locks.
+Filter before retrieval,
+
+67
+00:05:49,375 --> 00:05:53,708
+so restricted text never reaches the model
+at all.
+
+68
+00:05:58,932 --> 00:06:02,343
+Let's add pre-filtering to dense search.
+
+69
+00:06:02,343 --> 00:06:08,312
+The function keeps only documents whose
+metadata matches every filter,
+
+70
+00:06:08,312 --> 00:06:12,831
+then ranks those by cosine similarity with
+the query.
+
+71
+00:06:12,831 --> 00:06:17,606
+We ask about the meal allowance twice:
+without a filter,
+
+72
+00:06:17,606 --> 00:06:23,319
+and with status equals current. What
+changes between the two lists?
+
+73
+00:06:25,998 --> 00:06:32,227
+Without the filter, both travel policies
+come back, old and new. With it,
+
+74
+00:06:32,227 --> 00:06:35,640
+the outdated policy can't appear at all,
+
+75
+00:06:35,640 --> 00:06:41,357
+and the second slot goes to the next most
+similar current document.
+
+76
+00:06:43,042 --> 00:06:50,364
+Now access control. Each user has a set of
+groups. Sam is staff; Ana is in HR.
+
+77
+00:06:50,364 --> 00:06:58,155
+The search only considers documents whose
+access level is one of the user's groups.
+
+78
+00:06:58,155 --> 00:07:03,600
+Same question from both. Will Sam see the
+salary document?
+
+79
+00:07:06,276 --> 00:07:12,559
+No. For Sam, the salary bands document
+isn't hidden by an instruction;
+
+80
+00:07:12,559 --> 00:07:18,931
+it simply doesn't exist in his search
+space. Ana, in HR, gets it first.
+
+81
+00:07:18,931 --> 00:07:23,868
+That's access control the model can't be
+talked out of.
+
+82
+00:07:25,188 --> 00:07:31,087
+Let's recap. Metadata lets you filter by
+product, version and status,
+
+83
+00:07:31,087 --> 00:07:36,303
+and selective filters belong inside the
+search, not after it.
+
+84
+00:07:36,303 --> 00:07:42,202
+Access control is a retrieval filter
+mirrored from the source system,
+
+85
+00:07:42,202 --> 00:07:46,220
+never a request in the prompt. And
+hierarchies,
+
+86
+00:07:46,220 --> 00:07:50,752
+from parent-child retrieval to RAPTOR's
+summary tree,
+
+87
+00:07:50,752 --> 00:07:55,967
+let one index answer both detailed and
+big-picture questions.

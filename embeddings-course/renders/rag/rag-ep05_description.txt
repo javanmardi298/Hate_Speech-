@@ -1,0 +1,27 @@
+By the end of this episode you can explain why documents are split into chunks, compare fixed-size, structure-aware, semantic and proposition chunking, describe the context-loss problem, and explain contextual retrieval and late chunking as fixes.
+
+Chapters
+00:00 Introduction
+00:47 Why and how to chunk
+03:37 Chunks lose context
+05:26 A common mistake
+06:00 Hands-on in Python
+07:29 Recap
+
+Sources (textbooks and papers)
+- Chen, T. et al. (2024). Dense X Retrieval: What Retrieval Granularity Should We Use? EMNLP 2024. https://arxiv.org/abs/2312.06648
+- Qu, R., Tu, R. & Bao, F. (2025). Is Semantic Chunking Worth the Computational Cost? Findings of NAACL 2025. https://arxiv.org/abs/2410.13070
+- Günther, M. et al. (2024). Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models. Preprint. https://arxiv.org/abs/2409.04701
+- Anthropic (2024). Introducing Contextual Retrieval. Engineering blog post. https://www.anthropic.com/engineering/contextual-retrieval
+- Gao, Y. et al. (2023). Retrieval-Augmented Generation for Large Language Models: A Survey (section on indexing and chunking). Preprint. https://arxiv.org/abs/2312.10997
+
+Related episodes: EMB 26 · General-Purpose Embedders: E5, GTE, BGE and Instructions
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module2.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

@@ -1,0 +1,422 @@
+1
+00:00:04,760 --> 00:00:09,088
+A user asks about the X3 robot, then
+follows up:
+
+2
+00:00:09,088 --> 00:00:16,661
+"and how long does its battery last?" To a
+person, "its" is obvious. To a retriever,
+
+3
+00:00:16,661 --> 00:00:20,267
+that follow-up mentions no robot at all,
+
+4
+00:00:20,267 --> 00:00:24,775
+and it happily returns the battery life of
+the X2.
+
+5
+00:00:25,230 --> 00:00:30,765
+Rewrite the question so it stands alone,
+and the right manual comes back.
+
+6
+00:00:33,371 --> 00:00:40,770
+Last episode we built a strong retriever.
+Today we fix what goes into it: the query.
+
+7
+00:00:40,770 --> 00:00:47,201
+Most retrieval failures that look like bad
+search are really bad queries.
+
+8
+00:00:51,464 --> 00:00:56,559
+User questions are often poor search
+queries. They're short.
+
+9
+00:00:56,559 --> 00:00:59,277
+They depend on the conversation.
+
+10
+00:00:59,277 --> 00:01:04,203
+They use everyday words where documents
+use official ones.
+
+11
+00:01:04,203 --> 00:01:08,109
+And sometimes they ask several things at
+once.
+
+12
+00:01:08,455 --> 00:01:13,130
+Information retrieval has worked on this
+for decades.
+
+13
+00:01:13,130 --> 00:01:19,833
+Query expansion adds related terms;
+pseudo-relevance feedback runs a search,
+
+14
+00:01:19,833 --> 00:01:26,183
+assumes the top results are relevant, and
+adds their words to the query.
+
+15
+00:01:26,183 --> 00:01:31,387
+Language models give us new versions of
+the same old ideas.
+
+16
+00:01:33,018 --> 00:01:39,454
+The first is rewriting. Give a model the
+conversation and the latest question,
+
+17
+00:01:39,454 --> 00:01:45,973
+and ask for a standalone search query:
+resolve "its", restore the product name,
+
+18
+00:01:45,973 --> 00:01:52,574
+drop the chit-chat. In a chat interface,
+nearly every follow-up needs this step,
+
+19
+00:01:52,574 --> 00:01:55,132
+because people talk in context.
+
+20
+00:01:55,571 --> 00:02:01,204
+Xinbei Ma and colleagues framed this as
+rewrite, retrieve, then read,
+
+21
+00:02:01,204 --> 00:02:02,592
+and went further:
+
+22
+00:02:02,592 --> 00:02:07,899
+they trained a small rewriting model with
+reinforcement learning,
+
+23
+00:02:07,899 --> 00:02:12,063
+rewarded when the frozen reader answered
+correctly.
+
+24
+00:02:12,063 --> 00:02:16,635
+The rewriter learns what kind of query
+helps the reader,
+
+25
+00:02:16,635 --> 00:02:19,003
+not just what sounds natural.
+
+26
+00:02:20,740 --> 00:02:26,456
+The second idea is surprising. HyDE, from
+Luyu Gao and colleagues,
+
+27
+00:02:26,456 --> 00:02:31,047
+asks a model to write a hypothetical
+answer document:
+
+28
+00:02:31,047 --> 00:02:35,724
+a passage that would answer the question,
+true or not.
+
+29
+00:02:35,724 --> 00:02:41,787
+Then it embeds that fake passage and
+retrieves real documents near it.
+
+30
+00:02:42,198 --> 00:02:43,752
+Why would that work?
+
+31
+00:02:43,752 --> 00:02:49,115
+Because an answer looks more like other
+answers than a question does.
+
+32
+00:02:49,115 --> 00:02:54,168
+The fake passage uses the vocabulary and
+shape of real documents,
+
+33
+00:02:54,168 --> 00:02:58,986
+and details it gets wrong rarely matter
+for finding neighbors.
+
+34
+00:02:58,986 --> 00:03:04,272
+HyDE worked with no relevance labels at
+all. It can mislead, though,
+
+35
+00:03:04,272 --> 00:03:10,490
+when the model confidently invents the
+wrong framing, such as the wrong product.
+
+36
+00:03:10,490 --> 00:03:12,666
+A related method, Query2doc,
+
+37
+00:03:12,666 --> 00:03:18,573
+appends the generated passage to the
+original query instead of replacing it.
+
+38
+00:03:18,927 --> 00:03:22,998
+A third, simpler trick is multi-query
+retrieval:
+
+39
+00:03:22,998 --> 00:03:29,020
+ask a model for several paraphrases of the
+question, retrieve for each,
+
+40
+00:03:29,020 --> 00:03:35,382
+and fuse the lists with reciprocal rank
+fusion. More views of the question,
+
+41
+00:03:35,382 --> 00:03:38,605
+more chances to hit the right wording,
+
+42
+00:03:38,605 --> 00:03:44,542
+at the cost of one extra model call and
+several searches per question.
+
+43
+00:03:48,514 --> 00:03:53,619
+The fourth idea goes in the opposite
+direction from specifics.
+
+44
+00:03:53,619 --> 00:04:00,287
+Step-back prompting, from Huaixiu Steven
+Zheng and colleagues at Google DeepMind,
+
+45
+00:04:00,287 --> 00:04:05,721
+first asks a more general question, "what
+principles apply here?",
+
+46
+00:04:05,721 --> 00:04:11,649
+retrieves or reasons about that, and then
+answers the specific question.
+
+47
+00:04:11,649 --> 00:04:16,589
+The general rule is often what the
+documents actually state.
+
+48
+00:04:16,930 --> 00:04:19,586
+Related to it is decomposition:
+
+49
+00:04:19,586 --> 00:04:26,698
+split a question that asks two things into
+two sub-questions and retrieve for each.
+
+50
+00:04:26,698 --> 00:04:31,753
+We'll build on that in Episode ten for
+multi-hop questions.
+
+51
+00:04:33,448 --> 00:04:38,550
+And the last tool is routing: deciding
+where a query should go.
+
+52
+00:04:38,550 --> 00:04:43,490
+Manuals or HR policies? The vector index
+or a database query?
+
+53
+00:04:43,490 --> 00:04:45,353
+Or no retrieval at all,
+
+54
+00:04:45,353 --> 00:04:51,994
+because the question is "thanks!" Routers
+can be simple rules, a small classifier,
+
+55
+00:04:51,994 --> 00:04:53,290
+or a model call.
+
+56
+00:04:53,290 --> 00:04:59,283
+A good router saves money and keeps
+irrelevant sources out of the context.
+
+57
+00:04:59,283 --> 00:05:02,037
+Log its decision with every query,
+
+58
+00:05:02,037 --> 00:05:06,734
+so you can see when it sends questions to
+the wrong place.
+
+59
+00:05:09,093 --> 00:05:15,207
+A common mistake is to send every query
+through a model rewrite by default.
+
+60
+00:05:15,207 --> 00:05:21,565
+It adds latency and cost, and rewrites can
+drift: drop a year, a product name,
+
+61
+00:05:21,565 --> 00:05:25,641
+or a negation, and the search goes
+somewhere else.
+
+62
+00:05:25,641 --> 00:05:31,755
+Measure rewriting on your test set, and
+keep the original query in the mix,
+
+63
+00:05:31,755 --> 00:05:37,135
+for example by fusing the results of the
+original and the rewrite.
+
+64
+00:05:41,849 --> 00:05:45,538
+Let's rewrite the follow-up from the
+opening.
+
+65
+00:05:45,538 --> 00:05:50,129
+We give the model the conversation and the
+new question,
+
+66
+00:05:50,129 --> 00:05:55,540
+and ask for a version that stands alone.
+Then we search with both,
+
+67
+00:05:55,540 --> 00:05:58,655
+using last episode's hybrid retriever.
+
+68
+00:05:58,655 --> 00:06:02,180
+Which manual comes first after the
+rewrite?
+
+69
+00:06:04,412 --> 00:06:05,629
+The X3 manual.
+
+70
+00:06:05,629 --> 00:06:12,413
+The rewrite should read something like
+"How long does the battery of the Lumen
+
+71
+00:06:12,413 --> 00:06:17,891
+Rover X3 last?" Before it, the search had
+nothing to anchor on,
+
+72
+00:06:17,891 --> 00:06:20,935
+and the two manuals were a toss-up.
+
+73
+00:06:22,287 --> 00:06:27,967
+Now HyDE. The question uses everyday
+words: "money back" and "taxi".
+
+74
+00:06:27,967 --> 00:06:34,065
+We ask the model to write two sentences of
+a policy that would answer it,
+
+75
+00:06:34,065 --> 00:06:38,910
+and search with that fake passage instead
+of the question.
+
+76
+00:06:38,910 --> 00:06:43,254
+Will HyDE's top results include the
+expenses policy?
+
+77
+00:06:45,552 --> 00:06:46,562
+They should.
+
+78
+00:06:46,562 --> 00:06:52,790
+The hypothetical passage talks about
+"expense claims" and "reimbursement",
+
+79
+00:06:52,790 --> 00:06:58,513
+the handbook's own vocabulary, so it lands
+close to the real policy,
+
+80
+00:06:58,513 --> 00:07:02,553
+even though the model knows nothing about
+Lumen.
+
+81
+00:07:02,553 --> 00:07:06,761
+When a question already uses the
+documents' words,
+
+82
+00:07:06,761 --> 00:07:12,736
+HyDE adds little but cost, which is why
+you measure before adopting it.
+
+83
+00:07:14,211 --> 00:07:20,927
+Let's recap. User questions are short,
+contextual and phrased in everyday words,
+
+84
+00:07:20,927 --> 00:07:27,224
+so the query itself is often what fails.
+Rewriting, hypothetical documents,
+
+85
+00:07:27,224 --> 00:07:28,987
+multiple paraphrases,
+
+86
+00:07:28,987 --> 00:07:36,123
+step-back questions and decomposition each
+reshape the query toward how documents are
+
+87
+00:07:36,123 --> 00:07:42,755
+written. And routing decides where a query
+goes, or whether to retrieve at all,
+
+88
+00:07:42,755 --> 00:07:48,212
+but every transformation costs time and
+can drift, so measure it.
