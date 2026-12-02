@@ -1,0 +1,28 @@
+By the end of this episode you can explain how a language model judges faithfulness, relevance and correctness, describe how RAGAS, ARES and RAGChecker work, name the main judge biases and how to reduce them, and validate a judge against human labels, including with prediction-powered inference.
+
+Chapters
+00:00 Introduction
+00:47 Models as judges
+03:07 Frameworks and validation
+06:12 A common mistake
+06:32 Hands-on in Python
+08:14 Recap
+
+Sources (textbooks and papers)
+- Zheng, L. et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS 2023 Datasets and Benchmarks. https://arxiv.org/abs/2306.05685
+- Wang, P. et al. (2024). Large Language Models are not Fair Evaluators. ACL 2024. https://arxiv.org/abs/2305.17926
+- Panickssery, A., Bowman, S. R. & Feng, S. (2024). LLM Evaluators Recognize and Favor Their Own Generations. NeurIPS 2024. https://arxiv.org/abs/2404.13076
+- Es, S. et al. (2024). RAGAS: Automated Evaluation of Retrieval Augmented Generation. EACL 2024 System Demonstrations. https://arxiv.org/abs/2309.15217
+- Saad-Falcon, J. et al. (2024). ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems. NAACL 2024. https://arxiv.org/abs/2311.09476
+- Angelopoulos, A. N. et al. (2023). Prediction-Powered Inference. Science 382. https://arxiv.org/abs/2301.09633
+- Ru, D. et al. (2024). RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation. NeurIPS 2024 Datasets and Benchmarks. https://arxiv.org/abs/2408.08067
+- Shankar, S. et al. (2024). Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences. UIST 2024. https://arxiv.org/abs/2404.12272
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module6.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

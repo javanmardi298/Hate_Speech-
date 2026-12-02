@@ -1,0 +1,26 @@
+By the end of this episode you can separate component-level from end-to-end evaluation, compute recall@k, MRR and nDCG@k, explain the eRAG idea of judging documents by their usefulness to the generator, and name the main generation and system metrics, including faithfulness, answer relevance, citation quality, abstention, latency and cost.
+
+Chapters
+00:00 Introduction
+00:45 A map of evaluation
+03:49 Measuring generation
+05:34 A common mistake
+05:58 Hands-on in Python
+07:48 Recap
+
+Sources (textbooks and papers)
+- Manning, Raghavan & Schütze (2008). Introduction to Information Retrieval, Ch. 8 "Evaluation in information retrieval". https://nlp.stanford.edu/IR-book/
+- Järvelin, K. & Kekäläinen, J. (2002). Cumulated Gain-Based Evaluation of IR Techniques. ACM Transactions on Information Systems 20(4). https://doi.org/10.1145/582415.582418
+- Yu, H. et al. (2024). Evaluation of Retrieval-Augmented Generation: A Survey. Preprint. https://arxiv.org/abs/2405.07437
+- Gan, A. et al. (2025). Retrieval Augmented Generation Evaluation in the Era of Large Language Models: A Comprehensive Survey. Preprint. https://arxiv.org/abs/2504.14891
+- Salemi, A. & Zamani, H. (2024). Evaluating Retrieval Quality in Retrieval-Augmented Generation (eRAG). SIGIR 2024. https://arxiv.org/abs/2404.13781
+- TruLens, official documentation (the RAG triad). https://www.trulens.org
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module6.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

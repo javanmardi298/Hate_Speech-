@@ -1,0 +1,440 @@
+1
+00:00:04,517 --> 00:00:10,379
+Context windows grew from a few thousand
+tokens to a million and more.
+
+2
+00:00:10,379 --> 00:00:14,984
+The whole handbook fits. A whole shelf of
+manuals fits.
+
+3
+00:00:15,350 --> 00:00:20,198
+So why build an index, chunk documents and
+tune a retriever?
+
+4
+00:00:20,198 --> 00:00:23,510
+Why not paste everything into the prompt?
+
+5
+00:00:26,116 --> 00:00:32,011
+Today we end Module five with the question
+every RAG team gets asked.
+
+6
+00:00:32,011 --> 00:00:36,625
+When is long context enough, when is
+retrieval better,
+
+7
+00:00:36,625 --> 00:00:39,103
+and when should you use both?
+
+8
+00:00:43,396 --> 00:00:48,697
+First: a long context window isn't the
+same as reading it well.
+
+9
+00:00:48,697 --> 00:00:55,596
+The popular "needle in a haystack" test
+hides one sentence in a long text and asks
+
+10
+00:00:55,596 --> 00:00:59,635
+for it back, and most models pass easily.
+RULER,
+
+11
+00:00:59,635 --> 00:01:06,113
+from Cheng-Ping Hsieh and colleagues, made
+the test harder: multiple needles,
+
+12
+00:01:06,113 --> 00:01:11,246
+tracing variables through the text,
+counting and aggregating,
+
+13
+00:01:11,246 --> 00:01:16,799
+and question answering. Almost all models
+degraded as length grew,
+
+14
+00:01:16,799 --> 00:01:22,436
+and of the models that claimed at least
+thirty-two thousand tokens,
+
+15
+00:01:22,436 --> 00:01:27,148
+only about half performed satisfactorily
+at that length.
+
+16
+00:01:27,607 --> 00:01:34,203
+A recent survey of long-context modeling
+devotes a section to exactly this gap
+
+17
+00:01:34,203 --> 00:01:37,500
+between supported and effective length.
+
+18
+00:01:37,500 --> 00:01:44,434
+The number on the box is the size of the
+room, not how well the model reads in it.
+
+19
+00:01:44,434 --> 00:01:47,985
+Effective length also depends on the task:
+
+20
+00:01:47,985 --> 00:01:51,960
+finding one fact is easier than combining
+many,
+
+21
+00:01:51,960 --> 00:01:55,342
+so test with tasks that look like yours.
+
+22
+00:01:56,756 --> 00:01:59,574
+What happens in direct comparisons?
+
+23
+00:01:59,574 --> 00:02:05,291
+Zhuowan Li and colleagues compared the two
+on long-document benchmarks.
+
+24
+00:02:05,291 --> 00:02:07,546
+When given enough resources,
+
+25
+00:02:07,546 --> 00:02:12,699
+long-context prompting achieved better
+average quality than RAG.
+
+26
+00:02:12,699 --> 00:02:18,175
+But RAG was far cheaper. So they proposed
+Self-Route: first try RAG,
+
+27
+00:02:18,175 --> 00:02:24,134
+and let the model judge whether the
+retrieved chunks are enough to answer;
+
+28
+00:02:24,134 --> 00:02:27,596
+if not, fall back to the full long
+context.
+
+29
+00:02:27,596 --> 00:02:31,381
+Most questions were answered by the cheap
+path,
+
+30
+00:02:31,381 --> 00:02:37,259
+and quality stayed close to long context.
+The judgment step costs little,
+
+31
+00:02:37,259 --> 00:02:43,137
+because the model only answers "can I
+answer from this?" before deciding.
+
+32
+00:02:43,572 --> 00:02:49,234
+Results depend heavily on the task, the
+model and the retriever,
+
+33
+00:02:49,234 --> 00:02:52,066
+and as we saw in Episode eleven,
+
+34
+00:02:52,066 --> 00:02:56,401
+long inputs bring their own distraction
+problems.
+
+35
+00:02:56,401 --> 00:03:00,117
+So "which is better" has no single answer.
+
+36
+00:03:04,064 --> 00:03:08,897
+Beyond quality, the practical differences
+are large. Cost:
+
+37
+00:03:08,897 --> 00:03:15,396
+long context pays for every token on every
+query; RAG pays for a few thousand.
+
+38
+00:03:15,396 --> 00:03:20,562
+Prompt caching softens this when the same
+long prefix repeats,
+
+39
+00:03:20,562 --> 00:03:24,145
+but not for a corpus that changes.
+Latency:
+
+40
+00:03:24,145 --> 00:03:30,227
+reading a million tokens takes time before
+the first word appears. Scale:
+
+41
+00:03:30,227 --> 00:03:36,809
+most company knowledge doesn't fit in any
+window. Freshness and access control:
+
+42
+00:03:36,809 --> 00:03:38,059
+with retrieval,
+
+43
+00:03:38,059 --> 00:03:44,308
+each query sees the current documents and
+only the ones this user may read;
+
+44
+00:03:44,308 --> 00:03:49,974
+with long context, you rebuild a per-user
+prompt. Debugging: in RAG,
+
+45
+00:03:49,974 --> 00:03:56,640
+you can inspect what was retrieved; in
+long context, everything was "available",
+
+46
+00:03:56,640 --> 00:04:02,139
+so it's harder to see why the model missed
+something. And privacy:
+
+47
+00:04:02,139 --> 00:04:08,138
+a long-context prompt sends the whole
+corpus to the model on every call,
+
+48
+00:04:08,138 --> 00:04:10,888
+which matters for sensitive data.
+
+49
+00:04:12,376 --> 00:04:17,478
+The best designs often combine them. Use
+retrieval to select,
+
+50
+00:04:17,478 --> 00:04:19,569
+and long context to read:
+
+51
+00:04:19,569 --> 00:04:24,588
+retrieve whole sections or documents
+instead of tiny chunks,
+
+52
+00:04:24,588 --> 00:04:31,029
+and let a long-context model read them
+generously. Or route, like Self-Route:
+
+53
+00:04:31,029 --> 00:04:36,131
+cheap RAG first, long context when the
+evidence isn't enough.
+
+54
+00:04:36,131 --> 00:04:41,317
+For a single long document, such as one
+contract or one paper,
+
+55
+00:04:41,317 --> 00:04:45,834
+long context alone is often the simplest
+right answer.
+
+56
+00:04:45,834 --> 00:04:52,442
+And models themselves can be trained to
+cope better with retrieved passages and
+
+57
+00:04:52,442 --> 00:04:56,624
+their distractors, as Jin and colleagues
+proposed.
+
+58
+00:04:58,973 --> 00:05:02,757
+A common mistake is to treat this as a
+war,
+
+59
+00:05:02,757 --> 00:05:08,389
+and to trust a model's advertised window
+as its reading ability.
+
+60
+00:05:08,389 --> 00:05:12,878
+Measure both approaches on your own
+evaluation set,
+
+61
+00:05:12,878 --> 00:05:18,774
+including cost and latency, and expect the
+best answer to be a mix.
+
+62
+00:05:23,781 --> 00:05:29,754
+Let's do the cost arithmetic. We estimate
+our handbook's size in tokens,
+
+63
+00:05:29,754 --> 00:05:34,152
+and compare it with a two-million-token
+company wiki.
+
+64
+00:05:34,152 --> 00:05:40,042
+We use an illustrative price of three
+dollars per million input tokens;
+
+65
+00:05:40,042 --> 00:05:43,858
+real prices vary by provider and change
+often.
+
+66
+00:05:43,858 --> 00:05:48,255
+Long context sends the whole corpus with
+every query;
+
+67
+00:05:48,255 --> 00:05:53,980
+RAG sends about two thousand retrieved
+tokens. For our tiny handbook,
+
+68
+00:05:53,980 --> 00:05:56,137
+which approach is cheaper?
+
+69
+00:05:58,569 --> 00:06:01,381
+Surprise: they're about the same.
+
+70
+00:06:01,381 --> 00:06:06,067
+The whole handbook is only a couple of
+thousand tokens,
+
+71
+00:06:06,067 --> 00:06:11,520
+so pasting it in costs no more than
+retrieval. For the big wiki,
+
+72
+00:06:11,520 --> 00:06:15,865
+long context costs a thousand times more
+per query,
+
+73
+00:06:15,865 --> 00:06:22,255
+and wouldn't fit in most windows anyway.
+Corpus size decides the economics.
+
+74
+00:06:22,255 --> 00:06:27,623
+And latency grows with input length too,
+so even at equal cost,
+
+75
+00:06:27,623 --> 00:06:30,520
+the shorter prompt answers faster.
+
+76
+00:06:31,912 --> 00:06:37,364
+Now a simple Self-Route. Try RAG first,
+with our grounded prompt.
+
+77
+00:06:37,364 --> 00:06:43,487
+If the answer is NOT IN SOURCES, fall back
+to sending the whole handbook.
+
+78
+00:06:43,487 --> 00:06:44,913
+In a real system,
+
+79
+00:06:44,913 --> 00:06:51,036
+"the whole corpus" means only the
+documents this user is allowed to read.
+
+80
+00:06:51,036 --> 00:06:54,056
+Which route will each question take?
+
+81
+00:06:56,514 --> 00:07:00,538
+The payload question stays on the cheap
+RAG path.
+
+82
+00:07:00,538 --> 00:07:05,138
+The second question asks which documents
+mention a city,
+
+83
+00:07:05,138 --> 00:07:10,312
+an aggregation across the corpus that
+retrieval handles poorly,
+
+84
+00:07:10,312 --> 00:07:17,047
+so it likely falls back to long context,
+which can scan everything. Two questions,
+
+85
+00:07:17,047 --> 00:07:23,371
+two different right tools. In production,
+log which route each question took:
+
+86
+00:07:23,371 --> 00:07:27,970
+the share of fallbacks shows where
+retrieval needs work.
+
+87
+00:07:29,675 --> 00:07:30,731
+Let's recap.
+
+88
+00:07:30,731 --> 00:07:37,154
+A model's advertised context length is not
+its effective reading ability,
+
+89
+00:07:37,154 --> 00:07:43,754
+as RULER showed. Long context can beat RAG
+on quality when resources allow,
+
+90
+00:07:43,754 --> 00:07:50,353
+while RAG wins on cost, scale, freshness,
+access control and debuggability.
+
+91
+00:07:50,353 --> 00:07:56,512
+And the strongest designs combine them:
+retrieve to select, read long,
+
+92
+00:07:56,512 --> 00:08:00,120
+and route between paths by measured need.

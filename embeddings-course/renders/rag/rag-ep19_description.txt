@@ -1,0 +1,27 @@
+By the end of this episode you can explain the difference between claimed and effective context length, summarize direct comparisons of long-context prompting and RAG, compare the two on cost, latency, freshness, access control and debugging, and design a routing strategy that uses both.
+
+Chapters
+00:00 Introduction
+00:39 Effective context length
+03:00 Practical trade-offs
+04:58 A common mistake
+05:20 Hands-on in Python
+07:28 Recap
+
+Sources (textbooks and papers)
+- Hsieh, C.-P. et al. (2024). RULER: What's the Real Context Size of Your Long-Context Language Models? COLM 2024. https://arxiv.org/abs/2404.06654
+- Li, Z. et al. (2024). Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach (Self-Route). EMNLP 2024 Industry Track. https://arxiv.org/abs/2407.16833
+- Jin, B. et al. (2025). Long-Context LLMs Meet RAG: Overcoming Challenges for Long Inputs in RAG. ICLR 2025. https://arxiv.org/abs/2410.05983
+- Liu, J. et al. (2025). A Comprehensive Survey on Long Context Language Modeling. Preprint. https://arxiv.org/abs/2503.17407
+- Liu, N. F. et al. (2024). Lost in the Middle: How Language Models Use Long Contexts. TACL 12. https://arxiv.org/abs/2307.03172
+
+Related episodes: LM 16 · Long Context: Positions, Extrapolation and Memory
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module5.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

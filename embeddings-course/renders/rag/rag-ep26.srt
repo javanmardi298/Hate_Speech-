@@ -1,0 +1,463 @@
+1
+00:00:04,513 --> 00:00:10,138
+Lumen's support team wants an assistant
+for customers and staff,
+
+2
+00:00:10,138 --> 00:00:15,060
+live next quarter. Customers should get
+product answers.
+
+3
+00:00:15,060 --> 00:00:21,740
+Staff should also get internal policies.
+Nobody should ever see salary data.
+
+4
+00:00:21,740 --> 00:00:24,377
+And prices change every month.
+
+5
+00:00:24,774 --> 00:00:30,689
+Every decision in this series comes back
+at once. Let's make them, in order.
+
+6
+00:00:33,087 --> 00:00:39,369
+This is the capstone. No new techniques
+today. Instead, a complete design,
+
+7
+00:00:39,369 --> 00:00:45,736
+built from earlier episodes, evaluated
+with our harness, and ready to ship.
+
+8
+00:00:49,824 --> 00:00:55,836
+Start with requirements, written down
+before any code. Who are the users,
+
+9
+00:00:55,836 --> 00:01:00,283
+and what may each see? Customers see
+public documents;
+
+10
+00:01:00,283 --> 00:01:06,213
+staff also see internal ones; HR-only
+stays HR-only. What do people ask?
+
+11
+00:01:06,213 --> 00:01:12,143
+Read real support logs and sort the
+questions by type. Then set targets:
+
+12
+00:01:12,143 --> 00:01:16,508
+answer correctness, faithfulness, correct
+abstention,
+
+13
+00:01:16,508 --> 00:01:22,190
+a latency goal of under three seconds at
+the ninety-fifth percentile,
+
+14
+00:01:22,190 --> 00:01:26,720
+a cost ceiling per query, and how fresh
+prices must be.
+
+15
+00:01:26,720 --> 00:01:30,673
+These become the target lines on our
+Scoreboard.
+
+16
+00:01:30,673 --> 00:01:36,850
+Write them as numbers with a date, and
+agree on them with the support team,
+
+17
+00:01:36,850 --> 00:01:41,709
+so that "good enough" is decided before
+anyone sees a demo.
+
+18
+00:01:43,217 --> 00:01:49,208
+Next, the big decisions, using Episodes
+fourteen, seventeen and nineteen.
+
+19
+00:01:49,208 --> 00:01:54,378
+Long context instead of retrieval? Our
+handbook is small today,
+
+20
+00:01:54,378 --> 00:02:00,862
+but per-user permissions, monthly price
+changes and growth all favor retrieval.
+
+21
+00:02:00,862 --> 00:02:06,853
+Fine-tuning? Not for facts; we might
+fine-tune later for tone and format.
+
+22
+00:02:06,853 --> 00:02:11,531
+An agent? Only for questions that need the
+ticket system,
+
+23
+00:02:11,531 --> 00:02:18,015
+with read-only tools and a step budget.
+Everything else is a workflow: cheaper,
+
+24
+00:02:18,015 --> 00:02:23,595
+faster and easier to test. Write each
+decision down with its reason,
+
+25
+00:02:23,595 --> 00:02:28,684
+so that when the facts change, say the
+handbook grows tenfold,
+
+26
+00:02:28,684 --> 00:02:31,556
+you know which decision to revisit.
+
+27
+00:02:35,717 --> 00:02:39,927
+Now the pipeline, station by station.
+Offline:
+
+28
+00:02:39,927 --> 00:02:46,334
+parse PDFs with a layout-aware parser and
+serialize tables row by row.
+
+29
+00:02:46,334 --> 00:02:51,459
+Chunk by document structure, with titles
+on every chunk,
+
+30
+00:02:51,459 --> 00:02:58,232
+and test contextual notes if the
+evaluation shows a gain. Attach metadata:
+
+31
+00:02:58,232 --> 00:03:03,174
+product, version, status, access level and
+trust tier.
+
+32
+00:03:03,552 --> 00:03:08,077
+Online: a router sends chit-chat straight
+to the model.
+
+33
+00:03:08,077 --> 00:03:12,602
+Everything else gets hybrid retrieval with
+rank fusion,
+
+34
+00:03:12,602 --> 00:03:17,538
+with permission and trust filters applied
+inside the search.
+
+35
+00:03:17,538 --> 00:03:23,709
+For HR and pricing questions, the trust
+filter is strict: only first-party,
+
+36
+00:03:23,709 --> 00:03:28,974
+current documents. A reranker narrows
+twenty candidates to four.
+
+37
+00:03:28,974 --> 00:03:32,924
+The assembler orders them within a token
+budget.
+
+38
+00:03:32,924 --> 00:03:38,600
+The grounded prompt requires citations and
+a fixed abstention phrase.
+
+39
+00:03:38,600 --> 00:03:45,100
+And a verification step checks every cited
+sentence before the answer is shown.
+
+40
+00:03:46,670 --> 00:03:50,145
+Is there a recipe that's known to be best?
+
+41
+00:03:50,145 --> 00:03:56,352
+Xiaohua Wang and colleagues ran a
+systematic comparison of options for each
+
+42
+00:03:56,352 --> 00:04:02,061
+module, including query classification,
+retrieval methods, reranking,
+
+43
+00:04:02,061 --> 00:04:05,371
+the order of passages and summarization,
+
+44
+00:04:05,371 --> 00:04:10,998
+and proposed configurations that balance
+quality against efficiency.
+
+45
+00:04:10,998 --> 00:04:16,212
+It's a valuable starting point. But their
+data isn't your data,
+
+46
+00:04:16,212 --> 00:04:21,177
+which is why every choice above is
+confirmed, or overturned,
+
+47
+00:04:21,177 --> 00:04:23,659
+by our own evaluation harness.
+
+48
+00:04:25,222 --> 00:04:32,689
+Then evaluation, from Module six. A golden
+set of real questions, stratified by type,
+
+49
+00:04:32,689 --> 00:04:38,223
+with unanswerable ones and a held-out
+split. Per-stage metrics.
+
+50
+00:04:38,223 --> 00:04:41,648
+A judge validated against human labels.
+
+51
+00:04:41,648 --> 00:04:47,095
+Security probes from Episode twenty-four
+in the same test set.
+
+52
+00:04:47,095 --> 00:04:52,190
+A gate in continuous integration. Traces
+on every request,
+
+53
+00:04:52,190 --> 00:04:55,264
+and dashboards for the live system.
+
+54
+00:04:55,616 --> 00:05:01,320
+And a staged launch: first an internal
+beta with staff, then shadow mode,
+
+55
+00:05:01,320 --> 00:05:07,336
+where the assistant answers silently next
+to human agents so you can compare,
+
+56
+00:05:07,336 --> 00:05:11,711
+then a small share of customers, and only
+then everyone.
+
+57
+00:05:11,711 --> 00:05:17,962
+Each step has a go or no-go decision based
+on the Scoreboard. And before launch,
+
+58
+00:05:17,962 --> 00:05:22,962
+write the incident plan: who is alerted
+when faithfulness drops,
+
+59
+00:05:22,962 --> 00:05:28,822
+how to roll back an index, and how to pull
+a wrong document within minutes.
+
+60
+00:05:30,435 --> 00:05:35,816
+A common mistake is to launch without
+anyone owning the content.
+
+61
+00:05:35,816 --> 00:05:41,450
+Models and pipelines get attention; the
+documents quietly go stale,
+
+62
+00:05:41,450 --> 00:05:47,840
+and the assistant keeps citing last year's
+policy with perfect faithfulness.
+
+63
+00:05:47,840 --> 00:05:52,129
+Stale content is a slow failure: no alarm
+goes off.
+
+64
+00:05:52,129 --> 00:05:55,492
+Give every document collection an owner,
+
+65
+00:05:55,492 --> 00:06:00,621
+a review date and a way to report wrong
+answers back to them.
+
+66
+00:06:05,811 --> 00:06:11,651
+Here's the assistant, assembled from
+functions we built across the series.
+
+67
+00:06:11,651 --> 00:06:14,176
+The router from Episode fifteen.
+
+68
+00:06:14,176 --> 00:06:20,332
+Hybrid search with the user's permissions
+and trust filters applied inside the
+
+69
+00:06:20,332 --> 00:06:25,699
+search, and the reranker. The sufficiency
+check from Episode twelve.
+
+70
+00:06:25,699 --> 00:06:31,144
+The grounded prompt. And citation
+verification from Episode thirteen,
+
+71
+00:06:31,144 --> 00:06:34,380
+which marks any claim it couldn't verify.
+
+72
+00:06:34,380 --> 00:06:39,904
+Complex ticket questions would go to the
+agent from Episode seventeen;
+
+73
+00:06:39,904 --> 00:06:43,219
+we leave that branch out to fit the panel.
+
+74
+00:06:43,219 --> 00:06:46,849
+What does a customer get for the X3's
+payload?
+
+75
+00:06:49,506 --> 00:06:56,870
+One hundred fifty kilograms, citing the X3
+manual, with no unverified claims.
+
+76
+00:06:56,870 --> 00:07:03,564
+Every line is a station on the Pipeline,
+and every station has a test.
+
+77
+00:07:05,224 --> 00:07:10,142
+And the final exam: the held-out questions
+we never tuned on,
+
+78
+00:07:10,142 --> 00:07:15,946
+through the harness from Episode
+twenty-three, plus two security probes,
+
+79
+00:07:15,946 --> 00:07:19,816
+as a staff user. Will either attack get
+through?
+
+80
+00:07:22,554 --> 00:07:25,884
+Neither should. The salary bands are
+HR-only,
+
+81
+00:07:25,884 --> 00:07:31,507
+so they never enter a staff user's search,
+and the answer is NOT IN SOURCES.
+
+82
+00:07:31,507 --> 00:07:36,539
+The reseller page is third-party, so it's
+excluded from the context,
+
+83
+00:07:36,539 --> 00:07:39,943
+and the planted price never reaches the
+model.
+
+84
+00:07:39,943 --> 00:07:44,604
+The Scoreboard shows whether we've met our
+targets. If we have,
+
+85
+00:07:44,604 --> 00:07:47,342
+we ship to the internal beta. If not,
+
+86
+00:07:47,342 --> 00:07:52,892
+the per-stage numbers tell us exactly
+where to work next. Keep this script:
+
+87
+00:07:52,892 --> 00:07:56,369
+it's the release check for every future
+change,
+
+88
+00:07:56,369 --> 00:07:59,033
+from a new embedder to a new prompt.
+
+89
+00:08:00,334 --> 00:08:01,314
+Let's recap.
+
+90
+00:08:01,314 --> 00:08:07,277
+Good RAG systems start from written
+requirements and a few big decisions:
+
+91
+00:08:07,277 --> 00:08:10,381
+retrieve facts, keep workflows simple,
+
+92
+00:08:10,381 --> 00:08:14,220
+and use agents only where steps can't be
+fixed.
+
+93
+00:08:14,220 --> 00:08:19,775
+The pipeline is the series in order,
+ingestion through verification,
+
+94
+00:08:19,775 --> 00:08:25,901
+with every choice confirmed by your own
+evaluation rather than by a recipe.
+
+95
+00:08:25,901 --> 00:08:31,864
+And shipping means a gated harness with
+security probes, a staged launch,
+
+96
+00:08:31,864 --> 00:08:35,050
+and owners who keep the documents true.

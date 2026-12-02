@@ -1,0 +1,29 @@
+By the end of this episode you can summarize what recent surveys agree on about RAG, separate established findings from debated ones, name the main open problems from evaluation to trust, and follow a method for keeping up with the field.
+
+Chapters
+00:00 Introduction
+00:47 What's settled
+02:38 What's open
+05:40 A common mistake
+06:07 Hands-on in Python
+07:53 Recap
+
+Sources (textbooks and papers)
+- Gao, Y. et al. (2023). Retrieval-Augmented Generation for Large Language Models: A Survey. Preprint. https://arxiv.org/abs/2312.10997
+- Fan, W. et al. (2024). A Survey on RAG Meeting LLMs: Towards Retrieval-Augmented Large Language Models. KDD 2024. https://arxiv.org/abs/2405.06211
+- Wu, S. et al. (2026). Retrieval-Augmented Generation for Natural Language Processing: A Survey. Artificial Intelligence Review. https://arxiv.org/abs/2407.13193
+- Cheng, M. et al. (2025). A Survey on Knowledge-Oriented Retrieval-Augmented Generation. Preprint. https://arxiv.org/abs/2503.10677
+- Sharma, C. (2025). Retrieval-Augmented Generation: A Comprehensive Survey of Architectures, Enhancements, and Robustness Frontiers. Preprint. https://arxiv.org/abs/2506.00054
+- Singh, A. et al. (2025). Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG. Preprint. https://arxiv.org/abs/2501.09136
+- Li, Y. et al. (2025). Towards Agentic RAG with Deep Reasoning: A Survey of RAG-Reasoning Systems in LLMs. Preprint. https://arxiv.org/abs/2507.09477
+- Gan, A. et al. (2025). Retrieval Augmented Generation Evaluation in the Era of Large Language Models: A Comprehensive Survey. Preprint. https://arxiv.org/abs/2504.14891
+- Wampler, D., Nielson, D. & Seddighi, A. (2026). Engineering the RAG Stack: A Comprehensive Review of the Architecture and Trust Frameworks for Retrieval-Augmented Generation Systems. Preprint. https://arxiv.org/abs/2601.05264
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module7.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

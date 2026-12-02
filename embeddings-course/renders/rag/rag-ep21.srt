@@ -1,0 +1,500 @@
+1
+00:00:04,766 --> 00:00:11,117
+"Our system scores eighty-five percent on
+a well-known benchmark." That's nice.
+
+2
+00:00:11,117 --> 00:00:17,308
+But your users ask about your handbook, in
+their words, with your edge cases.
+
+3
+00:00:17,669 --> 00:00:22,697
+Public benchmarks tell you how capable a
+method is in general.
+
+4
+00:00:22,697 --> 00:00:28,698
+Only your own test set tells you whether
+your system works. You need both.
+
+5
+00:00:31,048 --> 00:00:37,292
+Last episode we chose what to measure.
+Today: the questions we measure on.
+
+6
+00:00:37,292 --> 00:00:40,583
+Public benchmarks, your own golden set,
+
+7
+00:00:40,583 --> 00:00:45,814
+and the statistics that tell you whether a
+difference is real.
+
+8
+00:00:49,818 --> 00:00:55,842
+First, the public landscape. KILT, from
+Fabio Petroni and colleagues,
+
+9
+00:00:55,842 --> 00:01:01,341
+put many knowledge-intensive tasks onto
+one Wikipedia snapshot,
+
+10
+00:01:01,341 --> 00:01:05,095
+and scored not only answers but
+provenance:
+
+11
+00:01:05,095 --> 00:01:08,500
+did the system point to the right page?
+
+12
+00:01:08,892 --> 00:01:16,202
+RGB, from Jiawei Chen and colleagues,
+tests four abilities that matter for RAG:
+
+13
+00:01:16,202 --> 00:01:23,696
+robustness to noisy passages, rejecting
+questions when no passage has the answer,
+
+14
+00:01:23,696 --> 00:01:27,397
+integrating information across passages,
+
+15
+00:01:27,397 --> 00:01:31,746
+and resisting false information in the
+context.
+
+16
+00:01:32,135 --> 00:01:33,474
+CRAG, from Meta,
+
+17
+00:01:33,474 --> 00:01:40,002
+has over four thousand questions across
+five domains and eight question types,
+
+18
+00:01:40,002 --> 00:01:45,944
+including facts that change over time and
+facts about obscure entities.
+
+19
+00:01:46,297 --> 00:01:48,058
+FRAMES, from Google,
+
+20
+00:01:48,058 --> 00:01:54,576
+has eight hundred twenty-four multi-hop
+questions that need two to fifteen
+
+21
+00:01:54,576 --> 00:01:56,690
+Wikipedia articles each;
+
+22
+00:01:56,690 --> 00:02:03,207
+the authors report that strong models
+reached about forty percent accuracy
+
+23
+00:02:03,207 --> 00:02:04,793
+without retrieval,
+
+24
+00:02:04,793 --> 00:02:10,517
+and about sixty-six percent with a
+multi-step retrieval pipeline.
+
+25
+00:02:10,517 --> 00:02:16,066
+And MultiHop-RAG builds multi-hop
+questions over news articles.
+
+26
+00:02:17,772 --> 00:02:21,819
+For long answers, exact-match scoring
+breaks down.
+
+27
+00:02:21,819 --> 00:02:27,242
+The TREC twenty twenty-four RAG track
+revived an idea from the TREC
+
+28
+00:02:27,242 --> 00:02:32,584
+question-answering track of two thousand
+three: nugget evaluation.
+
+29
+00:02:32,584 --> 00:02:37,683
+A good answer should contain certain
+atomic facts, the nuggets,
+
+30
+00:02:37,683 --> 00:02:41,406
+and an answer is scored by how many it
+covers.
+
+31
+00:02:41,406 --> 00:02:48,205
+Ronak Pradeep and colleagues used language
+models to create the nuggets and to match
+
+32
+00:02:48,205 --> 00:02:49,904
+them against answers,
+
+33
+00:02:49,904 --> 00:02:56,056
+and found a strong correlation with mostly
+manual nugget evaluation by human
+
+34
+00:02:56,056 --> 00:03:02,126
+assessors. Nuggets are a good way to grade
+your own long-form answers, too.
+
+35
+00:03:06,055 --> 00:03:11,597
+Now, your own golden set. Start from real
+questions: search logs,
+
+36
+00:03:11,597 --> 00:03:16,798
+support tickets and chat transcripts,
+after a privacy review,
+
+37
+00:03:16,798 --> 00:03:22,340
+plus questions written by experts for the
+areas that matter most.
+
+38
+00:03:22,731 --> 00:03:28,374
+Stratify it. Include simple lookups,
+conditional answers like "yes,
+
+39
+00:03:28,374 --> 00:03:34,860
+but only after six months", multi-hop and
+comparison questions, aggregations,
+
+40
+00:03:34,860 --> 00:03:38,818
+time-sensitive questions, and adversarial
+ones.
+
+41
+00:03:38,818 --> 00:03:43,535
+Include questions from users with
+different permissions.
+
+42
+00:03:43,535 --> 00:03:50,021
+And make roughly one in seven or one in
+five questions unanswerable from your
+
+43
+00:03:50,021 --> 00:03:53,474
+documents, so you can measure abstention.
+
+44
+00:03:53,900 --> 00:03:58,766
+For each question, store a short gold
+answer, its nuggets,
+
+45
+00:03:58,766 --> 00:04:03,465
+the ids and spans of the supporting
+documents, its type,
+
+46
+00:04:03,465 --> 00:04:10,093
+and a "valid until" date for facts that
+will change. Version the set like code,
+
+47
+00:04:10,093 --> 00:04:14,373
+keep a frozen held-out part that you never
+tune on,
+
+48
+00:04:14,373 --> 00:04:18,316
+and add every production failure as a new
+case.
+
+49
+00:04:20,070 --> 00:04:26,556
+Writing hundreds of questions by hand is
+slow, so many teams generate them.
+
+50
+00:04:26,556 --> 00:04:31,226
+A model reads a chunk and writes questions
+it answers.
+
+51
+00:04:31,226 --> 00:04:35,290
+Tools like RAGAS and ARES can do this at
+scale.
+
+52
+00:04:35,290 --> 00:04:39,442
+But synthetic questions have predictable
+biases:
+
+53
+00:04:39,442 --> 00:04:45,409
+they tend to reuse the chunk's own
+wording, which flatters retrieval,
+
+54
+00:04:45,409 --> 00:04:51,722
+and to be answerable from a single chunk,
+which hides multi-hop failures.
+
+55
+00:04:51,722 --> 00:04:58,121
+Use them to fill gaps, have a person
+review them, label them as synthetic,
+
+56
+00:04:58,121 --> 00:05:03,483
+and report results on real and synthetic
+questions separately.
+
+57
+00:05:04,793 --> 00:05:10,035
+How many questions do you need? Statistics
+gives a quick answer.
+
+58
+00:05:10,035 --> 00:05:16,097
+If your system is right eighty percent of
+the time on a hundred questions,
+
+59
+00:05:16,097 --> 00:05:19,373
+the standard error is about four points,
+
+60
+00:05:19,373 --> 00:05:25,681
+so the ninety-five percent confidence
+interval is roughly plus or minus eight
+
+61
+00:05:25,681 --> 00:05:29,121
+points. Four hundred questions halve that.
+
+62
+00:05:29,539 --> 00:05:31,822
+When comparing two versions,
+
+63
+00:05:31,822 --> 00:05:36,550
+evaluate both on the same questions and
+use a paired test,
+
+64
+00:05:36,550 --> 00:05:40,218
+such as McNemar's test or a paired
+bootstrap.
+
+65
+00:05:40,218 --> 00:05:44,131
+Pairing removes the variation between
+questions,
+
+66
+00:05:44,131 --> 00:05:48,696
+so you can detect smaller differences with
+the same set.
+
+67
+00:05:48,696 --> 00:05:53,832
+And when people label answers, have two of
+them label a sample,
+
+68
+00:05:53,832 --> 00:06:00,598
+and measure their agreement, for example
+with Cohen's kappa. If humans don't agree,
+
+69
+00:06:00,598 --> 00:06:01,821
+no metric will.
+
+70
+00:06:03,235 --> 00:06:09,755
+A common mistake is to tune prompts and
+settings against the whole test set until
+
+71
+00:06:09,755 --> 00:06:15,712
+the number goes up. You end up fitting the
+test, not improving the system.
+
+72
+00:06:15,712 --> 00:06:20,783
+Tune on a development split, and confirm
+on the held-out split.
+
+73
+00:06:20,783 --> 00:06:25,612
+And never build gold answers from your own
+system's outputs:
+
+74
+00:06:25,612 --> 00:06:28,671
+that measures agreement with yourself.
+
+75
+00:06:33,673 --> 00:06:39,335
+Let's generate synthetic test questions,
+carefully. For a document,
+
+76
+00:06:39,335 --> 00:06:42,885
+we ask for questions a customer might ask,
+
+77
+00:06:42,885 --> 00:06:48,801
+in everyday words rather than the
+document's phrasing, as a JSON list.
+
+78
+00:06:48,801 --> 00:06:54,970
+Each question records its gold document,
+and two flags: source synthetic,
+
+79
+00:06:54,970 --> 00:07:01,224
+and not yet reviewed. Will the questions
+avoid the document's own wording?
+
+80
+00:07:03,422 --> 00:07:06,269
+Partly. Even with the instruction,
+
+81
+00:07:06,269 --> 00:07:12,380
+models often borrow phrases like "work
+from home" straight from the text.
+
+82
+00:07:12,380 --> 00:07:17,487
+That's why the reviewed flag starts as
+false: a person edits,
+
+83
+00:07:17,487 --> 00:07:21,757
+approves or rejects each question before
+it counts.
+
+84
+00:07:23,234 --> 00:07:29,227
+Now the statistics, on simulated results
+so the numbers are easy to follow;
+
+85
+00:07:29,227 --> 00:07:33,463
+in your notebook, you'd use real
+per-question scores.
+
+86
+00:07:33,463 --> 00:07:38,816
+System A is right on about eighty percent
+of two hundred questions.
+
+87
+00:07:38,816 --> 00:07:44,091
+System B is A with eight percent of its
+answers flipped at random,
+
+88
+00:07:44,091 --> 00:07:50,563
+so it should be slightly worse. First, A's
+accuracy with its confidence interval.
+
+89
+00:07:50,563 --> 00:07:52,481
+Then a paired bootstrap:
+
+90
+00:07:52,481 --> 00:07:58,155
+resample the same question indices for
+both systems ten thousand times,
+
+91
+00:07:58,155 --> 00:08:04,148
+and look at the distribution of the
+difference. Is B reliably worse than A?
+
+92
+00:08:06,565 --> 00:08:09,131
+B comes out a few points worse,
+
+93
+00:08:09,131 --> 00:08:14,262
+and the interval shows whether zero is a
+plausible difference.
+
+94
+00:08:14,262 --> 00:08:19,476
+Here it should sit just below zero, so the
+drop is likely real.
+
+95
+00:08:19,476 --> 00:08:23,118
+With fifty questions instead of two
+hundred,
+
+96
+00:08:23,118 --> 00:08:26,842
+the same drop would usually be lost in
+noise.
+
+97
+00:08:28,581 --> 00:08:32,341
+Let's recap. Public benchmarks like KILT,
+RGB,
+
+98
+00:08:32,341 --> 00:08:35,529
+CRAG and FRAMES test general abilities,
+
+99
+00:08:35,529 --> 00:08:40,761
+and nugget evaluation handles long
+answers. Your own golden set,
+
+100
+00:08:40,761 --> 00:08:44,522
+built from real questions, stratified by
+type,
+
+101
+00:08:44,522 --> 00:08:48,772
+with unanswerable cases and a frozen
+held-out split,
+
+102
+00:08:48,772 --> 00:08:52,369
+is what tells you whether your system
+works.
+
+103
+00:08:52,369 --> 00:08:58,909
+And confidence intervals and paired tests
+tell you whether a difference is real,
+
+104
+00:08:58,909 --> 00:09:04,059
+so you need enough questions to see the
+changes you care about.

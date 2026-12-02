@@ -1,0 +1,25 @@
+By the end of this episode you can turn requirements into design decisions, justify RAG versus long context, fine-tuning or agents for a given case, assemble the full pipeline from earlier episodes, evaluate it with a gated harness that includes security probes, and plan a staged launch.
+
+Chapters
+00:00 Introduction
+00:46 Requirements and decisions
+02:32 Pipeline and harness
+05:29 A common mistake
+06:02 Hands-on in Python
+07:59 Recap
+
+Sources (textbooks and papers)
+- Wang, X. et al. (2024). Searching for Best Practices in Retrieval-Augmented Generation. EMNLP 2024. https://arxiv.org/abs/2407.01219
+- Gao, Y. et al. (2023). Retrieval-Augmented Generation for Large Language Models: A Survey. Preprint. https://arxiv.org/abs/2312.10997
+- Barnett, S. et al. (2024). Seven Failure Points When Engineering a Retrieval Augmented Generation System. CAIN 2024. https://arxiv.org/abs/2401.05856
+- Yu, H. et al. (2024). Evaluation of Retrieval-Augmented Generation: A Survey. Preprint. https://arxiv.org/abs/2405.07437
+- Wampler, D., Nielson, D. & Seddighi, A. (2026). Engineering the RAG Stack. Preprint. https://arxiv.org/abs/2601.05264
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module7.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

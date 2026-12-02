@@ -1,0 +1,481 @@
+1
+00:00:04,510 --> 00:00:06,167
+Since twenty twenty,
+
+2
+00:00:06,167 --> 00:00:12,878
+researchers have published thousands of
+papers on retrieval-augmented generation.
+
+3
+00:00:12,878 --> 00:00:19,423
+No one can read them all. That's what
+surveys are for: careful maps of a field,
+
+4
+00:00:19,423 --> 00:00:22,405
+written by people who did read them.
+
+5
+00:00:22,854 --> 00:00:28,749
+Today, in our final episode, we read the
+maps. What's settled? What's open?
+
+6
+00:00:28,749 --> 00:00:30,557
+And how do you keep up?
+
+7
+00:00:33,318 --> 00:00:36,448
+This last episode steps back from code.
+
+8
+00:00:36,448 --> 00:00:40,622
+We'll look at what the most recent surveys
+agree on,
+
+9
+00:00:40,622 --> 00:00:46,240
+where the evidence is still contested, and
+where the field is heading.
+
+10
+00:00:50,454 --> 00:00:54,181
+Our shelf for this episode: general
+surveys,
+
+11
+00:00:54,181 --> 00:01:00,704
+from the widely cited one by Yunfan Gao
+and colleagues to more recent ones by
+
+12
+00:01:00,704 --> 00:01:05,108
+Wenqi Fan and colleagues, Shangyu Wu and
+colleagues,
+
+13
+00:01:05,108 --> 00:01:10,868
+now in Artificial Intelligence Review,
+Mingyue Cheng and colleagues,
+
+14
+00:01:10,868 --> 00:01:12,647
+and Chaitanya Sharma.
+
+15
+00:01:12,647 --> 00:01:18,746
+Agentic RAG surveys by Aditi Singh and
+colleagues and by Yangning Li and
+
+16
+00:01:18,746 --> 00:01:19,678
+colleagues.
+
+17
+00:01:19,678 --> 00:01:25,099
+Evaluation surveys by Hao Yu and
+colleagues and by Aoran Gan and
+
+18
+00:01:25,099 --> 00:01:29,928
+colleagues. And reviews of graph-based
+RAG, long context,
+
+19
+00:01:29,928 --> 00:01:35,010
+and the engineering and trust frameworks
+of the whole stack.
+
+20
+00:01:36,556 --> 00:01:40,873
+First, what the surveys and the evidence
+agree on.
+
+21
+00:01:40,873 --> 00:01:46,052
+Retrieval improves performance on
+knowledge-intensive tasks,
+
+22
+00:01:46,052 --> 00:01:49,247
+especially for rare and recent facts,
+
+23
+00:01:49,247 --> 00:01:53,390
+and it makes answers updatable and
+attributable.
+
+24
+00:01:53,390 --> 00:01:58,484
+Hybrid retrieval followed by reranking is
+a robust default.
+
+25
+00:01:58,484 --> 00:02:04,441
+Models use context unevenly and are
+distracted by plausible but wrong
+
+26
+00:02:04,441 --> 00:02:10,139
+passages, so assembly matters. Evaluation
+must look at each stage,
+
+27
+00:02:10,139 --> 00:02:17,045
+not only the final answer. And security
+begins with what you let into retrieval:
+
+28
+00:02:17,045 --> 00:02:22,052
+permissions and trusted sources. None of
+these are exotic.
+
+29
+00:02:22,052 --> 00:02:28,700
+They're the habits of careful search
+engineering, applied to language models,
+
+30
+00:02:28,700 --> 00:02:32,757
+and each has a module of this series
+behind it.
+
+31
+00:02:32,757 --> 00:02:37,419
+If you take five lessons from this series,
+take these.
+
+32
+00:02:41,220 --> 00:02:45,268
+Now, the open questions. Evaluation
+validity:
+
+33
+00:02:45,268 --> 00:02:49,675
+how far can automated judges stand in for
+people,
+
+34
+00:02:49,675 --> 00:02:53,453
+and do benchmarks measure what users need?
+
+35
+00:02:53,453 --> 00:02:59,659
+The evaluation surveys call this one of
+the field's central problems.
+
+36
+00:03:00,071 --> 00:03:01,246
+Faithfulness:
+
+37
+00:03:01,246 --> 00:03:07,120
+systems still produce unsupported claims
+and imperfect citations,
+
+38
+00:03:07,120 --> 00:03:11,820
+even with the right evidence in context.
+Robustness:
+
+39
+00:03:11,820 --> 00:03:17,513
+noisy and conflicting passages, poisoning
+and prompt injection,
+
+40
+00:03:17,513 --> 00:03:21,309
+with no complete defense against the last.
+
+41
+00:03:21,733 --> 00:03:23,928
+When to retrieve: memory,
+
+42
+00:03:23,928 --> 00:03:30,600
+retrieval and long context keep shifting
+in relative value as models change.
+
+43
+00:03:30,600 --> 00:03:34,902
+Structure: graphs and passages are
+complementary,
+
+44
+00:03:34,902 --> 00:03:39,906
+but when each wins is still being mapped.
+And efficiency:
+
+45
+00:03:39,906 --> 00:03:46,490
+reasoning-heavy and agentic systems
+multiply the tokens spent per question,
+
+46
+00:03:46,490 --> 00:03:51,845
+so cost is a research question as much as
+an engineering one.
+
+47
+00:03:53,582 --> 00:03:59,646
+And the directions most surveys point to.
+Reasoning and retrieval together:
+
+48
+00:03:59,646 --> 00:04:05,145
+models trained to search while they think,
+and deep research agents,
+
+49
+00:04:05,145 --> 00:04:11,856
+with the cost and reliability questions we
+met in Episode eighteen. Multimodal RAG:
+
+50
+00:04:11,856 --> 00:04:17,921
+retrieving and reasoning over page images,
+charts, tables, audio and video,
+
+51
+00:04:17,921 --> 00:04:22,934
+as ColPali hinted in Episode four. Memory
+and personalization:
+
+52
+00:04:22,934 --> 00:04:28,594
+agents that retrieve from their own
+long-term memory and from a user's
+
+53
+00:04:28,594 --> 00:04:32,799
+history, with all the privacy questions
+that brings.
+
+54
+00:04:33,202 --> 00:04:37,557
+And trust: governance, provenance and
+auditability.
+
+55
+00:04:37,557 --> 00:04:44,473
+Recent engineering reviews argue that a
+production RAG system should be judged as
+
+56
+00:04:44,473 --> 00:04:51,047
+much by how it handles permissions,
+provenance and errors as by its accuracy.
+
+57
+00:04:52,366 --> 00:04:57,433
+How do you keep up without drowning? Start
+from recent surveys,
+
+58
+00:04:57,433 --> 00:05:02,098
+but trace every important claim back to
+the primary paper.
+
+59
+00:05:02,098 --> 00:05:05,475
+Check whether the result is peer-reviewed,
+
+60
+00:05:05,475 --> 00:05:10,784
+and whether anyone independent has
+replicated it. Notice the date,
+
+61
+00:05:10,784 --> 00:05:17,459
+because results about specific models age
+quickly. And before adopting a technique,
+
+62
+00:05:17,459 --> 00:05:21,400
+reproduce its benefit on your own
+evaluation set.
+
+63
+00:05:21,400 --> 00:05:26,628
+That's the same discipline this series has
+used in every episode,
+
+64
+00:05:26,628 --> 00:05:33,464
+and it's why each episode carries evidence
+badges. Treat leaderboards critically too:
+
+65
+00:05:33,464 --> 00:05:38,611
+when a number looks too good, read the
+evaluation details first.
+
+66
+00:05:41,039 --> 00:05:47,191
+A common mistake is to chase each new
+technique from the latest paper.
+
+67
+00:05:47,191 --> 00:05:53,431
+Most real gains still come from
+fundamentals: clean, current documents;
+
+68
+00:05:53,431 --> 00:05:59,847
+good retrieval and reranking; grounded
+generation; and honest evaluation.
+
+69
+00:05:59,847 --> 00:06:05,911
+New methods are worth adopting when your
+harness says so, not before.
+
+70
+00:06:11,021 --> 00:06:16,731
+Let's look back at our own journey, with
+real numbers. In the notebook,
+
+71
+00:06:16,731 --> 00:06:20,752
+we kept a version of the system from key
+episodes:
+
+72
+00:06:20,752 --> 00:06:26,140
+the naive baseline from Episode three,
+hybrid retrieval, reranking,
+
+73
+00:06:26,140 --> 00:06:30,885
+grounded generation with abstention, and
+the full capstone.
+
+74
+00:06:30,885 --> 00:06:36,755
+We run each one through the same harness,
+on the same held-out questions.
+
+75
+00:06:36,755 --> 00:06:39,972
+Which step gave the biggest improvement?
+
+76
+00:06:42,692 --> 00:06:49,209
+On our handbook, retrieval recall usually
+jumps with hybrid search and reranking,
+
+77
+00:06:49,209 --> 00:06:53,554
+and correct abstention jumps with the
+grounded prompt.
+
+78
+00:06:53,554 --> 00:07:00,151
+Your numbers may differ in detail. What
+shouldn't differ is the habit: every step,
+
+79
+00:07:00,151 --> 00:07:05,864
+measured. And if a step didn't help on
+your data, that's a finding too:
+
+80
+00:07:05,864 --> 00:07:09,082
+remove it, and enjoy the simpler system.
+
+81
+00:07:10,712 --> 00:07:15,623
+And finally, a habit for your own work: an
+evidence ledger.
+
+82
+00:07:15,623 --> 00:07:22,115
+Each claim you rely on gets a badge and a
+pointer to where the evidence lives.
+
+83
+00:07:22,115 --> 00:07:25,278
+Sorting puts the debated claims first,
+
+84
+00:07:25,278 --> 00:07:30,606
+because those are the ones to revisit when
+new research appears.
+
+85
+00:07:30,606 --> 00:07:34,601
+How many of these five claims are still
+debated?
+
+86
+00:07:36,998 --> 00:07:42,701
+Three of the five. They're the questions
+to watch over the next few years,
+
+87
+00:07:42,701 --> 00:07:46,170
+and good candidates for your own
+experiments.
+
+88
+00:07:46,170 --> 00:07:52,567
+Keep the ledger next to your golden set,
+and update both when the evidence changes.
+
+89
+00:07:54,004 --> 00:07:55,020
+Let's recap.
+
+90
+00:07:55,020 --> 00:08:01,113
+The surveys agree that retrieval helps
+knowledge-intensive and long-tail
+
+91
+00:08:01,113 --> 00:08:06,867
+questions, that hybrid retrieval with
+reranking is a strong default,
+
+92
+00:08:06,867 --> 00:08:12,876
+and that context, evaluation and access
+control need deliberate design.
+
+93
+00:08:12,876 --> 00:08:17,615
+The open problems are evaluation validity,
+faithfulness,
+
+94
+00:08:17,615 --> 00:08:22,778
+robustness against injection and
+poisoning, when to retrieve,
+
+95
+00:08:22,778 --> 00:08:28,194
+and the role of structure, with reasoning,
+multimodal retrieval,
+
+96
+00:08:28,194 --> 00:08:31,494
+memory and trust as the main frontiers.
+
+97
+00:08:31,494 --> 00:08:37,587
+And the way to keep up is the method of
+this series: start from surveys,
+
+98
+00:08:37,587 --> 00:08:42,242
+trace claims to evidence, and measure on
+your own data.
+
+99
+00:08:42,491 --> 00:08:45,887
+Thank you for following this series to the
+end.
+
+100
+00:08:45,887 --> 00:08:48,922
+Go build something that cites its sources.

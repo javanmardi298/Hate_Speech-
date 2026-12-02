@@ -1,0 +1,491 @@
+1
+00:00:04,744 --> 00:00:11,036
+On Friday, a teammate shrinks the chunk
+size and drops the chunk titles.
+
+2
+00:00:11,036 --> 00:00:15,581
+It looks harmless. On Monday, support
+tickets spike:
+
+3
+00:00:15,581 --> 00:00:20,912
+questions about the X2 are being answered
+from the X3 manual.
+
+4
+00:00:21,306 --> 00:00:25,780
+Nobody tested that case, because nothing
+ran the tests.
+
+5
+00:00:25,780 --> 00:00:31,475
+An evaluation harness would have blocked
+the change before it shipped.
+
+6
+00:00:34,135 --> 00:00:40,694
+We have metrics, test sets and judges.
+Today we wire them into daily work:
+
+7
+00:00:40,694 --> 00:00:44,949
+an evaluation harness that runs on every
+change,
+
+8
+00:00:44,949 --> 00:00:49,470
+traces that show what happened inside each
+request,
+
+9
+00:00:49,470 --> 00:00:53,370
+and monitoring that watches the live
+system.
+
+10
+00:00:57,171 --> 00:01:01,769
+The offline harness has six parts. A
+versioned dataset:
+
+11
+00:01:01,769 --> 00:01:08,792
+the golden set plus every regression case.
+A record of the configuration under test,
+
+12
+00:01:08,792 --> 00:01:14,979
+including models, prompts, chunking,
+retriever settings and index version,
+
+13
+00:01:14,979 --> 00:01:19,159
+saved with every run, so results are
+reproducible.
+
+14
+00:01:19,159 --> 00:01:25,513
+A runner that's as deterministic as
+possible: temperature zero, fixed seeds,
+
+15
+00:01:25,513 --> 00:01:32,201
+pinned model versions. Metrics for every
+station, from Episode twenty. A report,
+
+16
+00:01:32,201 --> 00:01:35,211
+sliced by question type. And a gate:
+
+17
+00:01:35,211 --> 00:01:40,645
+rules that block a change when a metric
+drops beyond a tolerance,
+
+18
+00:01:40,645 --> 00:01:45,578
+checked with the paired statistics from
+Episode twenty-one.
+
+19
+00:01:45,578 --> 00:01:51,765
+Keep it cheap enough to run often: cache
+embeddings and retrieval results,
+
+20
+00:01:51,765 --> 00:01:57,868
+run a small smoke test on every commit,
+and the full judge suite nightly.
+
+21
+00:01:58,321 --> 00:02:05,230
+Run it in continuous integration whenever
+anything changes: a prompt, a model,
+
+22
+00:02:05,230 --> 00:02:11,164
+the chunker or the index. In RAG, a "data
+change" is a code change.
+
+23
+00:02:12,674 --> 00:02:18,678
+Next, tracing. Every request should leave
+a trace: a tree of timed steps,
+
+24
+00:02:18,678 --> 00:02:25,340
+called spans, each with attributes. The
+rewrite step records the rewritten query.
+
+25
+00:02:25,340 --> 00:02:31,261
+The retrieval span records which chunk ids
+came back, with their scores.
+
+26
+00:02:31,261 --> 00:02:37,183
+The model span records the model name, the
+token counts and the latency.
+
+27
+00:02:37,183 --> 00:02:40,555
+Even the judge's verdict can be attached.
+
+28
+00:02:40,990 --> 00:02:47,633
+Use open standards. OpenTelemetry, the
+common framework for observability,
+
+29
+00:02:47,633 --> 00:02:52,031
+publishes semantic conventions for
+generative AI:
+
+30
+00:02:52,031 --> 00:02:56,968
+agreed attribute names for model calls and
+token usage.
+
+31
+00:02:56,968 --> 00:03:03,790
+And the OpenInference project extends this
+to retrieval and reranking spans.
+
+32
+00:03:03,790 --> 00:03:08,009
+With a standard, your traces work across
+tools,
+
+33
+00:03:08,009 --> 00:03:11,600
+instead of being locked into one vendor.
+
+34
+00:03:11,984 --> 00:03:15,959
+Traces contain user questions and
+documents,
+
+35
+00:03:15,959 --> 00:03:20,386
+so redact personal data and set retention
+limits.
+
+36
+00:03:20,386 --> 00:03:27,885
+And when a user reports a bad answer, the
+trace lets you replay that exact request,
+
+37
+00:03:27,885 --> 00:03:32,945
+with the same retrieved chunks, against a
+candidate fix.
+
+38
+00:03:36,952 --> 00:03:41,735
+Then online monitoring. You can't
+hand-label live traffic,
+
+39
+00:03:41,735 --> 00:03:45,777
+but you can sample it. Run reference-free
+judges,
+
+40
+00:03:45,777 --> 00:03:50,065
+like faithfulness and answer relevance, on
+a sample,
+
+41
+00:03:50,065 --> 00:03:56,168
+asynchronously so users don't wait. Track
+user signals: thumbs up or down,
+
+42
+00:03:56,168 --> 00:04:00,951
+people rephrasing the same question,
+hand-offs to a human.
+
+43
+00:04:00,951 --> 00:04:07,879
+And track operational rates: how often the
+system abstains, how often it falls back,
+
+44
+00:04:07,879 --> 00:04:12,415
+latency at the ninety-fifth percentile,
+cost per query.
+
+45
+00:04:12,763 --> 00:04:18,794
+Watch for drift: new topics in questions,
+new documents in the corpus,
+
+46
+00:04:18,794 --> 00:04:21,982
+or a model update from your provider.
+
+47
+00:04:21,982 --> 00:04:26,721
+Send low-scoring conversations to a human
+review queue,
+
+48
+00:04:26,721 --> 00:04:32,839
+and when the reviewer finds a real
+failure, it becomes a new test case.
+
+49
+00:04:32,839 --> 00:04:38,008
+Alert on rates, not single events: one bad
+answer is a case;
+
+50
+00:04:38,008 --> 00:04:43,092
+a doubling of the abstention rate
+overnight is an incident.
+
+51
+00:04:44,891 --> 00:04:47,387
+That's the error-analysis loop,
+
+52
+00:04:47,387 --> 00:04:52,780
+and it's where most improvement actually
+comes from. Read failures,
+
+53
+00:04:52,780 --> 00:04:57,369
+and label each with its failure point from
+Episode three.
+
+54
+00:04:57,369 --> 00:05:00,508
+Missing content means fixing ingestion.
+
+55
+00:05:00,508 --> 00:05:05,741
+A missed top-ranked document means fixing
+retrieval or reranking.
+
+56
+00:05:05,741 --> 00:05:10,652
+Not extracted means the prompt or the
+model. Count the piles,
+
+57
+00:05:10,652 --> 00:05:15,562
+fix the biggest one, and add the cases to
+the regression set,
+
+58
+00:05:15,562 --> 00:05:17,414
+so the fix stays fixed.
+
+59
+00:05:17,786 --> 00:05:21,438
+Expect your criteria to change as you
+read:
+
+60
+00:05:21,438 --> 00:05:25,430
+the criteria drift from last episode is
+normal,
+
+61
+00:05:25,430 --> 00:05:28,827
+and your rubric should be versioned too.
+
+62
+00:05:30,604 --> 00:05:36,211
+Plenty of tools implement pieces of this.
+At the time of recording,
+
+63
+00:05:36,211 --> 00:05:41,902
+open-source options include RAGAS,
+DeepEval and TruLens for metrics,
+
+64
+00:05:41,902 --> 00:05:46,421
+Arize Phoenix and Langfuse for tracing and
+evaluation,
+
+65
+00:05:46,421 --> 00:05:51,610
+promptfoo for prompt testing in CI, and
+Inspect, from the U.K.
+
+66
+00:05:51,610 --> 00:05:55,209
+AI Security Institute, for evaluation
+runs.
+
+67
+00:05:55,209 --> 00:06:00,983
+Commercial platforms cover similar ground.
+Choose by a few questions:
+
+68
+00:06:00,983 --> 00:06:06,758
+does it speak OpenTelemetry? Can you
+self-host it? Does it run in CI?
+
+69
+00:06:06,758 --> 00:06:13,788
+Can you see and version the judge prompts?
+And don't let a tool decide your metrics;
+
+70
+00:06:13,788 --> 00:06:15,964
+your golden set does that.
+
+71
+00:06:18,760 --> 00:06:24,916
+A common mistake is to evaluate manually,
+once, before a big release.
+
+72
+00:06:24,916 --> 00:06:28,841
+Changes happen daily, and so do
+regressions.
+
+73
+00:06:28,841 --> 00:06:33,927
+If the harness doesn't run automatically
+on every change,
+
+74
+00:06:33,927 --> 00:06:36,514
+it effectively doesn't exist.
+
+75
+00:06:41,565 --> 00:06:43,993
+Let's build a minimal harness.
+
+76
+00:06:43,993 --> 00:06:50,629
+The `evaluate` function runs a system over
+the gold set. For answerable questions,
+
+77
+00:06:50,629 --> 00:06:55,971
+it records whether any gold document was
+used. For every question,
+
+78
+00:06:55,971 --> 00:07:01,070
+it records whether the system abstained
+exactly when it should:
+
+79
+00:07:01,070 --> 00:07:07,139
+on the unanswerable ones. And it times
+each call. It returns three numbers:
+
+80
+00:07:07,139 --> 00:07:11,914
+retrieval recall, the share of correct
+abstention behavior,
+
+81
+00:07:11,914 --> 00:07:14,828
+and ninety-fifth-percentile latency.
+
+82
+00:07:16,179 --> 00:07:22,101
+And the gate. We load the stored baseline
+metrics, evaluate the candidate,
+
+83
+00:07:22,101 --> 00:07:26,903
+which is Friday's change, with smaller
+chunks and no titles,
+
+84
+00:07:26,903 --> 00:07:28,743
+and apply simple rules:
+
+85
+00:07:28,743 --> 00:07:33,465
+recall and abstention may not drop by more
+than two points,
+
+86
+00:07:33,465 --> 00:07:39,307
+and latency may not grow by more than
+twenty percent. In a real pipeline,
+
+87
+00:07:39,307 --> 00:07:45,389
+you'd also run the paired bootstrap from
+Episode twenty-one before blocking.
+
+88
+00:07:45,389 --> 00:07:47,470
+Will Friday's change pass?
+
+89
+00:07:49,792 --> 00:07:56,428
+It shouldn't. Without titles, the X2 and
+X3 chunks become indistinguishable,
+
+90
+00:07:56,428 --> 00:08:02,628
+recall drops on exactly those questions,
+and the gate prints "blocked",
+
+91
+00:08:02,628 --> 00:08:06,470
+naming the metric. The tickets never
+happen.
+
+92
+00:08:06,470 --> 00:08:12,058
+And the baseline file is updated only when
+a change is accepted,
+
+93
+00:08:12,058 --> 00:08:14,503
+so the bar can only move up.
+
+94
+00:08:16,240 --> 00:08:17,323
+Let's recap.
+
+95
+00:08:17,323 --> 00:08:24,359
+The offline harness pairs a versioned
+dataset and recorded configurations with
+
+96
+00:08:24,359 --> 00:08:31,666
+per-stage metrics and a gate that runs in
+continuous integration on every change.
+
+97
+00:08:31,666 --> 00:08:35,815
+Traces, ideally in open OpenTelemetry
+formats,
+
+98
+00:08:35,815 --> 00:08:39,333
+show what happened inside each request,
+
+99
+00:08:39,333 --> 00:08:44,295
+and online monitoring samples live traffic
+with judges,
+
+100
+00:08:44,295 --> 00:08:50,068
+user signals and operational rates. And
+the error-analysis loop,
+
+101
+00:08:50,068 --> 00:08:56,834
+labeling failures by failure point and
+turning each into a regression test,
+
+102
+00:08:56,834 --> 00:09:00,352
+is where steady improvement comes from.

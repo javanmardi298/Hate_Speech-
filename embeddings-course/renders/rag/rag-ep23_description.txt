@@ -1,0 +1,26 @@
+By the end of this episode you can assemble an offline evaluation harness with versioned data, recorded configurations, per-stage metrics and regression gates in continuous integration, explain request tracing with OpenTelemetry conventions, set up online monitoring with sampling, judges and feedback, and run an error-analysis loop using the seven failure points.
+
+Chapters
+00:00 Introduction
+00:54 The offline harness
+03:33 Tracing and monitoring
+06:17 A common mistake
+06:38 Hands-on in Python
+08:15 Recap
+
+Sources (textbooks and papers)
+- Barnett, S. et al. (2024). Seven Failure Points When Engineering a Retrieval Augmented Generation System. CAIN 2024. https://arxiv.org/abs/2401.05856
+- Shankar, S. et al. (2024). Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences. UIST 2024. https://arxiv.org/abs/2404.12272
+- OpenTelemetry, Semantic Conventions for Generative AI Systems, official specification. https://opentelemetry.io/docs/specs/semconv/gen-ai/
+- OpenInference, official repository and specification. https://github.com/Arize-ai/openinference
+- Inspect, U.K. AI Security Institute, official documentation. https://inspect.aisi.org.uk/
+- Gan, A. et al. (2025). Retrieval Augmented Generation Evaluation in the Era of Large Language Models: A Comprehensive Survey. Preprint. https://arxiv.org/abs/2504.14891
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module6.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering

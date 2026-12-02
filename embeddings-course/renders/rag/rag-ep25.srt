@@ -1,0 +1,438 @@
+1
+00:00:04,605 --> 00:00:10,416
+Eight seconds. That's how long one answer
+took, and the user didn't wait.
+
+2
+00:00:10,416 --> 00:00:16,704
+The trace shows where the time went:
+twenty milliseconds to embed the question,
+
+3
+00:00:16,704 --> 00:00:20,127
+thirty to search, four hundred to
+rerank...
+
+4
+00:00:20,127 --> 00:00:23,868
+and almost seven seconds in the language
+model.
+
+5
+00:00:24,213 --> 00:00:27,820
+If you'd started by tuning the vector
+database,
+
+6
+00:00:27,820 --> 00:00:30,583
+you'd have saved fifty milliseconds.
+
+7
+00:00:32,951 --> 00:00:39,685
+Last episode we secured the system. Today
+we make it fast, affordable and fresh:
+
+8
+00:00:39,685 --> 00:00:45,913
+the engineering that decides whether
+people actually use what we've built.
+
+9
+00:00:50,051 --> 00:00:56,691
+Start with the model, because it usually
+dominates. Generation has two phases.
+
+10
+00:00:56,691 --> 00:01:00,352
+Prefill reads the whole prompt in
+parallel;
+
+11
+00:01:00,352 --> 00:01:03,757
+its time grows with the prompt's length.
+
+12
+00:01:03,757 --> 00:01:08,184
+Decode then produces the answer one token
+at a time;
+
+13
+00:01:08,184 --> 00:01:11,589
+its time grows with the answer's length.
+
+14
+00:01:11,975 --> 00:01:17,927
+That gives you three levers. Shorter
+prompts: fewer, better passages,
+
+15
+00:01:17,927 --> 00:01:24,310
+from Episode eleven. Shorter answers: ask
+for concise ones. And streaming:
+
+16
+00:01:24,310 --> 00:01:27,157
+show tokens as they're generated,
+
+17
+00:01:27,157 --> 00:01:33,885
+so the user sees the first words after
+prefill instead of waiting for the end.
+
+18
+00:01:33,885 --> 00:01:37,681
+Time to first token is what users feel
+most.
+
+19
+00:01:39,139 --> 00:01:45,890
+How you serve the model matters too. vLLM,
+from Woosuk Kwon and colleagues,
+
+20
+00:01:45,890 --> 00:01:52,011
+manages the model's attention memory, the
+key-value cache, in pages,
+
+21
+00:01:52,011 --> 00:01:57,681
+like an operating system manages memory.
+Less memory is wasted,
+
+22
+00:01:57,681 --> 00:02:00,292
+so more requests fit at once,
+
+23
+00:02:00,292 --> 00:02:07,673
+and the authors report two to four times
+higher throughput than earlier systems at
+
+24
+00:02:07,673 --> 00:02:09,113
+similar latency.
+
+25
+00:02:09,113 --> 00:02:15,774
+Serving engines can also reuse the
+computation for a shared prompt prefix,
+
+26
+00:02:15,774 --> 00:02:21,624
+such as your system prompt and tool
+definitions, across requests;
+
+27
+00:02:21,624 --> 00:02:25,765
+hosted providers offer similar prompt
+caching.
+
+28
+00:02:26,213 --> 00:02:32,229
+And use the right size of model for each
+job: a small model for routing,
+
+29
+00:02:32,229 --> 00:02:37,828
+rewriting and judging, and the large one
+only for the final answer.
+
+30
+00:02:39,196 --> 00:02:44,771
+Retrieval is rarely the bottleneck, but at
+scale it needs care.
+
+31
+00:02:44,771 --> 00:02:48,045
+Approximate nearest-neighbor indexes,
+
+32
+00:02:48,045 --> 00:02:54,328
+like the HNSW graphs and product
+quantization covered in our Embeddings
+
+33
+00:02:54,328 --> 00:02:59,637
+series, trade a little recall for a lot of
+speed and memory.
+
+34
+00:02:59,637 --> 00:03:06,540
+Compressed vectors can be rescored with
+full precision for the top candidates.
+
+35
+00:03:06,540 --> 00:03:12,114
+Run BM25 and dense search in parallel, not
+one after the other.
+
+36
+00:03:12,114 --> 00:03:16,981
+And put the reranker on a GPU, or choose a
+smaller one,
+
+37
+00:03:16,981 --> 00:03:20,875
+since it's often the slowest retrieval
+step.
+
+38
+00:03:24,822 --> 00:03:29,849
+Caching is the cheapest speed-up, and the
+easiest to get wrong.
+
+39
+00:03:29,849 --> 00:03:35,914
+Caching embeddings for repeated queries is
+safe. Caching answers is riskier.
+
+40
+00:03:35,914 --> 00:03:39,665
+Key an answer cache on the normalized
+question,
+
+41
+00:03:39,665 --> 00:03:43,256
+the user's permissions and the index
+version,
+
+42
+00:03:43,256 --> 00:03:48,922
+so a cached answer is never shown to
+someone who can't see its sources,
+
+43
+00:03:48,922 --> 00:03:53,311
+and never outlives a document update.
+Semantic caching,
+
+44
+00:03:53,311 --> 00:03:59,296
+reusing an answer for any similar-looking
+question, is the riskiest of all:
+
+45
+00:03:59,296 --> 00:04:05,520
+"what's the X2's payload?" and "what's the
+X3's payload?" are nearly identical
+
+46
+00:04:05,520 --> 00:04:07,994
+vectors with different answers.
+
+47
+00:04:09,329 --> 00:04:13,937
+Freshness is an engineering pipeline, not
+a setting.
+
+48
+00:04:13,937 --> 00:04:20,673
+Listen for changes in the source systems:
+new, edited and deleted documents.
+
+49
+00:04:20,673 --> 00:04:24,217
+Re-chunk and re-embed only what changed,
+
+50
+00:04:24,217 --> 00:04:29,003
+and make deletions take effect immediately
+everywhere.
+
+51
+00:04:29,355 --> 00:04:32,749
+And when you upgrade the embedding model,
+
+52
+00:04:32,749 --> 00:04:37,881
+remember that vectors from different
+models aren't comparable:
+
+53
+00:04:37,881 --> 00:04:43,842
+you must re-embed everything. Build the
+new index alongside the old one,
+
+54
+00:04:43,842 --> 00:04:49,636
+run the evaluation harness on it, and
+switch traffic over in one step,
+
+55
+00:04:49,636 --> 00:04:52,699
+with the old index kept for rollback.
+
+56
+00:04:54,280 --> 00:04:58,908
+Cost per query is mostly tokens: the input
+to the model,
+
+57
+00:04:58,908 --> 00:05:03,454
+which grows with every passage you add,
+and the output.
+
+58
+00:05:03,454 --> 00:05:10,149
+Halving the passages roughly halves the
+input cost. At a million queries a month,
+
+59
+00:05:10,149 --> 00:05:15,521
+that's the difference between a rounding
+error and a budget line.
+
+60
+00:05:15,886 --> 00:05:23,277
+Finally, plan for failure. Give each stage
+a timeout. If the vector database is down,
+
+61
+00:05:23,277 --> 00:05:27,799
+fall back to keyword search. If the model
+times out,
+
+62
+00:05:27,799 --> 00:05:33,277
+serve a cached answer for common
+questions, or an honest error.
+
+63
+00:05:33,277 --> 00:05:37,886
+A system that degrades gracefully keeps
+users' trust.
+
+64
+00:05:39,467 --> 00:05:44,717
+A common mistake is to optimize the part
+that's fun to tune,
+
+65
+00:05:44,717 --> 00:05:50,405
+usually the vector search, before
+measuring. In most RAG systems,
+
+66
+00:05:50,405 --> 00:05:56,442
+the model dominates both latency and cost.
+Look at your traces first,
+
+67
+00:05:56,442 --> 00:05:58,630
+and fix the biggest span.
+
+68
+00:06:03,720 --> 00:06:06,475
+Let's profile our own pipeline.
+
+69
+00:06:06,475 --> 00:06:12,252
+A tiny `timed` helper measures any
+function call in milliseconds.
+
+70
+00:06:12,252 --> 00:06:16,518
+Then we time the three stages: hybrid
+retrieval,
+
+71
+00:06:16,518 --> 00:06:21,673
+reranking and grounded generation, for a
+battery question.
+
+72
+00:06:21,673 --> 00:06:24,162
+Which stage will be slowest?
+
+73
+00:06:26,372 --> 00:06:31,557
+Generation, by a wide margin, even with a
+small local model.
+
+74
+00:06:31,557 --> 00:06:37,780
+Retrieval takes milliseconds on our
+handbook; the reranker takes longer,
+
+75
+00:06:37,780 --> 00:06:42,879
+especially on a CPU; and generation takes
+most of the time.
+
+76
+00:06:42,879 --> 00:06:47,632
+That's the trace from the opening, on your
+own machine.
+
+77
+00:06:49,191 --> 00:06:55,230
+Now a careful answer cache. The key
+combines the normalized question,
+
+78
+00:06:55,230 --> 00:07:01,794
+the user's permission groups and the index
+version, hashed into one string.
+
+79
+00:07:01,794 --> 00:07:07,308
+In the full notebook, retrieval also
+applies the user's groups,
+
+80
+00:07:07,308 --> 00:07:11,684
+as in Episode six. We ask the same
+question twice.
+
+81
+00:07:11,684 --> 00:07:14,747
+How long will the second call take?
+
+82
+00:07:16,877 --> 00:07:24,215
+Practically zero milliseconds. And because
+the index version is part of the key,
+
+83
+00:07:24,215 --> 00:07:31,645
+the moment we publish a new index, every
+old answer simply stops matching. Speed,
+
+84
+00:07:31,645 --> 00:07:35,864
+without serving stale or unauthorized
+answers.
+
+85
+00:07:37,299 --> 00:07:42,851
+Let's recap. The language model usually
+dominates latency and cost,
+
+86
+00:07:42,851 --> 00:07:46,082
+so shorten prompts and answers, stream,
+
+87
+00:07:46,082 --> 00:07:52,463
+serve efficiently and use small models for
+side jobs. Caching is cheap speed,
+
+88
+00:07:52,463 --> 00:07:57,848
+but answer caches must be keyed on
+permissions and index version,
+
+89
+00:07:57,848 --> 00:08:04,146
+and semantic caches are risky. And
+freshness is a pipeline of change events,
+
+90
+00:08:04,146 --> 00:08:08,869
+immediate deletions and evaluated, atomic
+index switches,
+
+91
+00:08:08,869 --> 00:08:13,592
+backed by timeouts and fallbacks that
+degrade gracefully.

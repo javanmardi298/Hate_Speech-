@@ -1,0 +1,28 @@
+By the end of this episode you can break a request's latency into its stages, explain prefill and decode time, choose caching strategies and their risks, keep an index fresh through updates, deletions and embedder changes, estimate cost per query, and design graceful degradation.
+
+Chapters
+00:00 Introduction
+00:46 Where time goes
+03:21 Caching and freshness
+05:38 A common mistake
+06:00 Hands-on in Python
+07:36 Recap
+
+Sources (textbooks and papers)
+- Pope, R. et al. (2023). Efficiently Scaling Transformer Inference. MLSys 2023. https://arxiv.org/abs/2211.05102
+- Kwon, W. et al. (2023). Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM). SOSP 2023. https://arxiv.org/abs/2309.06180
+- Douze, M. et al. (2024). The Faiss Library. Preprint. https://arxiv.org/abs/2401.08281
+- Malkov, Y. A. & Yashunin, D. A. (2020). Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs. IEEE TPAMI 42(4). https://arxiv.org/abs/1603.09320
+- Wampler, D., Nielson, D. & Seddighi, A. (2026). Engineering the RAG Stack: A Comprehensive Review of the Architecture and Trust Frameworks for Retrieval-Augmented Generation Systems. Preprint. https://arxiv.org/abs/2601.05264
+- Manning, Raghavan & Schütze (2008). Introduction to Information Retrieval, Ch. 4–5 (index construction and compression). https://nlp.stanford.edu/IR-book/
+
+Related episodes: EMB 25 · Vector Search at Scale: ANN, HNSW and Product Quantization · LM 15 · Fast Inference: KV Cache, Quantization and Speculative Decoding
+
+Practice notebook: <GitHub repository URL>/blob/main/series/rag/notebooks/module7.ipynb
+Series playlist: <series playlist link>
+Previous: <previous episode link> · Next: <next episode link>
+
+Corrections: none yet
+How this video was made: Scripts were drafted with AI assistance from the cited papers and textbooks and follow the series guide; they have not yet been independently expert-reviewed. Narration: synthetic voice (Kokoro-82M, Apache-2.0). Animations made in Remotion; code outputs are real runs. Corrections are listed in the description.
+
+#RAG #LLM #NLP #InformationRetrieval #AIEngineering
