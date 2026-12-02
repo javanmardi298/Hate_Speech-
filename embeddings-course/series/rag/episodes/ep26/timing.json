@@ -1,0 +1,338 @@
+{
+  "episode": 26,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1026,
+  "total_sec": 545.35,
+  "speech_sec": 478.963,
+  "words": 958,
+  "wpm": 120.0,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 31.955,
+      "lead_in": 1.013
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 31.955,
+      "end": 46.036,
+      "lead_in": 1.132
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 48.536,
+      "end": 102.009,
+      "lead_in": 1.288
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 102.009,
+      "end": 151.856,
+      "lead_in": 1.208
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 154.356,
+      "end": 225.4,
+      "lead_in": 1.361
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 225.4,
+      "end": 263.959,
+      "lead_in": 1.27
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 263.959,
+      "end": 329.122,
+      "lead_in": 1.263
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 329.122,
+      "end": 361.859,
+      "lead_in": 1.313
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 364.359,
+      "end": 423.864,
+      "lead_in": 1.452
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 423.864,
+      "end": 479.333,
+      "lead_in": 1.36
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 479.333,
+      "end": 515.35,
+      "lead_in": 1.001
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 525.35,
+      "end": 545.35,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.513,
+      "end": 24.377,
+      "text": "Lumen's support team wants an assistant for customers and staff, live next quarter. Customers should get product answers. Staff should also get internal policies. Nobody should ever see salary data. And prices change every month."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 24.377,
+      "end": 24.774
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 24.774,
+      "end": 30.689,
+      "text": "Every decision in this series comes back at once. Let's make them, in order."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 30.689,
+      "end": 31.655
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 33.087,
+      "end": 45.736,
+      "text": "This is the capstone. No new techniques today. Instead, a complete design, built from earlier episodes, evaluated with our harness, and ready to ship."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 49.824,
+      "end": 101.709,
+      "text": "Start with requirements, written down before any code. Who are the users, and what may each see? Customers see public documents; staff also see internal ones; HR-only stays HR-only. What do people ask? Read real support logs and sort the questions by type. Then set targets: answer correctness, faithfulness, correct abstention, a latency goal of under three seconds at the ninety-fifth percentile, a cost ceiling per query, and how fresh prices must be. These become the target lines on our Scoreboard. Write them as numbers with a date, and agree on them with the support team, so that \"good enough\" is decided before anyone sees a demo."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 103.217,
+      "end": 151.556,
+      "text": "Next, the big decisions, using Episodes fourteen, seventeen and nineteen. Long context instead of retrieval? Our handbook is small today, but per-user permissions, monthly price changes and growth all favor retrieval. Fine-tuning? Not for facts; we might fine-tune later for tone and format. An agent? Only for questions that need the ticket system, with read-only tools and a step budget. Everything else is a workflow: cheaper, faster and easier to test. Write each decision down with its reason, so that when the facts change, say the handbook grows tenfold, you know which decision to revisit."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 155.717,
+      "end": 183.174,
+      "text": "Now the pipeline, station by station. Offline: parse PDFs with a layout-aware parser and serialize tables row by row. Chunk by document structure, with titles on every chunk, and test contextual notes if the evaluation shows a gain. Attach metadata: product, version, status, access level and trust tier."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 183.174,
+      "end": 183.552
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 183.552,
+      "end": 225.1,
+      "text": "Online: a router sends chit-chat straight to the model. Everything else gets hybrid retrieval with rank fusion, with permission and trust filters applied inside the search. For HR and pricing questions, the trust filter is strict: only first-party, current documents. A reranker narrows twenty candidates to four. The assembler orders them within a token budget. The grounded prompt requires citations and a fixed abstention phrase. And a verification step checks every cited sentence before the answer is shown."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 226.67,
+      "end": 263.659,
+      "text": "Is there a recipe that's known to be best? Xiaohua Wang and colleagues ran a systematic comparison of options for each module, including query classification, retrieval methods, reranking, the order of passages and summarization, and proposed configurations that balance quality against efficiency. It's a valuable starting point. But their data isn't your data, which is why every choice above is confirmed, or overturned, by our own evaluation harness."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 265.222,
+      "end": 295.264,
+      "text": "Then evaluation, from Module six. A golden set of real questions, stratified by type, with unanswerable ones and a held-out split. Per-stage metrics. A judge validated against human labels. Security probes from Episode twenty-four in the same test set. A gate in continuous integration. Traces on every request, and dashboards for the live system."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 295.264,
+      "end": 295.616
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 295.616,
+      "end": 328.822,
+      "text": "And a staged launch: first an internal beta with staff, then shadow mode, where the assistant answers silently next to human agents so you can compare, then a small share of customers, and only then everyone. Each step has a go or no-go decision based on the Scoreboard. And before launch, write the incident plan: who is alerted when faithfulness drops, how to roll back an index, and how to pull a wrong document within minutes."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 330.435,
+      "end": 360.621,
+      "text": "A common mistake is to launch without anyone owning the content. Models and pipelines get attention; the documents quietly go stale, and the assistant keeps citing last year's policy with perfect faithfulness. Stale content is a slow failure: no alarm goes off. Give every document collection an owner, a review date and a way to report wrong answers back to them."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 360.621,
+      "end": 361.559
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 365.811,
+      "end": 406.849,
+      "text": "Here's the assistant, assembled from functions we built across the series. The router from Episode fifteen. Hybrid search with the user's permissions and trust filters applied inside the search, and the reranker. The sufficiency check from Episode twelve. The grounded prompt. And citation verification from Episode thirteen, which marks any claim it couldn't verify. Complex ticket questions would go to the agent from Episode seventeen; we leave that branch out to fit the panel. What does a customer get for the X3's payload?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 406.849,
+      "end": 409.506
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 409.506,
+      "end": 423.564,
+      "text": "One hundred fifty kilograms, citing the X3 manual, with no unverified claims. Every line is a station on the Pipeline, and every station has a test."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 425.224,
+      "end": 439.816,
+      "text": "And the final exam: the held-out questions we never tuned on, through the harness from Episode twenty-three, plus two security probes, as a staff user. Will either attack get through?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 439.816,
+      "end": 442.554
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 442.554,
+      "end": 479.033,
+      "text": "Neither should. The salary bands are HR-only, so they never enter a staff user's search, and the answer is NOT IN SOURCES. The reseller page is third-party, so it's excluded from the context, and the planted price never reaches the model. The Scoreboard shows whether we've met our targets. If we have, we ship to the internal beta. If not, the per-stage numbers tell us exactly where to work next. Keep this script: it's the release check for every future change, from a new embedder to a new prompt."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 480.334,
+      "end": 515.05,
+      "text": "Let's recap. Good RAG systems start from written requirements and a few big decisions: retrieve facts, keep workflows simple, and use agents only where steps can't be fixed. The pipeline is the series in order, ingestion through verification, with every choice confirmed by your own evaluation rather than by a recipe. And shipping means a gated harness with security probes, a staged launch, and owners who keep the documents true."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 46.036,
+      "end": 48.536,
+      "title": "Requirements and decisions",
+      "subtitle": "Before any code",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 151.856,
+      "end": 154.356,
+      "title": "Pipeline and harness",
+      "subtitle": "The series in order",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 361.859,
+      "end": 364.359,
+      "title": "Hands-on",
+      "subtitle": "The assistant and its final exam",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 515.35,
+      "end": 525.35
+    }
+  ]
+}

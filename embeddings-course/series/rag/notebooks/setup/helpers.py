@@ -314,7 +314,7 @@ def rag_objects(ns: dict, n: int, emb_model: bool = True, bm25: bool = True, rer
         def hybrid(q, k=3, n=10):
             return rrf(bm25_ids(q, n), dense_ids(q, n))[:k]
         def hybrid_as(groups, q, k=3, n=20):
-            ok = [d["id"] for d in docs if d["access"] in groups]
+            ok = [d["id"] for d in docs if d["access"] in groups and d.get("trust", "first-party") == "first-party"]   # permission + trust filters inside the search (Ep 6, Ep 26)
             return [i for i in hybrid(q, k=len(docs), n=len(docs)) if i in ok][:k]
         ns.update(bm25_ids=bm25_ids, dense_ids=dense_ids, rrf=rrf, hybrid=hybrid, hybrid_as=hybrid_as)
     if reranker:
