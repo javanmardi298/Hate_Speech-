@@ -83,7 +83,7 @@ const PromiseCard: React.FC = () => {
       <div style={{ color: color.muted, fontSize: size.label, opacity: fade(f, 0, 15) }}>Episode {ep.script.episode}</div>
       <div style={{ color: color.text, fontSize: ep.script.title.length > 45 ? 64 : 76, fontWeight: 700, marginTop: 16, maxWidth: 1650, textAlign: "center", lineHeight: 1.15, hyphens: "manual", textWrap: "balance", opacity: fade(f, 6, 18), translate: `0px ${(1 - progress(f, 6, 22)) * 20}px` }}>{ep.script.title}</div>
       <div style={{ width: 300 * progress(f, c.firstSpeech, 30), height: 4, background: color.primary, borderRadius: 2, marginTop: 34 }} />
-      {ep.script.episode >= 26 && (
+      {ep.script.episode >= 26 && (ep.series ?? "emb") === "emb" && (
         <div style={{ marginTop: 30, fontSize: size.minText, color: color.muted, opacity: fade(f, c.firstSpeech, 15) }}>as of November 2026 · models and rankings change</div>
       )}
     </AbsoluteFill>
