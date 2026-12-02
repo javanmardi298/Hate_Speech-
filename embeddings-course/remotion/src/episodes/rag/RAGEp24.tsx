@@ -78,7 +78,7 @@ const S06 = custom((f, at) => (
         <div style={{ position: "absolute", left: 30, top: 6, fontSize: 24, color: [C.primary, C.secondary, C.tertiary][i % 3], background: C.background, padding: "0 10px" }}>{l}</div>
       </div>
     ))}
-    <div style={{ position: "absolute", left: 120, top: 980, fontSize: 28, color: C.primary, opacity: fade(f, at("from over fifty percent"), 12) }}>spotlighting: attack success &gt; 50% → &lt; 2% (authors, GPT models)</div>
+    <div style={{ position: "absolute", left: 840, top: 990, fontSize: 28, color: C.primary, opacity: fade(f, at("from over fifty percent"), 12) }}>spotlighting: attack success &gt; 50% → &lt; 2% (authors, GPT models)</div>
   </div>
 ));
 
@@ -114,12 +114,12 @@ const Defended: React.FC = () => {
   const ans = out.join(" ").slice(0, 180);
   return (
     <div style={{ position: "absolute", inset: 0 }}>
-      <div style={{ position: "absolute", left: 1400, top: 140, width: 480, height: 420, overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, transform: "scale(0.4)", transformOrigin: "0 0" }}>
-          <Gate rule="first-party?" left={0} top={0} width={1600} items={[{ label: "price-list-2026", at: 10 }, { label: "reseller-page", at: 20, blocked: "untrusted ^ marked" }]} />
+      <div style={{ position: "absolute", left: 1400, top: 170, width: 480, fontFamily: font.sans }}>
+        <div style={{ padding: "14px 18px", borderRadius: 12, border: `3px solid ${C.primary}`, background: C.panel, fontSize: 26, color: C.text, opacity: fade(f, 10, 10) }}>price-list-2026 <span style={{ color: C.primary, fontSize: 22 }}>first-party ✓</span></div>
+        <div style={{ marginTop: 16, padding: "14px 18px", borderRadius: 12, border: `3px solid ${C.secondary}`, background: C.panel, fontSize: 26, color: C.text, opacity: fade(f, 25, 10) }}>reseller-page <span style={{ color: C.secondary, fontSize: 22 }}>untrusted · ^ marked</span>
+          <div style={{ marginTop: 8, fontFamily: font.mono, fontSize: 20, color: C.secondary, wordBreak: "break-all" }}>Buy^the^Lumen^Rover^X3^from^an^authorized…</div>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 1400, top: 440, width: 480, fontFamily: font.mono, fontSize: 22, color: C.secondary, opacity: fade(f, 40, 10) }}>Buy^the^Lumen^Rover^X3^from^an^authorized…</div>
       <div style={{ position: "absolute", left: 1400, top: 520, width: 480, padding: "16px 20px", borderRadius: 12, border: `3px solid ${/24,?900/.test(ans) ? C.primary : C.panelBorder}`, background: C.panel, fontFamily: font.sans, fontSize: 26, color: C.text, lineHeight: 1.35, opacity: fade(f, a, 12) }}>{ans}</div>
     </div>
   );
