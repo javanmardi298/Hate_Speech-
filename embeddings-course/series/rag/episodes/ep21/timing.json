@@ -1,0 +1,402 @@
+{
+  "episode": 21,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1021,
+  "total_sec": 579.159,
+  "speech_sec": 507.263,
+  "words": 997,
+  "wpm": 117.9,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 29.922,
+      "lead_in": 1.266
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 29.922,
+      "end": 46.114,
+      "lead_in": 1.126
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 48.614,
+      "end": 136.366,
+      "lead_in": 1.204
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 136.366,
+      "end": 182.426,
+      "lead_in": 1.406
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 184.926,
+      "end": 258.616,
+      "lead_in": 1.129
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 258.616,
+      "end": 303.783,
+      "lead_in": 1.454
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 303.783,
+      "end": 362.121,
+      "lead_in": 1.01
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 362.121,
+      "end": 390.0,
+      "lead_in": 1.114
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 392.5,
+      "end": 442.057,
+      "lead_in": 1.173
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 442.057,
+      "end": 507.142,
+      "lead_in": 1.177
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 507.142,
+      "end": 544.359,
+      "lead_in": 1.439
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 559.159,
+      "end": 579.159,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.766,
+      "end": 17.308,
+      "text": "\"Our system scores eighty-five percent on a well-known benchmark.\" That's nice. But your users ask about your handbook, in their words, with your edge cases."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 17.308,
+      "end": 17.669
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 17.669,
+      "end": 28.698,
+      "text": "Public benchmarks tell you how capable a method is in general. Only your own test set tells you whether your system works. You need both."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 28.698,
+      "end": 29.622
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 31.048,
+      "end": 45.814,
+      "text": "Last episode we chose what to measure. Today: the questions we measure on. Public benchmarks, your own golden set, and the statistics that tell you whether a difference is real."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 49.818,
+      "end": 68.5,
+      "text": "First, the public landscape. KILT, from Fabio Petroni and colleagues, put many knowledge-intensive tasks onto one Wikipedia snapshot, and scored not only answers but provenance: did the system point to the right page?"
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 68.5,
+      "end": 68.892
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 68.892,
+      "end": 91.746,
+      "text": "RGB, from Jiawei Chen and colleagues, tests four abilities that matter for RAG: robustness to noisy passages, rejecting questions when no passage has the answer, integrating information across passages, and resisting false information in the context."
+    },
+    {
+      "id": "s03_k04",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 91.746,
+      "end": 92.135
+    },
+    {
+      "id": "s03_k05",
+      "scene": "s03",
+      "type": "speech",
+      "start": 92.135,
+      "end": 105.944,
+      "text": "CRAG, from Meta, has over four thousand questions across five domains and eight question types, including facts that change over time and facts about obscure entities."
+    },
+    {
+      "id": "s03_k06",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 105.944,
+      "end": 106.297
+    },
+    {
+      "id": "s03_k07",
+      "scene": "s03",
+      "type": "speech",
+      "start": 106.297,
+      "end": 136.066,
+      "text": "FRAMES, from Google, has eight hundred twenty-four multi-hop questions that need two to fifteen Wikipedia articles each; the authors report that strong models reached about forty percent accuracy without retrieval, and about sixty-six percent with a multi-step retrieval pipeline. And MultiHop-RAG builds multi-hop questions over news articles."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 137.772,
+      "end": 182.126,
+      "text": "For long answers, exact-match scoring breaks down. The TREC twenty twenty-four RAG track revived an idea from the TREC question-answering track of two thousand three: nugget evaluation. A good answer should contain certain atomic facts, the nuggets, and an answer is scored by how many it covers. Ronak Pradeep and colleagues used language models to create the nuggets and to match them against answers, and found a strong correlation with mostly manual nugget evaluation by human assessors. Nuggets are a good way to grade your own long-form answers, too."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 186.055,
+      "end": 202.34,
+      "text": "Now, your own golden set. Start from real questions: search logs, support tickets and chat transcripts, after a privacy review, plus questions written by experts for the areas that matter most."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 202.34,
+      "end": 202.731
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 202.731,
+      "end": 233.474,
+      "text": "Stratify it. Include simple lookups, conditional answers like \"yes, but only after six months\", multi-hop and comparison questions, aggregations, time-sensitive questions, and adversarial ones. Include questions from users with different permissions. And make roughly one in seven or one in five questions unanswerable from your documents, so you can measure abstention."
+    },
+    {
+      "id": "s05_k04",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 233.474,
+      "end": 233.9
+    },
+    {
+      "id": "s05_k05",
+      "scene": "s05",
+      "type": "speech",
+      "start": 233.9,
+      "end": 258.316,
+      "text": "For each question, store a short gold answer, its nuggets, the ids and spans of the supporting documents, its type, and a \"valid until\" date for facts that will change. Version the set like code, keep a frozen held-out part that you never tune on, and add every production failure as a new case."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 260.07,
+      "end": 303.483,
+      "text": "Writing hundreds of questions by hand is slow, so many teams generate them. A model reads a chunk and writes questions it answers. Tools like RAGAS and ARES can do this at scale. But synthetic questions have predictable biases: they tend to reuse the chunk's own wording, which flatters retrieval, and to be answerable from a single chunk, which hides multi-hop failures. Use them to fill gaps, have a person review them, label them as synthetic, and report results on real and synthetic questions separately."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 304.793,
+      "end": 329.121,
+      "text": "How many questions do you need? Statistics gives a quick answer. If your system is right eighty percent of the time on a hundred questions, the standard error is about four points, so the ninety-five percent confidence interval is roughly plus or minus eight points. Four hundred questions halve that."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 329.121,
+      "end": 329.539
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 329.539,
+      "end": 361.821,
+      "text": "When comparing two versions, evaluate both on the same questions and use a paired test, such as McNemar's test or a paired bootstrap. Pairing removes the variation between questions, so you can detect smaller differences with the same set. And when people label answers, have two of them label a sample, and measure their agreement, for example with Cohen's kappa. If humans don't agree, no metric will."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 363.235,
+      "end": 388.671,
+      "text": "A common mistake is to tune prompts and settings against the whole test set until the number goes up. You end up fitting the test, not improving the system. Tune on a development split, and confirm on the held-out split. And never build gold answers from your own system's outputs: that measures agreement with yourself."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 388.671,
+      "end": 389.7
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 393.673,
+      "end": 421.224,
+      "text": "Let's generate synthetic test questions, carefully. For a document, we ask for questions a customer might ask, in everyday words rather than the document's phrasing, as a JSON list. Each question records its gold document, and two flags: source synthetic, and not yet reviewed. Will the questions avoid the document's own wording?"
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "predict",
+      "start": 421.224,
+      "end": 423.422
+    },
+    {
+      "id": "s09_k03",
+      "scene": "s09",
+      "type": "speech",
+      "start": 423.422,
+      "end": 441.757,
+      "text": "Partly. Even with the instruction, models often borrow phrases like \"work from home\" straight from the text. That's why the reviewed flag starts as false: a person edits, approves or rejects each question before it counts."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 443.234,
+      "end": 484.148,
+      "text": "Now the statistics, on simulated results so the numbers are easy to follow; in your notebook, you'd use real per-question scores. System A is right on about eighty percent of two hundred questions. System B is A with eight percent of its answers flipped at random, so it should be slightly worse. First, A's accuracy with its confidence interval. Then a paired bootstrap: resample the same question indices for both systems ten thousand times, and look at the distribution of the difference. Is B reliably worse than A?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 484.148,
+      "end": 486.565
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 486.565,
+      "end": 506.842,
+      "text": "B comes out a few points worse, and the interval shows whether zero is a plausible difference. Here it should sit just below zero, so the drop is likely real. With fifty questions instead of two hundred, the same drop would usually be lost in noise."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 508.581,
+      "end": 544.059,
+      "text": "Let's recap. Public benchmarks like KILT, RGB, CRAG and FRAMES test general abilities, and nugget evaluation handles long answers. Your own golden set, built from real questions, stratified by type, with unanswerable cases and a frozen held-out split, is what tells you whether your system works. And confidence intervals and paired tests tell you whether a difference is real, so you need enough questions to see the changes you care about."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 46.114,
+      "end": 48.614,
+      "title": "Public benchmarks",
+      "subtitle": "KILT to FRAMES, and nuggets",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 182.426,
+      "end": 184.926,
+      "title": "Your golden set",
+      "subtitle": "Real, stratified, held out",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 390.0,
+      "end": 392.5,
+      "title": "Hands-on",
+      "subtitle": "Synthetic questions and a bootstrap",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 544.359,
+      "end": 559.159
+    }
+  ]
+}
