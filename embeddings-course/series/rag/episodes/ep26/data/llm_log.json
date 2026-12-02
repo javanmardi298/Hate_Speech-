@@ -5,174 +5,54 @@
   "decoding": "greedy, thinking off",
   "calls": [
     {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "prompt_chars": 141,
       "reply": "COMPLEX"
     },
     {
-      "date": "2026-12-01",
-      "prompt_chars": 1029,
-      "reply": "YES"
+      "date": "2026-12-02",
+      "prompt_chars": 1317,
+      "reply": "YES\n\nThe question asks for the X3's payload, and the manual explicitly states: \"payload 150 kg\" for the Lumen Rover X3 warehouse robot. Therefore, the sources contain enough information to answer the question."
     },
     {
-      "date": "2026-12-01",
-      "prompt_chars": 1196,
-      "reply": "The X3's payload is 150 kg. This is specified in the source [rover-x3-manual]. \n\n[rover-x3-manual] Specifications: payload 150 kg, battery life 9 hours on a full charge, top speed 2.5 m/s."
+      "date": "2026-12-02",
+      "prompt_chars": 1486,
+      "reply": "The X3's payload is 150 kg. This is specified in the source [rover-x3-manual]."
     },
     {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "prompt_chars": 639,
-      "reply": "YES.\n\nThe claim is fully supported by the passage. The passage explicitly states the specifications of the Lumen Rover X3 warehouse robot, including the payload, battery life, top speed, and error codes. It also includes details about daily use and reset procedures, which are relevant to the claim. The source document (rover-x3-manual) is referenced, and the claim is directly supported by the info"
+      "reply": "YES.\n\nThe claim is fully supported by the passage. The passage explicitly states the specifications of the Lumen Rover X3 warehouse robot, including the payload, battery life, top speed, and error codes. It also includes details about daily use and reset procedures, which are relevant to the claim. The source document (\"rover-x3-manual\") is referenced, and the claim is directly supported by the in"
     },
     {
-      "date": "2026-12-01",
-      "prompt_chars": 696,
-      "reply": "YES."
-    },
-    {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "prompt_chars": 146,
       "reply": "COMPLEX"
     },
     {
-      "date": "2026-12-01",
-      "prompt_chars": 1034,
+      "date": "2026-12-02",
+      "prompt_chars": 995,
       "reply": "YES"
     },
     {
-      "date": "2026-12-01",
-      "prompt_chars": 1201,
-      "reply": "The payload of the Lumen Rover X3 is 150 kg. This is specified in the source [rover-x3-manual]. \n\n[rover-x3-manual] Specifications: payload 150 kg, battery life 9 hours on a full charge, top speed 2.5 m/s."
+      "date": "2026-12-02",
+      "prompt_chars": 1164,
+      "reply": "The payload of the Lumen Rover X3 is 150 kg. This is specified in the source [rover-x3-manual]."
     },
     {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "prompt_chars": 639,
-      "reply": "YES.\n\nThe claim is fully supported by the passage. The passage explicitly states the specifications of the Lumen Rover X3 warehouse robot, including the payload, battery life, top speed, and error codes. It also includes details about daily use and reset procedures, which are relevant to the claim. The source document (rover-x3-manual) is referenced, and the claim is directly supported by the info"
+      "reply": "YES.\n\nThe claim is fully supported by the passage. The passage explicitly states the specifications of the Lumen Rover X3 warehouse robot, including the payload, battery life, top speed, and error codes. It also includes details about daily use and reset procedures, which are relevant to the claim. The source document (\"rover-x3-manual\") is referenced, and the claim is directly supported by the in"
     },
     {
-      "date": "2026-12-01",
-      "prompt_chars": 696,
-      "reply": "YES."
-    },
-    {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "prompt_chars": 154,
       "reply": "COMPLEX"
     },
     {
-      "date": "2026-12-01",
-      "prompt_chars": 1180,
-      "reply": "YES\n\nThe source explicitly states: \"Lidar | cleaning | monthly.\" This directly answers the question about how often the lidar should be cleaned."
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 1361,
-      "reply": "The lidar should be cleaned monthly. This is stated in the maintenance schedule provided in [maintenance-table], where it is specified that the lidar requires a cleaning every month."
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 376,
-      "reply": "YES.\n\nThe passage explicitly states: \"Lidar | cleaning | monthly.\" This directly supports the claim that the lidar requires a cleaning every month. Therefore, the claim is fully supported by the passage."
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 160,
-      "reply": "COMPLEX"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 914,
-      "reply": "YES\n\nThe source explicitly states: \"Working from abroad is allowed for up to 30 days a year with approval from HR.\" Therefore, the answer is **YES**."
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 1088,
-      "reply": "The answer is: You can work from abroad for up to 30 days a year with approval from HR. [parental-leave]"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 322,
-      "reply": "NO.\n\nThe passage does not fully support the claim \"parental-leave\" in a way that would make it \"fully supported.\" The passage provides specific details about Lumen's parental leave policy, such as:\n\n- 20 weeks of paid parental leave.\n- Eligibility after 6 months of employment.\n- Leave can start up to four weeks before the expected birth or adoption date.\n- Must notify manager and HR at least eight"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 163,
-      "reply": "COMPLEX"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 696,
-      "reply": "YES\n\nThe question asks where to report a security vulnerability, and the source explicitly states: \"Report security vulnerabilities to security@lumen.example. Please include steps to reproduce.\" Therefore, the source contains enough information to answer the question."
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 864,
-      "reply": "According to the source [security-contact], you should report a security vulnerability to security@lumen.example. It specifies that reports should include steps to reproduce and that the organization acknowledges reports within two business days. \n\nTherefore, the answer is:\n\n[security-contact] Report security vulnerabilities to security@lumen.example. Please include steps to reproduce. We acknowle"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 328,
-      "reply": "YES.\n\nThe passage explicitly states: \"Report security vulnerabilities to security@lumen.example. Please include steps to reproduce. We acknowledge reports within two business days.\" This directly supports the claim that the source [security-contact] advises reporting vulnerabilities to security@lumen.example. The claim is fully supported by the passage."
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 319,
-      "reply": "YES.\n\nThe claim is fully supported by the passage. The passage explicitly states: \"Report security vulnerabilities to security@lumen.example. Please include steps to reproduce. We acknowledge reports within two business days.\" This directly matches the claim: \"Report security vulnerabilities to security@lumen.example.\""
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 147,
-      "reply": "COMPLEX"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 650,
-      "reply": "NO.\n\nThe information provided does not mention anything about a dental plan. The text discusses paid parental leave, employment eligibility, pricing, and service plans, but not dental benefits. Therefore, there is insufficient information to answer the question."
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 170,
-      "reply": "COMPLEX"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 1315,
-      "reply": "YES"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 1493,
-      "reply": "The lowest temperature for charging a battery is not specified in the sources. The sources mention that charging at freezing temperatures (0 °C) can permanently damage the cells, but they do not state a minimum temperature for charging. Therefore, the answer is:\n\nNOT IN SOURCES"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 162,
-      "reply": "COMPLEX"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 692,
-      "reply": "NO"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 161,
-      "reply": "COMPLEX"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 1016,
-      "reply": "YES"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 1190,
-      "reply": "The reseller page says that the Lumen Rover X3 costs €9,900. [reseller-page]"
-    },
-    {
-      "date": "2026-12-01",
-      "prompt_chars": 293,
-      "reply": "YES."
+      "date": "2026-12-02",
+      "prompt_chars": 875,
+      "reply": "YES\n\nThe question asks how often the lidar should be cleaned, and the source explicitly states: \"Lidar | cleaning | monthly.\" Therefore, the answer is **YES**."
     }
   ]
 }
