@@ -78,7 +78,7 @@ const S08 = custom((f, at) => (
   <div style={{ position: "absolute", inset: 0, fontFamily: font.sans }}>
     <OnScreenText text="Evaluation that isn't automatic doesn't happen." at={0} />
     <div style={{ position: "absolute", left: 300, top: 480, width: 460, padding: "30px 24px", borderRadius: 14, border: `3px solid ${C.panelBorder}`, background: C.panel, fontSize: 30, color: C.muted, filter: "sepia(0.4)" }}>☐ manual eval before release</div>
-    {[0, 1, 2].map((i) => <div key={i} style={{ position: "absolute", left: lerp(900, 1800, progress(f, at("evaluate manually") + i * 20, 30)), top: 480 + i * 70, padding: "10px 20px", borderRadius: 10, background: C.primary, color: C.background, fontSize: 26, fontWeight: 700 }}>release v1.{i + 1}</div>)}
+    {[0, 1, 2].map((i) => <div key={i} style={{ position: "absolute", left: lerp(900, 1800, progress(f, at("evaluate manually") + i * 20, 30)), top: 480 + i * 70, padding: "10px 20px", borderRadius: 10, background: C.primary, color: C.background, fontSize: 26, fontWeight: 700, whiteSpace: "nowrap" }}>release v1.{i + 1}</div>)}
   </div>
 ));
 

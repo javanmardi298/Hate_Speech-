@@ -1,0 +1,378 @@
+{
+  "episode": 23,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1023,
+  "total_sec": 571.852,
+  "speech_sec": 504.411,
+  "words": 969,
+  "wpm": 115.3,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 32.924,
+      "lead_in": 1.244
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 32.924,
+      "end": 53.67,
+      "lead_in": 1.211
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 56.17,
+      "end": 131.464,
+      "lead_in": 1.001
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 131.464,
+      "end": 213.245,
+      "lead_in": 1.21
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 215.745,
+      "end": 283.392,
+      "lead_in": 1.207
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 283.392,
+      "end": 329.127,
+      "lead_in": 1.499
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 329.127,
+      "end": 377.302,
+      "lead_in": 1.477
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 377.302,
+      "end": 397.722,
+      "lead_in": 1.458
+    },
+    {
+      "id": "s09",
+      "kind": "notebook",
+      "start": 400.222,
+      "end": 435.128,
+      "lead_in": 1.343
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 435.128,
+      "end": 494.803,
+      "lead_in": 1.051
+    },
+    {
+      "id": "s11",
+      "kind": "recap",
+      "start": 494.803,
+      "end": 540.652,
+      "lead_in": 1.437
+    },
+    {
+      "id": "s12",
+      "kind": "end_screen",
+      "start": 551.852,
+      "end": 571.852,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.744,
+      "end": 20.912,
+      "text": "On Friday, a teammate shrinks the chunk size and drops the chunk titles. It looks harmless. On Monday, support tickets spike: questions about the X2 are being answered from the X3 manual."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 20.912,
+      "end": 21.306
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 21.306,
+      "end": 31.475,
+      "text": "Nobody tested that case, because nothing ran the tests. An evaluation harness would have blocked the change before it shipped."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 31.475,
+      "end": 32.624
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 34.135,
+      "end": 53.37,
+      "text": "We have metrics, test sets and judges. Today we wire them into daily work: an evaluation harness that runs on every change, traces that show what happened inside each request, and monitoring that watches the live system."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 57.171,
+      "end": 117.868,
+      "text": "The offline harness has six parts. A versioned dataset: the golden set plus every regression case. A record of the configuration under test, including models, prompts, chunking, retriever settings and index version, saved with every run, so results are reproducible. A runner that's as deterministic as possible: temperature zero, fixed seeds, pinned model versions. Metrics for every station, from Episode twenty. A report, sliced by question type. And a gate: rules that block a change when a metric drops beyond a tolerance, checked with the paired statistics from Episode twenty-one. Keep it cheap enough to run often: cache embeddings and retrieval results, run a small smoke test on every commit, and the full judge suite nightly."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 117.868,
+      "end": 118.321
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 118.321,
+      "end": 131.164,
+      "text": "Run it in continuous integration whenever anything changes: a prompt, a model, the chunker or the index. In RAG, a \"data change\" is a code change."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 132.674,
+      "end": 160.555,
+      "text": "Next, tracing. Every request should leave a trace: a tree of timed steps, called spans, each with attributes. The rewrite step records the rewritten query. The retrieval span records which chunk ids came back, with their scores. The model span records the model name, the token counts and the latency. Even the judge's verdict can be attached."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 160.555,
+      "end": 160.99
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 160.99,
+      "end": 191.6,
+      "text": "Use open standards. OpenTelemetry, the common framework for observability, publishes semantic conventions for generative AI: agreed attribute names for model calls and token usage. And the OpenInference project extends this to retrieval and reranking spans. With a standard, your traces work across tools, instead of being locked into one vendor."
+    },
+    {
+      "id": "s04_k04",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 191.6,
+      "end": 191.984
+    },
+    {
+      "id": "s04_k05",
+      "scene": "s04",
+      "type": "speech",
+      "start": 191.984,
+      "end": 212.945,
+      "text": "Traces contain user questions and documents, so redact personal data and set retention limits. And when a user reports a bad answer, the trace lets you replay that exact request, with the same retrieved chunks, against a candidate fix."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 216.952,
+      "end": 252.415,
+      "text": "Then online monitoring. You can't hand-label live traffic, but you can sample it. Run reference-free judges, like faithfulness and answer relevance, on a sample, asynchronously so users don't wait. Track user signals: thumbs up or down, people rephrasing the same question, hand-offs to a human. And track operational rates: how often the system abstains, how often it falls back, latency at the ninety-fifth percentile, cost per query."
+    },
+    {
+      "id": "s05_k02",
+      "scene": "s05",
+      "type": "silence",
+      "kind": "beat",
+      "start": 252.415,
+      "end": 252.763
+    },
+    {
+      "id": "s05_k03",
+      "scene": "s05",
+      "type": "speech",
+      "start": 252.763,
+      "end": 283.092,
+      "text": "Watch for drift: new topics in questions, new documents in the corpus, or a model update from your provider. Send low-scoring conversations to a human review queue, and when the reviewer finds a real failure, it becomes a new test case. Alert on rates, not single events: one bad answer is a case; a doubling of the abstention rate overnight is an incident."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 284.891,
+      "end": 317.414,
+      "text": "That's the error-analysis loop, and it's where most improvement actually comes from. Read failures, and label each with its failure point from Episode three. Missing content means fixing ingestion. A missed top-ranked document means fixing retrieval or reranking. Not extracted means the prompt or the model. Count the piles, fix the biggest one, and add the cases to the regression set, so the fix stays fixed."
+    },
+    {
+      "id": "s06_k02",
+      "scene": "s06",
+      "type": "silence",
+      "kind": "beat",
+      "start": 317.414,
+      "end": 317.786
+    },
+    {
+      "id": "s06_k03",
+      "scene": "s06",
+      "type": "speech",
+      "start": 317.786,
+      "end": 328.827,
+      "text": "Expect your criteria to change as you read: the criteria drift from last episode is normal, and your rubric should be versioned too."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 330.604,
+      "end": 375.964,
+      "text": "Plenty of tools implement pieces of this. At the time of recording, open-source options include RAGAS, DeepEval and TruLens for metrics, Arize Phoenix and Langfuse for tracing and evaluation, promptfoo for prompt testing in CI, and Inspect, from the U.K. AI Security Institute, for evaluation runs. Commercial platforms cover similar ground. Choose by a few questions: does it speak OpenTelemetry? Can you self-host it? Does it run in CI? Can you see and version the judge prompts? And don't let a tool decide your metrics; your golden set does that."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "pause",
+      "start": 375.964,
+      "end": 377.002
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 378.76,
+      "end": 396.514,
+      "text": "A common mistake is to evaluate manually, once, before a big release. Changes happen daily, and so do regressions. If the harness doesn't run automatically on every change, it effectively doesn't exist."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "pause",
+      "start": 396.514,
+      "end": 397.422
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 401.565,
+      "end": 434.828,
+      "text": "Let's build a minimal harness. The `evaluate` function runs a system over the gold set. For answerable questions, it records whether any gold document was used. For every question, it records whether the system abstained exactly when it should: on the unanswerable ones. And it times each call. It returns three numbers: retrieval recall, the share of correct abstention behavior, and ninety-fifth-percentile latency."
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 436.179,
+      "end": 467.47,
+      "text": "And the gate. We load the stored baseline metrics, evaluate the candidate, which is Friday's change, with smaller chunks and no titles, and apply simple rules: recall and abstention may not drop by more than two points, and latency may not grow by more than twenty percent. In a real pipeline, you'd also run the paired bootstrap from Episode twenty-one before blocking. Will Friday's change pass?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 467.47,
+      "end": 469.792
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 469.792,
+      "end": 494.503,
+      "text": "It shouldn't. Without titles, the X2 and X3 chunks become indistinguishable, recall drops on exactly those questions, and the gate prints \"blocked\", naming the metric. The tickets never happen. And the baseline file is updated only when a change is accepted, so the bar can only move up."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 496.24,
+      "end": 540.352,
+      "text": "Let's recap. The offline harness pairs a versioned dataset and recorded configurations with per-stage metrics and a gate that runs in continuous integration on every change. Traces, ideally in open OpenTelemetry formats, show what happened inside each request, and online monitoring samples live traffic with judges, user signals and operational rates. And the error-analysis loop, labeling failures by failure point and turning each into a regression test, is where steady improvement comes from."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 53.67,
+      "end": 56.17,
+      "title": "The offline harness",
+      "subtitle": "Six parts and a gate",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s05",
+      "start": 213.245,
+      "end": 215.745,
+      "title": "Tracing and monitoring",
+      "subtitle": "Spans, samples, rates",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s09",
+      "start": 397.722,
+      "end": 400.222,
+      "title": "Hands-on",
+      "subtitle": "evaluate() and the gate",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 540.652,
+      "end": 551.852
+    }
+  ]
+}
