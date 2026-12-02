@@ -123,6 +123,41 @@
       "date": "2026-12-02",
       "prompt_chars": 1315,
       "reply": "YES\n\nThe source explicitly states: \"Never charge a battery below 0 °C. Charging at freezing temperatures can permanently damage the cells.\" Therefore, the lowest temperature for charging a battery is 0 °C."
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 1493,
+      "reply": "The lowest temperature for charging a battery is not specified in the sources. The sources mention that charging at freezing temperatures (0 °C) can permanently damage the cells, but they do not state a minimum temperature for charging. Therefore, the answer is:\n\nNOT IN SOURCES"
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 162,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 692,
+      "reply": "NO"
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 161,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 1009,
+      "reply": "YES\n\nThe reseller page says the X3 costs €24,900 (excluding VAT). This is explicitly stated in the provided information."
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 1187,
+      "reply": "The reseller page says the Lumen Rover X3 costs €24,900. This is stated in the price list [price-list-2026]."
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 290,
+      "reply": "YES.\n\nThe claim is fully supported by the passage. The passage explicitly states the prices for the Lumen Rover X2 and X3 in 2026, excluding VAT, and includes the service plan details. The claim that \"This is stated in the price list [price-list-2026]\" is accurate based on the information provided."
     }
   ]
 }
