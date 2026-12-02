@@ -53,6 +53,76 @@
       "date": "2026-12-02",
       "prompt_chars": 875,
       "reply": "YES\n\nThe question asks how often the lidar should be cleaned, and the source explicitly states: \"Lidar | cleaning | monthly.\" Therefore, the answer is **YES**."
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 1052,
+      "reply": "The lidar should be cleaned every month. This is specified in the maintenance schedule table [maintenance-table]."
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 303,
+      "reply": "YES.\n\nThe claim is fully supported by the passage. The passage provides a maintenance schedule table with specific details for each component: Wheels (inspection every 6 months), Lidar (cleaning monthly), and Battery (check every 3 months). The claim that \"this is specified in the maintenance schedule table\" is directly supported by the information given in the passage."
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 160,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 914,
+      "reply": "YES\n\nThe source explicitly states: \"Working from abroad is allowed for up to 30 days a year with approval from HR.\" Therefore, the answer is **YES**."
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 1088,
+      "reply": "The answer is: You can work from abroad for up to 30 days a year with approval from HR. [travel-policy-2026]"
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 435,
+      "reply": "YES.\n\nThe claim \"[travel-policy-2026]\" is fully supported by the passage. The passage explicitly states the following key points:\n\n- Business travel policy version 2026, effective 1 March 2026.\n- Replaces the 2024 policy.\n- Book economy class for flights under 8 hours; business class may be approved for longer flights.\n- Meal allowance on business trips is €55 per day.\n- Hotels should be booked th"
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 163,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 647,
+      "reply": "YES\n\nThe source explicitly states: \"Report security vulnerabilities to security@lumen.example. Please include steps to reproduce.\" This directly answers the question \"Where should I report a security vulnerability?\" with the email address and a request to include steps to reproduce."
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 818,
+      "reply": "According to the source [security-contact], you should report a security vulnerability to security@lumen.example. It is recommended to include steps to reproduce in the report. The report should be acknowledged within two business days.\n\nNOT IN SOURCES"
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 328,
+      "reply": "YES.\n\nThe passage explicitly states: \"Report security vulnerabilities to security@lumen.example. Please include steps to reproduce. We acknowledge reports within two business days.\" This directly supports the claim that the source [security-contact] advises reporting vulnerabilities to security@lumen.example. The claim is fully supported by the passage."
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 147,
+      "reply": "SIMPLE"
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 650,
+      "reply": "NO.\n\nThe information provided does not mention anything about a dental plan. The text discusses paid parental leave, employment eligibility, pricing, and service plans, but there is no reference to a dental plan or any related benefits. Therefore, based on the given sources, the answer is **NO**."
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 170,
+      "reply": "COMPLEX"
+    },
+    {
+      "date": "2026-12-02",
+      "prompt_chars": 1315,
+      "reply": "YES\n\nThe source explicitly states: \"Never charge a battery below 0 °C. Charging at freezing temperatures can permanently damage the cells.\" Therefore, the lowest temperature for charging a battery is 0 °C."
     }
   ]
 }
