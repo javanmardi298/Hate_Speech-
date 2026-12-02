@@ -1,0 +1,385 @@
+{
+  "episode": 25,
+  "engine": "kokoro",
+  "estimated": false,
+  "voice": {
+    "voice": "am_michael",
+    "lang_code": "a",
+    "speed": 0.8,
+    "calibration_speeds": [
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "calibrated_wpm": 133.4,
+    "wpm": 133.4
+  },
+  "seed": 1025,
+  "total_sec": 525.092,
+  "speech_sec": 456.891,
+  "words": 887,
+  "wpm": 116.5,
+  "scenes": [
+    {
+      "id": "s01",
+      "kind": "scene",
+      "start": 3.5,
+      "end": 31.836,
+      "lead_in": 1.105
+    },
+    {
+      "id": "s02",
+      "kind": "title_sting",
+      "start": 31.836,
+      "end": 46.213,
+      "lead_in": 1.115
+    },
+    {
+      "id": "s03",
+      "kind": "scene",
+      "start": 48.713,
+      "end": 97.981,
+      "lead_in": 1.338
+    },
+    {
+      "id": "s04",
+      "kind": "scene",
+      "start": 97.981,
+      "end": 158.128,
+      "lead_in": 1.158
+    },
+    {
+      "id": "s05",
+      "kind": "scene",
+      "start": 158.128,
+      "end": 201.175,
+      "lead_in": 1.068
+    },
+    {
+      "id": "s06",
+      "kind": "scene",
+      "start": 203.675,
+      "end": 248.294,
+      "lead_in": 1.147
+    },
+    {
+      "id": "s07",
+      "kind": "scene",
+      "start": 248.294,
+      "end": 292.999,
+      "lead_in": 1.035
+    },
+    {
+      "id": "s08",
+      "kind": "scene",
+      "start": 292.999,
+      "end": 338.186,
+      "lead_in": 1.281
+    },
+    {
+      "id": "s09",
+      "kind": "scene",
+      "start": 338.186,
+      "end": 359.87,
+      "lead_in": 1.281
+    },
+    {
+      "id": "s10",
+      "kind": "notebook",
+      "start": 362.37,
+      "end": 407.932,
+      "lead_in": 1.35
+    },
+    {
+      "id": "s11",
+      "kind": "notebook",
+      "start": 407.932,
+      "end": 456.164,
+      "lead_in": 1.259
+    },
+    {
+      "id": "s12",
+      "kind": "recap",
+      "start": 456.164,
+      "end": 493.892,
+      "lead_in": 1.135
+    },
+    {
+      "id": "s13",
+      "kind": "end_screen",
+      "start": 505.092,
+      "end": 525.092,
+      "lead_in": 20.0
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01_k01",
+      "scene": "s01",
+      "type": "speech",
+      "start": 4.605,
+      "end": 23.868,
+      "text": "Eight seconds. That's how long one answer took, and the user didn't wait. The trace shows where the time went: twenty milliseconds to embed the question, thirty to search, four hundred to rerank... and almost seven seconds in the language model."
+    },
+    {
+      "id": "s01_k02",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "beat",
+      "start": 23.868,
+      "end": 24.213
+    },
+    {
+      "id": "s01_k03",
+      "scene": "s01",
+      "type": "speech",
+      "start": 24.213,
+      "end": 30.583,
+      "text": "If you'd started by tuning the vector database, you'd have saved fifty milliseconds."
+    },
+    {
+      "id": "s01_k04",
+      "scene": "s01",
+      "type": "silence",
+      "kind": "pause",
+      "start": 30.583,
+      "end": 31.536
+    },
+    {
+      "id": "s02_k01",
+      "scene": "s02",
+      "type": "speech",
+      "start": 32.951,
+      "end": 45.913,
+      "text": "Last episode we secured the system. Today we make it fast, affordable and fresh: the engineering that decides whether people actually use what we've built."
+    },
+    {
+      "id": "s03_k01",
+      "scene": "s03",
+      "type": "speech",
+      "start": 50.051,
+      "end": 71.589,
+      "text": "Start with the model, because it usually dominates. Generation has two phases. Prefill reads the whole prompt in parallel; its time grows with the prompt's length. Decode then produces the answer one token at a time; its time grows with the answer's length."
+    },
+    {
+      "id": "s03_k02",
+      "scene": "s03",
+      "type": "silence",
+      "kind": "beat",
+      "start": 71.589,
+      "end": 71.975
+    },
+    {
+      "id": "s03_k03",
+      "scene": "s03",
+      "type": "speech",
+      "start": 71.975,
+      "end": 97.681,
+      "text": "That gives you three levers. Shorter prompts: fewer, better passages, from Episode eleven. Shorter answers: ask for concise ones. And streaming: show tokens as they're generated, so the user sees the first words after prefill instead of waiting for the end. Time to first token is what users feel most."
+    },
+    {
+      "id": "s04_k01",
+      "scene": "s04",
+      "type": "speech",
+      "start": 99.139,
+      "end": 145.765,
+      "text": "How you serve the model matters too. vLLM, from Woosuk Kwon and colleagues, manages the model's attention memory, the key-value cache, in pages, like an operating system manages memory. Less memory is wasted, so more requests fit at once, and the authors report two to four times higher throughput than earlier systems at similar latency. Serving engines can also reuse the computation for a shared prompt prefix, such as your system prompt and tool definitions, across requests; hosted providers offer similar prompt caching."
+    },
+    {
+      "id": "s04_k02",
+      "scene": "s04",
+      "type": "silence",
+      "kind": "beat",
+      "start": 145.765,
+      "end": 146.213
+    },
+    {
+      "id": "s04_k03",
+      "scene": "s04",
+      "type": "speech",
+      "start": 146.213,
+      "end": 157.828,
+      "text": "And use the right size of model for each job: a small model for routing, rewriting and judging, and the large one only for the final answer."
+    },
+    {
+      "id": "s05_k01",
+      "scene": "s05",
+      "type": "speech",
+      "start": 159.196,
+      "end": 200.875,
+      "text": "Retrieval is rarely the bottleneck, but at scale it needs care. Approximate nearest-neighbor indexes, like the HNSW graphs and product quantization covered in our Embeddings series, trade a little recall for a lot of speed and memory. Compressed vectors can be rescored with full precision for the top candidates. Run BM25 and dense search in parallel, not one after the other. And put the reranker on a GPU, or choose a smaller one, since it's often the slowest retrieval step."
+    },
+    {
+      "id": "s06_k01",
+      "scene": "s06",
+      "type": "speech",
+      "start": 204.822,
+      "end": 247.994,
+      "text": "Caching is the cheapest speed-up, and the easiest to get wrong. Caching embeddings for repeated queries is safe. Caching answers is riskier. Key an answer cache on the normalized question, the user's permissions and the index version, so a cached answer is never shown to someone who can't see its sources, and never outlives a document update. Semantic caching, reusing an answer for any similar-looking question, is the riskiest of all: \"what's the X2's payload?\" and \"what's the X3's payload?\" are nearly identical vectors with different answers."
+    },
+    {
+      "id": "s07_k01",
+      "scene": "s07",
+      "type": "speech",
+      "start": 249.329,
+      "end": 269.003,
+      "text": "Freshness is an engineering pipeline, not a setting. Listen for changes in the source systems: new, edited and deleted documents. Re-chunk and re-embed only what changed, and make deletions take effect immediately everywhere."
+    },
+    {
+      "id": "s07_k02",
+      "scene": "s07",
+      "type": "silence",
+      "kind": "beat",
+      "start": 269.003,
+      "end": 269.355
+    },
+    {
+      "id": "s07_k03",
+      "scene": "s07",
+      "type": "speech",
+      "start": 269.355,
+      "end": 292.699,
+      "text": "And when you upgrade the embedding model, remember that vectors from different models aren't comparable: you must re-embed everything. Build the new index alongside the old one, run the evaluation harness on it, and switch traffic over in one step, with the old index kept for rollback."
+    },
+    {
+      "id": "s08_k01",
+      "scene": "s08",
+      "type": "speech",
+      "start": 294.28,
+      "end": 315.521,
+      "text": "Cost per query is mostly tokens: the input to the model, which grows with every passage you add, and the output. Halving the passages roughly halves the input cost. At a million queries a month, that's the difference between a rounding error and a budget line."
+    },
+    {
+      "id": "s08_k02",
+      "scene": "s08",
+      "type": "silence",
+      "kind": "beat",
+      "start": 315.521,
+      "end": 315.886
+    },
+    {
+      "id": "s08_k03",
+      "scene": "s08",
+      "type": "speech",
+      "start": 315.886,
+      "end": 337.886,
+      "text": "Finally, plan for failure. Give each stage a timeout. If the vector database is down, fall back to keyword search. If the model times out, serve a cached answer for common questions, or an honest error. A system that degrades gracefully keeps users' trust."
+    },
+    {
+      "id": "s09_k01",
+      "scene": "s09",
+      "type": "speech",
+      "start": 339.467,
+      "end": 358.63,
+      "text": "A common mistake is to optimize the part that's fun to tune, usually the vector search, before measuring. In most RAG systems, the model dominates both latency and cost. Look at your traces first, and fix the biggest span."
+    },
+    {
+      "id": "s09_k02",
+      "scene": "s09",
+      "type": "silence",
+      "kind": "pause",
+      "start": 358.63,
+      "end": 359.57
+    },
+    {
+      "id": "s10_k01",
+      "scene": "s10",
+      "type": "speech",
+      "start": 363.72,
+      "end": 384.162,
+      "text": "Let's profile our own pipeline. A tiny `timed` helper measures any function call in milliseconds. Then we time the three stages: hybrid retrieval, reranking and grounded generation, for a battery question. Which stage will be slowest?"
+    },
+    {
+      "id": "s10_k02",
+      "scene": "s10",
+      "type": "silence",
+      "kind": "predict",
+      "start": 384.162,
+      "end": 386.372
+    },
+    {
+      "id": "s10_k03",
+      "scene": "s10",
+      "type": "speech",
+      "start": 386.372,
+      "end": 407.632,
+      "text": "Generation, by a wide margin, even with a small local model. Retrieval takes milliseconds on our handbook; the reranker takes longer, especially on a CPU; and generation takes most of the time. That's the trace from the opening, on your own machine."
+    },
+    {
+      "id": "s11_k01",
+      "scene": "s11",
+      "type": "speech",
+      "start": 409.191,
+      "end": 434.747,
+      "text": "Now a careful answer cache. The key combines the normalized question, the user's permission groups and the index version, hashed into one string. In the full notebook, retrieval also applies the user's groups, as in Episode six. We ask the same question twice. How long will the second call take?"
+    },
+    {
+      "id": "s11_k02",
+      "scene": "s11",
+      "type": "silence",
+      "kind": "predict",
+      "start": 434.747,
+      "end": 436.877
+    },
+    {
+      "id": "s11_k03",
+      "scene": "s11",
+      "type": "speech",
+      "start": 436.877,
+      "end": 455.864,
+      "text": "Practically zero milliseconds. And because the index version is part of the key, the moment we publish a new index, every old answer simply stops matching. Speed, without serving stale or unauthorized answers."
+    },
+    {
+      "id": "s12_k01",
+      "scene": "s12",
+      "type": "speech",
+      "start": 457.299,
+      "end": 493.592,
+      "text": "Let's recap. The language model usually dominates latency and cost, so shorten prompts and answers, stream, serve efficiently and use small models for side jobs. Caching is cheap speed, but answer caches must be keyed on permissions and index version, and semantic caches are risky. And freshness is a pipeline of change events, immediate deletions and evaluated, atomic index switches, backed by timeouts and fallbacks that degrade gracefully."
+    }
+  ],
+  "cards": [
+    {
+      "type": "title",
+      "start": 0.0,
+      "end": 3.5
+    },
+    {
+      "type": "section",
+      "before": "s03",
+      "start": 46.213,
+      "end": 48.713,
+      "title": "Where time goes",
+      "subtitle": "Prefill, decode, serving",
+      "index": 1,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s06",
+      "start": 201.175,
+      "end": 203.675,
+      "title": "Caching and freshness",
+      "subtitle": "Safe keys, atomic switches",
+      "index": 2,
+      "of": 3
+    },
+    {
+      "type": "section",
+      "before": "s10",
+      "start": 359.87,
+      "end": 362.37,
+      "title": "Hands-on",
+      "subtitle": "Profiling and a safe cache",
+      "index": 3,
+      "of": 3
+    },
+    {
+      "type": "sources",
+      "start": 493.892,
+      "end": 505.092
+    }
+  ]
+}

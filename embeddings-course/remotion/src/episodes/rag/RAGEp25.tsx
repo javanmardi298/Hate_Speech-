@@ -115,9 +115,17 @@ const Profile: React.FC = () => {
   const m = out.match(/retrieve (\d+) ms \| rerank (\d+) ms \| generate (\d+) ms/);
   if (!m) return null;
   const [t1, t2, t3] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const rows: [string, number, string][] = [["retrieve", t1, C.primary], ["rerank", t2, C.secondary], ["generate", t3, C.tertiary]];
+  const mx = Math.max(t1, t2, t3);
   return (
-    <div style={{ position: "relative" }}>
-      <Trace at={a} left={1200} top={240} width={700} total={t1 + t2 + t3} spans={[{ name: "retrieve", start: 0, end: t1 }, { name: "rerank", start: t1, end: t1 + t2, depth: 1 }, { name: "generate", start: t1 + t2, end: t1 + t2 + t3, depth: 2 }]} />
+    <div style={{ position: "absolute", left: 1400, top: 260, width: 480, fontFamily: font.sans }}>
+      {rows.map(([n, v, c], i) => (
+        <div key={n} style={{ marginBottom: 34, opacity: fade(f, a + i * 10, 10) }}>
+          <div style={{ fontSize: 28, color: C.text }}>{n} · <span style={{ fontFamily: font.mono }}>{v.toLocaleString("en-US")} ms</span></div>
+          <div style={{ marginTop: 8, height: 34, width: Math.max(6, 460 * v / mx * progress(f, a + i * 10, 18)), borderRadius: 8, background: c }} />
+        </div>
+      ))}
+      <div style={{ fontSize: 22, color: C.muted, opacity: fade(f, a + 30, 10) }}>shared 4-core CPU, no GPU</div>
     </div>
   );
 };
